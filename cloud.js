@@ -8,7 +8,7 @@ export class CloudConnection extends EventTarget{
  emit(){this.dispatchEvent(new Event('state'));}
  connect(){
   if(!this.remote)return Promise.resolve();if(this.state==='ready'&&this.popup&&!this.popup.closed){this.popup.focus();return Promise.resolve();}
-  this.cancel('云端连接已重新打开');this.nonce=crypto.randomUUID();const url=new URL('/cloud-bridge.html',this.origin);url.searchParams.set('clientOrigin',this.host.location.origin);url.searchParams.set('nonce',this.nonce);
+  this.cancel('云端连接已重新打开');this.nonce=crypto.randomUUID();const url=new URL('/',this.origin);
   this.popup=this.host.open(url.href,'home-cloud-'+this.nonce,'popup,width=430,height=540');if(!this.popup){this.state='disconnected';this.emit();return Promise.reject(Error('浏览器阻止了登录窗口，请允许本站打开弹窗后再连接'));}
   this.state='connecting';this.emit();
   return new Promise((resolve,reject)=>{this.readyResolve=resolve;this.readyReject=reject;this.hello=setInterval(()=>{if(this.popup?.closed){this.disconnect();return;}try{this.popup.postMessage({protocol:PROTOCOL,nonce:this.nonce,type:'hello'},this.origin);}catch{}},600);this.waitTimer=setTimeout(()=>{this.cancel('尚未连接云端。完成登录后，请关闭登录窗口，再点击连接云端');this.state='disconnected';this.emit();},120000);});
