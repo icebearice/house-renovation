@@ -2,11 +2,12 @@ export const COST_SHEETS=['施工报价','主材饰面','定制柜体','家具�
 export const clone=v=>structuredClone(v);
 export const number=v=>v===''||v==null?null:Number(v);
 export const total=r=>r.quantity==null||r.unitPrice==null?null:r.quantity*r.unitPrice+(r.fees??0);
-export function budget(p){const rows=p.records.filter(r=>COST_SHEETS.includes(r.sheet));return {quoted:rows.reduce((s,r)=>s+(total(r)??0),0),ordered:rows.reduce((s,r)=>s+(r.order?.total??0),0),paid:(p.payments??[]).reduce((s,r)=>s+r.amount,0),missing:rows.filter(r=>total(r)==null).length,priced:rows.filter(r=>total(r)!=null).length};}
+export function budget(p){const rows=p.records.filter(r=>COST_SHEETS.includes(r.sheet));return {quoted:rows.reduce((s,r)=>s+(total(r)??0),0),ordered:rows.reduce((s,r)=>s+(r.order?.total??0),0),paid:(p.payments??[]).filter(r=>!r.voidedAt).reduce((s,r)=>s+r.amount,0),missing:rows.filter(r=>total(r)==null).length,priced:rows.filter(r=>total(r)!=null).length};}
+export function setPaymentVoided(p,id,voided,reason=''){const payment=p.payments.find(r=>r.id===id);if(!payment)throw Error('找不到付款记录');if(voided){if(!reason.trim())throw Error('请填写纠错原因');payment.voidedAt=new Date().toISOString();payment.voidReason=reason.trim();}else{delete payment.voidedAt;delete payment.voidReason;}return payment;}
 export const ITEM_RECORD_LINK={desk:'F07',sofa:'F04',piano:'F10',tv:'D08','main-bed':'F02',fridge:'D01',washer:'D13',dryer:'D14',mini:'D15',tub:'D19',toilet:'D21',vanity:'D18'};
 export function designDiscrepancy(p,r){const g=r.order?.geometry;if(!g)return '';const i=(p.draftDesign||p.design).items.find(i=>i.id===g.itemId);if(!i)return '模型中的下单对象已移除，请核对订单';return ['w','d','h'].some(k=>i[k]!==g[k])?`模型占位已改为${i.w}×${i.d}×${i.h}mm，请与下单规格核对`:'';}
-export function updateRecord(p,key,patch){const r=p.records.find(r=>r.key===key);if(!r)throw Error('找不到项目');for(const k of ['quantity','unitPrice','fees'])if(k in patch&&patch[k]!=null&&(!Number.isFinite(patch[k])||patch[k]<0))throw Error('数量和金额必须大于等于0');Object.assign(r,patch);if(['已下单','已到货','已验收'].includes(r.status)&&!r.order){r.order={spec:r.spec,quantity:r.quantity,unitPrice:r.unitPrice,total:total(r),date:new Date().toISOString()};const i=(p.draftDesign||p.design).items.find(i=>ITEM_RECORD_LINK[i.id]===r.id);if(i)r.order.geometry={itemId:i.id,w:i.w,d:i.d,h:i.h};}return r;}
-export const orderChanged=r=>!!r.order&&(r.spec!==r.order.spec||r.quantity!==r.order.quantity||r.unitPrice!==r.order.unitPrice);
+export function updateRecord(p,key,patch){const r=p.records.find(r=>r.key===key);if(!r)throw Error('找不到项目');for(const k of ['quantity','unitPrice','fees'])if(k in patch&&patch[k]!=null&&(!Number.isFinite(patch[k])||patch[k]<0))throw Error('数量和金额必须大于等于0');Object.assign(r,patch);if(['已下单','已到货','已验收'].includes(r.status)&&!r.order){r.order={spec:r.spec,quantity:r.quantity,unitPrice:r.unitPrice,fees:r.fees??0,total:total(r),date:new Date().toISOString()};const i=(p.draftDesign||p.design).items.find(i=>ITEM_RECORD_LINK[i.id]===r.id);if(i)r.order.geometry={itemId:i.id,w:i.w,d:i.d,h:i.h};}return r;}
+export const orderChanged=r=>!!r.order&&(r.spec!==r.order.spec||r.quantity!==r.order.quantity||r.unitPrice!==r.order.unitPrice||('fees'in r.order?(r.fees??0)!==r.order.fees:total(r)!==r.order.total));
 export function bounds(i){const r=((i.rot%360)+360)%360;const w=r===90||r===270?i.d:i.w,d=r===90||r===270?i.w:i.d;return [i.x,i.y,i.x+w,i.y+d];}
 const finite=Number.isFinite;
 const point=p=>Array.isArray(p)&&p.length===2&&p.every(n=>finite(n)&&Math.abs(n)<50000);
@@ -18,7 +19,7 @@ export function editGeometry(p,id,patch){
  }else{
   if(!point(v.a)||!point(v.b)||!finite(v.thick)||v.thick<=0||v.thick>1000||(v.top!=null&&(!finite(v.top)||v.top<=0||v.top>10000)))throw Error('墙体尺寸无效');
   const len=Math.hypot(v.b[0]-v.a[0],v.b[1]-v.a[1]);if(len<20)throw Error('墙长不足20mm');
-  if(!Array.isArray(v.openings)||v.openings.some(o=>!o||!['door','window','slide','glassWall'].includes(o.type)||!finite(o.from)||!finite(o.to)||o.from<0||o.to<=o.from||o.to>len||['sill','head'].some(k=>o[k]!=null&&(!finite(o[k])||o[k]<0||o[k]>10000))||(o.side!=null&&![1,-1].includes(o.side))))throw Error('门窗尺寸或范围无效');v.len=len;
+  if(!Array.isArray(v.openings)||v.openings.some(o=>!o||!['door','window','slide','glassWall'].includes(o.type)||!finite(o.from)||!finite(o.to)||o.from<0||o.to<=o.from||o.to>len||['sill','head'].some(k=>o[k]!=null&&(!finite(o[k])||o[k]<0||o[k]>10000))||(o.head!=null&&(o.head<=(o.sill??0)||(v.top!=null&&o.head>v.top)))||(o.sill!=null&&v.top!=null&&o.sill>=v.top)||(o.side!=null&&![1,-1].includes(o.side))))throw Error('门窗尺寸或范围无效');v.len=len;
  }
  if(wall&&p.design.rooms){
   const moves=[[wall.a,v.a],[wall.b,v.b]].filter(([a,b])=>a[0]!==b[0]||a[1]!==b[1]);const copy=clone(p.design);
@@ -36,19 +37,22 @@ function validateDesign(g,legacy=false){
  if(g.old_walls){if(!Array.isArray(g.old_walls))throw Error('原始墙线无效');for(const w of g.old_walls)editGeometry({design:{items:[],walls:[clone(w)]}},w.id,{});}
  if(!legacy){if(!Array.isArray(g.rooms)||!g.rooms.length)throw Error('项目空间数据缺失');unique(g.rooms,'id');for(const r of g.rooms)if(typeof r.name!=='string'||!Array.isArray(r.polygon)||r.polygon.length<3||!r.polygon.every(point))throw Error('空间边界无效');}
 }
-export function validateProject(p){
+export function validateProject(p,seen=new Set()){
+ if(seen.has(p))throw Error('项目备份含循环引用');seen.add(p);
  if(!p||p.schemaVersion!==1||typeof p.title!=='string'||!Array.isArray(p.records)||!Array.isArray(p.sheets)||!Array.isArray(p.files)||!Array.isArray(p.issues)||!Array.isArray(p.history)||!Array.isArray(p.requirements)||!Array.isArray(p.measurements)||!Array.isArray(p.payments))throw Error('不是有效的项目备份');
  if(p.records.length>5000||p.history.length>2000||p.files.length>1000)throw Error('项目数据过大');
  validateDesign(p.design);validateDesign(p.baseline,true);if(p.draftDesign)validateDesign(p.draftDesign);
  if(p.designVersions){if(!Array.isArray(p.designVersions)||p.designVersions.length>5)throw Error('设计存档无效');for(const v of p.designVersions)validateDesign(v.design);}
- unique(p.records,'key');unique(p.files,'id');unique(p.issues,'id');unique(p.sheets,'name');
+ unique(p.records,'key');unique(p.files,'id');unique(p.issues,'id');unique(p.sheets,'name');unique(p.payments,'id');
  for(const s of p.sheets)if(!Array.isArray(s.headers)||!s.headers.every(h=>typeof h==='string'))throw Error('项目清单结构无效');
  for(const r of p.records){if(typeof r.name!=='string'||typeof r.id!=='string'||typeof r.sheet!=='string'||typeof r.room!=='string'||!r.fields||typeof r.fields!=='object'||Array.isArray(r.fields)||Object.values(r.fields).some(v=>v!=null&&!['string','number','boolean'].includes(typeof v)))throw Error('清单项目字段无效');for(const k of ['quantity','unitPrice','fees'])if(r[k]!=null&&(!finite(r[k])||r[k]<0))throw Error('数量或金额无效');if(total(r)!=null&&!finite(total(r)))throw Error('金额过大');if(r.order&&((r.order.total!=null&&(!finite(r.order.total)||r.order.total<0))||typeof r.order.date!=='string'||typeof r.order.spec!=='string'))throw Error('订单记录无效');}
- for(const f of p.files){if(typeof f.name!=='string'||typeof f.url!=='string'||!(/^(https:\/\/|\/assets\/|\/api\/files\/)/).test(f.url)||/[\x00-\x20]/.test(f.url))throw Error('资料链接无效');}
- for(const v of p.payments)if(!finite(v.amount)||v.amount<0||typeof v.date!=='string')throw Error('付款金额或日期无效');
+ for(const f of p.files){for(const k of ['type','date','source','category','room'])if(f[k]!=null&&typeof f[k]!=='string')throw Error('资料元数据无效');if(f.size!=null&&(!finite(f.size)||f.size<0))throw Error('资料大小无效');if(typeof f.name!=='string'||typeof f.url!=='string'||!(/^(https:\/\/|\/assets\/|\/api\/files\/)/).test(f.url)||/[\x00-\x20]/.test(f.url))throw Error('资料链接无效');}
+ for(const v of p.payments){if(!finite(v.amount)||v.amount<0||typeof v.date!=='string')throw Error('付款金额或日期无效');for(const k of ['recordId','recordKey','orderId','vendor','notes','voidedAt','voidReason'])if(v[k]!=null&&typeof v[k]!=='string')throw Error('付款记录元数据无效');}
  for(const h of p.history)if(!h||typeof h.text!=='string'||typeof h.date!=='string')throw Error('修改记录无效');
  for(const i of p.issues)if(typeof i.title!=='string'||typeof i.status!=='string'||typeof i.room!=='string')throw Error('待办字段无效');
- for(const m of p.measurements)if(!m||typeof m.id!=='string'||(m.value!=null&&(!finite(m.value)||m.value<=0)))throw Error('实测记录无效');
+ for(const m of p.measurements){if(!m||typeof m.id!=='string'||(m.value!=null&&(!finite(m.value)||m.value<=0)))throw Error('实测记录无效');for(const k of ['room','name','source','assumptions','endpoints','date','evidence'])if(m[k]!=null&&typeof m[k]!=='string')throw Error('实测记录元数据无效');}
+ if(p.recoveryCopies!=null){if(!Array.isArray(p.recoveryCopies))throw Error('恢复副本无效');for(const v of p.recoveryCopies){if(!v||typeof v.date!=='string'||typeof v.label!=='string')throw Error('恢复副本无效');validateProject(v.project,seen);}}
+ seen.delete(p);
  return true;
 }
 export function mergeProjects(base,local,remote){

@@ -1,6 +1,6 @@
-const BUILD='b048435ec8db';
-const BASE=new URL('./',self.location.href),CACHE='home-project-shell-github-v2';
-const SHELL=['','index.html','style.css','main.js','model.js','plan.js','store.js','excel.js','view3d.js','paths.js','cloud.js','files.js','data/project.json'].map(path=>{const url=new URL(path,BASE);if(/\.(?:js|mjs|css)$/.test(url.pathname))url.searchParams.set('v',BUILD);return url.href;});
+const BUILD='38664723deec';
+const BASE=new URL('./',self.location.href),CACHE='home-project-shell-'+(typeof BUILD==='string'?BUILD:'dev-v3');
+const SHELL=['','index.html','style.css','main.js','model.js','plan.js','store.js','excel.js','view3d.js','paths.js','cloud.js','files.js','measurements.js','vendor/three.module.js','vendor/three.core.js','vendor/OrbitControls.js','vendor/xlsx.mjs','data/project.json'].map(path=>{const url=new URL(path,BASE);if(/\.(?:js|mjs|css)$/.test(url.pathname))url.searchParams.set('v',BUILD);return url.href;});
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('home-project-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname)||url.pathname.includes('/api/')||url.pathname.includes('/archive/')||url.pathname.includes('/v02/')||event.request.method!=='GET')return;event.respondWith(fetch(event.request,{cache:'no-cache'}).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request).then(response=>response||new Response('离线时尚未缓存此资料，请联网后打开。',{status:503}))));});

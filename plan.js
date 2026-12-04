@@ -1,6 +1,31 @@
-import {bounds} from './model.js?v=b048435ec8db';
+import {bounds} from './model.js?v=38664723deec';
+import {measurementLabel} from './measurements.js?v=38664723deec';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poly=p=>p.map(v=>v.join(',')).join(' ');
+// Geometry stays in furniture-local coordinates; the inner group rotates every
+// detail while the outer group remains a world-space drag translation.
+export function renderFurniture(i,{selected=false,labels=false,mode=''}={}){
+ if(i.id==='dryer'&&(i.z??0)>0)return '';
+ const w=i.w,h=i.d,rot=((i.rot%360)+360)%360;
+ const [x,y,xe,ye]=bounds(i),tx=x+(rot===90?h:rot===180?w:0),ty=y+(rot===180?h:rot===270?w:0);
+ const k=i.key,color=['cabBase','cabTall','shoeCabinet','wardrobe'].includes(k)?'#e5dacc':['bath','toilet','sink','washer','dryer'].includes(k)?'#f9fbfa':i.name.includes('沙发')?'#d8e1d9':i.id==='round'?'#e4d9c7':i.id.includes('bed')?'#e3e8df':i.id==='piano'?'#55615b':'#e3e7e0';
+ let s=`<g data-item="${esc(i.id)}" transform="translate(0 0)" style="cursor:${mode==='furniture'?'grab':'pointer'}"><g transform="translate(${tx} ${ty}) rotate(${rot})"><rect x="0" y="0" width="${w}" height="${h}" rx="${i.id==='round'?Math.min(w,h)/2:i.key==='plant'?150:35}" fill="${color}" stroke="${selected?'#286f50':'#a4afa5'}" stroke-width="${selected?42:17}" ${selected?'filter="url(#selected-shadow)"':''}/>`;
+ if(i.id.includes('bed'))s+=`<rect x="50" y="250" width="${w-100}" height="${h-300}" rx="25" fill="#f5f6ef" stroke="#c3cec1" stroke-width="12"/><rect x="95" y="65" width="${w*.33}" height="200" rx="30" fill="white"/><rect x="${w*.55}" y="65" width="${w*.33}" height="200" rx="30" fill="white"/>`;
+ if(i.id==='sofa'){const inset=Math.min(w,h)*.08;for(let n=1;n<3;n++)s+=`<line x1="${w*n/3}" y1="${h*.32}" x2="${w*n/3}" y2="${h*.92}" stroke="#9eafa0" stroke-width="15"/>`;s+=`<rect x="${inset}" y="${inset}" width="${w-inset*2}" height="${h*.16}" rx="40" fill="#bbcbbd"/>`;}
+ if(i.id==='desk'){for(const x of [w*.1,w*.55])s+=`<rect x="${x}" y="${h*.2}" width="${w*.35}" height="${h*.3}" rx="15" fill="#6f8175"/>`;}
+ if(i.id==='piano'){for(let n=0;n<15;n++)s+=`<rect x="${40+n*(w-80)/15}" y="${h-200}" width="${(w-80)/15-6}" height="160" fill="#f0f2eb"/>`;}
+ if(i.id==='tub')s+=`<rect x="65" y="65" width="${w-130}" height="${h-130}" rx="${Math.min(w,h)/3}" fill="white" stroke="#ccd9d2" stroke-width="20"/>`;
+ if(i.id==='shower')s+=`<path d="M80 80L${w-80} ${h-80}M${w-80} 80L80 ${h-80}" stroke="#c2d4cb" stroke-width="18"/>`;
+ if(i.id==='washer')s+=`<circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)*.32}" fill="#d5e1dc" stroke="#b9c9bf" stroke-width="16"/>`;
+ s+='</g>';
+ if(selected||labels)s+=`<text x="${(x+xe)/2}" y="${(y+ye)/2+50}" font-size="155" text-anchor="middle" fill="#244e36" paint-order="stroke" stroke="#fff" stroke-width="30">${esc(i.name)}</text>`;
+ return s+'</g>';
+}
+
+export function renderRoomMeasurements(measurements,room){
+ return (measurements??[]).filter(m=>m.room===room.name).map((m,n)=>`<text x="1700" y="${6900+n*300}" font-size="240" fill="${m.source==='现场实测'&&m.value!=null?'#3a7556':'#a16b36'}">${esc(measurementLabel(m))}</text>`).join('');
+}
+
 export class Plan{
  constructor(host,options){this.host=host;this.options=options;this.view={x:-650,y:-550,w:9500,h:11800};this.draw();}
  draw(){const o=this.options,d=o.design;const selected=d.items.find(i=>i.id===o.selected),room=d.rooms.find(r=>r.id===o.selected);let s='';
@@ -9,19 +34,10 @@ export class Plan{
  for(const r of d.rooms){const active=r.id===o.selected;const wet=r.id==='kitchen'||r.id==='bath';s+=`<polygon data-room="${esc(r.id)}" points="${poly(r.polygon)}" fill="${active?'#dcece1':wet?'#edf1ee':r.id==='balcony'?'#e8efdf':'transparent'}" stroke="${active?'#6e9c80':'none'}" stroke-width="30"/>`;}
  if(o.compare){for(const w of o.baseline.old_walls??o.baseline.walls)s+=this.wall(w,'#c68b71',true);}
  for(const w of d.walls)s+=this.wall(w,o.mode==='walls'&&o.selected===w.id?'#418365':'#738076');
- for(const i of d.items){const [x,y,xe,ye]=bounds(i),w=xe-x,h=ye-y,sel=i.id===o.selected;const k=i.key;let color=['cabBase','cabTall','shoeCabinet','wardrobe'].includes(k)?'#e5dacc':['bath','toilet','sink','washer','dryer'].includes(k)?'#f9fbfa':i.name.includes('沙发')?'#d8e1d9':i.id==='round'?'#e4d9c7':i.id.includes('bed')?'#e3e8df':i.id==='piano'?'#55615b':'#e3e7e0';if(i.id==='dryer'&&(i.z??0)>0)continue;
- s+=`<g data-item="${esc(i.id)}" transform="translate(0 0)" style="cursor:${o.mode==='furniture'?'grab':'pointer'}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${i.id==='round'?Math.min(w,h)/2:i.key==='plant'?150:35}" fill="${color}" stroke="${sel?'#286f50':'#a4afa5'}" stroke-width="${sel?42:17}" ${sel?'filter="url(#selected-shadow)"':''}/>`;
- if(i.id.includes('bed'))s+=`<rect x="${x+50}" y="${y+250}" width="${w-100}" height="${h-300}" rx="25" fill="#f5f6ef" stroke="#c3cec1" stroke-width="12"/><rect x="${x+95}" y="${y+65}" width="${w*.33}" height="200" rx="30" fill="white"/><rect x="${x+w*.55}" y="${y+65}" width="${w*.33}" height="200" rx="30" fill="white"/>`;
- if(i.id==='sofa'){for(let n=1;n<3;n++)s+=`<line x1="${x+100}" y1="${y+h*n/3}" x2="${xe-100}" y2="${y+h*n/3}" stroke="#9eafa0" stroke-width="15"/>`;s+=`<rect x="${xe-180}" y="${y+80}" width="120" height="${h-160}" rx="40" fill="#bbcbbd"/>`;}
- if(i.id==='desk')s+=`<rect x="${x+90}" y="${y+200}" width="${w-180}" height="420" rx="15" fill="#6f8175"/><rect x="${x+90}" y="${y+1200}" width="${w-180}" height="420" rx="15" fill="#6f8175"/>`;
- if(i.id==='piano'){for(let n=0;n<15;n++)s+=`<rect x="${x+40+n*(w-80)/15}" y="${ye-200}" width="${(w-80)/15-6}" height="160" fill="#f0f2eb"/>`;}
- if(i.id==='tub')s+=`<rect x="${x+65}" y="${y+65}" width="${w-130}" height="${h-130}" rx="${Math.min(w,h)/3}" fill="white" stroke="#ccd9d2" stroke-width="20"/>`;
- if(i.id==='shower')s+=`<path d="M${x+80} ${y+80}L${xe-80} ${ye-80}M${xe-80} ${y+80}L${x+80} ${ye-80}" stroke="#c2d4cb" stroke-width="18"/>`;
- if(i.id==='washer')s+=`<circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.min(w,h)*.32}" fill="#d5e1dc" stroke="#b9c9bf" stroke-width="16"/>`;
- if(sel||o.labels)s+=`<text x="${x+w/2}" y="${y+h/2+50}" font-size="155" text-anchor="middle" fill="#244e36" paint-order="stroke" stroke="#fff" stroke-width="30">${esc(i.name)}</text>`;s+='</g>';}
+ for(const i of d.items)s+=renderFurniture(i,{selected:i.id===o.selected,labels:o.labels,mode:o.mode});
  const labelSize=Math.max(280,14/Math.min(this.host.clientWidth/this.view.w,this.host.clientHeight/this.view.h));const positions={kitchen:[5670,2100],entry:[7510,3070],bath:[3640,3250],guest:[1540,3830],multi:[1500,6480],master:[2330,9600],balcony:[6370,9880],living:[6300,7760]};
  for(const r of d.rooms){const p=positions[r.id];if(!p)continue;s+=`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-size="${labelSize}" font-weight="550" fill="${r.id===o.selected?'#28644b':'#5f7265'}" paint-order="stroke" stroke="#fcfdf9" stroke-width="45">${esc(r.id==='bath'?'卫浴家务':r.name)}</text>`;}
- if(o.dimensions){const xs=d.envelope.map(a=>a[0]),ys=d.envelope.map(a=>a[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);s+=this.dim([left,bottom],[right,bottom],550,'模型外廓 '+Math.round(right-left));s+=this.dim([right,top],[right,bottom],430,String(Math.round(bottom-top)));if(selected){const b=bounds(selected);s+=this.dim([b[0],b[1]],[b[2],b[1]],-250,String(b[2]-b[0]));s+=this.dim([b[2],b[1]],[b[2],b[3]],250,String(b[3]-b[1]));}if(room){const ms=this.options.project.measurements?.filter(m=>m.room===room.name);if(ms?.length)s+=`<text x="1700" y="6900" font-size="240" fill="#a16b36">净宽待复尺</text>`;}}
+ if(o.dimensions){const xs=d.envelope.map(a=>a[0]),ys=d.envelope.map(a=>a[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);s+=this.dim([left,bottom],[right,bottom],550,'模型外廓 '+Math.round(right-left));s+=this.dim([right,top],[right,bottom],430,String(Math.round(bottom-top)));if(selected){const b=bounds(selected);s+=this.dim([b[0],b[1]],[b[2],b[1]],-250,String(b[2]-b[0]));s+=this.dim([b[2],b[1]],[b[2],b[3]],250,String(b[3]-b[1]));}if(room)s+=renderRoomMeasurements(o.project.measurements,room);}
  if(o.issues){for(let n=0;n<o.project.issues.length;n++){const issue=o.project.issues[n],i=d.items.find(i=>i.id===issue.itemId);if(!i||issue.status==='已完成')continue;const b=bounds(i);s+=`<g data-issue="${esc(issue.id)}" style="cursor:pointer"><circle cx="${b[0]+80}" cy="${b[1]+50}" r="150" fill="#bd8050" stroke="white" stroke-width="25"/><text x="${b[0]+80}" y="${b[1]+110}" font-size="190" text-anchor="middle" fill="white">!</text></g>`;}}
  this.host.innerHTML=`<svg role="img" aria-label="交互户型图：选择空间或家具查看详情" xmlns="http://www.w3.org/2000/svg" viewBox="${this.view.x} ${this.view.y} ${this.view.w} ${this.view.h}">${s}</svg>`;this.bind();}
  wall(w,color,old=false){const dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI,t=w.thick;let s=`<g ${!old&&this.options.mode==='walls'?`data-wall="${esc(w.id)}" style="cursor:pointer"`:''} transform="translate(${w.a[0]} ${w.a[1]}) rotate(${angle})" ${old?'opacity=".55"':''}><line x1="0" y1="0" x2="${len}" y2="0" stroke="${color}" stroke-width="${t}" stroke-linecap="square"/>`;for(const a of w.openings??[]){s+=`<line x1="${a.from}" y1="0" x2="${a.to}" y2="0" stroke="#fbfcf8" stroke-width="${t+12}"/>`;if(a.type==='door'){const width=a.to-a.from,hinge=a.hinge==='end',h=hinge?a.to:a.from,side=a.side??1;const other=hinge?a.from:a.to;s+=`<path d="M${other} 0 A${width} ${width} 0 0 ${hinge?(side>0?0:1):(side>0?1:0)} ${h} ${width*side} M${h} 0V${width*side}" fill="none" stroke="#a2b5a6" stroke-width="17"/>`;}else s+=`<line x1="${a.from}" y1="-20" x2="${a.to}" y2="-20" stroke="#8ca99a" stroke-width="18"/><line x1="${a.from}" y1="22" x2="${a.to}" y2="22" stroke="#8ca99a" stroke-width="13"/>`;}
