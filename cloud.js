@@ -1,4 +1,4 @@
-import {BRIDGE_MODE,CLOUD_ORIGIN} from './paths.js';
+import {BRIDGE_MODE,CLOUD_ORIGIN} from './paths.js?v=b048435ec8db';
 export const PROTOCOL='home-cloud-v1';
 export function validMessage(event,expected){return event.origin===expected.origin&&event.source===expected.source&&event.data?.protocol===PROTOCOL&&event.data?.nonce===expected.nonce;}
 export async function packRequest(path,options={}){let body=options.body;if(body instanceof Blob)body=await body.arrayBuffer();return {path,method:(options.method||'GET').toUpperCase(),headers:Object.fromEntries(new Headers(options.headers||{})),body:body??null};}

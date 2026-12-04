@@ -1,5 +1,5 @@
-import {clone,validateProject,mergeProjects} from './model.js';
-import {cloud} from './cloud.js';import {resolveAsset} from './paths.js';
+import {clone,validateProject,mergeProjects} from './model.js?v=b048435ec8db';
+import {cloud} from './cloud.js?v=b048435ec8db';import {resolveAsset} from './paths.js?v=b048435ec8db';
 const KEY='home-project-v1';
 function browserStorage(){try{return globalThis.localStorage;}catch{return null;}}
 export class Store extends EventTarget{

@@ -1,4 +1,4 @@
-import {bounds} from './model.js';
+import {bounds} from './model.js?v=b048435ec8db';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poly=p=>p.map(v=>v.join(',')).join(' ');
 export class Plan{
