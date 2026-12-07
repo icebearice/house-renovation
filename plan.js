@@ -1,5 +1,5 @@
-import {bounds} from './model.js?v=38664723deec';
-import {measurementLabel} from './measurements.js?v=38664723deec';
+import {bounds,furnitureTransform} from './model.js?v=c949b3a3fe01';
+import {measurementLabel} from './measurements.js?v=c949b3a3fe01';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poly=p=>p.map(v=>v.join(',')).join(' ');
 // Geometry stays in furniture-local coordinates; the inner group rotates every
@@ -7,7 +7,7 @@ const poly=p=>p.map(v=>v.join(',')).join(' ');
 export function renderFurniture(i,{selected=false,labels=false,mode=''}={}){
  if(i.id==='dryer'&&(i.z??0)>0)return '';
  const w=i.w,h=i.d,rot=((i.rot%360)+360)%360;
- const [x,y,xe,ye]=bounds(i),tx=x+(rot===90?h:rot===180?w:0),ty=y+(rot===180?h:rot===270?w:0);
+ const [x,y,xe,ye]=bounds(i),{tx,ty}=furnitureTransform(i);
  const k=i.key,color=['cabBase','cabTall','shoeCabinet','wardrobe'].includes(k)?'#e5dacc':['bath','toilet','sink','washer','dryer'].includes(k)?'#f9fbfa':i.name.includes('沙发')?'#d8e1d9':i.id==='round'?'#e4d9c7':i.id.includes('bed')?'#e3e8df':i.id==='piano'?'#55615b':'#e3e7e0';
  let s=`<g data-item="${esc(i.id)}" transform="translate(0 0)" style="cursor:${mode==='furniture'?'grab':'pointer'}"><g transform="translate(${tx} ${ty}) rotate(${rot})"><rect x="0" y="0" width="${w}" height="${h}" rx="${i.id==='round'?Math.min(w,h)/2:i.key==='plant'?150:35}" fill="${color}" stroke="${selected?'#286f50':'#a4afa5'}" stroke-width="${selected?42:17}" ${selected?'filter="url(#selected-shadow)"':''}/>`;
  if(i.id.includes('bed'))s+=`<rect x="50" y="250" width="${w-100}" height="${h-300}" rx="25" fill="#f5f6ef" stroke="#c3cec1" stroke-width="12"/><rect x="95" y="65" width="${w*.33}" height="200" rx="30" fill="white"/><rect x="${w*.55}" y="65" width="${w*.33}" height="200" rx="30" fill="white"/>`;
@@ -31,7 +31,7 @@ export class Plan{
  draw(){const o=this.options,d=o.design;const selected=d.items.find(i=>i.id===o.selected),room=d.rooms.find(r=>r.id===o.selected);let s='';
  s+=`<defs><pattern id="wood" patternUnits="userSpaceOnUse" width="180" height="1250"><path d="M0 0V1250M180 0V1250M0 600H180" stroke="#e8e5de" stroke-width="9" fill="none"/></pattern><filter id="selected-shadow"><feDropShadow dx="0" dy="0" stdDeviation="50" flood-color="#58806c" flood-opacity=".2"/></filter></defs>`;
  s+=`<polygon points="${poly(d.envelope)}" fill="#f7f5ef"/><polygon points="${poly(d.envelope)}" fill="url(#wood)"/>`;
- for(const r of d.rooms){const active=r.id===o.selected;const wet=r.id==='kitchen'||r.id==='bath';s+=`<polygon data-room="${esc(r.id)}" points="${poly(r.polygon)}" fill="${active?'#dcece1':wet?'#edf1ee':r.id==='balcony'?'#e8efdf':'transparent'}" stroke="${active?'#6e9c80':'none'}" stroke-width="30"/>`;}
+ for(const r of d.rooms.filter(r=>Array.isArray(r.polygon))){const active=r.id===o.selected;const wet=r.id==='kitchen'||r.id==='bath';s+=`<polygon data-room="${esc(r.id)}" points="${poly(r.polygon)}" fill="${active?'#dcece1':wet?'#edf1ee':r.id==='balcony'?'#e8efdf':'transparent'}" stroke="${active?'#6e9c80':'none'}" stroke-width="30"/>`;}
  if(o.compare){for(const w of o.baseline.old_walls??o.baseline.walls)s+=this.wall(w,'#c68b71',true);}
  for(const w of d.walls)s+=this.wall(w,o.mode==='walls'&&o.selected===w.id?'#418365':'#738076');
  for(const i of d.items)s+=renderFurniture(i,{selected:i.id===o.selected,labels:o.labels,mode:o.mode});

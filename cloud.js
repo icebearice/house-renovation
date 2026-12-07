@@ -1,26 +1,41 @@
-import {BRIDGE_MODE,CLOUD_ORIGIN} from './paths.js?v=38664723deec';
+import {BRIDGE_MODE,resolveAsset} from './paths.js?v=c949b3a3fe01';
+import {DeviceIdentity,bodyDigest,signaturePayload,base64url} from './device-auth.js?v=c949b3a3fe01';
+// Historical relay recovery validation; active saves use signed HTTP.
 export const PROTOCOL='home-cloud-v1';
 export function validMessage(event,expected){return event.origin===expected.origin&&event.source===expected.source&&event.data?.protocol===PROTOCOL&&event.data?.nonce===expected.nonce;}
 export async function packRequest(path,options={}){let body=options.body;if(body instanceof Blob)body=await body.arrayBuffer();return {path,method:(options.method||'GET').toUpperCase(),headers:Object.fromEntries(new Headers(options.headers||{})),body:body??null};}
+function allowed(method,path){return path==='/api/project'&&['GET','PUT'].includes(method)||path==='/api/files'&&method==='POST'||method==='GET'&&(/^\/api\/history(?:\/\d+)?$/.test(path)||/^\/api\/files\/[\da-f-]{36}$/.test(path));}
+async function bytesOf(body){if(body==null)return new Uint8Array();if(body instanceof Blob)return new Uint8Array(await body.arrayBuffer());if(body instanceof ArrayBuffer)return new Uint8Array(body);if(ArrayBuffer.isView(body))return new Uint8Array(body.buffer,body.byteOffset,body.byteLength);if(typeof body==='string')return new TextEncoder().encode(body);throw Error('不支持的请求内容');}
+function admissionPayload(value){return new TextEncoder().encode(JSON.stringify(['home-gateway-admission-v1',value.gatewayOrigin,value.clientOrigin,value.deviceId,value.method,value.path,value.bodyHash,value.contentType,value.fileName,value.admissionId,value.issuedAt]));}
 export class CloudConnection extends EventTarget{
- constructor({host=globalThis.window,origin=CLOUD_ORIGIN,remote=BRIDGE_MODE}={}){super();this.host=host;this.origin=origin;this.remote=remote;this.state=remote?'disconnected':'ready';this.pending=new Map();this.legacyCache=null;this.counter=0;this.listener=event=>this.receive(event);host?.addEventListener('message',this.listener);}
- focus(){if(this.popup&&!this.popup.closed)this.popup.focus();}
+ constructor({host=globalThis.window,remote=BRIDGE_MODE,identity=new DeviceIdentity(),fetcher=globalThis.fetch.bind(globalThis),configLoader=async()=>{const response=await fetch(resolveAsset('cloud-config.json'),{cache:'no-store'});if(!response.ok)throw Error('跨设备保存配置暂不可用');return response.json();}}={}){super();this.host=host;this.remote=remote;this.identity=identity;this.fetcher=fetcher;this.configLoader=configLoader;this.state=remote?'disconnected':'ready';this.legacyCache=null;}
  emit(){this.dispatchEvent(new Event('state'));}
- connect(){
-  if(!this.remote)return Promise.resolve();if(this.state==='ready'&&this.popup&&!this.popup.closed){this.popup.focus();return Promise.resolve();}
-  this.cancel('云端连接已重新打开');this.nonce=crypto.randomUUID();const url=new URL('/',this.origin);
-  this.popup=this.host.open(url.href,'home-cloud-'+this.nonce,'popup,width=430,height=540');if(!this.popup){this.state='disconnected';this.emit();return Promise.reject(Error('浏览器阻止了登录窗口，请允许本站打开弹窗后再连接'));}
-  this.state='connecting';this.emit();
-  return new Promise((resolve,reject)=>{this.readyResolve=resolve;this.readyReject=reject;this.hello=setInterval(()=>{if(this.popup?.closed){this.disconnect();return;}try{this.popup.postMessage({protocol:PROTOCOL,nonce:this.nonce,type:'hello'},this.origin);}catch{}},600);this.waitTimer=setTimeout(()=>{this.cancel('尚未连接云端。完成登录后，请关闭登录窗口，再点击连接云端');this.state='disconnected';this.emit();},120000);});
+ focus(){}
+ async enrollment(){return this.identity.enrollment();}
+ connect(){if(!this.remote)return Promise.resolve();if(this.connecting)return this.connecting;this.state='connecting';this.emit();this.connecting=(async()=>{const config=await this.configLoader();if(!config.gatewayOrigin)throw Error('跨设备保存尚待接通，本机项目已保留');const target=new URL(config.gatewayOrigin);if(target.href!==target.origin+'/'||target.username||target.password||!(target.protocol==='https:'||target.protocol==='http:'&&['localhost','127.0.0.1'].includes(target.hostname)))throw Error('保存接口配置无效');this.origin=target.origin;await this.identity.enrollment();this.state='ready';this.emit();})().catch(error=>{this.disconnect();throw error;}).finally(()=>this.connecting=null);return this.connecting;}
+ async request(path,options={}){
+  if(!this.remote)return this.fetcher(path,options);
+  const method=(options.method||'GET').toUpperCase();if(!allowed(method,path))throw Error('不支持的云端请求路径');
+  if(this.state!=='ready')throw Error('跨设备保存尚未就绪，本机修改已保留');
+  const body=await bytesOf(options.body),headers=new Headers(options.headers||{}),contentType=headers.get('Content-Type')||'',fileName=headers.get('X-File-Name')||'';
+  if(body.byteLength>(path==='/api/files'?15:3)*1024*1024)throw Error('请求内容超过大小限制');
+  const {deviceId}=await this.identity.enrollment(),clientOrigin=this.host?.location?.origin||globalThis.location?.origin;
+  const signed={gatewayOrigin:this.origin,clientOrigin,deviceId,method,path,bodyHash:await bodyDigest(body),contentType,fileName};
+  const fetchOptions={credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(60000)};
+  const admission={deviceId,method,path,bodyHash:signed.bodyHash,contentType,fileName,admissionId:crypto.randomUUID(),issuedAt:Date.now()};
+  admission.signature=base64url(await this.identity.sign(admissionPayload({...signed,...admission})));
+  const challengeResponse=await this.fetcher(this.origin+'/auth/challenge',{...fetchOptions,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(admission)});
+  if(!challengeResponse.ok){if(challengeResponse.status===403){this.disconnect();throw Error('此浏览器尚未获得项目授权，请在本页登记设备');}throw Error('保存服务暂不可用，本机修改已保留');}
+  const challenge=await challengeResponse.json();if(typeof challenge.id!=='string'||typeof challenge.nonce!=='string'||!Number.isSafeInteger(challenge.expiresAt)||challenge.expiresAt<=Date.now()||challenge.expiresAt>Date.now()+65000)throw Error('保存服务返回无效验证信息');
+  this.lastChallenge=challenge;const signature=await this.identity.sign(signaturePayload({...signed,...challenge})),outbound=new Headers();
+  if(contentType)outbound.set('Content-Type',contentType);if(fileName)outbound.set('X-File-Name',fileName);outbound.set('X-Home-Device',deviceId);outbound.set('X-Home-Challenge',challenge.id);outbound.set('X-Home-Signature',base64url(signature));
+  const response=await this.fetcher(this.origin+path,{...fetchOptions,method,headers:outbound,...(method==='GET'?{}:{body})});
+  if(response.status===401||response.status===403){this.disconnect();throw Error('此浏览器的项目授权已失效，本机修改已保留');}
+  return response;
  }
- receive(event){if(!validMessage(event,{origin:this.origin,source:this.popup,nonce:this.nonce}))return;const msg=event.data;
-  if(msg.type==='ready'){if(this.state==='ready')return;clearInterval(this.hello);clearTimeout(this.waitTimer);this.state='ready';this.legacyCache=msg.legacyCache||null;this.readyResolve?.();this.readyResolve=null;this.readyReject=null;this.watch=setInterval(()=>{if(this.popup?.closed)this.disconnect();},1200);this.emit();return;}
-  if(msg.type!=='response')return;const pending=this.pending.get(msg.id);if(!pending)return;clearTimeout(pending.timer);this.pending.delete(msg.id);if(msg.error){pending.reject(Error(msg.error));return;}pending.resolve(new Response(msg.body,{status:msg.status,headers:msg.headers}));
- }
- async request(path,options={}){if(!this.remote)return fetch(path,options);if(this.state!=='ready'||!this.popup||this.popup.closed){this.disconnect();throw Error('云端未连接，请点击连接云端；本机修改会保留');}const payload=await packRequest(path,options),id=++this.counter;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{this.pending.delete(id);reject(Error('云端响应超时，请重试；本机修改已保留'));},60000);this.pending.set(id,{resolve,reject,timer});try{this.popup.postMessage({protocol:PROTOCOL,nonce:this.nonce,type:'request',id,...payload},this.origin,payload.body instanceof ArrayBuffer?[payload.body]:[]);}catch(e){clearTimeout(timer);this.pending.delete(id);reject(e);}});}
- acknowledgeLegacy(){if(this.state==='ready'&&this.legacyCache){this.popup.postMessage({protocol:PROTOCOL,nonce:this.nonce,type:'legacy-adopted'},this.origin);this.legacyCache=null;}}
- cancel(message){clearInterval(this.hello);clearInterval(this.watch);clearTimeout(this.waitTimer);this.readyReject?.(Error(message));this.readyResolve=null;this.readyReject=null;for(const v of this.pending.values()){clearTimeout(v.timer);v.reject(Error(message));}this.pending.clear();}
- disconnect(){const changed=this.state!=='disconnected';this.cancel('云端窗口已关闭；本机修改会保留，重新连接即可继续同步');this.state='disconnected';if(changed)this.emit();}
+ acknowledgeLegacy(){}
+ cancel(){this.disconnect();}
+ disconnect(){const changed=this.state!=='disconnected';this.state='disconnected';if(changed)this.emit();}
 }
 export const cloud=new CloudConnection();
 export const apiFetch=(path,options)=>cloud.request(path,options);

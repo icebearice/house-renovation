@@ -1,6 +1,6 @@
-import {clone,validateProject,mergeProjects} from './model.js?v=38664723deec';
-import {cloud} from './cloud.js?v=38664723deec';
-import {resolveAsset} from './paths.js?v=38664723deec';
+import {clone,validateProject,mergeProjects} from './model.js?v=c949b3a3fe01';
+import {cloud} from './cloud.js?v=c949b3a3fe01';
+import {resolveAsset} from './paths.js?v=c949b3a3fe01';
 const KEY='home-project-v1',JOURNAL_PREFIX=KEY+':journal:';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function browserStorage(){try{return globalThis.localStorage;}catch{return null;}}
@@ -45,8 +45,8 @@ function conflictId(conflict){
  return 'legacy-'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36);
 }
 export class Store extends EventTarget{
- constructor({transport=cloud,storage=browserStorage(),seedLoader=async()=>{const r=await fetch(resolveAsset('data/project.json'));if(!r.ok)throw Error('初始资料无法载入');return r.json();}}={}){
-  super();this.transport=transport;this.storage=storage;this.seedLoader=seedLoader;this.revision=0;this.dirty=false;this.state='loading';this.localSaved=true;this.saving=false;this.conflict=null;this.timer=null;this.loadingCloud=false;this.cloudBaselineReady=!transport.remote;
+ constructor({transport=cloud,storage=browserStorage(),prepareProject=async project=>project,seedLoader=async()=>{const r=await fetch(resolveAsset('data/project.json'));if(!r.ok)throw Error('初始资料无法载入');return r.json();}}={}){
+  super();this.prepareProject=prepareProject;this.transport=transport;this.storage=storage;this.seedLoader=seedLoader;this.revision=0;this.dirty=false;this.state='loading';this.localSaved=true;this.saving=false;this.conflict=null;this.timer=null;this.loadingCloud=false;this.cloudBaselineReady=!transport.remote;
   this.cacheSnapshot=null;this.cacheConflict=null;this.cacheRaw=null;this.cacheRevision=0;this.cacheDirty=false;this.journalHeads={};this.observedJournals=new Map();this.journalSequence=0;this.journalId=globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);this.conflictSequence=0;this.resolvedConflicts=new Set();this.knownConflictIds=new Set();
   transport.addEventListener?.('state',()=>{if(transport.remote&&transport.state==='disconnected'&&this.p){this.cloudBaselineReady=false;this.state='disconnected';this.emit();}});
  }
@@ -157,9 +157,14 @@ export class Store extends EventTarget{
   if(this.saving||this.loadingCloud||this.conflict||!this.dirty||this.cacheBlocked)return;
   if(this.transport.remote&&(this.transport.state!=='ready'||!this.cloudBaselineReady)){this.state=this.transport.state!=='ready'?'disconnected':'error';if(!this.cloudBaselineReady)this.lastError='尚未读取云端现有项目，本机改动已保留。请重试连接后同步';this.emit();return;}
   this.cache();if(this.conflict||this.cacheBlocked)return;
-  this.saving=true;this.state='saving';this.emit();const snapshot=clone(this.p);
+  this.saving=true;this.state='saving';this.emit();const initialSnapshot=clone(this.p),initialRevision=this.revision,initialBase=this.base;let snapshot;
   try{
-   const r=await this.transport.request('/api/project',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:this.revision,project:snapshot})});const data=await r.json();
+   snapshot=await this.prepareProject(clone(initialSnapshot));validateProject(snapshot);this.cache();
+   if(this.conflict||this.cacheBlocked||this.loadingCloud)return;
+   if(this.transport.remote&&(this.transport.state!=='ready'||!this.cloudBaselineReady)){this.state=this.transport.state!=='ready'?'disconnected':'error';return;}
+   if(this.revision!==initialRevision||this.base!==initialBase){this.state=this.dirty?'pending':'synced';return;}
+   const prepared=mergeProjects(initialSnapshot,this.p,snapshot);validateProject(prepared.project);this.p=prepared.project;
+   const r=await this.transport.request('/api/project',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:initialRevision,project:snapshot})});const data=await r.json();
    if(r.status===409){
     validateProject(data.project);validRevision(data.revision);const merged=safeMerge(this.base,this.p,data.project);
     if(merged.conflicts.length)this.setConflict(data.project,data.revision,merged);

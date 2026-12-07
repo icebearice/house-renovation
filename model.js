@@ -8,18 +8,19 @@ export const ITEM_RECORD_LINK={desk:'F07',sofa:'F04',piano:'F10',tv:'D08','main-
 export function designDiscrepancy(p,r){const g=r.order?.geometry;if(!g)return '';const i=(p.draftDesign||p.design).items.find(i=>i.id===g.itemId);if(!i)return '模型中的下单对象已移除，请核对订单';return ['w','d','h'].some(k=>i[k]!==g[k])?`模型占位已改为${i.w}×${i.d}×${i.h}mm，请与下单规格核对`:'';}
 export function updateRecord(p,key,patch){const r=p.records.find(r=>r.key===key);if(!r)throw Error('找不到项目');for(const k of ['quantity','unitPrice','fees'])if(k in patch&&patch[k]!=null&&(!Number.isFinite(patch[k])||patch[k]<0))throw Error('数量和金额必须大于等于0');Object.assign(r,patch);if(['已下单','已到货','已验收'].includes(r.status)&&!r.order){r.order={spec:r.spec,quantity:r.quantity,unitPrice:r.unitPrice,fees:r.fees??0,total:total(r),date:new Date().toISOString()};const i=(p.draftDesign||p.design).items.find(i=>ITEM_RECORD_LINK[i.id]===r.id);if(i)r.order.geometry={itemId:i.id,w:i.w,d:i.d,h:i.h};}return r;}
 export const orderChanged=r=>!!r.order&&(r.spec!==r.order.spec||r.quantity!==r.order.quantity||r.unitPrice!==r.order.unitPrice||('fees'in r.order?(r.fees??0)!==r.order.fees:total(r)!==r.order.total));
-export function bounds(i){const r=((i.rot%360)+360)%360;const w=r===90||r===270?i.d:i.w,d=r===90||r===270?i.w:i.d;return [i.x,i.y,i.x+w,i.y+d];}
+export function furnitureTransform(i){const angle=((i.rot%360)+360)%360,r=angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r),pts=[[0,0],[i.w*c,i.w*s],[-i.d*s,i.d*c],[i.w*c-i.d*s,i.w*s+i.d*c]],tidy=n=>Math.abs(n-Math.round(n))<1e-8?Math.round(n):n;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),minY=Math.min(...ys);return {angle,tx:tidy(i.x-minX),ty:tidy(i.y-minY),width:tidy(Math.max(...xs)-minX),depth:tidy(Math.max(...ys)-minY)};}
+export function bounds(i){const t=furnitureTransform(i);return [i.x,i.y,i.x+t.width,i.y+t.depth];}
 const finite=Number.isFinite;
 const point=p=>Array.isArray(p)&&p.length===2&&p.every(n=>finite(n)&&Math.abs(n)<50000);
 const unique=(rows,key)=>{const ids=new Set();for(const r of rows){if(!r||typeof r[key]!=='string'||!r[key]||ids.has(r[key]))throw Error('项目编号重复或无效');ids.add(r[key]);}};
 export function editGeometry(p,id,patch){
  const item=p.design.items.find(i=>i.id===id),wall=p.design.walls.find(i=>i.id===id);if(!item&&!wall)throw Error('找不到图上对象');
  const v={...(item||wall),...clone(patch)};
- if(item){for(const k of ['w','d','h'])if(!finite(v[k])||v[k]<=0||v[k]>15000)throw Error('尺寸需在1至15000mm之间');for(const k of ['x','y'])if(!finite(v[k])||Math.abs(v[k])>30000)throw Error('位置超出范围');if(![0,90,180,270].includes(v.rot))throw Error('角度需为0、90、180或270');if(v.z!=null&&(!finite(v.z)||v.z<0||v.z>15000))throw Error('离地高度无效');
+ if(item){for(const k of ['w','d','h'])if(!finite(v[k])||v[k]<=0||v[k]>15000)throw Error('尺寸需在1至15000mm之间');for(const k of ['x','y'])if(!finite(v[k])||Math.abs(v[k])>30000)throw Error('位置超出范围');if(!finite(v.rot)||Math.abs(v.rot)>36000)throw Error('旋转角度无效');if(v.z!=null&&(!finite(v.z)||v.z<0||v.z>15000))throw Error('离地高度无效');
  }else{
   if(!point(v.a)||!point(v.b)||!finite(v.thick)||v.thick<=0||v.thick>1000||(v.top!=null&&(!finite(v.top)||v.top<=0||v.top>10000)))throw Error('墙体尺寸无效');
   const len=Math.hypot(v.b[0]-v.a[0],v.b[1]-v.a[1]);if(len<20)throw Error('墙长不足20mm');
-  if(!Array.isArray(v.openings)||v.openings.some(o=>!o||!['door','window','slide','glassWall'].includes(o.type)||!finite(o.from)||!finite(o.to)||o.from<0||o.to<=o.from||o.to>len||['sill','head'].some(k=>o[k]!=null&&(!finite(o[k])||o[k]<0||o[k]>10000))||(o.head!=null&&(o.head<=(o.sill??0)||(v.top!=null&&o.head>v.top)))||(o.sill!=null&&v.top!=null&&o.sill>=v.top)||(o.side!=null&&![1,-1].includes(o.side))))throw Error('门窗尺寸或范围无效');v.len=len;
+  if(!Array.isArray(v.openings)||v.openings.some(o=>!o||!['door','double','unequal','sliding','folding','pocket','hole','window','slideWindow','floorWindow','highWindow','bay','garage','glassWall','slide'].includes(o.type)||!finite(o.from)||!finite(o.to)||o.from<0||o.to<=o.from||o.to>len||['sill','head'].some(k=>o[k]!=null&&(!finite(o[k])||o[k]<0||o[k]>10000))||(o.head!=null&&(o.head<=(o.sill??0)||(v.top!=null&&o.head>v.top)))||(o.sill!=null&&v.top!=null&&o.sill>=v.top)||(o.side!=null&&![1,-1].includes(o.side))))throw Error('门窗尺寸或范围无效');v.len=len;
  }
  if(wall&&p.design.rooms){
   const moves=[[wall.a,v.a],[wall.b,v.b]].filter(([a,b])=>a[0]!==b[0]||a[1]!==b[1]);const copy=clone(p.design);
@@ -29,13 +30,23 @@ export function editGeometry(p,id,patch){
  }
  Object.assign(item||wall,v);return item||wall;
 }
+function validateNativePlan(raw){
+ if(raw?.kind==='building'){if(!Array.isArray(raw.floors)||!raw.floors.length||raw.floors.length>20)throw Error('设计器楼层无效');for(const floor of raw.floors)validateNativePlan(floor.plan);return;}
+ if(!raw||raw.version!==2||['nodes','walls','openings','furniture','rooms'].some(k=>!Array.isArray(raw[k])||raw[k].length>5000))throw Error('设计器数据结构无效');
+ unique(raw.nodes,'id');unique(raw.walls,'id');unique(raw.openings,'id');unique(raw.furniture,'id');unique(raw.rooms,'id');
+ for(const n of raw.nodes)if(!point([n.x,n.y]))throw Error('设计器节点几何无效');
+ const nodes=new Map(raw.nodes.map(n=>[n.id,n]));for(const w of raw.walls){const a=nodes.get(w.a),b=nodes.get(w.b);if(!a||!b||!finite(w.t)||w.t<=0||w.t>1000||Math.hypot(a.x-b.x,a.y-b.y)<20)throw Error('设计器墙体几何无效');}
+ for(const f of raw.furniture)if(!point([f.x,f.y])||!finite(f.rot)||['w','d','h'].some(k=>!finite(f[k])||f[k]<=0||f[k]>15000))throw Error('设计器家具几何无效');
+ for(const o of raw.openings)if(!raw.walls.some(w=>w.id===o.wall)||!finite(o.pos)||!finite(o.width)||o.width<=0)throw Error('设计器门窗几何无效');
+}
 function validateDesign(g,legacy=false){
+ if(g?.designerPlan)validateNativePlan(g.designerPlan);
  if(!g||!Array.isArray(g.items)||!Array.isArray(g.walls)||!Array.isArray(g.envelope)||g.envelope.length<4||!g.envelope.every(point)||g.items.length>2000||g.walls.length>1000)throw Error('项目户型结构无效');
  unique(g.items,'id');unique(g.walls,'id');
  for(const i of g.items){if(typeof i.name!=='string')throw Error('家具名称无效');editGeometry({design:{items:[clone(i)],walls:[]}},i.id,{});}
  for(const w of g.walls)editGeometry({design:{items:[],walls:[clone(w)]}},w.id,{});
  if(g.old_walls){if(!Array.isArray(g.old_walls))throw Error('原始墙线无效');for(const w of g.old_walls)editGeometry({design:{items:[],walls:[clone(w)]}},w.id,{});}
- if(!legacy){if(!Array.isArray(g.rooms)||!g.rooms.length)throw Error('项目空间数据缺失');unique(g.rooms,'id');for(const r of g.rooms)if(typeof r.name!=='string'||!Array.isArray(r.polygon)||r.polygon.length<3||!r.polygon.every(point))throw Error('空间边界无效');}
+ if(!legacy){if(!Array.isArray(g.rooms)||(!g.rooms.length&&!g.designerPlan))throw Error('项目空间数据缺失');unique(g.rooms,'id');for(const r of g.rooms)if(typeof r.name!=='string'||(r.polygon!=null?(!Array.isArray(r.polygon)||r.polygon.length<3||!r.polygon.every(point)):!g.designerPlan))throw Error('空间边界无效');}
 }
 export function validateProject(p,seen=new Set()){
  if(seen.has(p))throw Error('项目备份含循环引用');seen.add(p);
@@ -62,7 +73,7 @@ export function mergeProjects(base,local,remote){
   if(path==='项目.updatedAt')return [l,r].filter(v=>typeof v==='string').sort().at(-1);
   if(path==='项目.history'&&Array.isArray(l)&&Array.isArray(r)){const map=new Map([...l,...r].map(v=>[v.date+'|'+v.text,v]));return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,300);}
   if(l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)){const out={};for(const k of new Set([...Object.keys(b??{}),...Object.keys(l),...Object.keys(r)])){const v=merge(b?.[k],l[k],r[k],path+'.'+k);if(v!==undefined)out[k]=v;}return out;}
-  if(Array.isArray(l)&&Array.isArray(r)){const key=l[0]?.key?'key':l[0]?.id?'id':null;if(key&&[...l,...r].every(v=>v?.[key])){const bm=new Map((b??[]).map(v=>[v[key],v])),lm=new Map(l.map(v=>[v[key],v])),rm=new Map(r.map(v=>[v[key],v]));return [...new Set([...lm.keys(),...rm.keys()])].map(k=>merge(bm.get(k),lm.get(k),rm.get(k),path+'/'+k)).filter(Boolean);}}
+  if(Array.isArray(l)&&Array.isArray(r)){const key=['key','id'].find(k=>[l,r,Array.isArray(b)?b:[]].every(rows=>rows.every(v=>v?.[k])&&new Set(rows.map(v=>v[k])).size===rows.length));if(key&&[...l,...r].every(v=>v?.[key])){const bm=new Map((b??[]).map(v=>[v[key],v])),lm=new Map(l.map(v=>[v[key],v])),rm=new Map(r.map(v=>[v[key],v]));return [...new Set([...lm.keys(),...rm.keys()])].map(k=>merge(bm.get(k),lm.get(k),rm.get(k),path+'/'+k)).filter(Boolean);}}
   conflicts.push(path);return clone(l);
  }
  return {project:merge(base,local,remote,'项目'),conflicts};
