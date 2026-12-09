@@ -1,3 +1,4 @@
+import {applyMeasurementBasis} from './measurement-basis.js?v=39bd4ff0065e';
 const CURRENT_PLAN_DESIGN_ID='3FO374AYSSVV';
 const CURRENT_PLAN_REVISION='2026-12-09';
 const PLAN_AUTHORITY_FIELDS=['provider','designId','revision','sourceSha256'];
@@ -27,7 +28,7 @@ export function enforcePlanAuthority(project,canonicalDesign,{preferredProject}=
  const authority=canonicalDesign?.authority;if(!project||!isCanonicalAuthority(authority))return project;
  const seen=new Set();
  const matching=design=>isMatchingDesign(design,authority);
- const clean=design=>{const copy=structuredClone(design);copy.authority=structuredClone(authority);delete copy.old_walls;return copy;};
+ const clean=design=>{const copy=structuredClone(design);copy.authority=structuredClone(authority);if(canonicalDesign.measurementBasisRevision)copy.measurementBasisRevision=canonicalDesign.measurementBasisRevision;delete copy.old_walls;return copy;};
  function normalize(value,preferred){
   if(!value||seen.has(value))return;seen.add(value);
   const ownDesign=matching(value.design),fallback=matching(preferred?.design)?preferred.design:canonicalDesign;
@@ -43,6 +44,7 @@ export function enforcePlanAuthority(project,canonicalDesign,{preferredProject}=
    if(retained.length)value.designVersions=retained;else delete value.designVersions;
   }else delete value.designVersions;
   value.planAuthority=structuredClone(authority);delete value.layoutRecommendation;
+  if(canonicalDesign.measurementBasisRevision)applyMeasurementBasis(value,{preferredProject:preferred});
   if(value.migrations){delete value.migrations.layoutV03;if(!Object.keys(value.migrations).length)delete value.migrations;}
   for(const issue of value.issues??[]){
    const resolution=issue.resolution;if(!resolution?.layoutRevision)continue;

@@ -1,7 +1,7 @@
-import {bounds,furnitureTransform,issueLocation} from './model.js?v=4409f76aabf9';
-import {measurementLabel} from './measurements.js?v=4409f76aabf9';
-import {hasExactSource,sourceImagePlacement} from './source-geometry.js?v=4409f76aabf9';
-import {resolveAsset} from './paths.js?v=4409f76aabf9';
+import {bounds,furnitureTransform,issueLocation} from './model.js?v=39bd4ff0065e';
+import {measurementLabel} from './measurements.js?v=39bd4ff0065e';
+import {hasExactSource,sourceImagePlacement} from './source-geometry.js?v=39bd4ff0065e';
+import {resolveAsset} from './paths.js?v=39bd4ff0065e';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poly=p=>p.map(v=>v.join(',')).join(' ');
 // Geometry stays in furniture-local coordinates; the inner group rotates every
@@ -25,7 +25,7 @@ export function renderFurniture(i,{selected=false,labels=false,mode=''}={}){
 }
 
 export function renderRoomMeasurements(measurements,room){
- return (measurements??[]).filter(m=>m.room===room.name).map((m,n)=>`<text x="1700" y="${6900+n*300}" font-size="240" fill="${m.source==='现场实测'&&m.value!=null?'#3a7556':'#a16b36'}">${esc(measurementLabel(m))}</text>`).join('');
+ return (measurements??[]).filter(m=>m.room===room.name&&(!m.scope||m.originalId?.startsWith('S'))).map((m,n)=>`<text x="${m.scope==='original'?room.at?.[0]??room.x??1700:1700}" y="${(m.scope==='original'?(room.at?.[1]??room.y??6400)+500:6900)+n*250}" font-size="${m.scope==='original'?145:240}" fill="${/现场实测|用户填写/.test(m.source)&&!m.reviewNote&&m.value!=null?'#3a7556':'#a16b36'}" paint-order="stroke" stroke="white" stroke-width="16">${esc(measurementLabel(m))}</text>`).join('');
 }
 
 export class Plan{

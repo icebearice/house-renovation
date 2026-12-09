@@ -1,5 +1,5 @@
-import {clone,validateProject} from './model.js?v=4409f76aabf9';
-import {collectDesignerAssetReferences} from './designer-assets.js?v=4409f76aabf9';
+import {clone,validateProject} from './model.js?v=39bd4ff0065e';
+import {collectDesignerAssetReferences} from './designer-assets.js?v=39bd4ff0065e';
 export const PROJECT_BACKUP_MAX_BYTES=512*1024*1024;
 export function assertBackupSize(bytes,limit=PROJECT_BACKUP_MAX_BYTES){if(!Number.isSafeInteger(bytes)||bytes<0||bytes>limit)throw Error('备份总量超过'+Math.round(limit/1024/1024)+'MB，请分开导出历史方案与当前方案');}
 export function serializeProjectBackup(backup,limit=PROJECT_BACKUP_MAX_BYTES){const text=JSON.stringify(backup,null,2);assertBackupSize(new Blob([text]).size,limit);return text;}
