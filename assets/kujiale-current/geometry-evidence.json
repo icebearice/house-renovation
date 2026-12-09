@@ -1,0 +1,4717 @@
+{
+  "authority": "Latest exported PDF from https://yun.kujiale.com/cloud/tool/h5/bim?designid=3FO374AYSSVV",
+  "sourceFile": "source-latest.pdf",
+  "sourcePage": 0,
+  "units": "mm",
+  "axes": {
+    "x": "right",
+    "y": "down"
+  },
+  "transform": {
+    "kind": "piecewise-linear dimension-constrained independent axes",
+    "xAnchorsPdfPtToMm": [
+      [
+        308.58,
+        0
+      ],
+      [
+        370.02,
+        1439
+      ],
+      [
+        381.3,
+        1703
+      ],
+      [
+        392.94,
+        1977
+      ],
+      [
+        399.06,
+        2120
+      ],
+      [
+        436.86,
+        3005
+      ],
+      [
+        447.96,
+        3265
+      ],
+      [
+        491.52,
+        4285
+      ],
+      [
+        491.94,
+        4295
+      ],
+      [
+        497.04,
+        4415
+      ],
+      [
+        497.46,
+        4425
+      ],
+      [
+        598.44,
+        6790
+      ],
+      [
+        604.44,
+        6930
+      ],
+      [
+        651.12,
+        8024
+      ]
+    ],
+    "yAnchorsPdfPtToMm": [
+      [
+        88.8,
+        0
+      ],
+      [
+        118.2,
+        688
+      ],
+      [
+        157.32,
+        1605
+      ],
+      [
+        280.26,
+        4485
+      ],
+      [
+        285.42,
+        4605
+      ],
+      [
+        387.0,
+        6985
+      ],
+      [
+        392.1,
+        7105
+      ],
+      [
+        453.18,
+        8535
+      ],
+      [
+        458.28,
+        8655
+      ],
+      [
+        510.84,
+        9885
+      ],
+      [
+        534.66,
+        10444
+      ]
+    ],
+    "rawAffineReference": {
+      "originPdfPt": [
+        308.58,
+        88.8
+      ],
+      "sxMmPerPt": 23.42500145968354,
+      "syMmPerPt": 23.4243933073162
+    },
+    "note": "Dimension ticks refer to interior faces. Every printed segment is exact under the piecewise map. PDF coordinates are quantized to 0.06 pt (about 1.4 mm)."
+  },
+  "wallBands": [
+    {
+      "sourcePathIndex": 8069,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          516.78003
+        ],
+        [
+          657.12,
+          516.78003
+        ],
+        [
+          657.12,
+          151.38
+        ],
+        [
+          651.12,
+          151.38
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          10024.399
+        ],
+        [
+          8164.617,
+          10024.399
+        ],
+        [
+          8164.617,
+          1465.762
+        ],
+        [
+          8024.0,
+          1465.762
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8071,
+      "sourcePdfPolygon": [
+        [
+          393.95999,
+          82.85999
+        ],
+        [
+          393.95999,
+          88.79999
+        ],
+        [
+          604.44,
+          88.79999
+        ],
+        [
+          604.44,
+          82.85999
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          -139.004
+        ],
+        [
+          2000.833,
+          -0.0
+        ],
+        [
+          6930.0,
+          -0.0
+        ],
+        [
+          6930.0,
+          -139.004
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8073,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          516.78003
+        ],
+        [
+          651.12,
+          510.84
+        ],
+        [
+          447.95999,
+          510.84
+        ],
+        [
+          451.79999,
+          516.78003
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          10024.399
+        ],
+        [
+          8024.0,
+          9885.0
+        ],
+        [
+          3265.0,
+          9885.0
+        ],
+        [
+          3354.917,
+          10024.399
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8075,
+      "sourcePdfPolygon": [
+        [
+          491.94,
+          510.84
+        ],
+        [
+          497.03998,
+          510.84
+        ],
+        [
+          497.03998,
+          387.0
+        ],
+        [
+          491.94,
+          387.0
+        ]
+      ],
+      "polygon": [
+        [
+          4295.0,
+          9885.0
+        ],
+        [
+          4415.0,
+          9885.0
+        ],
+        [
+          4415.0,
+          6985.0
+        ],
+        [
+          4295.0,
+          6985.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8077,
+      "sourcePdfPolygon": [
+        [
+          497.03998,
+          453.17999
+        ],
+        [
+          497.03998,
+          458.28
+        ],
+        [
+          517.08002,
+          458.28
+        ],
+        [
+          517.08002,
+          453.17999
+        ]
+      ],
+      "polygon": [
+        [
+          4415.0,
+          8535.0
+        ],
+        [
+          4415.0,
+          8655.0
+        ],
+        [
+          4884.51,
+          8655.0
+        ],
+        [
+          4884.51,
+          8535.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8079,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          458.28
+        ],
+        [
+          651.12,
+          453.17999
+        ],
+        [
+          630.65997,
+          453.17999
+        ],
+        [
+          630.65997,
+          458.28
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          8655.0
+        ],
+        [
+          8024.0,
+          8535.0
+        ],
+        [
+          7544.495,
+          8535.0
+        ],
+        [
+          7544.495,
+          8655.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8081,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          299.28
+        ],
+        [
+          308.57999,
+          151.38
+        ],
+        [
+          302.57999,
+          151.38
+        ],
+        [
+          302.57999,
+          299.28
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          4929.737
+        ],
+        [
+          -0.0,
+          1465.762
+        ],
+        [
+          -140.528,
+          1465.762
+        ],
+        [
+          -140.528,
+          4929.737
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8083,
+      "sourcePdfPolygon": [
+        [
+          302.57999,
+          516.78003
+        ],
+        [
+          308.57999,
+          516.78003
+        ],
+        [
+          308.57999,
+          368.82001
+        ],
+        [
+          302.57999,
+          368.82001
+        ]
+      ],
+      "polygon": [
+        [
+          -140.528,
+          10024.399
+        ],
+        [
+          -0.0,
+          10024.399
+        ],
+        [
+          -0.0,
+          6559.046
+        ],
+        [
+          -140.528,
+          6559.046
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8085,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          368.82001
+        ],
+        [
+          308.57999,
+          299.28
+        ],
+        [
+          302.57999,
+          299.28
+        ],
+        [
+          302.57999,
+          368.82001
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          6559.046
+        ],
+        [
+          -0.0,
+          4929.737
+        ],
+        [
+          -140.528,
+          4929.737
+        ],
+        [
+          -140.528,
+          6559.046
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": true
+    },
+    {
+      "sourcePathIndex": 8087,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          280.26001
+        ],
+        [
+          308.57999,
+          285.42001
+        ],
+        [
+          432.0,
+          285.42001
+        ],
+        [
+          431.94,
+          280.26001
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          4485.0
+        ],
+        [
+          -0.0,
+          4605.0
+        ],
+        [
+          2891.214,
+          4605.0
+        ],
+        [
+          2889.81,
+          4485.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8089,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          151.38
+        ],
+        [
+          308.57999,
+          157.32001
+        ],
+        [
+          337.13998,
+          157.32001
+        ],
+        [
+          337.13998,
+          151.38
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          1465.762
+        ],
+        [
+          -0.0,
+          1605.0
+        ],
+        [
+          668.91,
+          1605.0
+        ],
+        [
+          668.91,
+          1465.762
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8091,
+      "sourcePdfPolygon": [
+        [
+          399.06,
+          151.38
+        ],
+        [
+          388.56,
+          151.38
+        ],
+        [
+          388.56,
+          157.32001
+        ],
+        [
+          399.06,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          2120.0,
+          1465.762
+        ],
+        [
+          1873.897,
+          1465.762
+        ],
+        [
+          1873.897,
+          1605.0
+        ],
+        [
+          2120.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8093,
+      "sourcePdfPolygon": [
+        [
+          337.13998,
+          157.32001
+        ],
+        [
+          388.56,
+          157.32001
+        ],
+        [
+          388.56,
+          151.38
+        ],
+        [
+          337.13998,
+          151.38
+        ]
+      ],
+      "polygon": [
+        [
+          668.91,
+          1605.0
+        ],
+        [
+          1873.897,
+          1605.0
+        ],
+        [
+          1873.897,
+          1465.762
+        ],
+        [
+          668.91,
+          1465.762
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": true
+    },
+    {
+      "sourcePathIndex": 8095,
+      "sourcePdfPolygon": [
+        [
+          398.03998,
+          213.12
+        ],
+        [
+          398.03998,
+          157.32001
+        ],
+        [
+          392.94,
+          157.32001
+        ],
+        [
+          392.94,
+          213.12
+        ]
+      ],
+      "polygon": [
+        [
+          2096.166,
+          2912.174
+        ],
+        [
+          2096.166,
+          1605.0
+        ],
+        [
+          1977.0,
+          1605.0
+        ],
+        [
+          1977.0,
+          2912.174
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8097,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          88.79999
+        ],
+        [
+          598.44,
+          88.79999
+        ],
+        [
+          598.44,
+          157.32001
+        ],
+        [
+          604.44,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          -0.0
+        ],
+        [
+          6790.0,
+          -0.0
+        ],
+        [
+          6790.0,
+          1605.0
+        ],
+        [
+          6930.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8099,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          510.84
+        ],
+        [
+          308.57999,
+          516.78003
+        ],
+        [
+          366.23999,
+          516.78003
+        ],
+        [
+          370.01999,
+          510.84
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          9885.0
+        ],
+        [
+          -0.0,
+          10024.399
+        ],
+        [
+          1350.468,
+          10024.399
+        ],
+        [
+          1439.0,
+          9885.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8101,
+      "sourcePdfPolygon": [
+        [
+          381.29999,
+          534.66003
+        ],
+        [
+          377.51999,
+          540.66003
+        ],
+        [
+          382.13998,
+          540.66003
+        ],
+        [
+          382.13998,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          1703.0,
+          10444.001
+        ],
+        [
+          1614.532,
+          10584.807
+        ],
+        [
+          1722.773,
+          10584.807
+        ],
+        [
+          1722.773,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8103,
+      "sourcePdfPolygon": [
+        [
+          436.01999,
+          540.66003
+        ],
+        [
+          440.69998,
+          540.66003
+        ],
+        [
+          436.85999,
+          534.66003
+        ],
+        [
+          436.01999,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          2985.333,
+          10584.807
+        ],
+        [
+          3094.945,
+          10584.807
+        ],
+        [
+          3005.0,
+          10444.001
+        ],
+        [
+          2985.333,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8105,
+      "sourcePdfPolygon": [
+        [
+          382.13998,
+          540.66003
+        ],
+        [
+          436.01999,
+          540.66003
+        ],
+        [
+          436.01999,
+          534.66003
+        ],
+        [
+          382.13998,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          1722.773,
+          10584.807
+        ],
+        [
+          2985.333,
+          10584.807
+        ],
+        [
+          2985.333,
+          10444.001
+        ],
+        [
+          1722.773,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": true
+    },
+    {
+      "sourcePathIndex": 8107,
+      "sourcePdfPolygon": [
+        [
+          393.95999,
+          151.38
+        ],
+        [
+          399.06,
+          151.38
+        ],
+        [
+          399.06,
+          151.32001
+        ],
+        [
+          393.95999,
+          151.32001
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          1465.762
+        ],
+        [
+          2120.0,
+          1465.762
+        ],
+        [
+          2120.0,
+          1464.356
+        ],
+        [
+          2000.833,
+          1464.356
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8109,
+      "sourcePdfPolygon": [
+        [
+          393.95999,
+          88.79999
+        ],
+        [
+          393.95999,
+          151.32001
+        ],
+        [
+          399.06,
+          151.32001
+        ],
+        [
+          399.06,
+          88.79999
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          -0.0
+        ],
+        [
+          2000.833,
+          1464.356
+        ],
+        [
+          2120.0,
+          1464.356
+        ],
+        [
+          2120.0,
+          -0.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": true
+    },
+    {
+      "sourcePathIndex": 8111,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          157.32001
+        ],
+        [
+          651.12,
+          151.38
+        ],
+        [
+          604.44,
+          151.38
+        ],
+        [
+          604.44,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          1605.0
+        ],
+        [
+          8024.0,
+          1465.762
+        ],
+        [
+          6930.0,
+          1465.762
+        ],
+        [
+          6930.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8113,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          387.0
+        ],
+        [
+          308.57999,
+          392.10001
+        ],
+        [
+          454.56,
+          392.10001
+        ],
+        [
+          454.56,
+          387.0
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          6985.0
+        ],
+        [
+          -0.0,
+          7105.0
+        ],
+        [
+          3419.545,
+          7105.0
+        ],
+        [
+          3419.545,
+          6985.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8115,
+      "sourcePdfPolygon": [
+        [
+          491.94,
+          392.10001
+        ],
+        [
+          491.94,
+          387.0
+        ],
+        [
+          488.69998,
+          387.0
+        ],
+        [
+          488.69998,
+          392.10001
+        ]
+      ],
+      "polygon": [
+        [
+          4295.0,
+          7105.0
+        ],
+        [
+          4295.0,
+          6985.0
+        ],
+        [
+          4218.966,
+          6985.0
+        ],
+        [
+          4218.966,
+          7105.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8117,
+      "sourcePdfPolygon": [
+        [
+          451.79999,
+          516.78003
+        ],
+        [
+          447.95999,
+          510.84
+        ],
+        [
+          436.85999,
+          534.66003
+        ],
+        [
+          440.69998,
+          540.66003
+        ]
+      ],
+      "polygon": [
+        [
+          3354.917,
+          10024.399
+        ],
+        [
+          3265.0,
+          9885.0
+        ],
+        [
+          3005.0,
+          10444.001
+        ],
+        [
+          3094.945,
+          10584.807
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8119,
+      "sourcePdfPolygon": [
+        [
+          370.01999,
+          510.84
+        ],
+        [
+          366.23999,
+          516.78003
+        ],
+        [
+          377.51999,
+          540.66003
+        ],
+        [
+          381.29999,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          1439.0,
+          9885.0
+        ],
+        [
+          1350.468,
+          10024.399
+        ],
+        [
+          1614.532,
+          10584.807
+        ],
+        [
+          1703.0,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8121,
+      "sourcePdfPolygon": [
+        [
+          497.45999,
+          224.76001
+        ],
+        [
+          503.75998,
+          224.76001
+        ],
+        [
+          503.75998,
+          221.34
+        ],
+        [
+          497.45999,
+          221.34
+        ]
+      ],
+      "polygon": [
+        [
+          4425.0,
+          3184.854
+        ],
+        [
+          4572.549,
+          3184.854
+        ],
+        [
+          4572.549,
+          3104.736
+        ],
+        [
+          4425.0,
+          3104.736
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8123,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          224.76001
+        ],
+        [
+          604.44,
+          221.34
+        ],
+        [
+          595.14001,
+          221.34
+        ],
+        [
+          595.14001,
+          224.76001
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          3184.854
+        ],
+        [
+          6930.0,
+          3104.736
+        ],
+        [
+          6712.713,
+          3104.736
+        ],
+        [
+          6712.713,
+          3184.854
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8125,
+      "sourcePdfPolygon": [
+        [
+          398.03998,
+          172.68002
+        ],
+        [
+          441.17999,
+          172.44
+        ],
+        [
+          441.12,
+          168.42001
+        ],
+        [
+          398.03998,
+          168.66
+        ]
+      ],
+      "polygon": [
+        [
+          2096.166,
+          1964.825
+        ],
+        [
+          3106.189,
+          1959.202
+        ],
+        [
+          3104.784,
+          1865.03
+        ],
+        [
+          2096.166,
+          1870.652
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8127,
+      "sourcePdfPolygon": [
+        [
+          491.51999,
+          172.14001
+        ],
+        [
+          491.51999,
+          168.18002
+        ],
+        [
+          485.75998,
+          168.18002
+        ],
+        [
+          485.75998,
+          172.20001
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          1952.174
+        ],
+        [
+          4285.0,
+          1859.407
+        ],
+        [
+          4150.123,
+          1859.407
+        ],
+        [
+          4150.123,
+          1953.58
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8129,
+      "sourcePdfPolygon": [
+        [
+          491.51999,
+          120.72003
+        ],
+        [
+          491.51999,
+          118.20001
+        ],
+        [
+          399.06,
+          118.20001
+        ],
+        [
+          399.06,
+          120.72003
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          747.071
+        ],
+        [
+          4285.0,
+          688.0
+        ],
+        [
+          2120.0,
+          688.0
+        ],
+        [
+          2120.0,
+          747.071
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8131,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          157.32001
+        ],
+        [
+          598.44,
+          157.32001
+        ],
+        [
+          598.44,
+          221.34
+        ],
+        [
+          604.44,
+          221.34
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          1605.0
+        ],
+        [
+          6790.0,
+          1605.0
+        ],
+        [
+          6790.0,
+          3104.736
+        ],
+        [
+          6930.0,
+          3104.736
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8133,
+      "sourcePdfPolygon": [
+        [
+          497.45999,
+          290.34
+        ],
+        [
+          497.45999,
+          116.82001
+        ],
+        [
+          491.51999,
+          116.82001
+        ],
+        [
+          491.51999,
+          290.34
+        ]
+      ],
+      "polygon": [
+        [
+          4425.0,
+          4720.275
+        ],
+        [
+          4425.0,
+          655.706
+        ],
+        [
+          4285.0,
+          655.706
+        ],
+        [
+          4285.0,
+          4720.275
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8135,
+      "sourcePdfPolygon": [
+        [
+          497.45999,
+          88.79999
+        ],
+        [
+          491.51999,
+          88.79999
+        ],
+        [
+          491.51999,
+          116.82001
+        ],
+        [
+          497.45999,
+          116.82001
+        ]
+      ],
+      "polygon": [
+        [
+          4425.0,
+          -0.0
+        ],
+        [
+          4285.0,
+          -0.0
+        ],
+        [
+          4285.0,
+          655.706
+        ],
+        [
+          4425.0,
+          655.706
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": true
+    },
+    {
+      "sourcePathIndex": 8137,
+      "sourcePdfPolygon": [
+        [
+          431.57999,
+          213.12
+        ],
+        [
+          431.57999,
+          208.02002
+        ],
+        [
+          398.03998,
+          208.02002
+        ],
+        [
+          398.03998,
+          213.12
+        ]
+      ],
+      "polygon": [
+        [
+          2881.381,
+          2912.174
+        ],
+        [
+          2881.381,
+          2792.702
+        ],
+        [
+          2096.166,
+          2792.702
+        ],
+        [
+          2096.166,
+          2912.174
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8139,
+      "sourcePdfPolygon": [
+        [
+          431.51999,
+          205.98001
+        ],
+        [
+          431.75998,
+          241.56
+        ],
+        [
+          436.85999,
+          241.5
+        ],
+        [
+          436.67999,
+          205.98001
+        ]
+      ],
+      "polygon": [
+        [
+          2879.976,
+          2744.912
+        ],
+        [
+          2885.595,
+          3578.411
+        ],
+        [
+          3005.0,
+          3577.006
+        ],
+        [
+          3000.785,
+          2744.912
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8141,
+      "sourcePdfPolygon": [
+        [
+          431.94,
+          280.26001
+        ],
+        [
+          432.0,
+          289.38
+        ],
+        [
+          437.16,
+          289.32001
+        ],
+        [
+          437.09998,
+          280.26001
+        ]
+      ],
+      "polygon": [
+        [
+          2889.81,
+          4485.0
+        ],
+        [
+          2891.214,
+          4697.782
+        ],
+        [
+          3012.027,
+          4696.376
+        ],
+        [
+          3010.621,
+          4485.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8143,
+      "sourcePdfPolygon": [
+        [
+          432.59998,
+          387.0
+        ],
+        [
+          437.69998,
+          387.0
+        ],
+        [
+          437.63998,
+          380.70001
+        ],
+        [
+          432.53998,
+          380.70001
+        ]
+      ],
+      "polygon": [
+        [
+          2905.261,
+          6985.0
+        ],
+        [
+          3024.675,
+          6985.0
+        ],
+        [
+          3023.27,
+          6837.392
+        ],
+        [
+          2903.857,
+          6837.392
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    }
+  ],
+  "openings": [
+    {
+      "wallId": "W01",
+      "wallName": "西侧外墙",
+      "sourcePdfFrom": 299.28,
+      "sourcePdfTo": 368.82,
+      "type": "window",
+      "sill": 900,
+      "head": 2400,
+      "unsure": "PDF only supplies the plan footprint; sill and head are estimated.",
+      "id": "O01",
+      "from": 4929.737,
+      "to": 6559.046,
+      "sourcePdfPolygon": [
+        [
+          302.58,
+          299.28
+        ],
+        [
+          308.58,
+          299.28
+        ],
+        [
+          308.58,
+          368.82
+        ],
+        [
+          302.58,
+          368.82
+        ]
+      ],
+      "polygon": [
+        [
+          -140.527,
+          4929.737
+        ],
+        [
+          0.0,
+          4929.737
+        ],
+        [
+          0.0,
+          6559.046
+        ],
+        [
+          -140.527,
+          6559.046
+        ]
+      ]
+    },
+    {
+      "wallId": "W02",
+      "wallName": "客房北墙",
+      "sourcePdfFrom": 337.14,
+      "sourcePdfTo": 388.56,
+      "type": "window",
+      "sill": 900,
+      "head": 2400,
+      "unsure": "PDF only supplies the plan footprint; sill and head are estimated.",
+      "id": "O02",
+      "from": 668.91,
+      "to": 1873.897,
+      "sourcePdfPolygon": [
+        [
+          337.14,
+          151.38
+        ],
+        [
+          388.56,
+          151.38
+        ],
+        [
+          388.56,
+          157.32
+        ],
+        [
+          337.14,
+          157.32
+        ]
+      ],
+      "polygon": [
+        [
+          668.91,
+          1465.762
+        ],
+        [
+          1873.897,
+          1465.762
+        ],
+        [
+          1873.897,
+          1605.0
+        ],
+        [
+          668.91,
+          1605.0
+        ]
+      ]
+    },
+    {
+      "wallId": "W03",
+      "wallName": "盥洗及燃气区西侧窗墙",
+      "sourcePdfFrom": 88.8,
+      "sourcePdfTo": 151.32,
+      "type": "window",
+      "sill": 900,
+      "head": 2400,
+      "unsure": "PDF only supplies the plan footprint; sill and head are estimated.",
+      "id": "O03",
+      "from": 0.0,
+      "to": 1464.356,
+      "sourcePdfPolygon": [
+        [
+          393.96,
+          88.8
+        ],
+        [
+          399.06,
+          88.8
+        ],
+        [
+          399.06,
+          151.32
+        ],
+        [
+          393.96,
+          151.32
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          0.0
+        ],
+        [
+          2120.0,
+          0.0
+        ],
+        [
+          2120.0,
+          1464.356
+        ],
+        [
+          2000.833,
+          1464.356
+        ]
+      ]
+    },
+    {
+      "wallId": "W12",
+      "wallName": "主卧凸窗南墙",
+      "sourcePdfFrom": 382.14,
+      "sourcePdfTo": 436.02,
+      "type": "window",
+      "sill": 900,
+      "head": 2400,
+      "unsure": "PDF only supplies the plan footprint; sill and head are estimated.",
+      "id": "O04",
+      "from": 1722.773,
+      "to": 2985.333,
+      "sourcePdfPolygon": [
+        [
+          382.14,
+          534.66
+        ],
+        [
+          436.02,
+          534.66
+        ],
+        [
+          436.02,
+          540.66
+        ],
+        [
+          382.14,
+          540.66
+        ]
+      ],
+      "polygon": [
+        [
+          1722.773,
+          10444.0
+        ],
+        [
+          2985.333,
+          10444.0
+        ],
+        [
+          2985.333,
+          10584.806
+        ],
+        [
+          1722.773,
+          10584.806
+        ]
+      ]
+    },
+    {
+      "wallId": "W14",
+      "wallName": "主卧北墙",
+      "sourcePdfFrom": 454.56,
+      "sourcePdfTo": 488.7,
+      "type": "door",
+      "hinge": "to",
+      "sourceArcPath": 1368,
+      "into": [
+        4015.248,
+        7641.133
+      ],
+      "head": 2100,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O05",
+      "from": 3419.545,
+      "to": 4218.967,
+      "sourcePdfPolygon": [
+        [
+          454.56,
+          387.0
+        ],
+        [
+          488.7,
+          387.0
+        ],
+        [
+          488.7,
+          392.1
+        ],
+        [
+          454.56,
+          392.1
+        ]
+      ],
+      "polygon": [
+        [
+          3419.545,
+          6985.0
+        ],
+        [
+          4218.967,
+          6985.0
+        ],
+        [
+          4218.967,
+          7105.0
+        ],
+        [
+          3419.545,
+          7105.0
+        ]
+      ],
+      "sourceDoorSwing": {
+        "hingePdf": [
+          488.7,
+          389.58
+        ],
+        "hinge": [
+          4218.967,
+          7045.706
+        ],
+        "closedTipPdf": [
+          454.56,
+          389.58
+        ],
+        "closedTip": [
+          3419.545,
+          7045.706
+        ],
+        "openTipPdf": [
+          488.7,
+          423.72
+        ],
+        "openTip": [
+          4218.967,
+          7845.285
+        ],
+        "sourceArcBezierPdf": [
+          [
+            454.55999755859375,
+            389.58001708984375
+          ],
+          [
+            454.5767822265625,
+            408.3999328613281
+          ],
+          [
+            469.86761474609375,
+            423.6907958984375
+          ],
+          [
+            488.6999816894531,
+            423.7200012207031
+          ]
+        ],
+        "arcBezier": [
+          [
+            3419.545,
+            7045.706
+          ],
+          [
+            3419.938,
+            7486.613
+          ],
+          [
+            3777.988,
+            7844.601
+          ],
+          [
+            4218.967,
+            7845.285
+          ]
+        ],
+        "opensIntoRoomId": "master"
+      }
+    },
+    {
+      "wallId": "W16",
+      "wallName": "生活阳台北侧推拉门墙",
+      "sourcePdfFrom": 517.08,
+      "sourcePdfTo": 630.66,
+      "type": "sliding",
+      "head": 2400,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O06",
+      "from": 4884.51,
+      "to": 7544.496,
+      "sourcePdfPolygon": [
+        [
+          517.08,
+          453.18
+        ],
+        [
+          630.66,
+          453.18
+        ],
+        [
+          630.66,
+          458.28
+        ],
+        [
+          517.08,
+          458.28
+        ]
+      ],
+      "polygon": [
+        [
+          4884.51,
+          8535.0
+        ],
+        [
+          7544.496,
+          8535.0
+        ],
+        [
+          7544.496,
+          8655.0
+        ],
+        [
+          4884.51,
+          8655.0
+        ]
+      ]
+    },
+    {
+      "wallId": "W18",
+      "wallName": "马桶间客房多功能房东侧隔墙",
+      "sourcePdfFrom": 172.5,
+      "sourcePdfTo": 205.98,
+      "type": "door",
+      "hinge": "from",
+      "sourceArcPath": 1411,
+      "into": [
+        3500.096,
+        2370.564
+      ],
+      "head": 2100,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O07",
+      "from": 43.104,
+      "to": 827.421,
+      "sourcePdfPolygon": [
+        [
+          431.34,
+          172.5
+        ],
+        [
+          436.5,
+          172.44
+        ],
+        [
+          436.68,
+          205.98
+        ],
+        [
+          431.52,
+          205.98
+        ]
+      ],
+      "polygon": [
+        [
+          2875.762,
+          1960.608
+        ],
+        [
+          2996.571,
+          1959.202
+        ],
+        [
+          3000.786,
+          2744.912
+        ],
+        [
+          2879.976,
+          2744.912
+        ]
+      ],
+      "sourceDoorSwing": {
+        "hingePdf": [
+          433.92,
+          172.5
+        ],
+        "hinge": [
+          2936.167,
+          1960.608
+        ],
+        "closedTipPdf": [
+          434.1,
+          205.98
+        ],
+        "closedTip": [
+          2940.381,
+          2744.912
+        ],
+        "openTipPdf": [
+          467.4,
+          172.26
+        ],
+        "openTip": [
+          3720.207,
+          1954.985
+        ],
+        "sourceArcBezierPdf": [
+          [
+            434.0999755859375,
+            205.98001098632812
+          ],
+          [
+            452.6383056640625,
+            205.85073852539062
+          ],
+          [
+            467.5555725097656,
+            190.76181030273438
+          ],
+          [
+            467.3999938964844,
+            172.260009765625
+          ]
+        ],
+        "arcBezier": [
+          [
+            2940.38,
+            2744.912
+          ],
+          [
+            3374.547,
+            2741.884
+          ],
+          [
+            3723.849,
+            2388.41
+          ],
+          [
+            3720.206,
+            1954.986
+          ]
+        ],
+        "opensIntoRoomId": "living"
+      }
+    },
+    {
+      "wallId": "W18",
+      "wallName": "马桶间客房多功能房东侧隔墙",
+      "sourcePdfFrom": 241.56,
+      "sourcePdfTo": 280.26,
+      "type": "door",
+      "hinge": "to",
+      "sourceArcPath": 1402,
+      "into": [
+        2376.135,
+        4033.814
+      ],
+      "head": 2100,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O08",
+      "from": 1660.933,
+      "to": 2567.536,
+      "sourcePdfPolygon": [
+        [
+          431.76,
+          241.56
+        ],
+        [
+          436.86,
+          241.5
+        ],
+        [
+          437.1,
+          280.26
+        ],
+        [
+          431.94,
+          280.26
+        ]
+      ],
+      "polygon": [
+        [
+          2885.595,
+          3578.411
+        ],
+        [
+          3005.0,
+          3577.006
+        ],
+        [
+          3010.622,
+          4485.0
+        ],
+        [
+          2889.81,
+          4485.0
+        ]
+      ],
+      "sourceDoorSwing": {
+        "hingePdf": [
+          434.52,
+          280.26
+        ],
+        "hinge": [
+          2950.214,
+          4485.0
+        ],
+        "closedTipPdf": [
+          434.28,
+          241.56
+        ],
+        "closedTip": [
+          2944.595,
+          3578.411
+        ],
+        "openTipPdf": [
+          395.82,
+          280.5
+        ],
+        "openTip": [
+          2044.294,
+          4490.581
+        ],
+        "sourceArcBezierPdf": [
+          [
+            434.2799987792969,
+            241.55999755859375
+          ],
+          [
+            412.9441223144531,
+            241.62521362304688
+          ],
+          [
+            395.7030944824219,
+            259.06463623046875
+          ],
+          [
+            395.8199768066406,
+            280.5
+          ]
+        ],
+        "arcBezier": [
+          [
+            2944.595,
+            3578.411
+          ],
+          [
+            2445.065,
+            3579.939
+          ],
+          [
+            2041.563,
+            3988.476
+          ],
+          [
+            2044.294,
+            4490.581
+          ]
+        ],
+        "opensIntoRoomId": "guest"
+      }
+    },
+    {
+      "wallId": "W18",
+      "wallName": "马桶间客房多功能房东侧隔墙",
+      "sourcePdfFrom": 289.38,
+      "sourcePdfTo": 380.7,
+      "type": "sliding",
+      "head": 2400,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O09",
+      "from": 2780.321,
+      "to": 4919.965,
+      "sourcePdfPolygon": [
+        [
+          437.63998,
+          380.70001
+        ],
+        [
+          437.16,
+          289.32001
+        ],
+        [
+          432.0,
+          289.38
+        ],
+        [
+          432.53998,
+          380.70001
+        ]
+      ],
+      "polygon": [
+        [
+          3023.27,
+          6837.392
+        ],
+        [
+          3012.027,
+          4696.376
+        ],
+        [
+          2891.214,
+          4697.782
+        ],
+        [
+          2903.857,
+          6837.392
+        ]
+      ]
+    },
+    {
+      "wallId": "W20",
+      "wallName": "盥洗家务区南墙",
+      "sourcePdfFrom": 441.15,
+      "sourcePdfTo": 485.76,
+      "type": "sliding",
+      "head": 2400,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O10",
+      "from": 1074.529,
+      "to": 2119.183,
+      "sourcePdfPolygon": [
+        [
+          485.75998,
+          168.18002
+        ],
+        [
+          441.12,
+          168.42001
+        ],
+        [
+          441.17999,
+          172.44
+        ],
+        [
+          485.75998,
+          172.20001
+        ]
+      ],
+      "polygon": [
+        [
+          4150.123,
+          1859.407
+        ],
+        [
+          3104.784,
+          1865.03
+        ],
+        [
+          3106.189,
+          1959.202
+        ],
+        [
+          4150.123,
+          1953.58
+        ]
+      ]
+    },
+    {
+      "wallId": "W22",
+      "wallName": "厨房西墙",
+      "sourcePdfFrom": 88.8,
+      "sourcePdfTo": 116.82,
+      "type": "window",
+      "sill": 900,
+      "head": 2400,
+      "unsure": "PDF only supplies the plan footprint; sill and head are estimated.",
+      "id": "O11",
+      "from": 0.0,
+      "to": 655.706,
+      "sourcePdfPolygon": [
+        [
+          491.52,
+          88.8
+        ],
+        [
+          497.46,
+          88.8
+        ],
+        [
+          497.46,
+          116.82
+        ],
+        [
+          491.52,
+          116.82
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          0.0
+        ],
+        [
+          4425.0,
+          0.0
+        ],
+        [
+          4425.0,
+          655.706
+        ],
+        [
+          4285.0,
+          655.706
+        ]
+      ]
+    },
+    {
+      "wallId": "W23",
+      "wallName": "厨房南侧推拉门墙",
+      "sourcePdfFrom": 503.76,
+      "sourcePdfTo": 595.14,
+      "type": "sliding",
+      "head": 2400,
+      "unsure": "Opening height is not labeled in the source PDF; estimated for 3D only.",
+      "id": "O12",
+      "from": 4572.549,
+      "to": 6712.712,
+      "sourcePdfPolygon": [
+        [
+          503.76,
+          221.34
+        ],
+        [
+          595.14,
+          221.34
+        ],
+        [
+          595.14,
+          224.76
+        ],
+        [
+          503.76,
+          224.76
+        ]
+      ],
+      "polygon": [
+        [
+          4572.549,
+          3104.736
+        ],
+        [
+          6712.712,
+          3104.736
+        ],
+        [
+          6712.712,
+          3184.854
+        ],
+        [
+          4572.549,
+          3184.854
+        ]
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "balcony",
+      "name": "生活阳台",
+      "sourcePathIndex": 4,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          458.28
+        ],
+        [
+          497.03998,
+          458.28
+        ],
+        [
+          497.03998,
+          510.84
+        ],
+        [
+          651.12,
+          510.84
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          8655.0
+        ],
+        [
+          4415.0,
+          8655.0
+        ],
+        [
+          4415.0,
+          9885.0
+        ],
+        [
+          8024.0,
+          9885.0
+        ]
+      ],
+      "area": 4.44,
+      "computedArea": 4.43907,
+      "at": [
+        6217.603,
+        9233.493
+      ],
+      "mat": "tile"
+    },
+    {
+      "id": "living",
+      "name": "客餐厅",
+      "sourcePathIndex": 6,
+      "sourcePdfPolygon": [
+        [
+          437.69998,
+          387.0
+        ],
+        [
+          497.03998,
+          387.0
+        ],
+        [
+          497.03998,
+          453.17999
+        ],
+        [
+          651.12,
+          453.17999
+        ],
+        [
+          651.12,
+          157.32001
+        ],
+        [
+          604.44,
+          157.32001
+        ],
+        [
+          604.44,
+          224.76001
+        ],
+        [
+          497.45999,
+          224.76001
+        ],
+        [
+          497.45999,
+          290.34
+        ],
+        [
+          491.51999,
+          290.34
+        ],
+        [
+          491.51999,
+          172.14001
+        ],
+        [
+          436.5,
+          172.44
+        ]
+      ],
+      "polygon": [
+        [
+          3024.675,
+          6985.0
+        ],
+        [
+          4415.0,
+          6985.0
+        ],
+        [
+          4415.0,
+          8535.0
+        ],
+        [
+          8024.0,
+          8535.0
+        ],
+        [
+          8024.0,
+          1605.0
+        ],
+        [
+          6930.0,
+          1605.0
+        ],
+        [
+          6930.0,
+          3184.854
+        ],
+        [
+          4425.0,
+          3184.854
+        ],
+        [
+          4425.0,
+          4720.275
+        ],
+        [
+          4285.0,
+          4720.275
+        ],
+        [
+          4285.0,
+          1952.174
+        ],
+        [
+          2996.571,
+          1959.202
+        ]
+      ],
+      "area": 27.73,
+      "computedArea": 27.72539,
+      "at": [
+        5655.512,
+        5415.203
+      ],
+      "mat": "tile"
+    },
+    {
+      "id": "master",
+      "name": "主卧",
+      "sourcePathIndex": 7,
+      "sourcePdfPolygon": [
+        [
+          447.95999,
+          510.84
+        ],
+        [
+          491.94,
+          510.84
+        ],
+        [
+          491.94,
+          392.10001
+        ],
+        [
+          308.57999,
+          392.10001
+        ],
+        [
+          308.57999,
+          510.84
+        ],
+        [
+          370.01999,
+          510.84
+        ],
+        [
+          381.29999,
+          534.66003
+        ],
+        [
+          436.85999,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          3265.0,
+          9885.0
+        ],
+        [
+          4295.0,
+          9885.0
+        ],
+        [
+          4295.0,
+          7105.0
+        ],
+        [
+          -0.0,
+          7105.0
+        ],
+        [
+          -0.0,
+          9885.0
+        ],
+        [
+          1439.0,
+          9885.0
+        ],
+        [
+          1703.0,
+          10444.001
+        ],
+        [
+          3005.0,
+          10444.001
+        ]
+      ],
+      "area": 12.81,
+      "computedArea": 12.81438,
+      "at": [
+        2142.008,
+        8483.962
+      ],
+      "mat": "oak",
+      "sourceLabel": "未命名",
+      "nameNote": "Descriptive semantic name inferred from drawn use; PDF literal label is 未命名."
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "sourcePathIndex": 8,
+      "sourcePdfPolygon": [
+        [
+          598.44,
+          221.34
+        ],
+        [
+          598.44,
+          88.79999
+        ],
+        [
+          497.45999,
+          88.79999
+        ],
+        [
+          497.45999,
+          221.34
+        ]
+      ],
+      "polygon": [
+        [
+          6790.0,
+          3104.736
+        ],
+        [
+          6790.0,
+          -0.0
+        ],
+        [
+          4425.0,
+          -0.0
+        ],
+        [
+          4425.0,
+          3104.736
+        ]
+      ],
+      "area": 7.34,
+      "computedArea": 7.3427,
+      "at": [
+        5561.83,
+        1386.533
+      ],
+      "mat": "tile"
+    },
+    {
+      "id": "gas",
+      "name": "燃气预留通气区域",
+      "sourcePathIndex": 10,
+      "sourcePdfPolygon": [
+        [
+          491.51999,
+          118.20001
+        ],
+        [
+          491.51999,
+          88.79999
+        ],
+        [
+          399.06,
+          88.79999
+        ],
+        [
+          399.06,
+          118.20001
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          688.0
+        ],
+        [
+          4285.0,
+          -0.0
+        ],
+        [
+          2120.0,
+          -0.0
+        ],
+        [
+          2120.0,
+          688.0
+        ]
+      ],
+      "area": 1.49,
+      "computedArea": 1.48952,
+      "at": [
+        3195.667,
+        332.299
+      ],
+      "mat": "tile"
+    },
+    {
+      "id": "multi",
+      "name": "多功能房",
+      "sourcePathIndex": 12,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          285.42001
+        ],
+        [
+          308.57999,
+          387.0
+        ],
+        [
+          432.59998,
+          387.0
+        ],
+        [
+          432.0,
+          285.42001
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          4605.0
+        ],
+        [
+          -0.0,
+          6985.0
+        ],
+        [
+          2905.261,
+          6985.0
+        ],
+        [
+          2891.214,
+          4605.0
+        ]
+      ],
+      "area": 6.9,
+      "computedArea": 6.89781,
+      "at": [
+        1485.34,
+        5672.931
+      ],
+      "mat": "oak",
+      "sourceLabel": "未命名",
+      "nameNote": "Descriptive semantic name inferred from drawn use; PDF literal label is 未命名."
+    },
+    {
+      "id": "guest",
+      "name": "客房",
+      "sourcePathIndex": 14,
+      "sourcePdfPolygon": [
+        [
+          392.94,
+          157.32001
+        ],
+        [
+          308.57999,
+          157.32001
+        ],
+        [
+          308.57999,
+          280.26001
+        ],
+        [
+          431.94,
+          280.26001
+        ],
+        [
+          431.57999,
+          213.12
+        ],
+        [
+          392.94,
+          213.12
+        ]
+      ],
+      "polygon": [
+        [
+          1977.0,
+          1605.0
+        ],
+        [
+          -0.0,
+          1605.0
+        ],
+        [
+          -0.0,
+          4485.0
+        ],
+        [
+          2889.81,
+          4485.0
+        ],
+        [
+          2881.381,
+          2912.174
+        ],
+        [
+          1977.0,
+          2912.174
+        ]
+      ],
+      "area": 7.12,
+      "computedArea": 7.12282,
+      "at": [
+        1227.741,
+        3143.624
+      ],
+      "mat": "oak",
+      "sourceLabel": "未命名",
+      "nameNote": "Descriptive semantic name inferred from drawn use; PDF literal label is 未命名."
+    },
+    {
+      "id": "wet",
+      "name": "盥洗家务区",
+      "sourcePathIndex": 15,
+      "sourcePdfPolygon": [
+        [
+          399.06,
+          120.72003
+        ],
+        [
+          399.06,
+          157.32001
+        ],
+        [
+          398.03998,
+          157.32001
+        ],
+        [
+          398.03998,
+          168.66
+        ],
+        [
+          491.51999,
+          168.18002
+        ],
+        [
+          491.51999,
+          120.72003
+        ]
+      ],
+      "polygon": [
+        [
+          2120.0,
+          747.071
+        ],
+        [
+          2120.0,
+          1605.0
+        ],
+        [
+          2096.166,
+          1605.0
+        ],
+        [
+          2096.166,
+          1870.652
+        ],
+        [
+          4285.0,
+          1859.407
+        ],
+        [
+          4285.0,
+          747.071
+        ]
+      ],
+      "area": 2.42,
+      "computedArea": 2.42658,
+      "at": [
+        3148.82,
+        1316.211
+      ],
+      "mat": "tile",
+      "sourceLabel": "未命名",
+      "nameNote": "Descriptive semantic name inferred from drawn use; PDF literal label is 未命名."
+    },
+    {
+      "id": "toilet",
+      "name": "马桶间",
+      "sourcePathIndex": 16,
+      "sourcePdfPolygon": [
+        [
+          431.34,
+          172.5
+        ],
+        [
+          398.03998,
+          172.68002
+        ],
+        [
+          398.03998,
+          208.02002
+        ],
+        [
+          431.57999,
+          208.02002
+        ]
+      ],
+      "polygon": [
+        [
+          2875.762,
+          1960.608
+        ],
+        [
+          2096.166,
+          1964.825
+        ],
+        [
+          2096.166,
+          2792.702
+        ],
+        [
+          2881.381,
+          2792.702
+        ]
+      ],
+      "area": 0.65,
+      "computedArea": 0.64939,
+      "at": [
+        2493.198,
+        2347.138
+      ],
+      "mat": "tile",
+      "sourceLabel": "未命名",
+      "nameNote": "Descriptive semantic name inferred from drawn use; PDF literal label is 未命名."
+    }
+  ],
+  "furniturePositionEvidence": [
+    {
+      "id": "living-rug",
+      "name": "客厅地毯",
+      "sourcePathIndex": 1434,
+      "sourcePdfBounds": [
+        544.260009765625,
+        298.9200134277344,
+        592.0199584960938,
+        376.55999755859375
+      ],
+      "bounds": [
+        5521.079,
+        4921.303,
+        6639.64,
+        6740.393
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "wet-tub",
+      "name": "盥洗区浴缸/洗涤池",
+      "sourcePathIndex": 1861,
+      "sourcePdfBounds": [
+        385.1999816894531,
+        128.1600341796875,
+        449.2799987792969,
+        159.6600341796875
+      ],
+      "bounds": [
+        1794.804,
+        921.47,
+        3295.909,
+        1659.818
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "multi-desk",
+      "name": "多功能房书桌",
+      "sourcePathIndex": 2604,
+      "sourcePdfBounds": [
+        308.5799865722656,
+        285.6000061035156,
+        359.8199768066406,
+        316.32000732421875
+      ],
+      "bounds": [
+        -0.0,
+        4609.218,
+        1200.103,
+        5328.981
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "living-south-console",
+      "name": "客厅东南柜体",
+      "sourcePathIndex": 2624,
+      "sourcePdfBounds": [
+        599.8800048828125,
+        422.2799987792969,
+        651.1199951171875,
+        453.0
+      ],
+      "bounds": [
+        6823.6,
+        7811.572,
+        8024.0,
+        8530.786
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "kitchen-north-counter",
+      "name": "厨房北侧台面",
+      "sourcePathIndex": 2643,
+      "sourcePdfBounds": [
+        497.3399963378906,
+        91.739990234375,
+        597.6599731445312,
+        112.260009765625
+      ],
+      "bounds": [
+        4422.143,
+        68.8,
+        6771.731,
+        548.996
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "master-vanity",
+      "name": "主卧梳妆台",
+      "sourcePathIndex": 4872,
+      "sourcePdfBounds": [
+        440.6999816894531,
+        488.6400146484375,
+        491.94000244140625,
+        509.4000244140625
+      ],
+      "bounds": [
+        3094.946,
+        9365.48,
+        4295.0,
+        9851.302
+      ],
+      "evidence": "native PDF vector path bounding box"
+    },
+    {
+      "id": "master-west-wardrobe",
+      "name": "主卧西侧通长衣柜",
+      "sourcePathIndex": 7984,
+      "sourcePdfBounds": [
+        308.5799865722656,
+        392.1000061035156,
+        334.44000244140625,
+        510.6600036621094
+      ],
+      "bounds": [
+        -0.0,
+        7105.0,
+        605.673,
+        9880.788
+      ],
+      "evidence": "native PDF vector path bounding box"
+    }
+  ],
+  "solidWallPolygons": [
+    {
+      "sourcePathIndex": 8069,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          516.78003
+        ],
+        [
+          657.12,
+          516.78003
+        ],
+        [
+          657.12,
+          151.38
+        ],
+        [
+          651.12,
+          151.38
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          10024.399
+        ],
+        [
+          8164.617,
+          10024.399
+        ],
+        [
+          8164.617,
+          1465.762
+        ],
+        [
+          8024.0,
+          1465.762
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8071,
+      "sourcePdfPolygon": [
+        [
+          393.95999,
+          82.85999
+        ],
+        [
+          393.95999,
+          88.79999
+        ],
+        [
+          604.44,
+          88.79999
+        ],
+        [
+          604.44,
+          82.85999
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          -139.004
+        ],
+        [
+          2000.833,
+          -0.0
+        ],
+        [
+          6930.0,
+          -0.0
+        ],
+        [
+          6930.0,
+          -139.004
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8073,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          516.78003
+        ],
+        [
+          651.12,
+          510.84
+        ],
+        [
+          447.95999,
+          510.84
+        ],
+        [
+          451.79999,
+          516.78003
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          10024.399
+        ],
+        [
+          8024.0,
+          9885.0
+        ],
+        [
+          3265.0,
+          9885.0
+        ],
+        [
+          3354.917,
+          10024.399
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8075,
+      "sourcePdfPolygon": [
+        [
+          491.94,
+          510.84
+        ],
+        [
+          497.03998,
+          510.84
+        ],
+        [
+          497.03998,
+          387.0
+        ],
+        [
+          491.94,
+          387.0
+        ]
+      ],
+      "polygon": [
+        [
+          4295.0,
+          9885.0
+        ],
+        [
+          4415.0,
+          9885.0
+        ],
+        [
+          4415.0,
+          6985.0
+        ],
+        [
+          4295.0,
+          6985.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8077,
+      "sourcePdfPolygon": [
+        [
+          497.03998,
+          453.17999
+        ],
+        [
+          497.03998,
+          458.28
+        ],
+        [
+          517.08002,
+          458.28
+        ],
+        [
+          517.08002,
+          453.17999
+        ]
+      ],
+      "polygon": [
+        [
+          4415.0,
+          8535.0
+        ],
+        [
+          4415.0,
+          8655.0
+        ],
+        [
+          4884.51,
+          8655.0
+        ],
+        [
+          4884.51,
+          8535.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8079,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          458.28
+        ],
+        [
+          651.12,
+          453.17999
+        ],
+        [
+          630.65997,
+          453.17999
+        ],
+        [
+          630.65997,
+          458.28
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          8655.0
+        ],
+        [
+          8024.0,
+          8535.0
+        ],
+        [
+          7544.495,
+          8535.0
+        ],
+        [
+          7544.495,
+          8655.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8081,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          299.28
+        ],
+        [
+          308.57999,
+          151.38
+        ],
+        [
+          302.57999,
+          151.38
+        ],
+        [
+          302.57999,
+          299.28
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          4929.737
+        ],
+        [
+          -0.0,
+          1465.762
+        ],
+        [
+          -140.528,
+          1465.762
+        ],
+        [
+          -140.528,
+          4929.737
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8083,
+      "sourcePdfPolygon": [
+        [
+          302.57999,
+          516.78003
+        ],
+        [
+          308.57999,
+          516.78003
+        ],
+        [
+          308.57999,
+          368.82001
+        ],
+        [
+          302.57999,
+          368.82001
+        ]
+      ],
+      "polygon": [
+        [
+          -140.528,
+          10024.399
+        ],
+        [
+          -0.0,
+          10024.399
+        ],
+        [
+          -0.0,
+          6559.046
+        ],
+        [
+          -140.528,
+          6559.046
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8087,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          280.26001
+        ],
+        [
+          308.57999,
+          285.42001
+        ],
+        [
+          432.0,
+          285.42001
+        ],
+        [
+          431.94,
+          280.26001
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          4485.0
+        ],
+        [
+          -0.0,
+          4605.0
+        ],
+        [
+          2891.214,
+          4605.0
+        ],
+        [
+          2889.81,
+          4485.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8089,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          151.38
+        ],
+        [
+          308.57999,
+          157.32001
+        ],
+        [
+          337.13998,
+          157.32001
+        ],
+        [
+          337.13998,
+          151.38
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          1465.762
+        ],
+        [
+          -0.0,
+          1605.0
+        ],
+        [
+          668.91,
+          1605.0
+        ],
+        [
+          668.91,
+          1465.762
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8091,
+      "sourcePdfPolygon": [
+        [
+          399.06,
+          151.38
+        ],
+        [
+          388.56,
+          151.38
+        ],
+        [
+          388.56,
+          157.32001
+        ],
+        [
+          399.06,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          2120.0,
+          1465.762
+        ],
+        [
+          1873.897,
+          1465.762
+        ],
+        [
+          1873.897,
+          1605.0
+        ],
+        [
+          2120.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8095,
+      "sourcePdfPolygon": [
+        [
+          398.03998,
+          213.12
+        ],
+        [
+          398.03998,
+          157.32001
+        ],
+        [
+          392.94,
+          157.32001
+        ],
+        [
+          392.94,
+          213.12
+        ]
+      ],
+      "polygon": [
+        [
+          2096.166,
+          2912.174
+        ],
+        [
+          2096.166,
+          1605.0
+        ],
+        [
+          1977.0,
+          1605.0
+        ],
+        [
+          1977.0,
+          2912.174
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8097,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          88.79999
+        ],
+        [
+          598.44,
+          88.79999
+        ],
+        [
+          598.44,
+          157.32001
+        ],
+        [
+          604.44,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          -0.0
+        ],
+        [
+          6790.0,
+          -0.0
+        ],
+        [
+          6790.0,
+          1605.0
+        ],
+        [
+          6930.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8099,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          510.84
+        ],
+        [
+          308.57999,
+          516.78003
+        ],
+        [
+          366.23999,
+          516.78003
+        ],
+        [
+          370.01999,
+          510.84
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          9885.0
+        ],
+        [
+          -0.0,
+          10024.399
+        ],
+        [
+          1350.468,
+          10024.399
+        ],
+        [
+          1439.0,
+          9885.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8101,
+      "sourcePdfPolygon": [
+        [
+          381.29999,
+          534.66003
+        ],
+        [
+          377.51999,
+          540.66003
+        ],
+        [
+          382.13998,
+          540.66003
+        ],
+        [
+          382.13998,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          1703.0,
+          10444.001
+        ],
+        [
+          1614.532,
+          10584.807
+        ],
+        [
+          1722.773,
+          10584.807
+        ],
+        [
+          1722.773,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8103,
+      "sourcePdfPolygon": [
+        [
+          436.01999,
+          540.66003
+        ],
+        [
+          440.69998,
+          540.66003
+        ],
+        [
+          436.85999,
+          534.66003
+        ],
+        [
+          436.01999,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          2985.333,
+          10584.807
+        ],
+        [
+          3094.945,
+          10584.807
+        ],
+        [
+          3005.0,
+          10444.001
+        ],
+        [
+          2985.333,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8107,
+      "sourcePdfPolygon": [
+        [
+          393.95999,
+          151.38
+        ],
+        [
+          399.06,
+          151.38
+        ],
+        [
+          399.06,
+          151.32001
+        ],
+        [
+          393.95999,
+          151.32001
+        ]
+      ],
+      "polygon": [
+        [
+          2000.833,
+          1465.762
+        ],
+        [
+          2120.0,
+          1465.762
+        ],
+        [
+          2120.0,
+          1464.356
+        ],
+        [
+          2000.833,
+          1464.356
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8111,
+      "sourcePdfPolygon": [
+        [
+          651.12,
+          157.32001
+        ],
+        [
+          651.12,
+          151.38
+        ],
+        [
+          604.44,
+          151.38
+        ],
+        [
+          604.44,
+          157.32001
+        ]
+      ],
+      "polygon": [
+        [
+          8024.0,
+          1605.0
+        ],
+        [
+          8024.0,
+          1465.762
+        ],
+        [
+          6930.0,
+          1465.762
+        ],
+        [
+          6930.0,
+          1605.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8113,
+      "sourcePdfPolygon": [
+        [
+          308.57999,
+          387.0
+        ],
+        [
+          308.57999,
+          392.10001
+        ],
+        [
+          454.56,
+          392.10001
+        ],
+        [
+          454.56,
+          387.0
+        ]
+      ],
+      "polygon": [
+        [
+          -0.0,
+          6985.0
+        ],
+        [
+          -0.0,
+          7105.0
+        ],
+        [
+          3419.545,
+          7105.0
+        ],
+        [
+          3419.545,
+          6985.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8115,
+      "sourcePdfPolygon": [
+        [
+          491.94,
+          392.10001
+        ],
+        [
+          491.94,
+          387.0
+        ],
+        [
+          488.69998,
+          387.0
+        ],
+        [
+          488.69998,
+          392.10001
+        ]
+      ],
+      "polygon": [
+        [
+          4295.0,
+          7105.0
+        ],
+        [
+          4295.0,
+          6985.0
+        ],
+        [
+          4218.966,
+          6985.0
+        ],
+        [
+          4218.966,
+          7105.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8117,
+      "sourcePdfPolygon": [
+        [
+          451.79999,
+          516.78003
+        ],
+        [
+          447.95999,
+          510.84
+        ],
+        [
+          436.85999,
+          534.66003
+        ],
+        [
+          440.69998,
+          540.66003
+        ]
+      ],
+      "polygon": [
+        [
+          3354.917,
+          10024.399
+        ],
+        [
+          3265.0,
+          9885.0
+        ],
+        [
+          3005.0,
+          10444.001
+        ],
+        [
+          3094.945,
+          10584.807
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8119,
+      "sourcePdfPolygon": [
+        [
+          370.01999,
+          510.84
+        ],
+        [
+          366.23999,
+          516.78003
+        ],
+        [
+          377.51999,
+          540.66003
+        ],
+        [
+          381.29999,
+          534.66003
+        ]
+      ],
+      "polygon": [
+        [
+          1439.0,
+          9885.0
+        ],
+        [
+          1350.468,
+          10024.399
+        ],
+        [
+          1614.532,
+          10584.807
+        ],
+        [
+          1703.0,
+          10444.001
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8121,
+      "sourcePdfPolygon": [
+        [
+          497.45999,
+          224.76001
+        ],
+        [
+          503.75998,
+          224.76001
+        ],
+        [
+          503.75998,
+          221.34
+        ],
+        [
+          497.45999,
+          221.34
+        ]
+      ],
+      "polygon": [
+        [
+          4425.0,
+          3184.854
+        ],
+        [
+          4572.549,
+          3184.854
+        ],
+        [
+          4572.549,
+          3104.736
+        ],
+        [
+          4425.0,
+          3104.736
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8123,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          224.76001
+        ],
+        [
+          604.44,
+          221.34
+        ],
+        [
+          595.14001,
+          221.34
+        ],
+        [
+          595.14001,
+          224.76001
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          3184.854
+        ],
+        [
+          6930.0,
+          3104.736
+        ],
+        [
+          6712.713,
+          3104.736
+        ],
+        [
+          6712.713,
+          3184.854
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8125,
+      "sourcePdfPolygon": [
+        [
+          398.03998,
+          172.68002
+        ],
+        [
+          441.17999,
+          172.44
+        ],
+        [
+          441.12,
+          168.42001
+        ],
+        [
+          398.03998,
+          168.66
+        ]
+      ],
+      "polygon": [
+        [
+          2096.166,
+          1964.825
+        ],
+        [
+          3106.189,
+          1959.202
+        ],
+        [
+          3104.784,
+          1865.03
+        ],
+        [
+          2096.166,
+          1870.652
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8127,
+      "sourcePdfPolygon": [
+        [
+          491.51999,
+          172.14001
+        ],
+        [
+          491.51999,
+          168.18002
+        ],
+        [
+          485.75998,
+          168.18002
+        ],
+        [
+          485.75998,
+          172.20001
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          1952.174
+        ],
+        [
+          4285.0,
+          1859.407
+        ],
+        [
+          4150.123,
+          1859.407
+        ],
+        [
+          4150.123,
+          1953.58
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8129,
+      "sourcePdfPolygon": [
+        [
+          491.51999,
+          120.72003
+        ],
+        [
+          491.51999,
+          118.20001
+        ],
+        [
+          399.06,
+          118.20001
+        ],
+        [
+          399.06,
+          120.72003
+        ]
+      ],
+      "polygon": [
+        [
+          4285.0,
+          747.071
+        ],
+        [
+          4285.0,
+          688.0
+        ],
+        [
+          2120.0,
+          688.0
+        ],
+        [
+          2120.0,
+          747.071
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8131,
+      "sourcePdfPolygon": [
+        [
+          604.44,
+          157.32001
+        ],
+        [
+          598.44,
+          157.32001
+        ],
+        [
+          598.44,
+          221.34
+        ],
+        [
+          604.44,
+          221.34
+        ]
+      ],
+      "polygon": [
+        [
+          6930.0,
+          1605.0
+        ],
+        [
+          6790.0,
+          1605.0
+        ],
+        [
+          6790.0,
+          3104.736
+        ],
+        [
+          6930.0,
+          3104.736
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8133,
+      "sourcePdfPolygon": [
+        [
+          497.45999,
+          290.34
+        ],
+        [
+          497.45999,
+          116.82001
+        ],
+        [
+          491.51999,
+          116.82001
+        ],
+        [
+          491.51999,
+          290.34
+        ]
+      ],
+      "polygon": [
+        [
+          4425.0,
+          4720.275
+        ],
+        [
+          4425.0,
+          655.706
+        ],
+        [
+          4285.0,
+          655.706
+        ],
+        [
+          4285.0,
+          4720.275
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8137,
+      "sourcePdfPolygon": [
+        [
+          431.57999,
+          213.12
+        ],
+        [
+          431.57999,
+          208.02002
+        ],
+        [
+          398.03998,
+          208.02002
+        ],
+        [
+          398.03998,
+          213.12
+        ]
+      ],
+      "polygon": [
+        [
+          2881.381,
+          2912.174
+        ],
+        [
+          2881.381,
+          2792.702
+        ],
+        [
+          2096.166,
+          2792.702
+        ],
+        [
+          2096.166,
+          2912.174
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8139,
+      "sourcePdfPolygon": [
+        [
+          431.51999,
+          205.98001
+        ],
+        [
+          431.75998,
+          241.56
+        ],
+        [
+          436.85999,
+          241.5
+        ],
+        [
+          436.67999,
+          205.98001
+        ]
+      ],
+      "polygon": [
+        [
+          2879.976,
+          2744.912
+        ],
+        [
+          2885.595,
+          3578.411
+        ],
+        [
+          3005.0,
+          3577.006
+        ],
+        [
+          3000.785,
+          2744.912
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8141,
+      "sourcePdfPolygon": [
+        [
+          431.94,
+          280.26001
+        ],
+        [
+          432.0,
+          289.38
+        ],
+        [
+          437.16,
+          289.32001
+        ],
+        [
+          437.09998,
+          280.26001
+        ]
+      ],
+      "polygon": [
+        [
+          2889.81,
+          4485.0
+        ],
+        [
+          2891.214,
+          4697.782
+        ],
+        [
+          3012.027,
+          4696.376
+        ],
+        [
+          3010.621,
+          4485.0
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    },
+    {
+      "sourcePathIndex": 8143,
+      "sourcePdfPolygon": [
+        [
+          432.59998,
+          387.0
+        ],
+        [
+          437.69998,
+          387.0
+        ],
+        [
+          437.63998,
+          380.70001
+        ],
+        [
+          432.53998,
+          380.70001
+        ]
+      ],
+      "polygon": [
+        [
+          2905.261,
+          6985.0
+        ],
+        [
+          3024.675,
+          6985.0
+        ],
+        [
+          3023.27,
+          6837.392
+        ],
+        [
+          2903.857,
+          6837.392
+        ]
+      ],
+      "note": "Wall band includes white window graphics where source overlays them.",
+      "isWindowBand": false
+    }
+  ],
+  "dimensionChains": [
+    {
+      "name": "top",
+      "orient": "h",
+      "sourcePdfAt": 58.74,
+      "sourcePdfTicks": [
+        308.58,
+        392.94,
+        399.06,
+        491.52,
+        497.46,
+        598.44,
+        604.44,
+        651.12
+      ],
+      "ticks": [
+        0,
+        1977,
+        2120,
+        4285,
+        4425,
+        6790,
+        6930,
+        8024
+      ],
+      "labels": [
+        1977,
+        143,
+        2165,
+        140,
+        2365,
+        140,
+        1094
+      ],
+      "measured": [
+        1977.0,
+        143.0,
+        2165.0,
+        140.0,
+        2365.0,
+        140.0,
+        1094.0
+      ],
+      "total": 8024,
+      "maxAbsErrorMm": 0.0
+    },
+    {
+      "name": "bottom",
+      "orient": "h",
+      "sourcePdfAt": 564.72,
+      "sourcePdfTicks": [
+        308.58,
+        370.02,
+        381.3,
+        436.86,
+        447.96,
+        491.94,
+        497.04,
+        651.12
+      ],
+      "ticks": [
+        0,
+        1439,
+        1703,
+        3005,
+        3265,
+        4295,
+        4415,
+        8024
+      ],
+      "labels": [
+        1439,
+        264,
+        1302,
+        260,
+        1030,
+        120,
+        3609
+      ],
+      "measured": [
+        1439.0,
+        264.0,
+        1302.0,
+        260.0,
+        1030.0,
+        120.0,
+        3609.0
+      ],
+      "total": 8024,
+      "maxAbsErrorMm": 0.0
+    },
+    {
+      "name": "left",
+      "orient": "v",
+      "sourcePdfAt": 278.46,
+      "sourcePdfTicks": [
+        88.8,
+        118.2,
+        157.32,
+        280.26,
+        285.42,
+        387.0,
+        392.1,
+        510.84,
+        534.66
+      ],
+      "ticks": [
+        0,
+        688,
+        1605,
+        4485,
+        4605,
+        6985,
+        7105,
+        9885,
+        10444
+      ],
+      "labels": [
+        688,
+        917,
+        2880,
+        120,
+        2380,
+        120,
+        2780,
+        559
+      ],
+      "measured": [
+        688.0,
+        917.0,
+        2880.0,
+        120.0,
+        2380.0,
+        120.0,
+        2780.0,
+        559.0
+      ],
+      "total": 10444,
+      "maxAbsErrorMm": 0.0
+    },
+    {
+      "name": "right",
+      "orient": "v",
+      "sourcePdfAt": 681.18,
+      "sourcePdfTicks": [
+        88.8,
+        157.32,
+        453.18,
+        458.28,
+        510.84,
+        534.66
+      ],
+      "ticks": [
+        0,
+        1605,
+        8535,
+        8655,
+        9885,
+        10444
+      ],
+      "labels": [
+        1605,
+        6930,
+        120,
+        1230,
+        559
+      ],
+      "measured": [
+        1605.0,
+        6930.0,
+        120.0,
+        1230.0,
+        559.0
+      ],
+      "total": 10444,
+      "maxAbsErrorMm": 0.0
+    }
+  ],
+  "limitations": [
+    "No entry door is drawn on the exterior perimeter in this PDF. None was invented.",
+    "Wall bearing, storey height, window sill/head, door heights and vertical furniture sizes are absent.",
+    "Source PDF is quantized to 0.06 pt; unlabelled geometry is measured, not guaranteed true millimetre metadata.",
+    "HouseSpec centerlines approximate polygonal wall joints. For exact plan rendering use wallBands and room polygons in this file.",
+    "Furniture is retained exactly in page-1.svg and drawings-1.json; semantic mesh reconstruction requires visual object classification.",
+    "PDF literal names for five rooms are 未命名; semantic names are inferred from drawn furnishings."
+  ]
+}

@@ -1,6 +1,7 @@
-import {clone,validateProject,mergeProjects} from './model.js?v=c949b3a3fe01';
-import {cloud} from './cloud.js?v=c949b3a3fe01';
-import {resolveAsset} from './paths.js?v=c949b3a3fe01';
+import {clone,validateProject,mergeProjects} from './model.js?v=4369abf6eefc';
+import {cloud} from './cloud.js?v=4369abf6eefc';
+import {resolveAsset} from './paths.js?v=4369abf6eefc';
+import {enforcePlanAuthority,hasCurrentPlanAuthority} from './plan-authority.js?v=4369abf6eefc';
 const KEY='home-project-v1',JOURNAL_PREFIX=KEY+':journal:';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function browserStorage(){try{return globalThis.localStorage;}catch{return null;}}
@@ -45,12 +46,22 @@ function conflictId(conflict){
  return 'legacy-'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36);
 }
 export class Store extends EventTarget{
- constructor({transport=cloud,storage=browserStorage(),prepareProject=async project=>project,seedLoader=async()=>{const r=await fetch(resolveAsset('data/project.json'));if(!r.ok)throw Error('初始资料无法载入');return r.json();}}={}){
-  super();this.prepareProject=prepareProject;this.transport=transport;this.storage=storage;this.seedLoader=seedLoader;this.revision=0;this.dirty=false;this.state='loading';this.localSaved=true;this.saving=false;this.conflict=null;this.timer=null;this.loadingCloud=false;this.cloudBaselineReady=!transport.remote;
+ constructor({transport=cloud,storage=browserStorage(),prepareProject=async project=>project,seedLoader=async()=>{const r=await fetch(resolveAsset('data/project.json'),{cache:'no-store'});if(!r.ok)throw Error('初始资料无法载入');return r.json();}}={}){
+  super();this.prepareProject=prepareProject;this.transport=transport;this.storage=storage;this.seedLoader=seedLoader;this.canonicalDesign=null;this.revision=0;this.dirty=false;this.state='loading';this.localSaved=true;this.saving=false;this.conflict=null;this.timer=null;this.loadingCloud=false;this.cloudBaselineReady=!transport.remote;
   this.cacheSnapshot=null;this.cacheConflict=null;this.cacheRaw=null;this.cacheRevision=0;this.cacheDirty=false;this.journalHeads={};this.observedJournals=new Map();this.journalSequence=0;this.journalId=globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);this.conflictSequence=0;this.resolvedConflicts=new Set();this.knownConflictIds=new Set();
   transport.addEventListener?.('state',()=>{if(transport.remote&&transport.state==='disconnected'&&this.p){this.cloudBaselineReady=false;this.state='disconnected';this.emit();}});
  }
  emit(type='state'){this.dispatchEvent(new Event(type));}
+ authorize(project,preferredProject){return enforcePlanAuthority(project,this.canonicalDesign,{preferredProject});}
+ authorizeCache(cache){
+  this.authorize(cache.project,this.p);this.authorize(cache.base);if(cache.cacheBase)this.authorize(cache.cacheBase);
+  if(cache.conflict){this.authorize(cache.conflict.project,this.p??cache.project);if(cache.conflict.mergeBase)this.authorize(cache.conflict.mergeBase);}
+  return cache;
+ }
+ merge(base,local,remote){
+  const b=this.authorize(clone(base)),l=this.authorize(clone(local)),r=this.authorize(clone(remote),l),merged=safeMerge(b,l,r);
+  this.authorize(merged.project,l);return merged;
+ }
  rejectCache(raw,error){this.rejectedCache={raw,error:error.message};this.cacheBlocked=true;this.localSaved=false;this.state='error';this.lastError='本机缓存无法读取，原始内容已保留，请先备份恢复：'+error.message;return Error(this.lastError,{cause:error});}
  rememberHeads(heads={}){for(const [id,n] of Object.entries(heads??{}))this.journalHeads[id]=Math.max(this.journalHeads[id]??0,n);}
  observeConflict(conflict){if(conflict)for(const id of [conflictId(conflict),...(conflict.relatedIds??[])])if(!this.resolvedConflicts.has(id))this.knownConflictIds.add(id);}
@@ -59,6 +70,7 @@ export class Store extends EventTarget{
  setConflict(project,revision,merged,source='cloud',mergeBase=this.base){
   keepCopy(merged.project,project,source==='local'?'另一页面的本机冲突副本':'云端冲突副本');
   keepCopy(merged.project,mergeBase,'冲突前的项目副本');
+  this.authorize(merged.project);
   this.observeConflict(this.conflict);const relatedIds=[...this.knownConflictIds],id=this.journalId+':conflict:'+ ++this.conflictSequence;this.knownConflictIds.add(id);
   this.p=merged.project;this.conflict={id,relatedIds,source,project:flattenCopies(clone(project)),revision,mergeBase:flattenCopies(clone(mergeBase)),invalidMerge:!!merged.invalid,fields:[...new Set(merged.conflicts)]};this.dirty=true;this.state='conflict';this.emit('conflict');
  }
@@ -67,7 +79,7 @@ export class Store extends EventTarget{
   const unobserved=Object.entries(this.journalHeads).some(([id,n])=>(latest.journalHeads?.[id]??0)<n);
   // Missing edits are deletions only when the other writer observed them.
   const ancestor=unobserved?(latest.revision<this.revision?latest.base:this.base):(this.cacheSnapshot??this.base);
-  const merged=safeMerge(ancestor,this.p,latest.project);
+  const merged=this.merge(ancestor,this.p,latest.project);
   if(merged.conflicts.length)this.setConflict(latest.project,latest.revision,merged,'local',ancestor);
   else{this.p=merged.project;this.inheritConflict(latest.conflict);}
   // Only the saved cloud baseline may advance the version, never a tab's project.
@@ -79,13 +91,13 @@ export class Store extends EventTarget{
   const keys=Array.from({length:this.storage.length},(_,n)=>this.storage.key(n)).filter(key=>key?.startsWith(JOURNAL_PREFIX));
   for(const key of keys){
    let id=key.slice(JOURNAL_PREFIX.length),journal,immutable=false;
-   try{journal=readCache(this.storage.getItem(key));if(!journal||!Number.isSafeInteger(journal.sequence)||journal.sequence<=0)throw Error('恢复记录无效');if(journal.cacheBase)validateProject(journal.cacheBase);if(journal.journalId!=null){if(typeof journal.journalId!=='string'||!journal.journalId||key!==JOURNAL_PREFIX+journal.journalId+':'+journal.sequence)throw Error('恢复记录标识无效');id=journal.journalId;immutable=true;}}
+   try{journal=readCache(this.storage.getItem(key));if(!journal||!Number.isSafeInteger(journal.sequence)||journal.sequence<=0)throw Error('恢复记录无效');if(journal.cacheBase)validateProject(journal.cacheBase);if(journal.journalId!=null){if(typeof journal.journalId!=='string'||!journal.journalId||key!==JOURNAL_PREFIX+journal.journalId+':'+journal.sequence)throw Error('恢复记录标识无效');id=journal.journalId;immutable=true;}this.authorizeCache(journal);}
    catch(error){this.rejectedJournals??=[];if(!this.rejectedJournals.some(v=>v.key===key))this.rejectedJournals.push({key,error:error.message});continue;}
    this.observedJournals.set(key,{id,sequence:journal.sequence,immutable});this.rememberResolutions(journal.resolvedConflicts);this.observeConflict(journal.conflict);
    if(journal.sequence<=(this.journalHeads[id]??0))continue;
    if(journal.dirty||journal.conflict){
     if(journal.revision===this.revision){
-     const ancestor=journal.cacheBase??journal.base,merged=safeMerge(ancestor,this.p,journal.project);
+     const ancestor=journal.cacheBase??journal.base,merged=this.merge(ancestor,this.p,journal.project);
      if(merged.conflicts.length)this.setConflict(journal.project,journal.revision,merged,'local',ancestor);
      else{this.p=merged.project;this.inheritConflict(journal.conflict);}
     }else keepCopy(this.p,journal.project,'其他页面尚未确认的本机恢复副本');
@@ -104,9 +116,9 @@ export class Store extends EventTarget{
   try{
    if(!this.storage)throw Error('本机缓存不可用');
    const raw=this.storage.getItem(KEY);let latest;
-   try{latest=readCache(raw);}catch(error){throw this.rejectCache(raw,error);}
+   try{latest=readCache(raw);if(latest)this.authorizeCache(latest);}catch(error){throw this.rejectCache(raw,error);}
    if(latest&&raw!==this.cacheRaw)this.reconcileCache(latest);
-   this.recoverJournals();flattenCopies(this.p);validateProject(this.p);validateProject(this.base);
+   this.recoverJournals();this.authorize(this.p);this.authorize(this.base);flattenCopies(this.p);validateProject(this.p);validateProject(this.base);
    const enumerable=typeof this.storage.key==='function'&&typeof this.storage.length==='number';
    const journalChanged=enumerable&&(!equal(this.p,this.cacheSnapshot)||!equal(this.conflict,this.cacheConflict)||this.revision!==this.cacheRevision||this.dirty!==this.cacheDirty);
    if(journalChanged){this.journalSequence++;this.journalHeads[this.journalId]=this.journalSequence;}
@@ -122,8 +134,16 @@ export class Store extends EventTarget{
  async init(){
   let cache,raw;
   try{raw=this.storage?.getItem(KEY)??null;cache=readCache(raw);}catch(error){const failure=this.rejectCache(raw,error);this.emit();throw failure;}
-  if(cache){this.p=cache.project;this.base=cache.base;this.revision=cache.revision;this.dirty=cache.dirty;this.conflict=cache.conflict??null;this.rememberResolutions(cache.resolvedConflicts);this.observeConflict(this.conflict);this.cacheConflict=clone(this.conflict);this.cacheRevision=this.revision;this.cacheDirty=this.dirty;this.rememberHeads(cache.journalHeads);this.cacheSnapshot=clone(this.p);this.cacheRaw=raw;}
-  else{this.p=await this.seedLoader();validateProject(this.p);this.base=clone(this.p);this.cacheSnapshot=clone(this.p);}
+  let seed;
+  try{seed=await this.seedLoader();validateProject(seed);this.canonicalDesign=clone(seed.design);}catch(error){
+   if(!cache)throw error;
+   if(!hasCurrentPlanAuthority(cache.project)){
+    this.rejectedCache={raw,error:error.message};this.cacheBlocked=true;this.localSaved=false;this.state='error';this.lastError='当前图纸暂无法载入，本机资料已保留，可导出恢复：'+error.message;this.emit();throw Error(this.lastError,{cause:error});
+   }
+   this.canonicalDesign=clone(cache.project.design);this.lastError='源图纸暂不可读，正在使用本机已保存的当前图纸：'+error.message;
+  }
+  if(cache){this.authorizeCache(cache);this.p=cache.project;this.base=cache.base;this.revision=cache.revision;this.dirty=cache.dirty;this.conflict=cache.conflict??null;this.rememberResolutions(cache.resolvedConflicts);this.observeConflict(this.conflict);this.cacheConflict=clone(this.conflict);this.cacheRevision=this.revision;this.cacheDirty=this.dirty;this.rememberHeads(cache.journalHeads);this.cacheSnapshot=clone(this.p);this.cacheRaw=raw;}
+  else{this.p=this.authorize(seed);this.base=clone(this.p);this.cacheSnapshot=clone(this.p);}
   this.recoverJournals();
   if(this.transport.remote&&this.transport.state!=='ready'){this.state=this.conflict?'conflict':'disconnected';this.cache();this.emit();return this.p;}
   try{await this.refreshCloud();}catch(e){this.lastError=e.message;this.state='offline';}this.cache();this.emit();return this.p;
@@ -136,20 +156,21 @@ export class Store extends EventTarget{
  async refreshCloud(){
   const r=await this.transport.request('/api/project',{cache:'no-store'});if(!r.ok)throw Error('无法读取云端项目');
   const data=await r.json();validateProject(data.project);validRevision(data.revision);
-  const server=clone(data.project),legacy=this.transport.legacyCache,previousConflict=this.conflict;let mergedRemote=server,conflicts=[],invalid=false;
-  if(legacy?.dirty){validateProject(legacy.project);validateProject(legacy.base);const merged=safeMerge(legacy.base,legacy.project,server);mergedRemote=merged.project;conflicts.push(...merged.conflicts);invalid||=!!merged.invalid;}
+  const server=this.authorize(clone(data.project),this.p),legacy=this.transport.legacyCache,previousConflict=this.conflict;let mergedRemote=server,conflicts=[],invalid=false;
+  if(legacy?.dirty){validateProject(legacy.project);validateProject(legacy.base);this.authorizeCache(legacy);const merged=this.merge(legacy.base,legacy.project,server);mergedRemote=merged.project;conflicts.push(...merged.conflicts);invalid||=!!merged.invalid;}
   let candidate=clone(mergedRemote);
-  if(this.dirty){const merged=safeMerge(this.base,this.p,mergedRemote);candidate=merged.project;conflicts.push(...merged.conflicts);invalid||=!!merged.invalid;}
+  if(this.dirty){const merged=this.merge(this.base,this.p,mergedRemote);candidate=merged.project;conflicts.push(...merged.conflicts);invalid||=!!merged.invalid;}
   if(legacy?.dirty)keepCopy(candidate,legacy.project,'旧工作台本机待同步副本');
+  this.authorize(candidate);
   validateProject(candidate);this.cloudBaselineReady=true;
   if(conflicts.length){this.setConflict(server,data.revision,{project:candidate,conflicts,invalid});return;}
   this.p=candidate;
-  if(previousConflict){this.conflict=previousConflict;keepCopy(this.p,server,'处理冲突期间读取的云端副本');this.dirty=!equal(this.p,this.base);this.state='conflict';return;}
+  if(previousConflict){this.conflict=previousConflict;keepCopy(this.p,server,'处理冲突期间读取的云端副本');this.authorize(this.p);this.dirty=!equal(this.p,this.base);this.state='conflict';return;}
   this.base=server;this.revision=data.revision;this.dirty=!equal(this.p,server);this.conflict=null;this.state=this.dirty?'pending':'synced';
   if(!this.dirty)this.transport.acknowledgeLegacy?.();else this.schedule();
  }
  change(fn){
-  const previous=clone(this.p);try{fn(this.p);validateProject(this.p);}catch(e){this.p=previous;throw e;}
+  const previous=clone(this.p);try{fn(this.p);this.authorize(this.p,previous);validateProject(this.p);}catch(e){this.p=previous;throw e;}
   this.p.updatedAt=new Date().toISOString();this.dirty=true;this.cache();if(!this.conflict&&!this.cacheBlocked)this.state=this.transport.remote&&this.transport.state!=='ready'?'disconnected':'pending';this.emit();this.schedule();
  }
  schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(),450);}
@@ -159,14 +180,14 @@ export class Store extends EventTarget{
   this.cache();if(this.conflict||this.cacheBlocked)return;
   this.saving=true;this.state='saving';this.emit();const initialSnapshot=clone(this.p),initialRevision=this.revision,initialBase=this.base;let snapshot;
   try{
-   snapshot=await this.prepareProject(clone(initialSnapshot));validateProject(snapshot);this.cache();
+   snapshot=this.authorize(await this.prepareProject(clone(initialSnapshot)),initialSnapshot);validateProject(snapshot);this.cache();
    if(this.conflict||this.cacheBlocked||this.loadingCloud)return;
    if(this.transport.remote&&(this.transport.state!=='ready'||!this.cloudBaselineReady)){this.state=this.transport.state!=='ready'?'disconnected':'error';return;}
    if(this.revision!==initialRevision||this.base!==initialBase){this.state=this.dirty?'pending':'synced';return;}
-   const prepared=mergeProjects(initialSnapshot,this.p,snapshot);validateProject(prepared.project);this.p=prepared.project;
+   const prepared=this.merge(initialSnapshot,this.p,snapshot);validateProject(prepared.project);this.p=prepared.project;
    const r=await this.transport.request('/api/project',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:initialRevision,project:snapshot})});const data=await r.json();
    if(r.status===409){
-    validateProject(data.project);validRevision(data.revision);const merged=safeMerge(this.base,this.p,data.project);
+    validateProject(data.project);validRevision(data.revision);this.authorize(data.project,this.p);const merged=this.merge(this.base,this.p,data.project);
     if(merged.conflicts.length)this.setConflict(data.project,data.revision,merged);
     else{this.p=merged.project;this.base=clone(data.project);this.revision=data.revision;this.dirty=!equal(this.p,this.base);this.state=this.dirty?'pending':'synced';this.emit('remote');}
    }else if(!r.ok)throw Error(data.error||'保存失败');
@@ -177,9 +198,9 @@ export class Store extends EventTarget{
  resolve(useLocal){
   if(!this.conflict)return;
   const conflict=this.conflict,local=clone(this.p);this.observeConflict(conflict);
-  let candidate=useLocal?safeMerge(conflict.mergeBase??this.base,local,conflict.project).project:clone(conflict.project);
+  let candidate=useLocal?this.merge(conflict.mergeBase??this.base,local,conflict.project).project:this.authorize(clone(conflict.project),local);
   flattenCopies(candidate,local.recoveryCopies??[]);
-  keepCopy(candidate,useLocal?conflict.project:local,useLocal?'冲突时保留的另一份项目':'冲突时保留的本机项目');validateProject(candidate);this.p=candidate;
+  keepCopy(candidate,useLocal?conflict.project:local,useLocal?'冲突时保留的另一份项目':'冲突时保留的本机项目');this.authorize(candidate,local);validateProject(candidate);this.p=candidate;
   if(conflict.source!=='local'){this.base=clone(conflict.project);this.revision=conflict.revision;}
   this.rememberResolutions([...this.knownConflictIds]);
   this.conflict=null;this.dirty=!equal(this.p,this.base);this.state=this.dirty?'pending':'synced';this.cache();this.emit('remote');this.emit();if(this.dirty&&!this.conflict)this.schedule();else if(!this.conflict)this.transport.acknowledgeLegacy?.();

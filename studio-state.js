@@ -1,4 +1,4 @@
-import {clone,mergeProjects,validateProject} from './model.js?v=c949b3a3fe01';
+import {clone,mergeProjects,validateProject} from './model.js?v=4369abf6eefc';
 export function mergeStudioDraft(project,baseline,incoming){
  const current=project.draftDesign??project.design,merged=mergeProjects({design:baseline},{design:incoming},{design:current});
  if(merged.conflicts.length)return {design:null,conflicts:merged.conflicts,localCopy:clone(incoming)};
