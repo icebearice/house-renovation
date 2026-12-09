@@ -1,9 +1,17 @@
-import {MEASUREMENT_BASIS} from './measurement-basis-data.js?v=39bd4ff0065e';
+import {MEASUREMENT_BASIS} from './measurement-basis-data.js?v=f2ae4cae9c20';
 
 const basisRooms={'卧室A':'客房','卧室B':'多功能房','卧室C':'主卧','厨房':'厨房','卫生间':'浴缸淋浴区','阳台A':'燃气预留通气区域','阳台B':'生活阳台','客餐厅':'客餐厅','过道':'客餐厅','入户':'客餐厅'};
 const basisCopy=value=>structuredClone(value);
 const basisEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const originalMeasurementRoom=location=>basisRooms[location]??'全屋';
+function syncOriginalDrawing(project,preferredProject){
+ const drawing=MEASUREMENT_BASIS.originalDrawing;if(!drawing||project.originalDrawing?.revision===drawing.revision)return;
+ project.files??=[];project.history??=[];
+ const preferred=preferredProject?.originalDrawing?.revision===drawing.revision?preferredProject:null;
+ for(const file of [...drawing.files].reverse())if(!project.files.some(f=>f.id===file.id))project.files.unshift(basisCopy(preferred?.files?.find(f=>f.id===file.id)??file));
+ project.originalDrawing=basisCopy(preferred?.originalDrawing??drawing);
+ project.history.unshift({date:'2026-12-09',text:'新增按填报尺寸重绘的原始户型图：15项用于轮廓，4项原值待核；原始记录与现有改造稿保留。'});
+}
 function refreshBasisLegacyNotes(project){
  const width=project.measurements?.find(m=>m.originalId==='S03');if(!width)return;
  for(const record of project.records){
@@ -16,7 +24,7 @@ function refreshBasisLegacyNotes(project){
 // Applied by the same authority boundary on server responses, seed and existing
 // browser caches. The revision gate protects later edits and financial records.
 export function applyMeasurementBasis(project,{preferredProject}={}){
- const b=MEASUREMENT_BASIS;if(!project||project.measurementBasis?.revision===b.revision)return project;
+ const b=MEASUREMENT_BASIS;if(!project)return project;syncOriginalDrawing(project,preferredProject);if(project.measurementBasis?.revision===b.revision)return project;
  project.measurements??=[];project.records??=[];project.sheets??=[];project.files??=[];project.issues??=[];project.history??=[];
  if(preferredProject?.measurementBasis?.revision===b.revision){
   // A pre-migration client may submit a valid new revision with no knowledge of
@@ -66,6 +74,6 @@ export function measurementBasisBanner(project){
  return `<div class="measurement-notice"><div><strong>原始户型尺寸已更新</strong><span>${s.actual} 项填报 · ${s.estimated} 项暂估 · ${s.issues.length} 处关系待核</span><small>图中墙线与家具仍为酷家乐改造稿，原始房间尺寸单独核对。</small></div><button class="small" data-measurement-open>查看尺寸数据</button></div>`;
 }
 export function measurementBasisReport(project,resolve=value=>value){
- const s=measurementBasisSummary(project),e=basisEscape,files=project.files.filter(f=>f.id.startsWith('measurement-basis-'));
+ const s=measurementBasisSummary(project),e=basisEscape,files=project.files.filter(f=>f.id.startsWith('measurement-basis-')||f.id.startsWith('original-redraw-'));
  return `<p>原始户型 · 2026-12-09 · ${s.actual}项用户填报/实测，${s.estimated}项暂估。单位均为mm。原始分隔与改造稿不同，不将这些数字直接当成改造房间净距。</p><div class="actions">${files.map(f=>`<a href="${e(resolve(f.url))}" target="_blank" rel="noopener">${e(f.name)}</a>`).join('')}</div><h3>尺寸关系待核</h3><ul class="change-list">${s.issues.map(i=>`<li><strong>${e(i.title)}</strong><p>${e(i.notes)}</p></li>`).join('')||'<li>暂无待核尺寸关系。</li>'}</ul><div class="table-wrap measurement-table"><table><thead><tr><th>编号</th><th>原始位置</th><th>量哪里</th><th>尺寸 mm</th><th>依据与备注</th></tr></thead><tbody>${s.rows.map(m=>`<tr><td>${e(m.originalId)}</td><td>${e(m.originalRoom)}</td><td>${e(m.endpoints)}</td><td><strong>${e(m.value)}</strong><small>${e(m.source)}</small></td><td>${e(m.assumptions)}</td></tr>`).join('')}</tbody></table></div><p>查看或修改单项：装修清单 → 原始户型尺寸。填写新的现场实测可在房间详情中记录。</p>`;
 }

@@ -1,7 +1,7 @@
-import {clone,validateProject,mergeProjects} from './model.js?v=39bd4ff0065e';
-import {cloud} from './cloud.js?v=39bd4ff0065e';
-import {resolveAsset} from './paths.js?v=39bd4ff0065e';
-import {enforcePlanAuthority,hasCurrentPlanAuthority} from './plan-authority.js?v=39bd4ff0065e';
+import {clone,validateProject,mergeProjects} from './model.js?v=f2ae4cae9c20';
+import {cloud} from './cloud.js?v=f2ae4cae9c20';
+import {resolveAsset} from './paths.js?v=f2ae4cae9c20';
+import {enforcePlanAuthority,hasCurrentPlanAuthority} from './plan-authority.js?v=f2ae4cae9c20';
 const KEY='home-project-v1',JOURNAL_PREFIX=KEY+':journal:';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // Source drawings are copied into the main design, draft, native model,

@@ -708,5 +708,33 @@ export const MEASUREMENT_BASIS={
       "date": "2026-12-09",
       "source": "用户填写原始户型尺寸；空项暂估，不自动改变酷家乐墙线"
     }
-  ]
+  ],
+  "originalDrawing": {
+    "revision": "original-redraw-20261209-r1",
+    "sourceSha256": "a355624f8f3f8212001d541fb52648e3eeec55b0b5375c37a2a49b79aedc41bb",
+    "geometrySha256": "7cf5c9faf6ea48790000d9b5d93714f6876083ed90b13ae74c02ffd5df6d3701",
+    "status": "暂估闭合稿，15项原填尺寸用于轮廓，4项原值待核",
+    "files": [
+      {
+        "id": "original-redraw-png",
+        "name": "原始户型图 · 按新尺寸重绘",
+        "url": "/assets/original-redraw/original-floor-plan-20261209-r1.png",
+        "type": "image/png",
+        "category": "原始资料",
+        "room": "全屋",
+        "date": "2026-12-09",
+        "source": "按用户原填尺寸重绘：15项用于轮廓、4项保留待核；门窗及墙厚暂估；不是改造稿或施工图。"
+      },
+      {
+        "id": "original-redraw-svg",
+        "name": "原始户型图 · 按新尺寸重绘（矢量）",
+        "url": "/assets/original-redraw/original-floor-plan-20261209-r1.svg",
+        "type": "image/svg+xml",
+        "category": "原始资料",
+        "room": "全屋",
+        "date": "2026-12-09",
+        "source": "按用户原填尺寸重绘：15项用于轮廓、4项保留待核；门窗及墙厚暂估；不是改造稿或施工图。"
+      }
+    ]
+  }
 };

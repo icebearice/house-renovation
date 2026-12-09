@@ -1,4 +1,4 @@
-import {apiFetch,cloud} from './cloud.js?v=39bd4ff0065e';import {resolveAsset} from './paths.js?v=39bd4ff0065e';
+import {apiFetch,cloud} from './cloud.js?v=f2ae4cae9c20';import {resolveAsset} from './paths.js?v=f2ae4cae9c20';
 const previews=new Map();
 export const isPrivateFile=f=>f.url.startsWith('/api/');
 export const visibleFileURL=f=>isPrivateFile(f)&&cloud.remote?(previews.get(f.url)||''):resolveAsset(f.url);

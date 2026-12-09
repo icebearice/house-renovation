@@ -1,4 +1,4 @@
-const BUILD='39bd4ff0065e';
+const BUILD='f2ae4cae9c20';
 const BASE=new URL('./',self.location.href),CACHE='home-project-shell-'+(typeof BUILD==='string'?BUILD:'dev-v3');
 const SHELL=['','index.html','style.css','main.js','model.js','plan.js','store.js','excel.js','view3d.js','paths.js','cloud.js','files.js','designer.html','designer-adapter.js','designer-assets.js','studio-ui.js','studio-state.js','project-assets.js','plan-authority.js','source-geometry.js','device-auth.js','cloud-config.json','measurements.js','measurement-basis.js','measurement-basis-data.js','vendor/three.module.js','vendor/three.core.js','vendor/OrbitControls.js','vendor/xlsx.mjs','data/project.json','data/current-plan.json','assets/kujiale-current/source.svg','assets/kujiale-current/source.pdf'].map(path=>{const url=new URL(path,BASE);if(/\.(?:js|mjs|css)$/.test(url.pathname))url.searchParams.set('v',BUILD);return url.href;});
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));

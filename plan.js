@@ -1,7 +1,7 @@
-import {bounds,furnitureTransform,issueLocation} from './model.js?v=39bd4ff0065e';
-import {measurementLabel} from './measurements.js?v=39bd4ff0065e';
-import {hasExactSource,sourceImagePlacement} from './source-geometry.js?v=39bd4ff0065e';
-import {resolveAsset} from './paths.js?v=39bd4ff0065e';
+import {bounds,furnitureTransform,issueLocation} from './model.js?v=f2ae4cae9c20';
+import {measurementLabel} from './measurements.js?v=f2ae4cae9c20';
+import {hasExactSource,sourceImagePlacement} from './source-geometry.js?v=f2ae4cae9c20';
+import {resolveAsset} from './paths.js?v=f2ae4cae9c20';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const poly=p=>p.map(v=>v.join(',')).join(' ');
 // Geometry stays in furniture-local coordinates; the inner group rotates every

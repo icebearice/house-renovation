@@ -1,7 +1,7 @@
-import {createDesignerBridge} from './designer-adapter.js?v=39bd4ff0065e';
-import {mergeStudioDraft} from './studio-state.js?v=39bd4ff0065e';
-import {clone} from './model.js?v=39bd4ff0065e';
-import {resolveAsset} from './paths.js?v=39bd4ff0065e';
+import {createDesignerBridge} from './designer-adapter.js?v=f2ae4cae9c20';
+import {mergeStudioDraft} from './studio-state.js?v=f2ae4cae9c20';
+import {clone} from './model.js?v=f2ae4cae9c20';
+import {resolveAsset} from './paths.js?v=f2ae4cae9c20';
 const current=store=>store.p.draftDesign??store.p.design;
 export function mountStudio({host,store,assetVault,onOverview,onBackup,onError=()=>{}}){
  host.innerHTML='<div class="studio-tools"><div><strong>完整设计工作台</strong><span id="studio-state" aria-live="polite">正在载入当前项目…</span></div><div class="actions"><button id="studio-overview">空间总览</button><button id="studio-backup">导出项目备份</button><button id="studio-reload" hidden>载入已保存稿</button><button id="studio-keep" hidden>保留此处编辑</button><button id="studio-save" class="primary">保存当前设计</button></div></div><div class="studio-frame-host"></div>';

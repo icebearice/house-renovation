@@ -1,4 +1,4 @@
-import {originalMeasurementRoom} from './measurement-basis.js?v=39bd4ff0065e';
+import {originalMeasurementRoom} from './measurement-basis.js?v=f2ae4cae9c20';
 const RECORD_LINKS={'现场复尺/M03':'multi-width'};
 const pending=source=>/待|推算|估算|估计|占位|未测|未复尺/.test(String(source??''));
 function measuredValue(value){

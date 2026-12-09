@@ -1,4 +1,4 @@
-import {applyMeasurementBasis} from './measurement-basis.js?v=39bd4ff0065e';
+import {applyMeasurementBasis} from './measurement-basis.js?v=f2ae4cae9c20';
 const CURRENT_PLAN_DESIGN_ID='3FO374AYSSVV';
 const CURRENT_PLAN_REVISION='2026-12-09';
 const PLAN_AUTHORITY_FIELDS=['provider','designId','revision','sourceSha256'];

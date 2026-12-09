@@ -1,7 +1,7 @@
-import * as THREE from './vendor/three.module.js?v=39bd4ff0065e';
-import {OrbitControls} from './vendor/OrbitControls.js?v=39bd4ff0065e';
-import {bounds} from './model.js?v=39bd4ff0065e';
-import {hasExactSource} from './source-geometry.js?v=39bd4ff0065e';
+import * as THREE from './vendor/three.module.js?v=f2ae4cae9c20';
+import {OrbitControls} from './vendor/OrbitControls.js?v=f2ae4cae9c20';
+import {bounds} from './model.js?v=f2ae4cae9c20';
+import {hasExactSource} from './source-geometry.js?v=f2ae4cae9c20';
 export function show3d(host,design,onSelect){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#f5f8f5');const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);camera.position.set(13,18,19);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(4,0,5.2);controls.maxPolarAngle=Math.PI*.48;controls.minDistance=5;controls.maxDistance=35;controls.update();scene.add(new THREE.HemisphereLight(0xffffff,0xa9b9a4,3));const sun=new THREE.DirectionalLight(0xfff9e7,3);sun.position.set(-5,15,8);scene.add(sun);

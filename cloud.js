@@ -1,5 +1,5 @@
-import {BRIDGE_MODE,resolveAsset} from './paths.js?v=39bd4ff0065e';
-import {DeviceIdentity,bodyDigest,signaturePayload,base64url} from './device-auth.js?v=39bd4ff0065e';
+import {BRIDGE_MODE,resolveAsset} from './paths.js?v=f2ae4cae9c20';
+import {DeviceIdentity,bodyDigest,signaturePayload,base64url} from './device-auth.js?v=f2ae4cae9c20';
 // Historical relay recovery validation; active saves use signed HTTP.
 export const PROTOCOL='home-cloud-v1';
 export function validMessage(event,expected){return event.origin===expected.origin&&event.source===expected.source&&event.data?.protocol===PROTOCOL&&event.data?.nonce===expected.nonce;}
