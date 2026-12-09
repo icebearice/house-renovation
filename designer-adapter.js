@@ -16,6 +16,53 @@ const clean=(o,keys)=>{const r=copy(o);for(const key of keys)delete r[key];retur
 // preceding native input. Keep only metadata that never belonged to that input.
 function projectNativeRecord(native,previous,priorNative){const result={...copy(previous??{}),...copy(native)};for(const key of Object.keys(priorNative??{}))if(!Object.hasOwn(native,key))delete result[key];return result;}
 
+// Imported PDF footprints use world-axis bounds and keep sourceRotation as
+// evidence. Project recognized items into native catalog coordinates only; the
+// parent source record stays unchanged until the user actually edits geometry.
+const sourceFurnitureProfiles={
+ 'kjl-rug':['rug','rug'],'kjl-washbasin':['vanity','vanity'],'kjl-coffee-table':['coffeeTable','coffeeTable'],
+ 'kjl-toilet':['toilet','toilet'],'kjl-bathtub':['bathtub','bathtub'],'kjl-master-bed':['bed18','bed'],
+ 'kjl-multi-sofa-bed':['loveseat','sofa'],'kjl-multi-desk':['desk','desk'],'kjl-living-desk':['desk','desk'],
+ 'kjl-kitchen-north-counter':['counter','counter'],'kjl-kitchen-west-counter':['counter','counter'],'kjl-kitchen-east-counter':['counter','counter'],
+ 'kjl-guest-bed':['bed15','bed'],'kjl-living-sofa':['sofa','sofa'],'kjl-shower-fixture':['showerSet','showerSet'],
+ 'kjl-multi-office-chair':['officeChair','officeChair'],'kjl-living-office-chair':['officeChair','officeChair'],
+ 'kjl-digital-piano':['piano','piano'],'kjl-piano-bench':['bedBench','bedBench'],'kjl-mobile-tv':['mobileDisplay','mobileDisplay'],
+ 'kjl-fridge':['fridge','fridge'],'kjl-living-tall-cabinet':['cabTall','cabinet'],'kjl-utility-cabinet':['cabTall','cabinet'],
+ 'kjl-guest-wardrobe-west':['wardrobe','wardrobe'],'kjl-guest-wardrobe-south':['wardrobe','wardrobe'],'kjl-master-wardrobe':['wardrobe','wardrobe'],
+ 'kjl-master-vanity-table':['dresser','dresser'],'kjl-master-vanity-chair':['chair','chair'],
+ 'kjl-round-dining-table':['roundTable','roundTable'],'kjl-dining-chair-north':['chair','chair'],
+ 'kjl-dining-chair-west':['chair','chair'],'kjl-dining-chair-east':['chair','chair']
+};
+const sourceProjectionKey='projectSourceFurniture';
+const closeNumber=(a,b)=>Math.abs(a-b)<1e-7;
+function projectFurniture(item,before,catalog){
+ const [width,depth]=extent(item),profile=sourceFurnitureProfiles[item.id];
+ if(!profile||item.key!=='custom'||item.type!=='free'||!Number.isFinite(item.sourceRotation)){
+  const cat=catalog[item.key]??{},native={...copy(cat),...copy(before),...copy(item),x:tidy(item.x+width/2),y:tidy(item.y+depth/2),type:before.type??item.type??cat.type??'free'};delete native[sourceProjectionKey];return native;
+ }
+ let rotation=((item.sourceRotation+item.rot)%360+360)%360;const angle=rotation*Math.PI/180,c=Math.abs(Math.cos(angle)),sin=Math.abs(Math.sin(angle)),denom=c*c-sin*sin;
+ let localWidth=(c*width-sin*depth)/denom,localDepth=(c*depth-sin*width)/denom;
+ // An axis-aligned bounding rectangle at 45 degrees cannot determine two local
+ // dimensions. Preserve occupied bounds using the parent coordinates instead.
+ if(Math.abs(denom)<1e-8||localWidth<=0||localDepth<=0){rotation=item.rot;localWidth=item.w;localDepth=item.d;}
+ const [key,type]=profile,cat=catalog[key]??{},native={...copy(cat),...copy(before),...copy(item),key,type,w:tidy(localWidth),d:tidy(localDepth),rot:rotation,x:tidy(item.x+width/2),y:tidy(item.y+depth/2)};
+ native[sourceProjectionKey]={version:1,parent:{key:item.key,type:item.type,x:item.x,y:item.y,w:item.w,d:item.d,rot:item.rot},native:{key,type,x:native.x,y:native.y,w:native.w,d:native.d,rot:native.rot},defaults:copy(cat)};
+ return native;
+}
+function unprojectFurniture(native,before,priorNative){
+ const marker=native[sourceProjectionKey]??priorNative?.[sourceProjectionKey],record=projectNativeRecord(native,before,priorNative),[width,depth]=extent(native);
+ let item={...record,x:tidy(native.x-width/2),y:tidy(native.y-depth/2)};delete item[sourceProjectionKey];
+ if(marker?.version===1&&before?.key==='custom'&&before?.type==='free'&&sourceFurnitureProfiles[native.id]){
+  for(const [key,value]of Object.entries(marker.defaults??{}))if(!Object.hasOwn(before,key)&&JSON.stringify(native[key])===JSON.stringify(value))delete item[key];
+  const shapeUnchanged=['w','d','rot'].every(key=>closeNumber(native[key],marker.native[key]))&&native.key===marker.native.key&&native.type===marker.native.type;
+  if(shapeUnchanged){
+   const dx=native.x-marker.native.x,dy=native.y-marker.native.y;
+   Object.assign(item,{key:before.key,type:before.type,w:before.w,d:before.d,rot:before.rot,x:closeNumber(dx,0)?before.x:tidy(before.x+dx),y:closeNumber(dy,0)?before.y:tidy(before.y+dy)});
+  }else{item.key=native.key;item.type=native.type;}
+ }
+ if(before){if(closeNumber(item.x,before.x))item.x=before.x;if(closeNumber(item.y,before.y))item.y=before.y;if(!Object.hasOwn(before,'type'))delete item.type;}return item;
+}
+
 export function toDesignerPlan(design,{title,catalog={}}={}){
  if(!design||!Array.isArray(design.items)||!Array.isArray(design.walls))throw Error('项目没有可编辑的户型');
  const raw=copy(design.designerPlan??basePlan()),plan=active(raw);plan.name=title??plan.name??'当前项目';plan.height=design.height??plan.height;
@@ -31,7 +78,7 @@ export function toDesignerPlan(design,{title,catalog={}}={}){
  for(const w of plan.walls.filter(w=>w.status==='removed'&&!walls.some(v=>v.id===w.id))){walls.push(w);for(const id of[w.a,w.b])if(!nodes.has(id)&&oldNodes.has(id))nodes.set(id,copy(oldNodes.get(id)));for(const o of plan.openings.filter(o=>o.wall===w.id))openings.push(o);}
  for(const wall of walls){const capId=`${wall.id}:project-low-wall`,top=wall.height??plan.height;if(top<plan.height&&!openings.some(o=>o.wall===wall.id&&o.type==='hole'&&o.head>=plan.height&&o.sill===top)){const a=nodes.get(wall.a),b=nodes.get(wall.b),length=Math.hypot(b.x-a.x,b.y-a.y);openings.push({id:capId,wall:wall.id,type:'hole',pos:length/2,width:length,sill:top,head:plan.height,hinge:0,side:1,projectLowWall:true});}}
  plan.nodes=[...nodes.values()];plan.walls=walls;plan.openings=openings;
- const furniture=new Map(plan.furniture.map(f=>[f.id,f]));plan.furniture=design.items.map(i=>{const before=furniture.get(i.id)??{},[w,d]=extent(i),cat=catalog[i.key]??{};return {...copy(cat),...copy(before),...copy(i),x:tidy(i.x+w/2),y:tidy(i.y+d/2),type:before.type??i.type??cat.type??'free'};});
+ const furniture=new Map(plan.furniture.map(f=>[f.id,f]));plan.furniture=design.items.filter(i=>!i.sourceGroup).map(i=>projectFurniture(i,furniture.get(i.id)??{},catalog));
  const rooms=new Map(plan.rooms.map(r=>[r.id,r]));plan.rooms=(design.rooms??[]).map(r=>{const before=rooms.get(r.id)??{},[x,y]=labelPoint(r);return {...copy(before),...copy(r),x,y,mat:r.mat??before.mat??(/卫|厕|淋|浴/.test(r.name)?'bath':/厨/.test(r.name)?'tile':/阳台/.test(r.name)?'deck':'oak')};});
  return raw;
 }
@@ -39,7 +86,10 @@ export function toDesignerPlan(design,{title,catalog={}}={}){
 export function fromDesignerPlan(raw,previous={}, {roomGeometry=[]}={}){
  const plan=active(raw),design=copy(previous),prior=Array.isArray(previous.items)&&Array.isArray(previous.walls)?active(toDesignerPlan(previous)):active(previous.designerPlan??basePlan());design.height=plan.height;design.designerPlan=copy(raw);
  const priorItems=new Map(prior.furniture.map(f=>[f.id,f])),priorWalls=new Map(prior.walls.map(w=>[w.id,w])),priorOpenings=new Map(prior.openings.map(o=>[o.id,o])),priorRooms=new Map(prior.rooms.map(r=>[r.id,r]));
- const oldItems=new Map((previous.items??[]).map(i=>[i.id,i]));design.items=plan.furniture.map(f=>{const before=oldItems.get(f.id),[w,d]=extent(f),item={...projectNativeRecord(f,before,priorItems.get(f.id)),x:tidy(f.x-w/2),y:tidy(f.y-d/2)};if(before&&!Object.hasOwn(before,'type'))delete item.type;return item;});
+ const oldItems=new Map((previous.items??[]).map(i=>[i.id,i]));design.items=plan.furniture.map(f=>unprojectFurniture(f,oldItems.get(f.id),priorItems.get(f.id)));
+ // Logical import groups have no native solid. Retain their source metadata in
+ // the original order while the six physical components stay independently editable.
+ if((previous.items??[]).some(i=>i.sourceGroup)){const physical=new Map(design.items.map(i=>[i.id,i])),ordered=[];for(const item of previous.items){if(item.sourceGroup)ordered.push(copy(item));else if(physical.has(item.id)){ordered.push(physical.get(item.id));physical.delete(item.id);}}design.items=[...ordered,...physical.values()];}
  const ns=new Map(plan.nodes.map(n=>[n.id,n])),oldWalls=new Map((previous.walls??[]).map(w=>[w.id,w]));design.walls=plan.walls.filter(w=>w.status!=='removed').map(w=>{const a=ns.get(w.a),b=ns.get(w.b);if(!a||!b)throw Error(`墙 ${w.id} 的节点缺失，保留当前草稿并停止同步`);const before=oldWalls.get(w.id),item={...clean(projectNativeRecord(w,before,priorWalls.get(w.id)),['a','b','t','height']),a:[a.x,a.y],b:[b.x,b.y],thick:w.t,top:plan.openings.find(o=>o.wall===w.id&&o.projectLowWall)?.sill??w.height??plan.height,len:Math.hypot(b.x-a.x,b.y-a.y),openings:plan.openings.filter(o=>o.wall===w.id&&!o.projectLowWall).map((o,i)=>{const old=before?.openings?.find((v,index)=>(v.id??`${w.id}:opening:${index}`)===o.id);const result={...clean(projectNativeRecord(o,old,priorOpenings.get(o.id)),['wall','pos','width']),from:o.pos-o.width/2,to:o.pos+o.width/2,hinge:o.hinge===1?'end':'start'};if(old){if(!Object.hasOwn(old,'id')&&o.id===`${w.id}:opening:${i}`)delete result.id;if(!Object.hasOwn(old,'hinge')&&o.hinge===0)delete result.hinge;if(!Object.hasOwn(old,'sill')&&o.sill===0)delete result.sill;if(!Object.hasOwn(old,'side')&&o.side===1)delete result.side;if(old.type==='slide'&&o.type==='sliding')result.type='slide';}return result;})};if(before){for(const key of['bearing','status','height'])if(!Object.hasOwn(before,key)&&item[key]===({bearing:before.kind==='exterior',status:'existing',height:before.top}[key]))delete item[key];}return item;});
  const oldRooms=new Map((previous.rooms??[]).map(r=>[r.id,r]));design.rooms=plan.rooms.map(r=>{const before=oldRooms.get(r.id),item=projectNativeRecord(r,before,priorRooms.get(r.id));if(before){for(const key of['x','y','mat'])if(!Object.hasOwn(before,key))delete item[key];}const geometry=roomGeometry.find(g=>g.id===r.id);if(geometry){item.regions=copy(geometry.rects);item.area=geometry.area;const polygons=rectanglesToPolygons(geometry.rects);if(polygons.length){item.polygons=polygons;item.polygon=polygons[0];}}return item;});
  for(const key of extras){if(Object.hasOwn(plan,key)&&(Object.hasOwn(previous,key)||JSON.stringify(plan[key])!==JSON.stringify(basePlan()[key])))design[key]=copy(plan[key]);else if(!Object.hasOwn(plan,key)&&Object.hasOwn(prior,key))delete design[key];}

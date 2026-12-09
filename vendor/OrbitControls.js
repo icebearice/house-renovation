@@ -9,7 +9,7 @@ import {
 	Plane,
 	Ray,
 	MathUtils
-} from './three.module.js?v=4369abf6eefc';
+} from './three.module.js?v=4409f76aabf9';
 
 /**
  * Fires when the camera has been transformed by the controls.

@@ -1,14 +1,45 @@
-import {clone,validateProject,mergeProjects} from './model.js?v=4369abf6eefc';
-import {cloud} from './cloud.js?v=4369abf6eefc';
-import {resolveAsset} from './paths.js?v=4369abf6eefc';
-import {enforcePlanAuthority,hasCurrentPlanAuthority} from './plan-authority.js?v=4369abf6eefc';
+import {clone,validateProject,mergeProjects} from './model.js?v=4409f76aabf9';
+import {cloud} from './cloud.js?v=4409f76aabf9';
+import {resolveAsset} from './paths.js?v=4409f76aabf9';
+import {enforcePlanAuthority,hasCurrentPlanAuthority} from './plan-authority.js?v=4409f76aabf9';
 const KEY='home-project-v1',JOURNAL_PREFIX=KEY+':journal:';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Source drawings are copied into the main design, draft, native model,
+// comparison baseline and recovery records. Intern only repeated metadata;
+// coordinates, user tables and the cache's normal project shape stay inline.
+// Each cache/journal is self-contained, so offline recovery needs no server or
+// canonical seed and deleting an obsolete journal cannot orphan another one.
+const CACHE_META_KEYS=new Set(['exactGeometry','sourceFootprint','sourceInfo','sourceBounds','sourcePdfBounds','sourcePdfPolygon','sourcePdfVisibleFootprint','visibleFootprint']);
+export function encodeProjectCache(value){
+ const plain=JSON.parse(JSON.stringify(value)),counts=new Map();
+ function scan(node){if(!node||typeof node!=='object')return;for(const [key,child]of Object.entries(node)){
+  if(CACHE_META_KEYS.has(key)&&child&&typeof child==='object'){const text=JSON.stringify(child);if(text.length>=256){counts.set(text,(counts.get(text)??0)+1);continue;}}
+  scan(child);
+ }}
+ scan(plain);const values=[],indices=new Map();
+ function pack(node){if(!node||typeof node!=='object')return;for(const [key,child]of Object.entries(node)){
+  if(CACHE_META_KEYS.has(key)&&child&&typeof child==='object'){const text=JSON.stringify(child);if((counts.get(text)??0)>1){let index=indices.get(text);if(index===undefined){index=values.length;indices.set(text,index);values.push(child);}node[key]={$homeCacheRef:index};continue;}}
+  pack(child);
+ }}
+ pack(plain);if(values.length)plain.homeCacheEncoding={version:1,values};return JSON.stringify(plain);
+}
+export function decodeProjectCache(raw){
+ const value=JSON.parse(raw),encoding=value?.homeCacheEncoding;if(!encoding)return value;
+ if(encoding.version!==1||!Array.isArray(encoding.values))throw Error('本机缓存编码版本无效');
+ function unpack(node){if(!node||typeof node!=='object')return;for(const [key,child]of Object.entries(node)){
+  if(CACHE_META_KEYS.has(key)&&child&&typeof child==='object'&&Object.keys(child).length===1&&Object.hasOwn(child,'$homeCacheRef')){
+   const index=child.$homeCacheRef;if(!Number.isSafeInteger(index)||index<0||index>=encoding.values.length)throw Error('本机缓存资料引用无效');
+   node[key]=clone(encoding.values[index]);continue;
+  }
+  unpack(child);
+ }}
+ delete value.homeCacheEncoding;unpack(value);return value;
+}
 function browserStorage(){try{return globalThis.localStorage;}catch{return null;}}
 function validRevision(revision){if(!Number.isSafeInteger(revision)||revision<0)throw Error('项目版本无效');}
 function readCache(raw){
  if(raw==null)return null;
- const value=JSON.parse(raw);
+ const value=decodeProjectCache(raw);
  if(!value||typeof value.dirty!=='boolean')throw Error('缓存结构无效');
  validateProject(value.project);validateProject(value.base);validRevision(value.revision);
  if(value.conflict){validateProject(value.conflict.project);validRevision(value.conflict.revision);if(value.conflict.mergeBase)validateProject(value.conflict.mergeBase);if(!Array.isArray(value.conflict.fields)||!value.conflict.fields.every(v=>typeof v==='string'))throw Error('缓存冲突记录无效');}
@@ -111,6 +142,21 @@ export class Store extends EventTarget{
    if(journal.immutable&&key!==retainedKey&&journal.sequence<=(this.journalHeads[journal.id]??0)){this.storage.removeItem?.(key);this.observedJournals.delete(key);}
   }
  }
+ writeCacheItem(key,serialized){
+  try{this.storage.setItem(key,serialized);return;}catch(error){
+   if(error.name!=='QuotaExceededError'&&!/quota/i.test(error.message))throw error;
+   // A previous release may already occupy nearly all available space. Replace
+   // old encodings losslessly before retrying; never clear the cache, remove
+   // user data, or rewrite a mutable journal that an old tab could still update.
+   const keys=[KEY];if(typeof this.storage.key==='function'&&typeof this.storage.length==='number')for(let n=0;n<this.storage.length;n++){const candidate=this.storage.key(n);if(candidate?.startsWith(JOURNAL_PREFIX))keys.push(candidate);}
+   for(const candidate of keys){try{
+    const raw=this.storage.getItem(candidate);if(!raw)continue;const cache=readCache(raw);
+    if(candidate!==KEY&&(!cache.journalId||candidate!==JOURNAL_PREFIX+cache.journalId+':'+cache.sequence))continue;
+    const compact=encodeProjectCache(cache);if(compact.length<raw.length&&this.storage.getItem(candidate)===raw)this.storage.setItem(candidate,compact);
+   }catch{/* Invalid or concurrently replaced recovery data stays untouched. */}}
+   this.storage.setItem(key,serialized);
+  }
+ }
  cache(){
   if(this.cacheBlocked||!this.p){this.localSaved=false;return;}
   try{
@@ -125,8 +171,8 @@ export class Store extends EventTarget{
    const saved={project:this.p,base:this.base,revision:this.revision,dirty:this.dirty,conflict:this.conflict,journalHeads:this.journalHeads,resolvedConflicts:[...this.resolvedConflicts]};
    // Immutable keys let a new durable journal safely subsume observed journals.
    const journalKey=JOURNAL_PREFIX+this.journalId+':'+this.journalSequence;
-   if(journalChanged)this.storage.setItem(journalKey,JSON.stringify({...saved,cacheBase:this.cacheSnapshot??this.base,journalId:this.journalId,sequence:this.journalSequence}));
-   const serialized=JSON.stringify(saved);this.storage.setItem(KEY,serialized);
+   if(journalChanged)this.writeCacheItem(journalKey,encodeProjectCache({...saved,cacheBase:this.cacheSnapshot??this.base,journalId:this.journalId,sequence:this.journalSequence}));
+   const serialized=encodeProjectCache(saved);this.writeCacheItem(KEY,serialized);
    if(journalChanged)this.compactJournals(journalKey);
    this.cacheRaw=serialized;this.cacheSnapshot=clone(this.p);this.cacheConflict=clone(this.conflict);this.cacheRevision=this.revision;this.cacheDirty=this.dirty;this.localSaved=true;
   }catch(error){this.localSaved=false;if(!this.cacheBlocked)this.lastError='本机保存失败：'+error.message;}

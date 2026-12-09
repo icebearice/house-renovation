@@ -4,7 +4,18 @@ export const number=v=>v===''||v==null?null:Number(v);
 export const total=r=>r.quantity==null||r.unitPrice==null?null:r.quantity*r.unitPrice+(r.fees??0);
 export function budget(p){const rows=p.records.filter(r=>COST_SHEETS.includes(r.sheet));return {quoted:rows.reduce((s,r)=>s+(total(r)??0),0),ordered:rows.reduce((s,r)=>s+(r.order?.total??0),0),paid:(p.payments??[]).filter(r=>!r.voidedAt).reduce((s,r)=>s+r.amount,0),missing:rows.filter(r=>total(r)==null).length,priced:rows.filter(r=>total(r)!=null).length};}
 export function setPaymentVoided(p,id,voided,reason=''){const payment=p.payments.find(r=>r.id===id);if(!payment)throw Error('找不到付款记录');if(voided){if(!reason.trim())throw Error('请填写纠错原因');payment.voidedAt=new Date().toISOString();payment.voidReason=reason.trim();}else{delete payment.voidedAt;delete payment.voidReason;}return payment;}
-export const ITEM_RECORD_LINK={desk:'F07',sofa:'F04',piano:'F10',tv:'D08','main-bed':'F02',fridge:'D01',washer:'D13',dryer:'D14',mini:'D15',tub:'D19',toilet:'D21',vanity:'D18'};
+export const ITEM_RECORD_LINK={desk:'F07',sofa:'F04',piano:'F10',tv:'D08','main-bed':'F02',fridge:'D01',washer:'D13',dryer:'D14',mini:'D15',tub:'D19',toilet:'D21',vanity:'D18','kjl-living-desk':'F07','kjl-living-sofa':'F04','kjl-digital-piano':'F10','kjl-mobile-tv':'D08','kjl-master-bed':'F02','kjl-fridge':'D01','kjl-bathtub':'D19','kjl-toilet':'D21','kjl-washbasin':'D18'};
+export function issueLocation(design,issue){
+ const original=issue?.itemId;if(!original)return null;
+ const aliases={'k-e':'kjl-kitchen-east-counter',vanity:'kjl-washbasin',toilet:'kjl-toilet',desk:'kjl-living-desk'};
+ for(const id of [original,aliases[original]].filter(Boolean)){
+  if(design.items.some(i=>i.id===id))return {id,kind:'item',legacy:id!==original};
+  if(design.walls.some(w=>w.id===id))return {id,kind:'wall',legacy:id!==original};
+ }
+ const roomName=name=>/玄关|大厅|餐区|客厅|客餐厅/.test(name)?'客餐厅':/客房|客卧/.test(name)?'客房':/阳台/.test(name)?'生活阳台':name;
+ const room=design.rooms.find(r=>roomName(r.name)===roomName(issue.room));
+ return room?{id:room.id,kind:'room',legacy:true}:null;
+}
 export function designDiscrepancy(p,r){const g=r.order?.geometry;if(!g)return '';const i=(p.draftDesign||p.design).items.find(i=>i.id===g.itemId);if(!i)return '模型中的下单对象已移除，请核对订单';return ['w','d','h'].some(k=>i[k]!==g[k])?`模型占位已改为${i.w}×${i.d}×${i.h}mm，请与下单规格核对`:'';}
 export function updateRecord(p,key,patch){const r=p.records.find(r=>r.key===key);if(!r)throw Error('找不到项目');for(const k of ['quantity','unitPrice','fees'])if(k in patch&&patch[k]!=null&&(!Number.isFinite(patch[k])||patch[k]<0))throw Error('数量和金额必须大于等于0');Object.assign(r,patch);if(['已下单','已到货','已验收'].includes(r.status)&&!r.order){r.order={spec:r.spec,quantity:r.quantity,unitPrice:r.unitPrice,fees:r.fees??0,total:total(r),date:new Date().toISOString()};const i=(p.draftDesign||p.design).items.find(i=>ITEM_RECORD_LINK[i.id]===r.id);if(i)r.order.geometry={itemId:i.id,w:i.w,d:i.d,h:i.h};}return r;}
 export const orderChanged=r=>!!r.order&&(r.spec!==r.order.spec||r.quantity!==r.order.quantity||r.unitPrice!==r.order.unitPrice||('fees'in r.order?(r.fees??0)!==r.order.fees:total(r)!==r.order.total));
