@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>次卧 · 北移后的四种布局</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1290px;background:#f7f4eb;color:#283e38;font:16px/1.6 system-ui;padding:20px}h1,h2,p{margin:0}h1{font:700 clamp(26px,3vw,40px)/1.45 'Songti SC',serif}header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}b{color:#aa4a2a}nav{justify-content:start;margin:15px 0}button{border:1px solid #c8c4b5;border-radius:6px;background:transparent;padding:8px 14px;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#245348;color:white}main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{background:#fffdf7;border-radius:12px;padding:14px 12px;border:1px solid #e2ddce}article:nth-child(2){border:2px solid #44806b;padding:13px 11px}svg{display:block;width:100%}h2{font-size:20px}article p{font-size:15px;line-height:1.55}small{font-size:14px;color:#736d60}footer{margin:14px 0 0}section{max-width:900px;margin-top:24px}section p{margin:10px 0}#board{padding:14px;background:#f7f4eb}#state{color:#a44727;font-weight:bold} @media(max-width:1050px){main{grid-template-columns:repeat(2,1fr)}body{padding:6px}}@media(max-width:580px){main{grid-template-columns:1fr}article svg{max-width:350px;margin:auto}nav{gap:5px;padding:6px}button{padding:6px 9px;font-size:14px}#board{padding:6px}}
+</style>
+<nav><button id="fold">收起床</button><button id="open">开柜取衣</button><button id="door">房门开到 45°</button><label>内开角度 <input aria-label="内开角度" type="range" min="0" max="90" value="90" id="range"> <output id="deg"></output></label><button id="reset">重置</button></nav>
+<div id="board"><header><h1>次卧内开门　·　四种布局</h1><span id="state"></span></header>
+<p style="margin:5px 0 14px">北 ↑　室内 2400 × 4060　北凹位宽 1450　｜　东墙门洞 900，内开 · 暂用北铰链　｜　图上尺寸均为 mm</p>
+<main></main>
+<footer>扇形为内开门扫过范围，红色提示冲突或余量过小。青绿为电竞桌，棕色为衣柜，紫虚线为梁参考线，蓝色双线为西窗。门外只画局部，四图同尺度。<br>床垫宽 1500，展开外廓 2190 × 1730，收深 420。桌 1200 × 800，椅 600 × 600。按第 44 轮拟建尺寸试排。</footer></div>
+<section><h2>门向里开，先试北侧铰链</h2>
+<p>北铰链让门扇打开后靠近生活柜背墙。若铰链放南端，A、B、C 开到 90° 时门扇和床之间只剩 210，D 则会直接撞床。拖动角度滑块可观察门扇位置，扇形始终表示整个开门范围。图中按零厚度门扇画出扫弧，实际净空还要扣门厚、把手和安装偏差。</p>
+<p>点「房门开到 45°」看 D 的床角，点「开柜取衣」看 A 的站位。B 的取衣站位跟着内开门向南移了 170，柜门和站位仅隔 5，站位离扫弧约 9，无法保证有人开门时安全取衣。C 的椅子外沿距门扇扫弧约 88，椅子后移仍有碰撞可能。</p></section>
+<section><h2>先试 B 的椅子，和 A 对照</h2>
+<p><b>B 的关键是人能否坐进去。</b> 桌后只有 650 深，椅子占 600。人要从南侧进去，椅背很难往后拉。拿胶带框出 650 宽的空间，用自己的椅子试坐、转身和起立。如果扶手或椅脚卡住，就退回 A，别靠缩小椅子解决。</p>
+<p><b>C 的关键是能否够到北柜左边。</b> 北柜先按含轨道深 600 的移门柜试排。柜前到桌端只有 510，右侧留站位，左边取物受桌角限制。桌南端到床仅 20，需核被褥和翻床轨迹。桌面沿西窗约 464，窗台、窗扇、帘轨要复量。</p>
+<p><b>开柜试验。</b> 切换「开柜取衣」，橙色为门扇扫过范围，虚框为 600 × 600 站位。A 把椅子挪到柜尾，原位用灰框标出，前后各剩 45。B、D 采用两扇 300 柜门。C 示意移门开右半，左半另试。</p>
+<p><b>门与梁。</b> 门洞距南墙 1940～2840。北侧沿用生活柜宽 1000 的试排。房门按 900 长试算，暂以室内墙面北端为转轴，向内转 90° 后距北侧短墙 100。门洞宽未扣门框、把手。A、B、C 的床边和门洞错开 210，斜看仍可能见床。D 与门洞重叠 250，床前端距梁参考线 228。</p>
+<p>四案均按柜体外廓比较。先量梁边、梁底、五金翻转轨迹、柜体安装余量和窗帘。西墙翻床会占用西窗，东墙南段只剩 1940，放不下沿墙 2190 的侧翻床。固定床暂不优先，保留收床后向客厅开放的用法。</p></section>
+<script>
+let folded=false,opening=false,angle=90
+const titles=['A　沿用 H+ · 北桌西柜','B　西墙桌柜一线','C　北柜与窗边桌','D　竖翻床与西桌'],sub=['800 衣柜　/　取衣要移椅','600 衣柜　/　取衣不用移椅','1400 移门柜　/　桌靠西窗','600 衣柜　/　床头朝南']
+function plan(i){
+let a=i===0,b=i===1,c=i===2,d=i===3
+let desk=a?[230,0,1200,800]:c?[0,1110,800,1200]:[0,0,800,1200]
+let seat=a?[740,870,600,600]:c?[830,1410,600,600]:[825,300,600,600]
+let closet=a?[0,840,600,800]:c?[25,0,1400,600]:[0,1220,600,600]
+let bed=d?[30,1870,1730,2190]:[150,2330,2190,1730]
+let s='<svg viewBox="-396 -350 '+(3530)+' 4800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+titles[i]+'">'
+const dark='#354942',brown='#835131',blue='#317787',mint='#34675d',orange='#b54f25'
+function box(x,y,w,h,f,stroke='none',r=0,sw=12,ext=''){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+ext+'/>'}
+function path(p,col=dark,sw=14,dash='',fill='none'){s+='<path d="'+p+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+sw+'" stroke-dasharray="'+dash+'"/>'}
+function t(x,y,v,z=145,col=dark,rot=0){s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" dominant-baseline="central" font-size="'+z+'" font-weight="600" fill="'+col+'">'+v+'</text>'}
+box(0,0,1450,4060,'#f4ead8');box(1450,1120,950,2940,'#f4ead8')
+box(2520,1120,610,2940,'#f4f2eb')
+for(let q of [[-120,-120,120,1966],[-120,3310,120,870],[0,-120,1570,120],[1450,0,120,1120],[1570,1000,950,120],[2400,1120,120,100],[2400,2120,120,2060],[0,4060,2400,120]])box(...q,dark)
+path('M-95 1846V3310M-28 1846V3310',blue,18)
+t(-236,2578,'西窗 1464',137,blue,-90);t(725,-237,'1450',150);t(1200,4307,'2400',155)
+t(2040,410,'生活柜',145,'#847c70');t(2040,624,'沿用原位',120,'#847c70')
+path('M2520 1220V2120',mint,12,'40 27')
+const rad=angle*Math.PI/180
+const risk=((a||b)&&opening)||(d&&!folded)
+const sweep=risk?'#b53723':'#237960'
+path('M2400 1220V2120A900 900 0 0 1 1500 1220Z',sweep,14,'32 20',sweep+'23')
+t(2800,1480,'900',155,mint);path('M2980 1710H2510l110 -76m-110 76l110 76',mint,24)
+t(2820,2150,angle+'°',145,sweep)
+let [x,y,w,h]=bed
+if(folded){
+box(x,y,w,h,'none','#bda98b',20,13,'stroke-dasharray="52 32"');box(x,3640,w,420,'#d4b390',brown,12);t(x+w/2,3850,'床柜 420',145,brown);t(1240,2940,d?'竖翻展开线':'侧翻展开线',145,'#8e7962')
+}else{
+box(x,y,w,h,'#c2a587',brown,30);box(x+54,y+54,w-108,h-108,'#fffbf2','#a0896c',60)
+for(let k=0;k<2;k++)if(d)box(x+150+k*760,3570,660,330,'#ece6d7','#bdb49e',75);else box(1850,y+150+k*755,330,655,'#ece6d7','#bdb49e',75)
+if(d){box(x+60,y+62,w-120,1480,'#d5ded3','#98a994',38);path('M100 3160H1690','#98a994');t(890,2510,'竖翻床',180);t(890,2750,'1730 × 2190',142);t(2070,2910,'床侧 640',152,orange,90)}
+else{box(x+60,y+60,1480,h-120,'#d5ded3','#98a994',38);path('M1430 2420V3970','#98a994');t(838,3080,'侧翻床',180);t(838,3320,'2190 × 1730',142)}
+}
+let [u,v,l,m]=desk
+box(...desk,'#9ec6b8',mint,18)
+if(a){box(u+205,v+102,790,74,mint,'none',20);box(u+350,v+560,500,146,'#e6f2eb',mint,18);t(830,374,'桌 1200',155)}
+else{box(100,v+210,74,780,mint,'none',20);box(555,v+345,146,510,'#e6f2eb',mint,18);t(364,v+600,'桌 1200',155,dark,-90)}
+let [cx,cy,cw,ch]=closet
+box(...closet,'#d3a379',brown,12)
+t(cx+cw/2,cy+ch/2,'柜 '+(c?cw:ch),c?156:133,'#523420',c?0:-90)
+if(c)path('M25 531H750M700 578H1425',brown,24)
+else path('M550 '+cy+'v'+ch+'M0 '+(cy+ch/2)+'h600',brown,12)
+path('M-128 1642H2400','#936d9a',17,'58 36');t(-230,1642,'梁',136,'#82578d')
+if(opening){
+if(!c){let z=ch/2;for(let k of [1,-1]){let j=k===1?cy:cy+ch;path('M600 '+j+'h'+z+'a'+z+' '+z+' 0 0 '+(k===1?1:0)+' '+(-z)+' '+k*z+'Z',orange,13,'26 16','#df8d3c35');path('M600 '+j+'h'+z,orange,24)}}
+else{box(725,513,700,85,'#fbefdb');path('M730 540h-680',orange,32)}
+let [px,py]=a?[1040,1140]:c?[825,640]:[905,1380]
+box(px,py,600,600,'#f9f3ddaa',orange,35,15,'stroke-dasharray="45 24"');t(px+300,py+300,'取衣',136,orange)
+if(a){box(...seat,'none','#999',30,12,'stroke-dasharray="36 28"');seat=[380,1685,600,600]}
+}
+let [sx,sy]=seat
+box(...seat,'#eee9db',dark,160);box(sx+81,sy+83,438,437,'#64776e',dark,100)
+if(a)box(sx+48,sy+482,504,90,dark,dark,30);else box(sx+482,sy+48,90,504,dark,dark,30)
+t(sx+280,sy+285,'椅',140,'white')
+if(!opening&&(b||d))t(1120,1070,'650',137,orange)
+if(!opening&&c){t(411,836,'510',152,orange);if(!folded){path('M800 2320L1120 2170H1410',orange,12);t(1330,2080,'仅 20',130,orange)}}
+if(!opening&&b&&!folded)t(370,2060,'510',140,mint)
+if(!folded&&!d)t(2820,3230,'错开',125,mint),t(2820,3410,'210',145,mint)
+path('M2400 1220L'+(2400-900*Math.sin(rad))+' '+(1220+900*Math.cos(rad)),sweep,38)
+box(2364,1184,72,72,sweep)
+if(d&&!folded){box(1705,1815,110,110,'none',sweep,40,23);t(2120,2310,'≈12',142,sweep)}
+if(a&&opening)box(1500,1220,140,155,'#b5372355',sweep,10)
+return s+'</svg>'
+}
+const $=s=>document.querySelector(s)
+$('#range').oninput=e=>{angle=Number(e.target.value);render()}
+function render(){
+$('#range').value=angle;$('#deg').textContent=angle+'°'
+$('#state').textContent=(folded?'收床':'放床')+'　/　'+(opening?'开柜取衣':'坐椅使用')+'　/　门开 '+angle+'°'
+let notes=opening?['椅子挪走后，取衣站位仍与房门相交。关房门再取衣，防止突然开门。','无需移椅，但站位距扫弧约 9，取衣时建议先关房门。','右侧能留出 600 方形站位。左侧被桌角挡住，取深处衣物要侧身。','柜门避开椅子，但放床后门扇几乎擦到床角。']:folded?['进门右转就是电脑椅。柜尾到床柜剩 2000，可移椅取衣。','桌柜靠西，入口中央空出来。电脑椅仍要从南侧进入。','桌子伸到窗边，收床后桌尾到床柜有 1330。','收起后南墙东端空出 640，展开时这里是唯一床侧通道。']:['保留原桌和 800 柜。坐电脑椅比较宽松，开衣柜要先挪椅。','柜门避开椅子，床边也更空。桌后仅 650，椅子能否转身是关键。','衣柜最大，椅背到东墙 970。桌尾离床仅 20，柜前也偏紧。','内开到约 45° 时离床角仅约 12，没算门厚和被褥。暂时排除。']
+$('main').innerHTML=titles.map((v,i)=>'<article><h2>'+v+'</h2><small>'+sub[i]+'</small>'+plan(i)+'<p>'+notes[i]+'</p></article>').join('')
+for(let [id,on,yes,no] of [['fold',folded,'放下床','收起床'],['open',opening,'关柜复位','开柜取衣'],['door',angle===45,'房门开到 90°','房门开到 45°']]){let e=$('#'+id);e.textContent=on?yes:no;e.setAttribute('aria-pressed',on)}}
+$('#fold').onclick=()=>{folded=!folded;render()};$('#open').onclick=()=>{opening=!opening;render()};$('#door').onclick=()=>{angle=angle===45?90:45;render()};$('#reset').onclick=()=>{folded=opening=false;angle=90;render()};render()
+if(location.hash==='#closet')$('#open').click()
+if(location.hash==='#swing')$('#door').click()
+if(location.hash==='#day')$('#fold').click()
+</script><nav><a href="round44.html">‹ 第 44 轮</a><a href="index.html#r45">全部方案</a></nav></html>
