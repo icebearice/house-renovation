@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf7ef"><title>居所志 · 住宅改造手记</title>
+<script>function legacy(){if(/^#(design|list|tasks|files)$/.test(location.hash))location.replace('workspace.html'+location.hash)}legacy();addEventListener('hashchange',legacy)</script>
+<style>
+:root{--bg:#faf7ef;--line:#ded9cd;--ink:#282f27;--green:#244c40;--clay:#ad4625;--muted:#6b705f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC",sans-serif}main,header,footer{width:min(92%,1260px);margin:auto}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{color:inherit;font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a:hover{color:var(--clay)}:focus-visible{outline:3px solid #b46a3f;outline-offset:2px}
+header,nav,.row,.heading,.tools,footer{display:flex;align-items:center;gap:20px}header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:12px;align-items:center;font:bold 21px Georgia,"Songti SC",serif;letter-spacing:.09em}
+.logo svg{width:40px}nav{font-size:15px;gap:30px}.green,.green:hover{display:inline-flex;align-items:center;gap:20px;padding:10px 18px;background:var(--green);color:#fffdf2;border-radius:6px}.green:hover{background:#376456}
+.hero{display:grid;grid-template-columns:40% 60%;align-items:center;margin:32px 0 22px}
+h1,h2,h3{font-family:Georgia,"Songti SC","STSong",serif;font-weight:600;line-height:1.3}h1{font-size:clamp(40px,4.7vw,68px);margin:14px 0 20px;letter-spacing:.03em}
+.hero p{font-size:16px;color:var(--muted)}.eyebrow{font-size:13px;color:var(--clay);font-weight:650;letter-spacing:.14em}
+.hero .row{margin-top:30px;flex-wrap:wrap;font-size:15px}
+figure{margin:0;position:relative}img{display:block;width:100%;object-fit:cover;border-radius:12px}figure img{aspect-ratio:1.92}figcaption{position:absolute;bottom:12px;right:14px;background:#271e169c;color:white;font-size:12px;padding:3px 9px;border-radius:6px}
+.feature{display:flex;align-items:center;gap:22px;padding:14px;background:#eee8da;border-radius:12px}.feature img{width:144px;height:90px;border-radius:6px}.feature h3{font-size:22px;margin:4px 0}.feature .row{margin-left:auto;padding-right:12px;font-size:15px}.feature .row a{white-space:nowrap}
+section{scroll-margin-top:12px;margin:52px 0}.heading{justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}h2{font-size:34px}.tools{gap:10px}input,button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px}input{background:#fffdf7;min-width:0}button:hover,button.active{background:var(--green);color:white;border-color:var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:18px}.filters button{padding:6px 16px;border-radius:30px;font-size:14px}#count{color:var(--muted);margin-left:auto;font-size:14px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 38px}li,.extras>div{display:flex;align-items:center;border-top:1px solid var(--line);scroll-margin-top:22vh;min-width:0}li:target,li:hover{background:#efe9db}
+.item{padding:17px 6px;display:flex;align-items:center;gap:15px;flex:1;min-width:0}.item i{font:italic 24px Georgia;color:var(--clay);min-width:30px}.item b{font-weight:400}.item small{margin-left:auto;color:var(--muted);white-space:nowrap}.pdf{font-size:13px;color:var(--green);white-space:nowrap;padding:12px 6px}
+.extras{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.extras a:first-child{padding:14px 0;flex:1}.work{border-radius:14px;background:var(--green);color:#fffdf4;padding:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.work h2{margin-right:auto;font-size:26px}.work a{padding:10px 18px;border:1px solid #ffffff60;border-radius:6px}.work a:hover{color:white;background:#ffffff20}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:14px}#empty{padding:30px 0}#back{position:fixed;bottom:14px;right:14px;box-shadow:0 2px 12px #131a0f20;background:#fffdf7;color:var(--green);font-weight:600} [hidden]{display:none!important}
+@media(max-width:930px){ul{grid-template-columns:1fr}.hero{grid-template-columns:45% 55%}figure img{aspect-ratio:1.4}.feature{flex-wrap:wrap;gap:12px}.feature .row{font-size:14px}.hero .row{gap:12px}.item{gap:12px}}
+@media(max-width:730px){header{padding:14px 0;gap:4px}.logo{font-size:18px;gap:6px}.logo svg{width:30px}nav{gap:14px;font-size:14px}nav .green{padding:6px 10px}nav .wide{display:none}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:24px 0 12px}h1{font-size:clamp(28px,7.7vw,43px);margin:6px 0}h1 br{display:none}.hero p{font-size:14px}.hero .row{margin-top:14px;gap:22px}.green{padding:9px 14px}figure img{aspect-ratio:1.8}.eyebrow{font-size:11px}
+.feature{padding:10px}.feature img{width:78px;height:69px}.feature h3{font:600 16px/1.5 system-ui;margin:2px 0}.feature .row{flex-basis:100%;justify-content:space-around;padding:0;gap:6px}.heading{display:block}.tools{margin-top:14px}.tools input{flex:1;width:0}.tools button{font-size:14px;white-space:nowrap}.filters button{padding:6px 11px}.filters{gap:6px}.item{font-size:15px;gap:8px;padding:14px 0}.item small{display:none}.item i{font-size:20px;min-width:24px}.item b{margin-left:auto}.pdf{padding:12px 3px 12px 8px;font-size:12px}
+section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{padding:18px;gap:8px}.work h2{width:100%;margin-bottom:6px}.work a{padding:8px 12px;font-size:14px}footer{font-size:12px}#back{font-size:13px;bottom:8px;right:8px}}
+</style></head><body id="top">
+<header><a class="logo" href="#top"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="#archive">全部方案</a><a href="#extras">专项</a><a href="#work" class="wide">项目资料</a><a class="green" href="workspace.html#design">工作台 ↗</a></nav></header>
+<main>
+<div class="hero"><div><span class="eyebrow">住宅改造　 /　 方案档案</span><h1>我们的<br>装修手记</h1><p>平面布局　·　空间收纳　·　奶油中古风</p><div class="row"><a class="green" href="round43.html">看第 43 轮　↗</a><a href="#archive">浏览 43 轮 ↓</a></div></div><figure><img src="living.png" width="1536" style="height:auto" alt="奶油墙面、柚木钢琴与移动电视的客厅配色参考"><figcaption>客厅 · AI 风格意向</figcaption></figure></div>
+<div class="feature"><a href="door43.png"><img src="door43.png" alt="查看门板开关配色"></a><div><span class="eyebrow">本轮焦点　/　次卧</span><h3><a href="round43.html#door">一扇能贴墙的 180° 外开门</a></h3></div><div class="row"><a href="round43.html#door">模拟开门 ↗</a><a href="round43.html#plans">桌柜对比 ↗</a><a href="round43.pdf">彩色图册 ↓</a></div></div>
+<section id="archive"><div class="heading"><h2>历轮方案</h2><div class="tools"><input type="search" id="q" placeholder="搜轮次、房间或家具" aria-label="搜索历轮方案"><button id="sort">最新在前 ↓</button></div></div>
+<div class="filters"><button class="active">全部</button><button>全屋</button><button>厨卫</button><button>主卧</button><button>次卧</button><button>客厅</button><button>收纳</button><span id="count" aria-live="polite">共 43 轮</span></div>
+<ul id="rows"><li id="r43" data-key="次卧 厨卫 收纳 门洞 入户 墨菲床 电竞桌 生活柜"><a class="item" href="round43.html"><i>43</i><span>180° 外开门与次卧桌柜</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round43.pdf" aria-label="第43轮 PDF">PDF ↓</a></li>
+<li id="r42" data-key="次卧 厨卫 收纳 主卧 门洞 入户 墨菲床 电竞桌 生活柜"><a class="item" href="round42.html"><i>42</i><span>东南角入户与共用次净衣柜</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round42.pdf" aria-label="第42轮 PDF">PDF ↓</a></li>
+<li id="r41" data-key="次卧 厨卫 北枕与 900 门洞 门洞 入户 墨菲床 电竞桌 生活柜"><a class="item" href="round41.html"><i>41</i><span>东墙放床，偏北入户</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round41.pdf" aria-label="第41轮 PDF">PDF ↓</a></li>
+<li id="r40" data-key="次卧 厨卫 收纳 生活柜与洗衣推车 门洞 入户 墨菲床 电竞桌 生活柜"><a class="item" href="round40.html"><i>40</i><span>卧室门、衣柜和床的视线</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round40.pdf" aria-label="第40轮 PDF">PDF ↓</a></li>
+<li id="r39" data-key="次卧 门洞 入户 墨菲床 电竞桌"><a class="item" href="round39.html"><i>39</i><span>西窗、衣柜与床的布局</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round39.pdf" aria-label="第39轮 PDF">PDF ↓</a></li>
+<li id="r38" data-key="次卧 主卧 门洞 入户 墨菲床 电竞桌"><a class="item" href="round38.html"><i>38</i><span>两间卧室的开门位置</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round38.pdf" aria-label="第38轮 PDF">PDF ↓</a></li>
+<li id="r37" data-key="次卧 门洞 入户 墨菲床 电竞桌"><a class="item" href="round37.html"><i>37</i><span>次卧收床与电竞桌转场</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round37.pdf" aria-label="第37轮 PDF">PDF ↓</a></li>
+<li id="r36" data-key="次卧 主卧 门洞 入户"><a class="item" href="round36.html"><i>36</i><span>E 方案 · 次卧门与主卧转角</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round36.pdf" aria-label="第36轮 PDF">PDF ↓</a></li>
+<li id="r35" data-key="次卧 客厅 主卧 门洞 入户"><a class="item" href="round35.html"><i>35</i><span>保留洄游的双卧入口</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round35.pdf" aria-label="第35轮 PDF">PDF ↓</a></li>
+<li id="r34" data-key="次卧 主卧 门洞 入户"><a class="item" href="round34.html"><i>34</i><span>双卧入口回到原位</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round34.pdf" aria-label="第34轮 PDF">PDF ↓</a></li>
+<li id="r33" data-key="客厅"><a class="item" href="round33.html"><i>33</i><span>从沙发看家 · 客厅整体视野</span><small>客厅</small><b>↗</b></a></li>
+<li id="r32" data-key="客厅"><a class="item" href="round32.html"><i>32</i><span>阳台旁的竖向元素与照片墙</span><small>客厅</small><b>↗</b></a></li>
+<li id="r31" data-key="客厅"><a class="item" href="round31.html"><i>31</i><span>移走电视后的墙面效果</span><small>客厅</small><b>↗</b></a></li>
+<li id="r30" data-key="客厅"><a class="item" href="round30.html"><i>30</i><span>移动电视停车位、沙发与钢琴</span><small>客厅</small><b>↗</b></a></li>
+<li id="r29" data-key="客厅 收纳"><a class="item" href="round29.html"><i>29</i><span>同一组斗柜，退墙前后对比</span><small>客厅</small><b>↗</b></a></li>
+<li id="r28" data-key="主卧 收纳 客厅"><a class="item" href="round28.html"><i>28</i><span>主卧不退墙的四种用法</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round28.pdf" aria-label="第28轮 PDF">PDF ↓</a></li>
+<li id="r27" data-key="主卧 次卧"><a class="item" href="round27.html"><i>27</i><span>主卧能否借空间给次卧</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round27.pdf" aria-label="第27轮 PDF">PDF ↓</a></li>
+<li id="r26" data-key="主卧 收纳"><a class="item" href="round26.html"><i>26</i><span>不退墙的 L 形衣柜</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round26.pdf" aria-label="第26轮 PDF">PDF ↓</a></li>
+<li id="r25" data-key="主卧 收纳"><a class="item" href="round25.html"><i>25</i><span>950 深柜的内部安排</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round25.pdf" aria-label="第25轮 PDF">PDF ↓</a></li>
+<li id="r24" data-key="主卧 次卧 收纳"><a class="item" href="round24.html"><i>24</i><span>主次卧衣柜与 40 套衣物试算</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round24.pdf" aria-label="第24轮 PDF">PDF ↓</a></li>
+<li id="r23" data-key="主卧 收纳"><a class="item" href="round23.html"><i>23</i><span>东南角的柜门和取物空间</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round23.pdf" aria-label="第23轮 PDF">PDF ↓</a></li>
+<li id="r22" data-key="主卧 收纳 客厅"><a class="item" href="round22.html"><i>22</i><span>退墙 350 与整面客厅柜</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round22.pdf" aria-label="第22轮 PDF">PDF ↓</a></li>
+<li id="r21" data-key="主卧 收纳 客厅"><a class="item" href="round21.html"><i>21</i><span>主卧与客厅的分界 · 300 或 350</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round21.pdf" aria-label="第21轮 PDF">PDF ↓</a></li>
+<li id="r20" data-key="主卧 收纳 客厅"><a class="item" href="round20.html"><i>20</i><span>保留挂衣量，主卧能退多少</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round20.pdf" aria-label="第20轮 PDF">PDF ↓</a></li>
+<li id="r19" data-key="主卧"><a class="item" href="round19.html"><i>19</i><span>床尾 1484 的四种去向</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round19.pdf" aria-label="第19轮 PDF">PDF ↓</a></li>
+<li id="r18" data-key="主卧 次卧 客厅"><a class="item" href="round18.html"><i>18</i><span>沙发视野、双桌与墨菲床</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round18.pdf" aria-label="第18轮 PDF">PDF ↓</a></li>
+<li id="r17" data-key="主卧 收纳 客厅"><a class="item" href="round17.html"><i>17</i><span>两面柜与东南角的用法</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round17.pdf" aria-label="第17轮 PDF">PDF ↓</a></li>
+<li id="r16" data-key="主卧 客厅"><a class="item" href="round16.html"><i>16</i><span>退墙 300，客厅能得到什么</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round16.pdf" aria-label="第16轮 PDF">PDF ↓</a></li>
+<li id="r15" data-key="主卧 次卧 客厅"><a class="item" href="round15.html"><i>15</i><span>从全屋看主卧让出的空间</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round15.pdf" aria-label="第15轮 PDF">PDF ↓</a></li>
+<li id="r14" data-key="主卧 收纳"><a class="item" href="round14.html"><i>14</i><span>床头梳妆台与衣帽间</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round14.pdf" aria-label="第14轮 PDF">PDF ↓</a></li>
+<li id="r13" data-key="主卧 收纳"><a class="item" href="round13.html"><i>13</i><span>直排衣柜与 L 形转角柜</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round13.pdf" aria-label="第13轮 PDF">PDF ↓</a></li>
+<li id="r12" data-key="主卧 收纳"><a class="item" href="round12.html"><i>12</i><span>嵌入衣柜的梳妆台</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round12.pdf" aria-label="第12轮 PDF">PDF ↓</a></li>
+<li id="r11" data-key="主卧 收纳"><a class="item" href="round11.html"><i>11</i><span>主卧余量如何分配</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round11.pdf" aria-label="第11轮 PDF">PDF ↓</a></li>
+<li id="r10" data-key="主卧 收纳"><a class="item" href="round10.html"><i>10</i><span>主卧的收纳潜力</span><small>主卧</small><b>↗</b></a><a class="pdf" href="round10.pdf" aria-label="第10轮 PDF">PDF ↓</a></li>
+<li id="r9" data-key="全屋 次卧 客厅"><a class="item" href="round9.html"><i>09</i><span>次卧放床与客厅通行</span><small>全屋</small><b>↗</b></a><a class="pdf" href="round9.pdf" aria-label="第9轮 PDF">PDF ↓</a></li>
+<li id="r8" data-key="全屋 次卧 厨卫 收纳 主卧四案 · 床尾朝向 主卧五案 · 墙与转角"><a class="item" href="round8.html"><i>08</i><span>750 生活柜与次卧扩容</span><small>全屋</small><b>↗</b></a><a class="pdf" href="round8.pdf" aria-label="第8轮 PDF">PDF ↓</a></li>
+<li id="r7" data-key="全屋 次卧 厨卫"><a class="item" href="round7.html"><i>07</i><span>E3-C 全屋 · 一间次卧两种住法</span><small>全屋</small><b>↗</b></a><a class="pdf" href="round7.pdf" aria-label="第7轮 PDF">PDF ↓</a></li>
+<li id="r6" data-key="全屋 厨卫 E3 浴室东开门"><a class="item" href="round6.html"><i>06</i><span>方形厨房与 900 过道</span><small>全屋</small><b>↗</b></a></li>
+<li id="r5" data-key="全屋 厨卫 客厅"><a class="item" href="round5.html"><i>05</i><span>L 形柱边的餐桌与北侧洄游</span><small>全屋</small><b>↗</b></a></li>
+<li id="r4" data-key="全屋 次卧 厨卫 客厅 北侧厨餐与洗护四案"><a class="item" href="round4.html"><i>04</i><span>常开床与八人伸缩餐桌</span><small>全屋</small><b>↗</b></a></li>
+<li id="r3" data-key="全屋 次卧 厨卫 客厅"><a class="item" href="round3.html"><i>03</i><span>北侧洗衣、南侧双桌与客房</span><small>全屋</small><b>↗</b></a></li>
+<li id="r2" data-key="全屋 厨卫 全屋面积与家务动线"><a class="item" href="zoning.html"><i>02</i><span>空间分区与生活动线</span><small>全屋</small><b>↗</b></a></li>
+<li id="r1" data-key="全屋 次卧 客厅"><a class="item" href="plans.html"><i>01</i><span>全屋平面初选 · 大厅与双桌</span><small>全屋</small><b>↗</b></a></li></ul><p id="empty" hidden>没找到匹配的轮次。 <button id="reset">查看全部</button></p></section>
+<section id="extras"><div class="heading"><h2>专项与影像</h2><a href="round43.html#door">180° 门专项 ↗</a></div><div class="extras"><div><a href="north41.html">北枕与 900 门洞 ↗</a><a class="pdf" href="north41.pdf">PDF ↓</a></div><div><a href="cabinet40.html">生活柜与洗衣推车 ↗</a></div><div><a href="bedroom5.html">主卧五案 · 墙与转角 ↗</a><a class="pdf" href="bedroom5.pdf">PDF ↓</a></div><div><a href="bedroom.html">主卧四案 · 床尾朝向 ↗</a><a class="pdf" href="bedroom.pdf">PDF ↓</a></div><div><a href="e3.html">E3 浴室东开门 ↗</a><a class="pdf" href="e3-compare.pdf">PDF ↓</a></div><div><a href="north.html">北侧厨餐与洗护四案 ↗</a></div><div><a href="study.html">全屋面积与家务动线 ↗</a></div><div><a href="assets/original-floor-plan.png">原始户型图 ↗</a></div><div><a href="home-walk.mp4">全屋漫游　▶</a></div><div><a href="d-tour.mp4">D 方案漫游　▶</a></div></div></section>
+<section class="work" id="work"><h2>装修工作台</h2><a href="workspace.html#design">设计器</a><a href="workspace.html#list">清单</a><a href="workspace.html#tasks">待办</a><a href="workspace.html#files">资料</a></section>
+</main><footer><span>居所志　/　我们的装修手记</span><a href="#top">回到顶部 ↑</a></footer><button id="back" hidden>↑ 筛选</button>
+<script>
+function chinese(d){let a='一二三四五六七八九';return d<10?a[d-1]:(d<20?'':a[Math.floor(d/10)-1])+'十'+(a[d%10-1]||'')}
+const $=id=>document.getElementById(id),rows=[...$('rows').children],tabs=[...document.querySelectorAll('.filters button')]
+let topic='全部',asc=false
+function filter(){
+ let q=$('q').value.trim().toLowerCase().replace(/^第\s*([0-9]+)\s*轮$/,'$1'),num=/^\d+$/.test(q)
+ let count=0
+ for(const row of rows){
+ let ok=(topic==='全部'||row.dataset.key.includes(topic))&&(num?+row.id.slice(1)===+q:q.split(/\s+/).every(x=>('第'+chinese(+row.id.slice(1))+'轮'+row.textContent+row.dataset.key).toLowerCase().includes(x)))
+ row.hidden=!ok;if(ok)count++
+ }
+ tabs.forEach(t=>{let selected=t.textContent===topic;t.classList.toggle('active',selected);t.setAttribute('aria-pressed',selected)})
+ $('count').textContent='共 '+count+' 轮';$('empty').hidden=!!count
+}
+tabs.forEach(t=>t.onclick=()=>{topic=t.textContent;filter()})
+$('sort').onclick=()=>{asc=!asc;$('sort').textContent=asc?'最早在前 ↑':'最新在前 ↓';$('rows').append(...(asc?[...rows].reverse():rows))}
+$('reset').onclick=()=>{topic='全部';$('q').value='';filter()}
+$('q').oninput=filter
+function showBack(){$('back').hidden=scrollY<$('archive').offsetTop+400}
+onscroll=showBack;$('back').onclick=()=>$('archive').scrollIntoView()
+onpageshow=()=>{filter();showBack()}
+</script></body></html>

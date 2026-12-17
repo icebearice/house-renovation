@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>31 · 电视推走以后</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 16px 44px;max-width:1250px;background:#f7f3ea;color:#302d24;font:16px/1.6 system-ui,sans-serif}nav,.bar,.tools{display:flex;justify-content:space-between;align-items:center;gap:8px}nav{padding:16px 0;border-bottom:1px solid #d6cdbb}a{color:#7d4022;text-decoration:none}h1{font:500 clamp(30px,4vw,54px)/1.2 Georgia,serif;margin:22px 0 8px}p{margin:5px 0 14px}small,footer{color:#6a5e4f;font-size:14px}button,select{cursor:pointer;color:inherit;padding:9px 14px;border:1px solid #c9bdaa;border-radius:9px;background:#fffdf6;font:inherit;font-size:15px}button.on{background:#784529;color:white;border-color:#784529}.tools{margin:18px 0;flex-wrap:wrap}.bar{margin:9px 0}.bar button{flex:1}img{display:block;width:100%;aspect-ratio:1.5;border-radius:10px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{min-width:0}main.solo{grid-template-columns:1fr;max-width:900px;margin:auto}h3{margin:8px 0 4px;color:#754221;font-size:17px}aside{background:#ede5d7;padding:16px 20px;border-radius:12px;margin:15px 0}.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}.pick button{padding:4px;font-size:14px}.pick img{border-radius:6px}footer{margin-top:22px} @media(max-width:730px){body{padding:0 11px 25px}main{grid-template-columns:1fr;gap:2px}.pick button{font-size:12px;padding:2px}.pick{gap:4px}button,select{font-size:14px;padding:8px}.tools{margin:9px 0}nav{font-size:14px}.bar{margin:6px 0}p{font-size:15px}aside{padding:12px}h3{font-size:16px}}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r31">全部方案</a><a href="round30.html">‹ 上一轮</a><a href="round32.html">下一轮 ›</a></div>
+<div class="folio-meta"><div>第 31 轮　 /　客厅视野</div></div></div><!--endlinks-->
+<nav data-previous-ui=""><b>居所志　/　31</b><a href="round32.html">竖向元素 →</a><a href="round30.html">← 电视停车位</a><a href="index.html">首页</a></nav>
+<h1>电视推走以后</h1>
+<small>主卧不退墙　／　约 1771 mm　／　无斗柜</small>
+<div class="pick"></div><div class="tools"><div id="layout"></div><div id="state"></div></div>
+<main></main><small id="tip"></small>
+<aside><b>先比较 A 和 C</b><p>先看窗帘和门洞能否自然框住这面墙，再看加一圈细线之后，横梁下方会不会多出一道不需要的边。点击图片打开大图。</p><b>再比较 B 和 D</b><p>细肌理靠侧光显现，挂画则靠色块吸引目光。想象一下面前没有这些树影，哪一面墙依然值得保留？</p></aside>
+<footer>AI 写实效果示意 · 同一张底图衍生。梁的厚度、墙宽比例、设备尺寸、窗外景物和日照均可能与现场有偏差。挂画高度、踢脚线和肌理范围在两状态间略有变化。比较装修效果用，复尺和停车间距见<a href="round30.html">第三十轮平面</a>。沙发尺寸暂不确定。</footer>
+<script>
+const names=['奶油留白','肌理漆','细石膏线','单幅画','柚木墙裙'],codes='ABCDE',notes=[
+['窗帘与右侧墙角已经给墙面划出边界。留意光影以外的上半面。','黑屏和柚木底座成为焦点，墙面上方保留完整的奶油色。'],
+['侧光把抹刀痕迹照得很明显。想更柔和，可以减小深浅反差。','看屏幕上方露出的肌理是否值得单独做一面艺术漆。'],
+['单框增加层次。看上沿和梁底、下沿和踢脚线的间隔。','屏幕会切断两侧细线，重点看上方剩下的半框。'],
+['橙红色呼应小桌，空墙时视觉焦点最强。','电视会挡住画的下部。若经常停在这里，画更适合挂在别处。'],
+['木色压低墙面重心，和次卧书桌呼应，也多了一条水平分界。','看电视底座和墙裙的木色是否叠在一起，以及轮子后面的视觉层次。']]
+let a=0,b=2,l=1,t=0,ready=5
+const $=s=>document.querySelector(s),src=(i,v)=>'wall31'+codes[i]+(v?'T':'')+'.jpg',btn=(label,fn,on)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+';draw()">'+label+'</button>'
+function pick(i){if(i==b)b=a;a=i}
+function draw(){
+$('.pick').innerHTML=names.map((n,i)=>btn('<img alt="" src="'+src(i,0)+'">'+codes[i]+' '+n,'pick('+i+')',a==i)).join('')
+$('#layout').innerHTML=['单张','两款比较','同款前后'].map((n,i)=>btn(n,'l='+i,l==i)).join(' ')
+$('#state').innerHTML=l===2?'':['推走','归位'].map((n,i)=>btn(n,'t='+i,t==i)).join(' ')
+$('main').className=l?'':'solo'
+$('main').innerHTML=(l===0?[a]:l===1?[a,b]:[a,a]).map((i,j)=>{
+let v=l===2?j:t,lab=v?'归位':'推走',id=codes[i]+' · '+names[i],url=src(i,v)
+let choice=l===2&&j?id:'<select aria-label="方案 '+(j+1)+'" onchange="'+(j?'if(+this.value===a)a=b;b=+this.value':'pick(+this.value)')+';draw()">'+names.map((n,k)=>'<option value="'+k+'" '+(i==k?'selected':'')+'>'+codes[k]+' · '+n+'</option>').join('')+'</select>'
+return '<section><div class="bar">'+choice+'<b>电视'+lab+'</b></div>'+(v&&i>=ready?'<p>归位图正在制作，先看 A 款。</p>':'<a target="_blank" href="'+url+'"><img alt="'+id+lab+'" src="'+url+'"></a><h3>'+id+'</h3><p>'+notes[i][v]+'</p>')+'</section>'}).join('')
+$('#tip').innerText='点上方缩略图更换主图。'+(l===1?'第二款用图上方菜单更换，手机竖屏上下对照。':'')
+}draw()
+</script><!--endfolio--><div id="endRounds"><a href="round30.html">‹ 上一轮</a><a href="index.html#r31">全部方案 · 31 / 43</a><a href="round32.html">下一轮 ›</a></div><!--folioend--></html>

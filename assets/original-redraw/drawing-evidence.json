@@ -1,0 +1,292 @@
+{
+  "revision": "original-redraw-20261209-r1",
+  "source_sha256": "a355624f8f3f8212001d541fb52648e3eeec55b0b5375c37a2a49b79aedc41bb",
+  "scope": "按原始分隔重画的独立参考图，不替换酷家乐改造稿",
+  "coordinate_unit": "mm",
+  "uniform_drawing_scale": 0.2,
+  "drawing_status": "暂估闭合稿，15项原填尺寸用于轮廓，4项原值待核",
+  "used_supplied_constraints": [
+    {
+      "id": "S01",
+      "supplied_mm": 2744,
+      "drawn_mm": 2744.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S02",
+      "supplied_mm": 2945,
+      "drawn_mm": 2945.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S03",
+      "supplied_mm": 3021,
+      "drawn_mm": 3021.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S04",
+      "supplied_mm": 2418,
+      "drawn_mm": 2418.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S05",
+      "supplied_mm": 4174,
+      "drawn_mm": 4174.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S06",
+      "supplied_mm": 2891,
+      "drawn_mm": 2891.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S08",
+      "supplied_mm": 1647,
+      "drawn_mm": 1647.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S10",
+      "supplied_mm": 3038,
+      "drawn_mm": 3038.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S11",
+      "supplied_mm": 1454,
+      "drawn_mm": 1454.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S12",
+      "supplied_mm": 1223,
+      "drawn_mm": 1223.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S13",
+      "supplied_mm": 1454,
+      "drawn_mm": 1454.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S14",
+      "supplied_mm": 1261,
+      "drawn_mm": 1261.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S15",
+      "supplied_mm": 1909,
+      "drawn_mm": 1909.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S17",
+      "supplied_mm": 7271,
+      "drawn_mm": 7271.0,
+      "used_for_geometry": true
+    },
+    {
+      "id": "S20",
+      "supplied_mm": 1261,
+      "drawn_mm": 1261.0,
+      "used_for_geometry": true
+    }
+  ],
+  "unresolved_supplied_values": [
+    {
+      "id": "S07",
+      "raw_mm": 2741,
+      "drawn_mm": 4091,
+      "status": "端点待核；原填值未改"
+    },
+    {
+      "id": "S16",
+      "raw_mm": 2753,
+      "drawn_mm": 3570,
+      "status": "完整横向待核；图中暂用阳台B长向"
+    },
+    {
+      "id": "S18",
+      "raw_mm": 1326,
+      "drawn_mm": 3570,
+      "status": "方向待核；不是把原填宽改成实测"
+    },
+    {
+      "id": "S19",
+      "raw_mm": 3570,
+      "drawn_mm": 1103,
+      "status": "方向及纵向闭合待核；不是原填深"
+    }
+  ],
+  "assumptions": {
+    "outer_wall_mm": 240,
+    "typical_partition_mm": 120,
+    "bedroom_a_bathroom_partition_mm": 169,
+    "bedroom_a_bathroom_partition_basis": "4174-1261-2744=169；横向齐边假设下推得",
+    "balcony_b_drawn_width_mm": 3570,
+    "balcony_b_drawn_depth_mm": 1103,
+    "master_east_drawn_depth_mm": 4091,
+    "kitchen_entry_offset_reference_mm": 1214,
+    "reference_note": "1214为最初图纸右上段参考，未复测；开口及墙厚延用暂估。"
+  },
+  "rooms": [
+    {
+      "name": "卧室A",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          2744,
+          0
+        ],
+        [
+          2744,
+          2945
+        ],
+        [
+          0,
+          2945
+        ]
+      ]
+    },
+    {
+      "name": "卧室B",
+      "polygon": [
+        [
+          0,
+          3065
+        ],
+        [
+          2744,
+          3065
+        ],
+        [
+          2744,
+          4283
+        ],
+        [
+          3021,
+          4283
+        ],
+        [
+          3021,
+          5483
+        ],
+        [
+          0,
+          5483
+        ]
+      ]
+    },
+    {
+      "name": "卧室C",
+      "polygon": [
+        [
+          0,
+          5603
+        ],
+        [
+          3141,
+          5603
+        ],
+        [
+          3141,
+          4403
+        ],
+        [
+          4174,
+          4403
+        ],
+        [
+          4174,
+          8494
+        ],
+        [
+          2910.5,
+          8494
+        ],
+        [
+          2687.0,
+          9094
+        ],
+        [
+          1487.0,
+          9094
+        ],
+        [
+          1263.5,
+          8494
+        ],
+        [
+          0,
+          8494
+        ]
+      ]
+    },
+    {
+      "name": "厨房",
+      "bounds": [
+        3612,
+        -1574,
+        6650,
+        -120
+      ]
+    },
+    {
+      "name": "卫生间",
+      "bounds": [
+        2913,
+        0,
+        4174,
+        1909
+      ]
+    },
+    {
+      "name": "阳台A",
+      "bounds": [
+        2269,
+        -1574,
+        3492,
+        -120
+      ]
+    },
+    {
+      "name": "阳台B",
+      "bounds": [
+        4294,
+        7391,
+        7864,
+        8494
+      ]
+    }
+  ],
+  "all_supplied_values": {
+    "S01": 2744,
+    "S02": 2945,
+    "S03": 3021,
+    "S04": 2418,
+    "S05": 4174,
+    "S06": 2891,
+    "S07": 2741,
+    "S08": 1647,
+    "S10": 3038,
+    "S11": 1454,
+    "S12": 1223,
+    "S13": 1454,
+    "S14": 1261,
+    "S15": 1909,
+    "S16": 2753,
+    "S17": 7271,
+    "S18": 1326,
+    "S19": 3570,
+    "S20": 1261
+  },
+  "geometry_sha256": "7cf5c9faf6ea48790000d9b5d93714f6876083ed90b13ae74c02ffd5df6d3701"
+}

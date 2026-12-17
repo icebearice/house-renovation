@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二轮 · 空间分区 | 住宅改造</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#233d37;font:15px/1.72 "PingFang SC","Microsoft YaHei",sans-serif;margin:0}main{max-width:1340px;margin:auto;padding:0 4% 60px}header,.row,.toolbar,.seg,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:18px 0;border-bottom:1px solid #d0d8ce}a,button{font:inherit;color:inherit;cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline}button{background:transparent;border:1px solid #b3c1b7;border-radius:8px;padding:7px 14px}button:hover{border-color:#1c5449}button[aria-pressed=true]{background:#20564c;color:white;border-color:#20564c}span.tag{letter-spacing:1px;color:#91472c;font-weight:600;font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:1px;margin:22px 0 4px}p.sub,.fine,small{color:#586c65}.fine,small{font-size:13px}nav{margin:18px 0}nav button{flex:1;text-align:left;display:flex;align-items:center;gap:15px;padding:12px 18px;background:#fffdf7}nav em{font:italic 30px Georgia;color:#b45632}nav button[aria-pressed=true] em{color:#ffd2ad}nav b{font-size:17px}nav small{display:block;color:inherit;opacity:.86}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:start}.paper{background:#fffef9;border:1px solid #e0dcd1;border-radius:12px;padding:10px 14px}.toolbar{flex-wrap:wrap;font-size:14px}.seg{gap:0}.seg button{padding:5px 11px;border-radius:0}.seg button:first-child{border-radius:7px 0 0 7px}.seg button:last-child{border-radius:0 7px 7px 0}label{cursor:pointer;white-space:nowrap}input{accent-color:#235b51}.plot{overflow:auto}.plot svg{display:block;width:100%;height:min(78vh,860px);min-height:565px}.zoom svg{width:1000px;height:1200px}.legend{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:center;font-size:13px;padding:10px 0;border-top:1px solid #e4ded0}.legend b{display:inline-block;margin-right:5px;width:14px;height:10px}aside{padding:8px 0}h2{font-size:23px;margin:6px 0}h3{font-size:16px;margin:15px 0 4px}.card{border-radius:8px;background:#e1ebe4;margin-top:16px;padding:14px 17px}.card h3{margin:0 0 4px}.rust{background:#f3e4d8;color:#78422a}.bar{display:flex;border-radius:6px;overflow:hidden;height:13px;margin:9px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #d9dfd5;padding:7px 6px;text-align:left}th{color:#586c65}td:last-child{text-align:right}td i{display:inline-block;height:11px;width:11px;border-radius:2px;margin-right:6px}details{border-top:1px solid #c5cdc4;padding:14px 0}summary{font-weight:bold;cursor:pointer;font-size:17px}section{margin-top:25px}details p{margin-top:8px}footer{padding:16px 0;color:#5e706a}.print{display:none}svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2b3d38;font-weight:570}#areas td{padding:4px 5px}.compact{font-size:13px;padding:5px 10px}.links{display:flex;gap:15px;align-items:center}.links a{color:#275e51}
+@media(max-width:880px){.grid{grid-template-columns:100%;gap:8px}main{padding:0 12px 28px}nav{gap:5px}nav button{display:block;text-align:center;padding:8px 3px}nav b{font-size:14px}nav em{font-size:22px;display:block}nav small{display:none}header{font-size:13px}.links{gap:8px}header .tag{display:none}.paper{padding:8px}.plot svg{min-height:0;height:auto}.toolbar{gap:7px;font-size:13px}.seg button{padding:4px 7px}td,th{font-size:12px;padding:6px 2px}footer{display:block}}
+@page{size:A3 landscape;margin:12mm}
+@media print{main{display:none}.print{display:block}.sheet{break-after:page;height:268mm}.sheet:last-child{break-after:auto}.twins{display:flex;gap:10mm}.twins>div{width:48%}.twins svg{height:200mm;width:100%}body{background:white;color:#203b34;print-color-adjust:exact;-webkit-print-color-adjust:exact}h1{margin:0;font-size:23px}h2{font-size:18px}.sheet p{margin:4px 0}.sheet details{padding:8px 0}.sheet .card{margin-top:8px}.sheet summary{list-style:none}}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r2">全部方案</a><a href="plans.html">‹ 上一轮</a><a href="round3.html">下一轮 ›</a></div>
+<div class="folio-meta"><div>第 02 轮　 /　全屋布局</div><a href="#" onclick="window.print();return false">打印图册</a></div></div><!--endlinks-->
+<main>
+<header data-previous-ui=""><a href="./#design">← 住宅改造</a><span class="tag">方案研究　 /　02</span><div class="links"><a href="plans.html">第一轮家具试排</a><button class="compact" onclick="print()">打印四页图册</button></div></header>
+<a href="study.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#20564c;color:#fff;padding:12px 15px;border-radius:8px;margin-top:15px"><b>第三轮前期研究 · 动线与面积</b><span>查看 →</span></a>
+<h1>第二轮 · 空间分区</h1>
+<p class="sub">先看房间相邻关系，再看人怎么走。切换到「留宿」可查看遮挡范围和夜间去卫生间的路线。</p>
+<nav id="tabs"></nav>
+<div class="grid">
+<div class="paper">
+<div class="toolbar"><div class="seg"><button id="day">日常模式</button><button id="night">留宿</button></div><label><input id="beam" type="checkbox" checked>梁线</label><label><input id="walk" type="checkbox" checked>动线</label><button id="zoom" class="compact">放大</button></div>
+<div class="plot" id="plot"></div>
+<div class="legend"><span style="color:#06746e">━━ 日常通行</span><span style="color:#a43e21">┅ 夜间如厕</span><span style="color:#9c5e28">┄ 估计梁线</span><span>▰ 固定分隔</span><span style="color:#8b4466">▰ 遮挡界面</span></div>
+</div>
+<aside id="side" aria-live="polite"></aside>
+</div>
+<section id="notes">
+<details open><summary>三案怎么选</summary>
+<table><tr><th>优先事项</th><th>A 大横厅</th><th>B 动静分区</th><th>C 功能重组</th></tr>
+<tr><td>电竞位置</td><td>西窗，向厅敞开</td><td>西北，独立门</td><td>南窗，借厅采光</td></tr>
+<tr><td>留宿区</td><td>西北，南面隔断</td><td>西中，东面隔断</td><td>西中，东面隔断</td></tr>
+<tr><td>钢琴候选墙</td><td>客厅东侧</td><td>客厅东侧</td><td>餐区东侧</td></tr>
+<tr><td>洗烘动线</td><td>入户侧至南阳台</td><td>入户侧至南阳台</td><td>西北至南阳台</td></tr>
+<tr><td>先验证</td><td>夜间游戏声</td><td>东侧排水</td><td>阳台入口净宽</td></tr></table>
+<p><b>建议先看 B 的留宿状态。</b>西北电竞室和西中客房各有一扇门，卫生间从公共走道进入。若入户侧无法解决洗衣排水，优先研究 C 的北侧家政区。三案均将钢琴移出柱角，候选区进深 1630 mm，扣假定琴深 650 mm 只余 980 mm 给琴凳和起身，通道从区外绕行。A、B 沿墙长 2190 mm，C 为 1900 mm，均需按实物和坐姿复试。</p>
+</details>
+<details open><summary>哪些已确认，哪些还不能定</summary>
+<p><b>柱形已确认，柱位待量。</b>上北下南，中央黑色 ┘ 的两肢外沿各 600 mm、厚 200 mm，内凹 400 × 400 mm，占地 0.20 ㎡。暂沿用首轮柱外角定位。每条棕虚线只表示走向，不代表梁宽。两张床的全部投影均须避梁，分区阶段尚不能确认床位。</p>
+<p><b>卫浴按原边界保留。</b>图中原卫浴标净面积，其余标分区面积。原图约 1261 × 1909 mm，门外安排干区，独厕开门方向留待下轮。宽敞双淋浴、独立马桶间能否同时成立仍未解决，不把相邻干区计成可扩建的湿区。先核排污立管、已批改管范围和防水边界。</p>
+<p><b>北小阳台按封闭意向保留设备区。</b>燃气表检修、卫生间外窗、排风和封闭条件待核。厨房仍按原边界，活动隔断表达开放与封闭两种状态的意图。南阳台开放，使用前另核宠物防护。</p>
+<p><b>面积口径。</b>沿用第一轮的近似内轮廓，主体约 7.87 × 8.391 m，北侧外凸约 4.448 × 1.574 m。分区面积按色块边界计算，包含区内墙和过道，扣除 L 柱，未计飘窗。与产权套内面积口径不同。主卧东侧、阳台深度、客厅宽度在历史记录中存在不同标注，先按本轮底图比较。</p>
+<p><b>图例。</b>外轮廓沿用自绘图，室内灰线为拟设固定分隔，紫色为活动遮挡，淡色虚线为开放分区边界。动线按中心线示意，尚未校核人员宽度、家具或开门范围。洗烘柜需容纳一洗一烘叠放及两台迷你机。A、B 的 1900 mm 毛长对比首轮预估 1830 mm 仅余 70 mm，检修和柜板尺寸未扣。原墙可拆性及新墙荷载需由专业人员核实。此页不改动站内草稿。</p>
+</details>
+</section>
+<footer><span>空间关系草案 · 单位 mm / ㎡ · 不作拆改或施工依据</span><a href="plans.html">回看第一轮 →</a></footer></main>
+<div id="print" class="print"></div>
+<script>
+const $=id=>document.getElementById(id),colors=['#d5e6e1','#f7e4c4','#ead4cd','#d7e2f0','#e8ddd1','#dfe8c9','#eeeae0','#e8dcec'];
+const items=[
+['大横厅','西窗与客厅连通','把西侧中段接入客厅','从西窗到东墙保留横向视线。电竞靠西窗，钢琴靠东墙，中间只保留柱和过道。北侧多功能房与卫浴之间留实墙。','日常打开西北房南侧隔断，作为阅读和换衣区。去卫生间沿柱西绕行，电竞区在走道尽端。','关闭整面不透视隔断，保留东端出入口。房门开向南面，卫生间门朝南，二者错开。夜间电竞声音仍可能传入。','东侧洗烘柜须验证给排水。西窗带沿墙仅 2450 mm，两张 1200 mm 桌共余 50 mm，未扣墙厚和窗帘，须借用开放边界。','看重两人平日的开阔感，接受留宿时限制夜间游戏音量。'],
+['动静分区','双桌与客房各自进出','给双桌一间能关门的房间','保留北窗给电竞室。电竞室与湿区之间是整墙，门退到约 0.92 ㎡ 的转角门厅内，卫生间从公共走道进入。留宿间设在西窗侧，房门与洗漱区错开。','向厅收起客房东侧隔断，作为阅读或兴趣区。电竞可以关门，两人去洗漱都不用穿过电脑椅后方。','合拢不透明活动门，南段留独立出入口。去卫生间先进入公共走道，经过电竞室外侧，不穿过电竞室。','两桌可先沿北窗方向研究，2744 mm 毛宽比两桌多 344 mm。工作间邻接卫浴实体墙，需复核管道声。东侧洗烘柜远离现有排水点，未确认排水前不能定案。','希望长住客人、游戏和日常起居互不打扰，优先验证这一版。'],
+['功能重组','家政在北，双桌在南','把西北角还给洗衣和更衣','北侧近原给排水的位置集中洗烘、换衣和洗漱。双桌从卫生间一侧移到客厅南端，东侧单独留出前往阳台的通道。','西侧中段可向客厅敞开。餐区与钢琴分时使用，公共活动沿南北展开。两台电脑都留在南侧。','西侧中段关门形成客房。客人从公共走道进入卫浴前室，无需经过电脑。洗衣区与客房之间保留固定墙，另核设备减振。','南侧双桌带宽度暂留 2520 mm，比两张桌子多 120 mm。余下 1050 mm 是分区宽度，现有阳台门能否在东侧开足尚待量。注意南窗反光和日晒。','希望洗烘靠近现有上下水，愿意让渡部分南向客厅空间。']];
+let idx=1,overnight=true;
+function diagram(k,g,beam=true,walk=true){
+let svg='',sum=Array(8).fill(0),labels=[],parts=[],paths=[],c=k===2, a=k===0;
+function rect(x,y,w,h,col,extra=''){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" '+extra+'/>'}
+function path(d,color,width=28,dash='',extra=''){svg+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'" '+extra+'/>'}
+function text(x,y,str,size=161,color='#273b36',angle=0){svg+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" style="fill:'+color+'" transform="rotate('+angle+' '+x+' '+y+')">'+str+'</text>'}
+function zone(x,y,w,h,i,name='',cx=x+w/2,cy=y+h/2,z=173,angle=0){
+let area=w*h/1e6;sum[i]+=area;parts.push([x,y,w,h,name]);rect(x,y,w,h,colors[i],'stroke="#aea892" stroke-width="9" stroke-dasharray="40 30"');
+if(name)labels.push(()=>{text(cx,cy-86,name,z,'#263f39',angle);text(cx,cy+147,area.toFixed(1)+' ㎡',137,'#515e57')})}
+function wall(d){path(d,'#49534e',72)}
+function gate(d){path(d,'#934b70',g?69:36,g?'':'65 40')}
+function windowLine(d){path(d,'#43767b',92);path(d,'#f6fffc',48)}
+let x=4300, w=3570;
+zone(2190,-1574,1283,1574,0,'设备区',2830,-780,155);
+zone(3473,-1574,3165,1574,0,'可合厨房',4990,-800);
+zone(2744,0,1556,1980,0);
+labels.push(()=>{text(3520,720,'原卫浴',166);text(3520,980,'净约 2.41 ㎡',137)});
+zone(2744,1980,1556,1070,6);
+if(k===1){
+zone(0,0,2744,2100,3);zone(0,2100,1780,950,3);zone(1780,2100,964,950,6);
+labels.push(()=>{text(1310,1130,'双人电竞',199);text(1310,1400,'7.5 ㎡',137);text(2260,2580,'门厅',127)});
+}else zone(0,0,2744,3050,c?0:2,c?'洗烘 · 更衣':g?'留宿间':'阅读 · 更衣',1300,1320,199);
+if(a){
+zone(0,3050,1760,2450,3,'双人电竞',875,4275,180);zone(1760,3050,984,2450,6);
+}else zone(0,3050,2744,2450,2,g?'留宿间':'多功能区',1290,4210,198);
+zone(2744,3050,1556,2450,6);
+zone(0,5500,4300,2891,2,'主卧 · 衣物收纳',2070,7100,212);
+zone(4300,0,2450,1150,1);
+zone(6750,0,1120,1150,6,'玄关',7135,450,135);
+zone(4300,1150,c?1940:2610,1900,1);
+zone(c?6240:6910,1150,c?1630:960,1900,c?7:0,c?'音乐区':'洗烘柜',c?7070:7390,2050,163);
+if(!c){
+zone(4300,3050,1940,2190,1);
+zone(6240,3050,1630,2190,7,'音乐区',7110,4110);
+zone(4300,5240,3570,2151,1,'南向起居',5950,6340,200);
+}else{
+zone(4300,3050,w,2450,1,'起居区',6120,4380,201);
+zone(4300,5500,2520,1891,3,'双人电竞',5560,6420,186);
+zone(6820,5500,1050,1891,6);
+}
+zone(4300,7391,w,1000,5,'开放南阳台',5780,7850);
+sum[6]-=.164;sum[1]-=.036;
+for(let [x,y,w,h] of parts)for(let [u,v,l,m] of parts)if((x!==u||y!==v)&&Math.min(x+w,u+l)>Math.max(x,u)&&Math.min(y+h,v+m)>Math.max(y,v))throw Error('分区重叠');
+if(Math.abs(sum.reduce((x,y)=>x+y)+.2-73.038322)>.002)console.warn('check area',sum.reduce((x,y)=>x+y)+.2)
+path('M6930 0H6638V-1574H2190V0H0V8391H1270L1430 8940H2370L2530 8391H7870V0H7760','#394641',125);
+path('M1270 8391L1430 8940H2370L2530 8391','#507f84',62);
+windowLine('M310 0H2090 M2290 -1574H3310 M0 3540V4990 M2880 0H3380');
+wall('M3473 -1574V-1240 M3473 -470V0 M2190 0H4300 M2744 0V1980H3070 M4040 1980H4300V0 M0 5500H2940 M3910 5500H4300V8391 M4300 7391H4990 M7490 7391H7870');
+windowLine('M2880 0H3380 M4990 7391H7490');
+path('M4300 0H6638','#198278',38,'118 26');
+path('M7760 0V-830 M6930 0A830 830 0 0 1 7760 -830','#71614a',19);
+text(7330,-1080,'入户 ↓',165);
+if(k===1){wall('M1780 3050V2100H2744');path('M1820 2100H2690','#f5efe5',77);path('M1820 2100H2690','#376b6a',22,'62 32')};
+if(!c)wall('M6910 1150H7870 M6910 3050H7870');
+if(a){
+wall('M2744 1980V3050 M0 3050H700');
+gate('M700 3050H2744');
+}else{
+wall('M0 3050H2744V2890 M2744 2080V1980 M2744 3050V3410 M2744 5160V5500');
+gate('M2744 3410V5160');
+}
+if(g){
+if(a)path('M1770 3050H2620','#f9dfe8',23);
+else path('M2744 4170V5020','#f9dfe8',23);
+}
+if(beam)path('M4380 -1574L4280 2900L4180 5500L4240 8391 M3760 3080H7870 M0 5510H4500 M4240 7330H7870','#9e5d23',36,'100 58');
+svg+='<path d="M3760 2980H4160V2580H4360V3180H3760Z" fill="#202c29"/>';
+text(4040,3080,'L 柱',118,'#fff');
+if(walk){
+function trace(pts,color,dash){
+paths.push(pts);path('M'+pts.join('L'),color,36,dash,'stroke-linejoin="round" stroke-linecap="round"');
+let [x,y]=pts.at(-1),[u,v]=pts.at(-2);
+svg+='<circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="55" fill="'+color+'"/><path d="M0 0L-135 -68V68Z" fill="'+color+'" transform="translate('+x+' '+y+') rotate('+Math.atan2(y-v,x-u)*180/Math.PI+')"/>'}
+let green='#14716b',red='#a03a22';
+trace([[7540,100],[7540,880],[c?5960:6100,880],[c?5960:6100,3680],[c?7290:6100,3680],[c?7290:6100,5460],[c?7290:6890,5460],[c?7290:6890,8050]],green);
+trace([[c?5960:6100,3680],[3380,3680],[3380,6050]],green);
+trace([[3380,3700],[3380,2380],[3550,2380],[3550,1770]],green);
+if(g)trace(a?[[2150,2300],[2150,3430],[3130,3430],[3130,2350],[3400,2350],[3400,1780]]:[[2050,4660],[3110,4660],[3110,2350],[3400,2350],[3400,1780]],red,'70 47');
+}
+labels.forEach(f=>f());
+text(c?5050:5250,1570,'餐叙',194);text(c?5050:5250,1830,(2.45*1.15+(c?1.94:2.61)*1.9).toFixed(1)+' ㎡',140);
+if(!c)text(5220,4380,'厅内留白',161);
+text(3900,2420,'干区',134);
+text(1890,8630,'真飘窗',137);
+text(1080,-1100,'↑  北',213);path('M460 -630H1460 M460 -695V-565 M1460 -695V-565','#4b5f56',28);text(960,-397,'1 m',145);
+text(-362,1510,'约 3050',132,'#607168',-90);text(-362,4280,'约 2450',132,'#607168',-90);
+text(-362,6960,'约 2891',132,'#607168',-90);text(8230,3680,'客餐厅一侧 · 约 7390',139,'#607168',-90);
+text(5940,8760,'南阳台面宽约 3570',139,'#56675e');
+return {html:'<svg role="img" aria-label="'+items[k][0]+(g?'留宿':'日常')+'分区图" viewBox="-600 -1850 9080 11060" xmlns="http://www.w3.org/2000/svg">'+svg+'</svg>',sum,paths,parts};
+}
+function render(){
+let d=diagram(idx,overnight,$('beam').checked,$('walk').checked),v=items[idx];
+$('plot').innerHTML=d.html;
+document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===idx));
+$('day').setAttribute('aria-pressed',!overnight);$('night').setAttribute('aria-pressed',overnight);
+$('side').innerHTML='<span class="tag">方案 '+ 'ABC'[idx]+'　 /　'+(overnight?'留宿状态':'日常状态')+'</span><h2>'+v[2]+'</h2><p>'+v[3]+'</p><div class="card"><h3>'+(overnight?'看紫色隔断和夜间路线':'看开放界面和日常路线')+'</h3>'+v[overnight?5:4]+'</div><h3>分区面积估算</h3><div class="bar">'+d.sum.map((a,k)=>'<div style="background:'+colors[k]+';flex:'+a+'"></div>').join('')+'</div><table id="areas">'+['厨卫、设备及家政','客厅与餐叙','主卧与留宿','双人电竞','','南阳台','玄关、干区与通行','音乐区'].map((t,k)=>t?'<tr><td><i style="background:'+colors[k]+'"></i>'+t+'</td><td>'+d.sum[k].toFixed(1)+' ㎡</td></tr>':'').join('')+'</table><p class="fine">按色块毛分区统计，含拟设墙体，不是完工后的净使用面积。</p><div class="card rust"><h3>下一步要验证</h3>'+v[6]+'</div>';
+history.replaceState(null,'','#'+'abc'[idx]+(overnight?'-stay':'-day'));
+}
+$('tabs').innerHTML=items.map((v,k)=>'<button><em>'+'ABC'[k]+'</em><span><b>'+v[0]+'</b><small>'+v[1]+'</small></span></button>').join('');
+document.querySelectorAll('nav button').forEach((b,k)=>b.onclick=()=>{idx=k;render()});
+$('day').onclick=()=>{overnight=false;render()};$('night').onclick=()=>{overnight=true;render()};
+$('beam').onchange=$('walk').onchange=render;
+$('zoom').onclick=()=>{$('zoom').textContent=$('plot').classList.toggle('zoom')?'适应窗口':'放大'};
+function sync(){let m=location.hash.match(/^#([abc])-(stay|day)$/);if(m){idx='abc'.indexOf(m[1]);overnight=m[2]==='stay'}render()}
+window.onhashchange=sync;sync();
+$('print').innerHTML=items.map((v,k)=>'<div class="sheet"><header><h1>0'+(k+1)+'　'+v[0]+'　/　'+v[2]+'</h1>第二轮 · 分区研究</header><div class="twins">'+[false,true].map(g=>'<div><h2>'+(g?'留宿 · 遮挡合拢':'日常 · 隔断收起')+'</h2><p>'+v[g?5:4]+'</p>'+diagram(k,g).html+'</div>').join('')+'</div><p><b>复核重点　</b>'+v[6]+'</p><small>棕虚线为估计梁线，紫色为遮挡，绿色为日常路线，红虚线为夜间如厕。图中为分区估算，未含家具校核。</small></div>').join('')+'<div class="sheet"><header><h1>04　空间比选与复核</h1>概念方案 · 不作施工依据</header>'+$('notes').innerHTML.replaceAll('<details>','<details open>')+'</div>';
+</script><!--endfolio--><div id="endRounds"><a href="plans.html">‹ 上一轮</a><a href="index.html#r2">全部方案 · 02 / 43</a><a href="round3.html">下一轮 ›</a></div><!--folioend--></html>

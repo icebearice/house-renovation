@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>主卧五案对比｜墙位与阳台转角</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#243d37;background:#f7f4ed;font:15px/1.65 -apple-system,"PingFang SC",sans-serif}main,article{max-width:1080px;margin:auto;padding:18px 24px}a{color:#215f50;text-decoration:none;font-weight:650}header,.bar,.key,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:14px;border-bottom:1px solid #c9cdc5;padding-bottom:12px}h1{font-size:clamp(23px,3vw,32px);margin:18px 0 4px}p{margin:6px 0 12px}h2{font-size:20px;margin:6px 0}small,.note,footer{color:#536561;font-size:13px}button{cursor:pointer;border:1px solid #cbd1c9;background:white;border-radius:7px;font:inherit;padding:7px 12px;color:#21483f}button[aria-pressed=true]{background:#1a574b;color:white;border-color:#1a574b}nav{display:flex;gap:6px}#opts button{min-width:52px;font-weight:bold}.bar{position:sticky;top:0;background:#f7f4ed;padding:10px 0;flex-wrap:wrap;z-index:3}section{background:#fffefa;border-radius:12px;border:1px solid #deddd2;padding:15px}svg{display:block;width:100%}.key{justify-content:flex-start;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin-top:9px}.key i{display:inline-block;height:11px;width:18px;margin-right:6px}.stage{display:grid;grid-template-columns:1.85fr 1fr;gap:12px}.fig{overflow:auto}#fig.big svg{min-width:1060px}.wide #fig svg{max-height:78vh}.metric{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#eaf1ea;margin-top:10px;padding:9px 0;font-size:13px}.metric strong{display:block;font-size:20px;line-height:1.2}summary{cursor:pointer}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid #d8dbd2}th:first-child,td:first-child{text-align:left}tr.on{background:#e2eee8}.caution{color:#954024}.comp{margin-top:15px}#pdf{display:none}.mini{max-width:440px;margin:auto}.ink{color:#a14323;font-weight:bold}.list{display:grid;grid-template-columns:1fr 1fr;gap:10px}footer{padding-top:12px}#mode{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}#mode button{font-size:13px}.caseview{border-top:2px solid #336b5f;margin-top:12px}.caseview>svg{max-height:410px}article h1{font-size:25px}article h2{font-size:17px}article{padding:24px 28px}article .mini{max-width:390px}article .key{margin:5px 0}article p{font-size:14px}article table{font-size:13px}
+@media screen and (max-width:800px){main{padding:12px}.stage{grid-template-columns:1fr}section{padding:10px}#opts button{min-width:43px}button{padding:6px 9px;font-size:14px}.bar{padding:7px 0}.key{gap:4px 10px;font-size:12px}th,td{font-size:12px;padding:7px 3px}#mode{gap:4px}#mode button{padding:5px 7px}.row{flex-wrap:wrap}h2{font-size:18px}}
+@page{size:A4;margin:0}@media print{main{display:none}#pdf{display:block}article{width:210mm;height:297mm;break-after:page}article:last-child{break-after:auto}*{-webkit-print-color-adjust:exact}}
+#all .list .caseview>svg{max-height:185px}#all th,#all td{padding:6px}#all .note{font-size:12px;line-height:1.45;margin:5px 0}#all h1{margin-top:10px}#all .caseview{margin-top:5px}.fig svg{background:#fffefa}@media screen and (max-width:700px){.list{grid-template-columns:1fr}#mode button{padding:5px 6px}}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r8">全部方案</a><a href="round8.html">‹ 关联方案</a><a href="index.html#extras">专项 ›</a></div>
+<div class="folio-meta"><div>第 08 轮　 /　补充研究</div><a href="bedroom5.pdf">图册 PDF ↓</a><a href="bedroom5.png">高清总图</a></div></div><!--endlinks-->
+<main><header data-previous-ui=""><a href="round8.html">← 第八轮全屋</a><a href="bedroom5.png">高清总图</a><a href="bedroom5.pdf">七页 PDF</a></header>
+<h1>主卧让出哪一段，墙在哪里折回？</h1><p>五案共用同一套外墙、飘窗和阳台门定位。按南阳台边界保留试排，切换方案时可直接比较新旧墙线。</p>
+<div class="bar"><nav id="opts"></nav><button id="zoom">放大</button></div>
+<div class="stage"><section><div id="mode"></div><div class="fig" id="fig"></div><div id="legend"></div><div id="stats"></div></section>
+<section><div id="copy"></div><div id="detail"></div></section></div>
+<section class="comp"><h2>五案横向比较</h2><div id="matrix"></div><p class="note">所有尺寸为 mm。厅侧宽度为墙到墙的局部净宽，B 柜前另算。平面图上的箭头指向床尾。所有方案均保留 1800 床垫。</p><div id="limits"></div></section>
+</main><div id="pdf"></div>
+<script>
+const cases=[
+['A',3800,3950,'客厅优先','主卧东墙北段西移 374，南端在阳台门旁折回。深柜分为 1091 和 1000 两段，柜面错开 374。','原梳妆台覆盖 741 的窗前位置。与南段柜面横向只隔 494，需核对柜门及抽屉。'],
+['B',3800,3950,'局部双面收纳','墙线与 A 完全一致。客厅侧加 1150 × 350 浅柜，柜前约 3600。借出的 374 中，柜体占 350，柜前仅比原墙位多约 24。','公柜会与原西侧临时电竞桌重合约 330。移桌后须重看阳台通道。主卧南段限制与 A 相同。'],
+['C2',4174,3575,'原墙位，东墙梳妆','东墙从新门口直达南墙，保留原有宽度。1981 深柜与 910 梳妆台相接，床尾和飘窗前保持留白。','两段合计正好 2891，实际需扣收口。客厅电视车和临时西桌须随墙面向东调整约 374。'],
+['D2',4000,3750,'折回 174，东墙梳妆','主卧北段净长 4000，靠南窗恢复 4174。梳妆台按南段墙线靠东，柜门到妆台前沿错开 324。','北端柜面与门洞东边齐平，未留门套余量。衣柜末端有 90 跨过转折，背后要补侧板或缩短柜体。'],
+['E',4174,3575,'原墙位，梳妆外移','墙线与 C2 相同。主卧东墙整排深柜长 2891，梳妆台移入次卧西北角，占用原 920 挂衣位。','主卧增加 910 柜长，次卧减少 920。客人入住时梳妆需进入次卧，不能按全屋新增收纳计算。']]
+function build(ix,showTV=false,empty=false){
+const mode=0,move=0,old=false,W=cases[ix][1],S=4174-W,R=W+120,V=R+10
+const stay=mode>0
+
+const n=2,d=false,g=1200,k=1500,m=0,layer=0,fold=!stay
+let s='',dims='',ops='',solid=[],areas=[]
+const line=(p,c='#15675b',w=18,dash='')=>'<path d="'+p+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-dasharray="'+dash+'"/>'
+const rect=(x,y,w,h,c,r=0,stroke='none',a=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'" stroke="'+stroke+'" stroke-width="'+a+'"/>'
+const t=(x,y,z,f=134,c='#253e37',a=0)=>'<text transform="translate('+x+' '+y+') rotate('+a+')" font-size="'+f+'" text-anchor="middle" dy=".34em" fill="'+c+'">'+z+'</text>'
+const block=(x,y,w,h,key)=>solid.push([x,y,w,h,key])
+function wall(x,y,w,h){block(x,y,w,h,'墙');s+=rect(x,y,w,h,'#394943')}
+function obj(x,y,w,h,name,col='#d9ae82',angle=0,z=131,r=21,fg='#382d26'){
+ block(x,y,w,h,name||'座');s+=rect(x,y,w,h,col,r,'#685a4a',12);if(name)s+=t(x+w/2,y+h/2,name,z,fg,angle)}
+function win(x,y,w,h){s+=rect(x,y,w,h,'#e1f3f2',0,'#477879',16)+line('M'+(x+(w<h?w/2:0))+' '+(y+(w>h?h/2:0))+(w<h?'v'+h:'h'+w),'#477879',9)}
+function pad(x,y,w,h,name,ang=0){areas.push([x,y,w,h,name]);ops+=rect(x,y,w,h,'#f9c87344',18,'#bf611d',17,'stroke-dasharray="54 23"')+rect(x+w/2-(ang?85:Math.min(w/2,name.length*66)),y+h/2-(ang?Math.min(h/2,name.length*66):86),ang?170:Math.min(w,name.length*132),ang?Math.min(h,name.length*132):172,'#fff6e3',20)+t(x+w/2,y+h/2,name,110,'#97451b',ang)}
+function dim(x,y,len,label,v=false){
+ let l=v?'v':'h',q=v?'h':'v',a=v?x:x+len/2,b=v?y+len/2:y
+ dims+=line('M'+x+' '+y+l+len+'M'+x+' '+y+q+'-43'+q+'86M'+(v?x:x+len)+' '+(v?y+len:y)+q+'-43'+q+'86','#867460',9)
+ dims+=rect(a-(v?90:label.length*64),b-(v?label.length*64:90),v?180:label.length*128,v?label.length*128:180,'#fffaf0',8)+t(a,b,label,121,'#78583b',v?-90:0)}
+function chair(x,y,r=210){obj(x-r,y-r,2*r,2*r,'','#e7b564',0,115,r)}
+let wet='#b1d4d0',wood='#d5a277',dark='#383939'
+s+=rect(0,0,7870,8391,'#f7edda')+rect(0,0,4160,2980,'#e0eeea')+rect(0,g+120,2020,5260-g,'#f4ded1')+rect(0,5500,W,2891,'#f6edde')+rect(W,7391,S,1000,'#f6edde')+rect(4294,7391,3576,1000,'#e0ead9')+rect(2190,-1574,4448,1574,'#e6eada')+rect(4360,0,2278,k,'#e6eada')
+for(let x=0;x<7870;x+=600)s+=line('M'+x+' 0V8391','#98816c25',7)
+for(let y=0;y<8391;y+=600)s+=line('M0 '+y+'H7870','#98816c25',7)
+const door=p=>s+=line(p,'#06847b',33,'73 30')
+for(let box of [[0,-180,2010,180],[2190,-1754,4448,180],[2010,-1754,180,1754],[6638,-1754,180,1754],[6818,-180,110,180],[7780,-180,270,180],[-180,-180,180,8751],[7870,0,180,8571],[0,8391,1264,180],[2911,8391,1383,180],[4294,8391,3576,88],[W,5500,120,1771],[0,5380,2500,120],[3400,5380,R-3400,120],[W,7271,5010-W,120],[4174,7391,120,1000],[7480,7271,390,120],[3760,2980,600,200],[4160,2580,200,400]])wall(...box)
+
+door('M6930 -60H7780');win(180,-180,1450,180);win(-180,3550,180,1450);win(2010,-845,180,650)
+s+=t(1860,-530,'西半高窗',110,'#14665e',-90)
+s+=line('M5010 7330H7480','#286c66',32)+line('M6240 7290H7480','#386661',22)
+s+='<path d="M1264 8391H2911L2688 8930H1488Z" fill="#dbeae6" stroke="#4c746e" stroke-width="25"/>'+t(2088,8660,'飘窗内口 1647',125)
+s+=line('M7780 0V-850M6930 0A850 850 0 0 1 7780 -850','#816b59',17)+t(7300,-1150,'入户 ↓',172)+t(4040,3080,'┘ 柱',118,'#fff')
+
+const wallColor='#344640'
+if(S) {
+ s+=rect(R,5500,S,1771,'#79d5ba')+rect(W,7391,S,1000,'#f6d494')
+}
+if(!empty){
+obj(0,6000,2090,1870,'','#fffbf3',0,0,55)
+for(let y of [6040,6950])s+=rect(70,y,350,860,'#e3cdb6',60)
+s+=rect(500,6015,1570,1840,'#397566',50)+t(1260,6650,'主卧',189,'white')+t(1260,6920,'2090 × 1870',148,'white')+t(1260,7260,'床尾向东 →',127,'white')
+if(ix<2){
+ obj(3420,5500,380,800,'浅柜 800',wood,-90,108)
+ obj(3200,6300,600,1091,'深柜 1091','#bc855b',-90,112)
+ obj(3574,7391,600,1000,'深柜 1000','#bc855b',-90,112)
+ obj(2170,7941,910,450,'梳妆 910','#9b6340',0,113,10,'white');chair(2620,7730,170)
+ s+=line('M2170 8360H2911','#b45237',30)
+ if(ix===1)obj(3920,6000,350,1150,'公柜 1150','#905c3e',-90,110,8,'white')
+}else{
+ if(ix===4)obj(3574,5500,600,2891,'深衣柜 2891 × 600','#bc855b',-90,131)
+ else {
+ obj(W-600,5500,600,1981,'深衣柜 1981 × 600','#bc855b',-90,124)
+ obj(3724,7481,450,910,'梳妆 910','#905c3e',-90,110,9,'white');chair(3500,7936,172)
+ }
+}
+if(showTV)obj(W-1150,5760,500,1660,'75″ 电视','#485972',-90,120,20,'white')
+}
+obj(7170,2430,650,1550,'立琴 1550','#764832',-90,142,25,'white')
+for(let a=0;a<25;a++)s+=rect(7185,2470+a*58,110,54,'#fff5dd')
+pad(6170,2430,1000,1550,'琴凳',-90)
+obj(6930,4010,940,1820,'电动沙发 1820',dark,-90,144,95,'#fff')
+for(let y of [4030,4930])s+=rect(6960,y,685,845,'none',75,'#b8a995',13)
+pad(6230,4010,700,1820,'全躺',-90)
+if(!d&&m>1){obj(3930,5350,1720,440,'电视车暂泊','#43534e',0,140,38,'white')}else{
+if(move)obj(6400,4050,440,1720,'电视暂泊','#43534e',-90,130,30,'white');else if(!showTV&&!empty)obj(V,4210,440,1720,'75″ 电视车','#43534e',-90,144,38,'#fff')
+if(!showTV&&!empty)s+=line('M'+(V+400)+' 4250V5890','#171d1a',30)
+}
+if(!move)obj(5350,4750,390,390,'几','#df7447',0,140,194)
+s+=t(5410,4180,'起居',161)
+
+function pc(x,y,right,id){
+obj(x,y,800,1200,'桌 '+id+' · 1200×800','#387970',-90,112,22,'white')
+const face=x+(right?625:175)
+s+=line('M'+face+' '+(y+270)+'v660','#203d3b',47)
+if(!move)chair(x+(right?-330:1130),y+600,255)
+pad(right?x-1000:x+800,y+300,1000,600,'退椅')
+}
+
+if(stay){if(mode===2)pc(3940,5950,false,1);pc(7070,5950,true,2)}
+else{s+=t(5950,6230,'留白 · 通阳台',156)}
+door('M2500 5440H3400');s+=t(6130,7850,'南阳台 · 边界不动',160)+t(6130,8120,'原门洞位置保留',124)
+
+
+const f=fold?4960:3650,lenCab=old?1300:750
+s+=rect(0,1320,1450,1420,'#f4ded1')+rect(0,2740,2250,2640,'#f4ded1')+rect(2020,1320,230,1300,'#e0eeea')+rect(2250,2740,510,2640,'#f7edda')
+
+if(old){
+wall(1450,1320,120,1300);wall(1450,2620,800,120)
+}else{
+wall(1450,1320,120,750);wall(1450,2070,570,120);wall(1900,2190,120,430);wall(1900,2620,350,120)
+s+=rect(1450,2190,450,550,'#f4ded1')
+}
+if(ix===4){obj(0,1330,450,900,'梳妆 900','#905c3e',-90,110,8,'white');chair(665,1780,170)}else obj(0,1320,530,920,'挂衣 920',wood,-90,115)
+pad(530,1320,680,920,'取衣')
+
+obj(1570,1320,450,lenCab,old?'生活柜 1300':'生活柜 750','#b57346',-90,old?120:104,14,'white')
+for(let y of (old?[1540,1970,2400]:[1510,1890]))s+=line('M1970 '+y+'h195m-63 -54l63 54 -63 54','#86512c',25)
+pad(2020,1320,600,lenCab,'取物',-90)
+if(ix!==4)dim(530,1740,920,'920')
+s+=t(1510,1690,'120 墙',85,'white',-90)
+if(move===1)pc(0,2290,false,1)
+else if(move===2)pc(7070,5950,true,2)
+else if(!stay){pc(0,2290,false,1);pc(0,3550,false,2)}
+else if(mode===1)pc(0,2290,false,1)
+if(move){
+const pts=move===1?[[0,3550],[870,3550],[870,3370],[4800,3370],[4800,5950],[7070,5950]]:[[0,2290],[0,3370],[4800,3370],[4800,5950],[3940,5950]]
+for(let j=1;j<pts.length;j++){
+let [x,y]=pts[j-1],[a,b]=pts[j]
+s+=rect(Math.min(x,a),Math.min(y,b),800+Math.abs(a-x),1200+Math.abs(b-y),'#3984ce22',5,'#1e6299',8)}
+s+=line(pts.map(([x,y],j)=>(j?'L':'M')+(x+400)+' '+(y+600)).join(' '),'#205b91',37,'60 22')
+for(let [x,y,z] of [[...pts[0],'起'],[...pts.at(-1),'终']])s+=rect(x,y,800,1200,'#3682ad99',15)+t(x+400,y+600,z,185,'white')
+areas.push({move:pts})
+}
+const rail='#94456b'
+s+=line('M2350 2740V5380',rail,16,'44 30')
+for(let j=0;j<4;j++){
+let y=stay?2740+640*j:4660
+s+=rect(2250+j*50,y,47,720,rail,9,'#ffebe1',5)
+}
+block(2250,stay?3640:4660,200,stay?1740:720,'收叠及门扇')
+
+if(stay){s+=t(2080,3170,'出入端',101,rail,-90);if(mode===2)s+=t(930,3150,'次卧 · 8.25 ㎡',145);else s+=t(405,3570,'间隙 160',94,'#82421f')}
+else s+=t(1960,3680,'双人电竞',137,'#566563',-90)
+dim(2620,2740,stay?900:1920,stay?'出入 900':'开口 1920',true)
+dim(2500,5160,900,'新门 900')
+obj(30,f,2190,5380-f,fold?'侧翻床柜 · 2190':'侧翻床 · 1500 床垫','#be835f',0,140,30,'white')
+if(!fold)s+=rect(115,3760,312,1500,'#ffeeda',60)
+
+if(fold)s+=line('M30 4940V3650H2220V4940','#b26943',17,'55 40')
+s+=t(1050,-1330,'北 ↑',210)+line('M550 -900H1550 M550 -965V-835 M1550 -965V-835','#507460',20)+t(1050,-654,'1 m',147)
+wall(4160,0,200,2580);wall(3140,120,120,600);wall(3140,1520,1020,120)
+door('M3200 720V1520')
+s+=rect(3260,120,900,1400,'#b6d6d0')+rect(3490,170,440,650,dark,190)+t(3710,1060,'独厕',158)+t(3710,1290,'900×1400',119)
+obj(3610,1660,550,1300,'双龙头盆 →','#365754',-90,145,35,'white')
+for(let y of [1840,2740])s+=rect(3790,y,180,180,'#163432',85)
+pad(2810,1660,800,1300,'双人洗漱',-90)
+
+wall(0,1200,2020,120);wall(1900,0,120,50);wall(1900,800,120,400)
+door('M1960 50V800')
+s+=rect(0,0,1900,1200,'#b7dbd5')+rect(10,10,680,1180,'#486d6b',125)+rect(70,75,560,1050,'#d6ece7',115)
+s+=t(350,600,'深泡缸 1200×700',115,'#28504a',-90)+t(1300,610,'共享双淋浴',147)+t(1300,860,'1200×1200',127)
+for(let x of [950,1490])s+=rect(x,170,170,170,'#355957',85)
+s+=t(1810,430,'东门',99,'#20675c',-90)
+dim(2020,560,1120,'1120');if(n===2)dim(2020,2360,1590,'1590')
+dim(-270,0,1200,'1200',true)
+door('M2190 60H3090');wall(3090,0,1070,120);dim(2190,210,900,'900')
+obj(7538,110,332,1540,'挂包 · 次净衣 · 鞋',wood,-90)
+obj(7538,1650,332,510,'网络',wood,-90,116)
+const lx=d?0:2190,ly=d?2090:-1574
+obj(lx,ly,650,650,'洗衣',wet);obj(2840,ly,650,650,'烘干',wet);obj(3490,ly,800,650,'清洁柜',wet)
+s+=t(3165,-1050,'上双迷你',100)+t(2515,-1050,'表位待核',98)
+pad(2190,-924,1300,600,'机门');pad(3490,-924,800,600,'基站')
+const cab=(x,y,w,h,labels,ang=0)=>{let label=labels[layer];if(label)obj(x,y,w,h,label,layer===2?'#cfb6a0':layer===1?'#c49166':'#e5c6a0',ang,124);else s+=rect(x,y,w,h,'#ede8df',0,'#d5c9b8',7)}
+cab(4290,-1574,410,600,['沥水','收纳','吊柜'])
+cab(4700,-1574,800,600,['水槽','净水','吊柜'])
+cab(5500,-1574,458,600,['备菜','抽屉','碗柜'])
+cab(5958,-1574,600,600,['转角','转角','转角'])
+cab(5958,-974,600,974,['洗切','洗碗＋抽屉','吊柜'],-90)
+cab(5958,0,600,1500,['传菜 · 备餐','消毒＋抽屉',''], -90)
+wall(6558,-1574,80,1574);wall(6558,0,60,1500)
+s+=line('M6588 35V1465','#1a9485',38)+t(6765,750,'上折窗',122,'#127369',-90)
+cab(4360,0,600,800,['燃气灶','灶下柜','烟机'],-90)
+obj(4360,800,680,700,'冰箱',wet,-90)
+pad(5040,800,600,700,'取物',-90);pad(5348,-974,610,600,'机门',-90);pad(5408,0,550,600,'消毒',-90)
+door('M5040 1500H5958M4360 -974V0')
+dim(6618,1260,920,'920');dim(5040,1170,918,'918');dim(4960,380,998,'998');dim(3800,-924,924,'924',true)
+s+=t(5480,1650,'南入口 ↑',122)+t(3340,-420,'家政回游',133)
+const len=m>1?1800:960,tx=d?5310:4360,ty=d?(m>1?1200:1520):(m>1?2630:2460)
+obj(tx,ty,d?850:len,d?len:850,['收椅','两席','六席','八席'][m]+' '+len,'#a4653e',d?-90:0,145,75,'white')
+for(let side of [-1,1]){
+if(!m){s+=rect(d?tx+(side<0?0:745):tx+270,d?ty+270:ty+(side<0?0:745),d?105:420,d?420:105,'#e7b564',40);continue}
+if(!d&&m===1&&side===1){chair(tx+1220,ty+425);pad(tx+1430,ty+225,300,400,'退');continue}
+let count=[0,1,3,4][m]
+for(let j=0;j<count;j++){
+let off=len*(j+.5)/count,x=d?tx+425+side*685:tx+off,y=d?ty+off:ty+425+side*685
+chair(x,y);pad(d?x+(side<0?-510:210):x-200,d?y-200:y+(side<0?-510:210),d?300:400,d?400:300,'退')
+}}
+if(d)dim(4360,1950,m?480:950,m?'480':'950')
+else dim(tx+len,2675,7170-tx-len,String(7170-tx-len))
+dim(2190,-1950,4448,'北侧合并 4448');dim(8100,0,k+1574,'厨区 '+(k+1574),true)
+dim(3410,1660,1300,'1300',true)
+const beams=line('M4390 -1574L4280 2890L4180 4580M3760 3080H7870M0 5440H4180M4294 7330H7870','#b95c29',33,'82 50')
+
+
+const bg='#fbf6ee',rust='#ae4829',green='#135f51'
+let otherDims=dims; dims=''
+if(empty)s+=t(1480,6790,'主卧',182)+t(1480,7040,'北段和南段分开量',120)
+else dim(2090,6900,W-2690-(showTV?550:0),String(W-2690-(showTV?550:0)))
+dim(0,5680,W,String(W))
+dims+=line('M0 8205H2150M3080 8205H4174M0 8155V8255M4174 8155V8255','#867460',9); dims+=rect(550,8110,860,181,'#fffaf0',12)+t(980,8200,'南端 4174',122)
+dim(-315,5500,2891,'2891',true)
+const edge=ix===1&&!empty?4270:R
+dim(edge,6630,7870-edge,ix===1&&!empty?'柜前 3600':'局部约 '+cases[ix][2])
+let former=line('M4174 4300V7271M4294 4300V7271',rust,15,'55 37')+line('M0 5498H3141V4300H4174',rust,13,'55 37')
+let border=line('M3400 5440H'+(W+60)+'V7331H4234V8391',green,38)
+let hi=rect(W,5380,120,1891,green)+rect(W,7271,4294-W,120,green)+rect(4174,7391,120,1000,green)
+let top=hi+former
+if(S)top+=line('M'+R+' 6310H4294',rust,15)+rect(4335,6050,1020,285,'#fffaf1',40)+t(4845,6193,'西移 '+S,142,rust)+line('M4294 6310L4385 6260',rust,12)+line('M4234 7331L4570 7100',green,18)+t(5015,7060,'向东折回',125,green)
+else top+=t(4870,6990,'东墙不移',130,green)
+return {s,dims,otherDims,solid,top,W,S,R}
+}
+const key='<div class="key"><span><i style="border-top:3px dashed #ae4829;height:6px"></i>原墙及入口示意</span><span><i style="background:#135f51"></i>方案墙体</span><span><i style="background:#79d5ba"></i>厅侧借入</span><span><i style="background:#f6d494"></i>卧室保留</span></div>'
+const note='<p class="note">按原户型南端固定试排。原主卧净长 4174，厅宽实测 3575，方案墙厚按 120，沿用全屋模型总宽 7870，取整差 1。原卧室入口轮廓按手绘图示意，红线不代表可拆范围。</p><p class="note">绿色仅标厅侧增宽，黄色仍在主卧。借入面积按两侧共用的 1771 长度计算，排除端墙厚度。1771 来自第八轮模型的 7271 − 5500，南端 1000 也是暂定。现场须复测两端墙面、梁柱边、阳台门垛及净进深，再定转折。北区仅作定位。</p>'
+const tvnote='电视占地暂按 1660 × 500，离柜 50，偏北停放。会挡住部分柜门，进门转弯尚未验证。'
+function plan(i,v=0,show=false){
+ const m=build(i,show,v===0||v===3),view=['-480 3940 8760 5120','-480 3940 8760 5120','-480 -2150 8990 11200','2490 4920 3010 3340'][v]
+ if(v===3)return node(i)
+ return '<svg viewBox="'+view+'" xmlns="http://www.w3.org/2000/svg">'+m.s+(v===2?m.otherDims:'')+m.dims+m.top+'</svg>'
+}
+function node(i){
+ const W=cases[i][1],S=4174-W,x=(W-3000)*.19,R=x+22.8,O=(4174-3000)*.19,H=O+22.8
+ return `<svg class="mini" viewBox="0 0 430 297"><rect x="8" y="5" width="410" height="281" rx="8" fill="#f8f2e8"/><path fill="#e6efe7" d="M${H} 161H418V286H${H}Z"/><path d="M${R} 5H418V138H${R}Z" fill="#f8ead6"/>
+ <rect x="${R}" y="5" width="${S*.19}" height="133" fill="#79d5ba"/><rect x="${x}" y="161" width="${S*.19}" height="125" fill="#f6d494"/>
+ <path d="M${x} 5 V161H${O}V286H${H}V138H${R}V5Z" fill="#135f51"/>
+ <path d="M${H} 138H382V161H${H}Z" fill="#394943"/><path d="M382 149H418" stroke="#38756e" stroke-width="4"/>
+ <path d="M${O} 5V138 M${H} 5V138" stroke="#ae4829" stroke-width="2.8" stroke-dasharray="7 4"/>
+ <g font-size="15" fill="#233f38"><text x="22" y="41">主卧北段</text><text x="22" y="65" font-weight="650">${W}</text><text x="278" y="40">客厅侧</text><text x="278" y="68" fill="#984225" font-weight="650">${S?'借 '+S:'原墙位'}</text>
+ <text x="22" y="214">主卧南端</text><text x="22" y="238" font-weight="650">4174</text><text x="266" y="209">南阳台</text><text x="266" y="232">边界固定</text>
+ <text x="263" y="154" font-size="13" fill="white">原门垛</text><text x="15" y="281" font-size="11" fill="#6b736b">转角放大，纵向截短</text></g>
+ ${S?'<path d="M'+(x+11.4)+' 75V149H'+(O+11.4)+'V196" fill="none" stroke="#fff" stroke-width="3"/><path d="M'+(O+5.4)+' 188l6 9 6 -9" fill="none" stroke="#fff" stroke-width="3"/>':''}</svg>`
+}
+function stats(i){let W=cases[i][1],D=4174-W;return '<div class="metric">'+['向西移动','厅侧借入约','床尾净距'].map((x,j)=>'<span>'+x+'<strong>'+[D+' mm',(D*1771/1e6).toFixed(2)+' ㎡',W-2690+' mm'][j]+'</strong></span>').join('')+'</div>'}
+function table(i=-1){return '<table><tr><th>方案</th><th>卧室北段</th><th>南端</th><th>借宽</th><th>厅侧宽</th><th>放电视后</th></tr>'+cases.map(([a,w,l],j)=>'<tr class="'+(j===i?'on':'')+'"><td>'+a+'</td><td>'+w+'</td><td>4174</td><td>'+(4174-w)+'</td><td>'+l+'</td><td>'+(w-3240)+'</td></tr>').join('')+'</table>'}
+function entry(i,shift=false){
+const W=cases[i][1],a=shift?2300:2500,b=a+900,c=shift?3200:W-(i<2?380:600),x=n=>(n-1840)*.2,f=shift?3800:W
+let overlap=Math.max(0,2450-a),right=c-b
+return `<svg viewBox="0 0 575 362" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-size:15px">
+<rect x="4" y="4" width="567" height="353" fill="#fbf8f1" rx="8"/>
+<path fill="#f9e3cf" d="M12 17H82V169H12Z"/>
+<rect x="82" y="17" width="40" height="152" fill="#994b73" rx="3"/>
+<rect x="12" y="120" width="64" height="49" fill="#bd845f"/><text x="44" y="149" font-size="13" fill="white" text-anchor="middle">床柜</text>
+<text transform="translate(107 94) rotate(-90)" text-anchor="middle" fill="white" font-size="13">次卧移门收叠区</text>
+<rect x="12" y="169" width="${x(a)-12}" height="24" fill="#344640"/><rect x="${x(b)}" y="169" width="${x(f+120)-x(b)}" height="24" fill="#344640"/>
+<rect x="${x(f)}" y="193" width="24" height="151" fill="#135f51"/>
+<rect x="${x(c)}" y="193" width="${x(f)-x(c)}" height="151" fill="#c4966c"/>
+<text x="${x((c+f)/2)}" y="251" text-anchor="middle">柜深</text><text x="${x((c+f)/2)}" y="273" text-anchor="middle">${f-c}</text>
+<path d="M${x(a)} 181h180" stroke="#137765" stroke-width="4" stroke-dasharray="8 5"/>
+<path d="M${x(a)} 125v33m0 -18h180m0 -15v33" stroke="#283e36" fill="none"/>
+<text x="${x(a)+90}" y="130" text-anchor="middle" font-size="16">主卧门洞 900</text>
+<path d="M${x(a)} 162L166 66H205 M122 164L166 66" stroke="#ab482a" fill="none"/>
+<text x="144" y="51" fill="#ab482a" font-weight="600">${overlap?'侵入 '+overlap:'左侧余 50'}</text>
+<path d="M${x(b)} 196l-42 77H209 M${x(c)} 196L${x(b)-42} 273" stroke="#ab482a" fill="none"/>
+<text x="190" y="296" fill="#ab482a" text-anchor="middle" font-weight="600">门右到柜面余 ${right}</text>
+<text x="185" y="329" text-anchor="middle">主卧内</text>
+<text x="412" y="43" fill="#546b65" text-anchor="middle">走道</text><text x="412" y="70" text-anchor="middle" font-size="13">${shift?'反例　门向左移 200':'按第八轮门位'}</text>
+${overlap?'<rect x="92" y="150" width="30" height="43" fill="#d14e2b" opacity=".85"/>':''}
+</svg>`
+}
+const explain='按第八轮，门洞从西墙起 2500 至 3400，次卧门扇收叠最东到 2450。左侧 50 是平面余量。门右看柜面位置，未扣门套、拉手与安装缝。'
+const example='若 A、B 门后也做 600 深柜，直行净宽会降至 700。为了保住 900 把门往西挪 200，门洞将与移门收叠区重叠 150。先把门口柜子做浅，保住次卧墙线。'
+function entryPage(){return '<article><header>居所志　 /　 主卧入口校核<span>07　/　07</span></header><h1>主卧借宽，次卧要跟着缩吗？</h1><p>'+explain+'</p><div class="list">'+[0,3,2,5].map((i,k)=>'<div class="caseview"><h2>'+['A、B　门后浅柜','D2　柜面与门边齐平','C2、E　沿用原东墙','反例　A、B 用深柜并移门'][k]+'</h2>'+entry(i===5?0:i,i===5)+'</div>').join('')+'</div><p>'+example+'</p><p>床柜东端在 2220，移门收叠区从 2250 开始，图上只剩 30。若移门收叠区跟着往西移 150，会与床柜重叠 120。</p><p>建议先留门位。D2 门后局部改 380 深，柜面可退至 3620，门右可留 220。A、B 若需更多门套余量，可继续减薄门口柜体。实际按整套门及五金尺寸复核。</p><footer>各图同尺度，北在上，所有数值以 mm 计。这里核对门旁平面位置，未模拟门扇开启和电视转弯。</footer></article>'}
+
+let $=id=>document.getElementById(id),ix=Math.max(0,cases.findIndex(c=>c[0]===location.hash.slice(1))),mode=0
+function draw(){
+ let [id,w,l,name,p,q]=cases[ix],d=4174-w
+ $('opts').innerHTML=cases.map(([a],j)=>'<button aria-pressed="'+(j===ix)+'" onclick="selectCase('+j+')">'+a+'</button>').join('')
+ $('mode').innerHTML=['墙线','家具','电视','全屋','转角','门口'].map((x,j)=>'<button aria-pressed="'+(j===mode)+'" onclick="mode='+j+';draw()">'+x+'</button>').join('')
+ $('fig').innerHTML=mode===5?entry(ix):plan(ix,[0,1,1,2,3][mode],mode===2)
+ $('legend').innerHTML=mode===5?'<p>'+explain+'</p>':key
+ $('stats').innerHTML=stats(ix)
+ $('copy').innerHTML='<h2>'+id+'　'+name+'</h2><p>'+p+'</p><p class="caution">'+q+'</p>'+(mode===2?'<p>'+tvnote+'</p>':'')
+ $('detail').innerHTML=mode===4?plan(ix):node(ix)
+ if(mode===5){$('detail').innerHTML='<h2>移门冲突反例</h2>'+entry(0,true)+'<p>'+example+'</p>'}
+ $('matrix').innerHTML=table(ix)
+ $('limits').innerHTML='<h2>主卧入口与次卧移门</h2><p>'+explain+'</p><div class="list"><div>'+entry(ix)+'</div><div>'+entry(0,true)+'</div></div><p>'+example+'</p><p>'+tvnote+'</p>'+note
+}
+function selectCase(i){ix=i;history.replaceState(null,'','#'+cases[ix][0]);draw()}
+$('zoom').onclick=()=>{$('zoom').textContent=$('fig').classList.toggle('big')?'还原':'放大'}
+draw()
+function printPages(){
+ $('pdf').innerHTML='<article id="all"><header>居所志　 /　 主卧五案　　墙位校正<span>01　/　07</span></header><h1>三条墙线，五种布置</h1><p>对齐主卧西墙、飘窗和阳台门，比较主卧东墙的位置。图中上北下南，尺寸为 mm。</p>'+key+'<div class="list">'+[0,3,2].map(j=>'<div class="caseview"><h2>'+['A / B　折回 374','','C2 / E　沿原墙线','D2　折回 174'][j]+'</h2>'+plan(j)+'</div>').join('')+'<div class="caseview"><h2>A / B　阳台端转角放大</h2>'+node(0)+'</div></div>'+table()+'<footer>B 柜前净宽约 3600。'+tvnote+'</footer>'+note+'</article>'+cases.map(([id,w,l,name,p,q],j)=>'<article><header>居所志　 /　 主卧五案　　墙位校正<span>0'+(j+2)+'　/　07</span></header><h1>'+id+'　'+name+'</h1>'+stats(j)+'<div class="caseview">'+plan(j,1)+'</div>'+key+'<p>'+p+'</p><p class="caution">'+q+'</p><div class="list"><div><h2>阳台端墙线</h2>'+node(j)+'</div><div><h2>临时停电视　余 '+(w-3240)+'</h2>'+plan(j,1,true)+'</div></div><footer>'+tvnote+'　按第八轮阳台门位置示意，转角和门垛需复尺。尺寸为 mm。</footer></article>').join('')
+}
+printPages();$('pdf').insertAdjacentHTML('beforeend',entryPage())
+</script><!--endfolio--><div id="endRounds"><a href="round8.html">‹ 关联方案</a><a href="index.html#r8">全部方案 · 08 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>

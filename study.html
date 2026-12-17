@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>住宅改造 · 生活动线与面积研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeee7;color:#273a37;font:16px/1.65 'PingFang SC',sans-serif}main,nav{max-width:1130px;margin:auto}nav{display:flex;align-items:center;gap:18px;padding:18px;flex-wrap:wrap}a,button{color:#23665b;text-decoration:none;font:inherit;cursor:pointer}button{background:#fffcf6;border:1px solid #becbc5;border-radius:8px;padding:6px 14px}nav button{margin-left:auto}section{background:#fffdf7;padding:36px 44px;margin-bottom:20px}header{display:flex;justify-content:space-between;border-bottom:2px solid #32554f;padding-bottom:12px;font-weight:600;letter-spacing:2px;color:#28544d}header b{color:#994822}h1{font-size:30px;line-height:1.32;margin:22px 0 8px}h2{font-size:19px;margin:19px 0 5px}p{margin:6px 0 12px}.hint{font-size:14px;color:#506763}.box{margin:18px 0 0;padding:14px 18px;background:#e5eeea;border-left:4px solid #377362}.hot{background:#faeadd;border-color:#ae5830;color:#68381e}.box p{margin:4px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.5}td,th{padding:8px 7px;border-bottom:1px solid #dcded7}th{background:#edf0ea;color:#3c564e}td:first-child{white-space:nowrap;font-weight:600}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.flow{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;border-bottom:1px solid #deded3;padding:11px 0}.flow span{display:inline-block;background:#e6ede7;padding:4px 10px;border-radius:4px;color:#244e43;font-weight:600}.flow em{font-style:normal;color:#a84c25;padding:0 7px}.flow .hint{margin-top:5px}.flow b{color:#894527}.matrix{font-size:14px}.matrix td,.matrix th{text-align:center;padding:5px 0}.matrix td:first-child{width:90px}.matrix th{width:7.5%}.matrix td.q{background:#35695f;color:white}.matrix td.x{background:#f1d2be;color:#74391e}.matrix td.t{background:#f5e9bd;color:#725418}.matrix td.z{color:#b8bfb6}.controls{display:flex;flex-wrap:wrap;gap:13px;font-size:15px;margin-top:12px}label{cursor:pointer}input{accent-color:#236659}.nums{display:flex;flex-wrap:wrap;gap:25px;align-items:center;padding:13px 0}.nums strong{font-size:25px;font-variant-numeric:tabular-nums}.nums small{display:block}.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e7e4dc;margin-bottom:14px}.stack i{border-right:1px solid white}.table{overflow:auto}#dims td:first-child{width:17%}#dims td:nth-child(2){width:24%}#money td:nth-child(2){width:17%;text-align:right;padding-right:22px;font-variant-numeric:tabular-nums}#money th:nth-child(2){text-align:right;padding-right:22px}small{font-size:13px;color:#566a60}#money td{padding:6px 8px}.matrix tr:hover td{outline:1px solid #aebcb1}summary{cursor:pointer}footer{margin-top:16px;color:#5d6f63;font-size:13px}.note{color:#a94d26}.off{color:#60746a}
+@media screen and (max-width:730px){section{padding:19px 14px}h1{font-size:24px}nav{gap:10px;font-size:14px}.flow,.split{display:block}.flow span{padding:2px 5px;font-size:14px}.flow em{padding:0 3px}.flow b{display:block;margin-bottom:5px}.matrix{min-width:650px}#dims{min-width:720px}#money td,#money th{font-size:12px;padding:5px 3px}.nums{gap:12px}.nums strong{font-size:19px}header{font-size:13px}}
+@page{size:A3 portrait;margin:15mm}
+@media print{nav,button{display:none}body,section{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-after:page;margin:0;padding:0}section:last-child{break-after:auto}.flow{padding:17px 0}td,th,#money td{padding:10px 7px}.matrix td,.matrix th{padding:10px 0}.table{overflow:visible}h1{margin-top:25px}body{font-size:17px}.hint{font-size:15px}}
+
+.top{display:flex;justify-content:flex-end;gap:18px;align-items:center;max-width:1130px;margin:auto;padding:13px 20px;background:#174b42;font-size:14px}
+.top a{color:white}.top a:first-child{margin-right:auto;font-weight:bold}
+nav{background:#fffdf7;position:sticky;top:0;z-index:5;border-bottom:1px solid #d6ded4;padding:9px 16px}
+nav a{padding:6px 4px;border-bottom:3px solid transparent}nav a.active{border-color:#ae532d;font-weight:bold}
+section{scroll-margin-top:80px}#pick{display:none}
+@media print{.top,nav,#pick{display:none}}
+@media screen and (max-width:760px){
+body{font-size:16px;line-height:1.65}
+section{padding:20px 15px;margin-bottom:10px}header{letter-spacing:0;font-size:13px}h1{font-size:23px;margin:16px 0 8px}h2{font-size:19px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px;gap:0;font-size:14px;text-align:center}nav a{padding:12px 0 9px}nav button{display:none}
+.top{font-size:14px;padding:12px 14px;gap:14px}.hint,footer{font-size:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.controls label{display:flex;align-items:center;padding:9px 3px;background:#f2f3eb;border-radius:7px;font-size:14px}
+.controls label:has(input:checked){background:#d4e8df}.controls input{width:17px;height:17px;flex-shrink:0;margin:0 6px}
+.controls button{grid-column:1/-1;min-height:40px;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}.nums strong{font-size:clamp(15px,4.5vw,20px)}
+.table{overflow:visible}
+#matrix{display:none}#near>p:first-of-type{display:none}#pick{display:block;background:#eff3ed;border-radius:10px;padding:13px}#place{padding:10px;font:inherit;color:#21594e;border-radius:8px;border:1px solid #97ada4;background:#fff;width:65%;margin-left:8px}
+#relationships p{display:grid;grid-template-columns:80px auto;gap:8px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #d7ddd5}
+table:not(#matrix),tbody{display:block;min-width:0!important}
+tr{display:block;border-bottom:1px solid #d2dacf;padding:12px 0}tr:has(th){display:none}
+table tr td,#money tr td,#dims tr td{display:block;border:none;width:auto!important;white-space:normal;text-align:left;padding:3px 0;font-size:15px;line-height:1.6}
+table tr td:first-child,#dims tr td:first-child,#money tr td:first-child{font-size:17px;font-weight:650;color:#20564c}
+#money tr:has(td){display:grid;grid-template-columns:1fr auto;column-gap:6px}#money tr td:nth-child(2){font-size:17px;color:#974b29;font-weight:600}#money tr td:nth-child(2)::after{content:" ㎡"}#money tr td:nth-child(3){grid-column:1/-1}
+#dims td:not(:first-child)::before,#near td:not(:first-child)::before{display:inline-block;font-weight:bold;margin-right:8px;letter-spacing:1px;font-size:13px;color:#896044}
+#dims td:nth-child(2)::before{content:"占位"}#dims td:nth-child(3)::before{content:"动作"}#dims td:nth-child(4)::before{content:"判断"}
+#near td:nth-child(2)::before{content:"保留"}#near td:nth-child(3)::before{content:"调整"}
+.flow{display:block;padding:16px 0}.flow b{display:block;margin-bottom:7px}.flow span{margin:3px 0}.flow em{padding:0 4px}.box{padding:12px}.split{display:block}
+}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r2">全部方案</a><a href="zoning.html">‹ 关联方案</a><a href="index.html#extras">专项 ›</a></div>
+<div class="folio-meta"><div>第 02 轮　 /　补充研究</div><a href="plans.html">第一轮</a></div></div><!--endlinks-->
+<div data-previous-ui="" class="top"><a href="./#design">← 装修首页</a><a href="plans.html">第一轮</a><a href="zoning.html">第二轮分区</a></div>
+<nav aria-label="研究章节"><a href="#area">面积试算</a><a href="#routes">生活动线</a><a href="#near">邻接关系</a><a href="#sizes">使用尺寸</a><button onclick="window.print()">打印当前试算</button></nav>
+<main>
+<section id="area"><header>住宅改造　/　第三轮前期研究 <b>01　面积分配</b></header>
+<h1>64.97 ㎡，怎么分配？</h1>
+<p>原图客餐厅 28.97、三间卧室 8.08＋6.93＋14.16、厨房 4.42、卫生间 2.41，合计 64.97 ㎡。这六个标注面积是比较基线。北侧 1.78 ㎡与南阳台另列，不提前折算为室内可用面积。</p>
+<div class="controls"><label><input type="checkbox" id="closet"> 独立衣帽间</label><label><input type="checkbox" id="eight"> 八席常态留空</label><label><input type="checkbox" id="room"> 电竞独立成房</label><label><input type="checkbox" id="big"> 更大沙发区</label><button onclick="resetAll()">恢复基线</button></div>
+<div id="budget" aria-live="polite"></div>
+<div class="table"><table id="money"></table></div>
+<p class="hint">每行按独占范围估算，区内已含操作位，跨区交通单列。仅改变选项对应的空间配额，增量是对比假设。日常六席按展开留位，临时八席可借用客厅，须另验餐椅与通道。衣帽间选项已扣回主卧整墙柜占地。</p>
+<div class="box hot"><b>总量接近，也不代表每处都放得下</b><p>仅淋浴和独厕的试排净面积就需 3.33 ㎡，比原卫 2.41 ㎡ 多 0.92 ㎡，还未计隔墙、排水立管和门。全屋余量不能直接转成湿区。先核原有防水范围和已批改管边界，保留双喷需求，暂不加入泡缸。</p></div>
+<footer>登记套内面积与图纸口径不同。上一轮约 73.04 ㎡为含阳台、部分墙柱和通道的轮廓估算。三者不可相减推断新增可用面积。隔墙变化、梁柱和异形边角均会改变结果。</footer></section>
+<section id="routes"><header>住宅改造　/　第三轮前期研究 <b>02　九类生活动线</b></header>
+<h1>从脱衣到挂回衣柜，分别走两条路</h1>
+<p>洗澡前在哪儿换衣、是否攒洗都可以灵活处理。以干区分类为起点，贴身衣物分机洗，普通衣物可直接入机，也可短暂放进双格篮。下图表示行为次序，不虚构现场步行距离。</p>
+<div id="flow"></div>
+<div class="box"><b>洗烘和自然晾晒都保留</b><p>北侧集中洗烘能缩短洗浴后的投放路径，但到南阳台仍有一段路。为提篮留出连续通道，避免横穿桌椅之间。若晾晒频率提高，先调整这条路的开口和障碍物。</p></div>
+<footer>下轮在同一比例平面上同时模拟两人使用、连续留宿及聚餐，分别画人和开门的占位。上一次仅用方块通过的结果不能代替操作验证。</footer></section>
+<section id="near"><header>住宅改造　/　第三轮前期研究 <b>03　空间邻接图</b></header>
+<h1>把洗衣放在换衣之后，把电竞留在通道之外</h1>
+<p><span class="desktop-guide">按行列交叉阅读。</span><b style="color:#286655">近</b> 表示优先缩短路线，<b style="color:#9b4b27">隔</b> 表示以墙、门或位置避开干扰，<b>借</b> 表示可分时复用。点号表示暂不限定相邻关系。</p>
+<div id="pick"><p class="hint">选一个空间，查看哪些功能适合靠近、分隔或分时使用。</p><label>选择空间 <select id="place"></select></label><div id="relationships" aria-live="polite"></div></div>
+<div class="table"><table id="matrix" class="matrix"></table></div>
+<div class="split"><div class="box"><b>首选 · 西北家政与更衣相邻</b><p>用原卧室 A 的 8.08 ㎡做容量试算。洗衣 3.40＋洗漱 2.00＋清洁柜 1.20＝6.60 ㎡。剩余 1.48 ㎡要应付通行与隔断，先不塞独立衣帽间。衣物回主卧整墙挂放。</p></div>
+<div class="box"><b>备选 · 分开两台迷你机</b><p>若四机一排挡住门，迷你机靠洗漱干区，洗烘塔靠家政柜。两处均要核实排水。北小阳台先保留燃气检修与开窗空间，不预设能容纳洗衣房。</p></div></div>
+<h2>第二轮三案的处理</h2>
+<table><tr><th>原方案</th><th>可保留的关系</th><th>必须重新解决</th></tr><tr><td>A 横厅</td><td>活动隔断收起后向厅敞开</td><td>取消入户洗烘。西窗沿墙 2450 mm 仅多 50 mm，不能直接认定双桌可用。</td></tr><tr><td>B 动静分区</td><td>留宿与电竞各有入口</td><td>取消入户洗烘。西北改家政后，电竞必须另找位置，不能与洗烘叠用。</td></tr><tr><td>C 功能重组</td><td>家政靠近卫浴，电竞移到公共区</td><td>优先复核南侧桌椅和阳台开口，若被占，改试东侧实墙，钢琴需同步换位。</td></tr></table>
+<footer>优先研究 C 的家政位置和 B 的分隔方式。更衣可由柜前空间承担，独立衣帽间需在解决通行后再评估。次卧完整遮挡与电竞区分离是两项独立条件。</footer></section>
+<section id="sizes"><header>住宅改造　/　第三轮前期研究 <b>04　家具及操作尺寸</b></header>
+<h1>图上要同时画出物体、使用者和过路的人</h1>
+<p>下表均为毫米。除已明确的尺寸外，均是本轮试排假设，供采购前比较。操作余量是设计目标，不能代替现场复尺、厂家安装要求或专业设计。</p>
+<div class="table"><table id="dims"></table></div>
+<div class="box hot"><b>原柱角钢琴位不再采用</b><p>沿用第一轮假定坐标，柱内边 4360 − 200 ＝ 4160，琴右边 2660 ＋ 1510 ＝ 4170，重叠 10。第二轮东墙候选区深 1630，扣琴深 650 和起身预留 1100 仍差 120。若背后兼作通道，还要额外留位。</p></div>
+<footer>第三轮首先测绘梁的两侧、L 柱外角到固定墙的距离、北侧窗与管线、阳台净开口。第一张图优先验证一人洗衣、另一人经过，客人留宿时两人照常使用电脑。各项尺寸过关后再决定墙线。</footer></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const money=[
+['主卧、更衣、梳妆',11.8,'含约 2.9 m 挂衣柜。改独立衣帽间时以 4.2 替换原柜 1.8。'],
+['可关闭留宿区',6.5,'按完全展开后算一次，收床后让给阅读和活动，不重复计面积。'],
+['双人电竞',4.8,'约 2.50 × 1.92 m，椅后无穿行。独立房间按 7.50 试算。'],
+['起居与移动电视',9.5,'按约 3.57 × 2.66 m，茶几可移开。大沙发方案增 1.50。'],
+['钢琴与演奏',3.35,'约 1.90 × 1.76 m，不含背后公共通道。吉他挂放。'],
+['餐叙',6.5,'约 3.1 × 2.1 m，六席。八席常态留空按 3.5 × 2.4 m。'],
+['可封厨房',4.42,'保留原面积，备餐借餐桌，冰箱位置须与餐区一起验证。'],
+['双喷与独厕',3.33,'净目标 1.80 × 1.10 ＋ 0.90 × 1.50，未解决局部边界。'],
+['洗漱干区',2,'按 1.4 m 长盆和前方站位估算。'],
+['家政洗烘',3.4,'约 2.00 × 1.70 m，含四机占位及前方操作。'],
+['清洁柜与扫拖',1.2,'含柜前取放，优先靠近水点。'],
+['入户及设备收纳',1.6,'挂衣、钥匙、包，另在干燥侧留网络设备位。无洗衣。'],
+['跨区通行',5.5,'约 0.9 m 宽、6.1 m 总长的占位假设，后续按路径复算。']]
+function table(id,cols,rows){$(id).innerHTML='<tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+const keys=['closet','eight','room','big']
+function budget(){let amounts=money.map(r=>r[1]);keys.forEach((k,i)=>{if($(k).checked)amounts[[0,5,2,3][i]]+=[2.4,1.9,2.7,1.5][i]})
+let sum=amounts.reduce((a,b)=>a+b),rest=64.97-sum
+$('budget').innerHTML='<div class="nums"><div><small>比较基线</small><strong>64.97 ㎡</strong></div><div><small>需求试算</small><strong>'+sum.toFixed(2)+' ㎡</strong></div><div class="note"><small>'+(rest>=0?'账面余量':'账面超出')+'</small><strong>'+Math.abs(rest).toFixed(2)+' ㎡</strong></div></div><div class="stack">'+amounts.map((x,i)=>'<i style="width:'+x/Math.max(sum,64.97)*100+'%;background:'+['#466e65','#9f573e','#d4ad74','#86a49a'][i%4]+'"></i>').join('')+'</div>'
+table('money',['功能区','试算 ㎡','分配依据'],money.map(([a,b,c],i)=>[a,amounts[i].toFixed(2),c]))}
+function resetAll(){keys.forEach(k=>$(k).checked=false);budget()}keys.forEach(k=>$(k).onchange=budget);budget()
+const flow=[
+['归家','玄关 / 包和钥匙 / 次净衣 / 客厅','两人一起进门时能同时卸包，开柜不挡入户，不穿洗衣区。'],
+['早起与睡眠','主卧 / 更衣 / 洗漱干区 / 餐区','两人同时刷牙，第三人去独厕不必穿过站位。梳妆台不依赖台盆。'],
+['洗浴和洗衣','干区换衣 / 分类篮 / 两台迷你机或大机 / 洗烘','允许在卧室换衣。分机洗与普通洗衣并行，开门取衣时另一人能离开淋浴间。'],
+['收衣归位','洗后 / 烘干或南阳台晾晒 / 整理 / 主卧挂衣','只走其中一条干衣路径。提篮不跨电竞椅背、琴凳或床尾。'],
+['做饭与上菜','取食材 / 清洗 / 备餐 / 炉灶 / 餐桌 / 洗碗机','一人主灶，另一人在外侧备菜。爆炒时隔断可关，回收餐具不绕热锅。'],
+['清洁','家政柜 / 客餐厅 / 房间 / 基站清洗','扫拖机从柜底直接出入，洗地机回充不占走道。主卧门槛和抬地需另核。'],
+['电竞与音乐','公共活动区 / 双人电脑区或钢琴 / 休息区','两处都在路线尽头。演奏时另一人可去阳台，夜间游戏不影响客房。'],
+['客人留宿','多功能房 / 关上遮挡 / 公共走道 / 卫浴前室','夜间上厕所不穿主卧和电竞区，洗衣无需先收床，门外不直视床面。'],
+['来客聚餐','玄关 / 客餐厅 / 客用如厕 / 客餐厅','六人先验证，八人需另测端座。来客不用经过私人更衣区，琴凳不当餐椅。']]
+$('flow').innerHTML=flow.map(([name,nodes,hint],i)=>'<div class="flow"><b>0'+(i+1)+'　'+name+'</b><div>'+nodes.split(' / ').map(x=>'<span>'+x+'</span>').join('<em>→</em>')+'<div class="hint">'+hint+'</div></div></div>').join('')
+const areas=['入户','餐厨','起居','电竞','琴区','留宿','主卧','更衣','卫浴','家政','南阳台']
+const marks={}
+function mark(t,list){for(let [a,b] of list)marks[[a,b].sort((x,y)=>x-y).join('-')]=t}
+mark('近',[[0,1],[0,2],[1,2],[2,3],[2,4],[2,10],[6,7],[7,8],[7,9],[8,9],[9,10]])
+mark('隔',[[0,9],[0,6],[0,5],[1,5],[3,5],[3,6],[3,8],[3,9],[4,5],[4,6],[4,8],[4,9],[5,8],[5,9],[6,9]])
+mark('借',[[2,5],[1,4]])
+const cs={'近':'q','隔':'x','借':'t','·':'z','—':'z'}
+$('matrix').innerHTML='<tr><th>关系</th>'+areas.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+areas.map((a,i)=>'<tr><td>'+a+'</td>'+areas.map((b,j)=>{let t=i===j?'—':marks[[Math.min(i,j),Math.max(i,j)].join('-')]||'·';return '<td class="'+cs[t]+'" title="'+a+'与'+b+'">'+t+'</td>'}).join('')+'</tr>').join('')
+table('dims',['对象','本体或净区假设','动作与留量目标','本轮判断'],[
+['双人电脑桌','每张至少 1200 × 800','两人并排至少 2400，椅后撤试留 1000，过路另加 900。','西窗沿墙只有 2450，南侧 2520。先核墙净长、阳台门和走线。'],
+['立式钢琴','1510 × 650','琴前留 1100 含凳和起身，背后有人走再加 900。','优先连续实墙，琴后另核厂家离墙量。避开柱角和潮湿面。'],
+['侧翻床','床垫宽 1500，柜宽 2190','收深 420、展开 1730，另留一侧 700 上下床。','原 B 西侧深 2418，若沿此方向展开只余 688，隔断厚度也要扣。'],
+['主床','床垫宽 1800，框 2090 × 1870','床两侧先各留 550，合计需 2970。','原主卧南段深 2891，差 79。试偏置或调整床框，避开梁线。'],
+['衣柜与梳妆','柜深 600，妆台 1000 × 450','柜前试留 900，妆台留座位 850，不共用同一时刻的站位。','先排整面挂衣柜，保留独立梳妆台。'],
+['洗烘四机','塔宽 730，迷你机各 550','一排 1830，深 700，前方另留 1000，按实物复核盖板。','北小阳台约 1223 × 1454，两边都短于 1830。不能直接整排放。'],
+['清洁与网络','基站柜 900 × 560，网络柜 550 × 660','核基站转向、补排水、工具抽出和机柜维护。','两个柜体分开，网络柜避水，复核散热与噪声。'],
+['淋浴与独厕','双喷 1800 × 1100，独厕 900 × 1500','两人同时转身，独厕单独开门，另核双喷流量。','净区相加已超原卫。两套花洒装得下不能说明能同时舒适使用。'],
+['双人洗漱','长盆 1400 × 550','前方试留 850，双龙头分开，两人站位之外另留去厕所的路。','先保通行，再决定是否做双龙头。'],
+['厨房','原宽 1454，台面深至少 600','单侧台面后余 854。洗碗机门打开会进一步收窄。','洗碗机、净水器、消毒柜均需留位，外侧备菜只能分担部分操作。'],
+['餐桌','1100 伸至 1800 × 800','按六人长边各三席试算，两侧各留 650，端部另验。','八人增加两端座位，须与冰箱和琴凳一起检查。'],
+['沙发与电视','沙发 2020 × 1000，电视车 1720 × 500','全躺深度暂按 1700，电视底架、移动几和电源线不得侵入。','按 3570 宽度相对摆放，中间约余 1370，须另外校验通阳台路径。'],
+['入口及阳台','次净衣柜深 430，晾晒和健身分时','带包转身和提篮通行先按 900 试排。','阳台不封窗。门净开宽、引体位置、宠物防坠均待核。']])
+const place=$('place')
+place.innerHTML=areas.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('')
+place.value='9'
+function showRelations(){
+ const i=Number(place.value)
+ $('relationships').innerHTML=[['近','靠近'],['隔','分隔'],['借','分时共用']].map(([code,title])=>{
+ const names=areas.filter((_,j)=>marks[[Math.min(i,j),Math.max(i,j)].join('-')]===code)
+ return '<p><b>'+title+'</b><span>'+(names.join('、')||'暂无指定')+'</span></p>'
+ }).join('')
+}
+place.onchange=showRelations;showRelations()
+function here(){
+ const list=[...document.querySelectorAll('main section')]
+ const current=list.filter(s=>s.getBoundingClientRect().top<120).pop()||list[0]
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current.id))
+}
+window.addEventListener('scroll',here,{passive:true});here()
+</script><!--endfolio--><div id="endRounds"><a href="zoning.html">‹ 关联方案</a><a href="index.html#r2">全部方案 · 02 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>

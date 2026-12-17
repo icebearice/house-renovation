@@ -1,0 +1,68 @@
+/* Screen-only design system. The original print plates keep their scales. */
+:root{--paper:#faf7ef;--card:#fffdf8;--ink:#282f27;--pine:#244c40;--rust:#a44424;--rule:#ded9cd;--soft:#6b705f;--book:Georgia,"Songti SC","Noto Serif CJK SC",STSong,serif;--copy:system-ui,"PingFang SC",sans-serif}
+html{background:var(--paper);scroll-padding-top:15px}
+html body{margin:0 auto!important;max-width:1360px!important;padding:0 clamp(14px,4vw,52px) 32px!important;color:var(--ink)!important;background:var(--paper)!important;font:16px/1.72 var(--copy)!important;accent-color:var(--pine)}
+body>main,body>#screen,body>#app{max-width:none!important;margin:0 auto!important;padding-inline:0!important;padding-top:0!important;width:100%!important}
+body [data-previous-ui]{display:none!important}
+#allRounds,#endRounds{font:15px/1.55 var(--copy);color:var(--pine);text-align:left;margin:0 auto;letter-spacing:0}
+#allRounds .folio-bar,#allRounds .folio-meta,#endRounds{display:flex;align-items:center;gap:clamp(10px,2vw,27px)}
+#allRounds .folio-bar{padding:17px 0;border-bottom:1px solid var(--rule)}
+#allRounds a,#endRounds a{display:inline-flex;align-items:center;justify-content:center;font:500 15px/1.5 var(--copy);color:var(--pine);padding:6px 0;text-decoration:none;white-space:nowrap;min-height:34px}
+#allRounds .folio-brand{font:bold 22px/1 var(--book);letter-spacing:.08em;color:var(--ink);gap:10px;margin-right:auto}
+.folio-brand span{box-sizing:border-box;width:36px;height:36px;border:10px solid #b9522c;border-bottom:0;border-radius:24px 24px 0 0;position:relative}
+.folio-brand span:before{content:'';position:absolute;inset:3px 3px 0;border-radius:8px 8px 0 0;background:#244c40}
+#allRounds .folio-index{color:#fffdf2;background:var(--pine);padding:8px 17px;border-radius:7px}
+#allRounds .folio-meta{padding:22px 0 8px;gap:5px 18px;flex-wrap:wrap}
+#allRounds .folio-meta div{margin-right:auto;font:bold 14px/1.55 var(--copy);color:var(--rust);letter-spacing:.08em}
+#allRounds .folio-meta a{font-size:14px;min-height:30px;padding:4px 0;text-decoration:underline;text-decoration-color:#bfc8bd;text-underline-offset:5px}
+#allRounds a:hover,#endRounds a:hover{color:var(--rust)}
+#allRounds .folio-index:hover{background:#386555;color:white}
+#endRounds{justify-content:space-between;padding:20px 0;margin-top:42px;border-top:1px solid var(--rule)}
+#endRounds a:nth-child(2){color:var(--rust);font-weight:600}
+body :is(header,.intro,.hero,aside):has(h1),body #cover{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--ink)!important;margin:0 0 20px!important}
+body :is(header,.intro,.hero,aside):has(h1) :is(p,small,b,strong){color:var(--ink)!important}
+body :is(.hero,.intro):has(h1) a:not(.btn){background:transparent!important;color:var(--pine)!important;border-color:var(--rule)!important;text-underline-offset:4px}
+body header:has(h1){display:block!important}
+body .hero:has(h1)>small,body .intro>.eyebrow:has(+h1),body #color .tag,body header>small:has(+h1),body #cover>.top,body header>div:has(>h1)>small:first-child,body header>div.tag:has(+h1){display:none!important}
+body main>header:has(h1)>div:has(>h1)>a[href="./round8.html"],body main>header:has(h1)>div>a[href="./#design"]{display:none!important}
+body h1,body h2,body h3{font-family:var(--book)!important;font-weight:600!important;line-height:1.34!important;letter-spacing:.01em!important;text-wrap:pretty}
+body h1{color:var(--ink)!important;font-size:clamp(28px,3.6vw,46px)!important;margin:4px 0 12px!important;text-align:left!important}
+body h2{font-size:clamp(21px,2.3vw,29px)!important;margin-block:12px 8px}
+body h3{font-size:clamp(17px,1.7vw,21px)!important}
+body h1+p,body h1+small,body .hero:has(h1) p,body .intro p{line-height:1.78!important;font-size:16px!important;color:#515b50!important;max-width:78ch;margin:6px 0 20px!important}
+body p{line-height:1.72;text-wrap:pretty}
+body :is(button,select,input){font-family:var(--copy)!important;accent-color:var(--pine)}
+body :is(button,select):not([hidden]){border-radius:8px!important;border:1px solid #d6d1c4!important;background:var(--card)!important;color:var(--pine)!important;box-shadow:none!important;cursor:pointer;font-weight:500;line-height:1.5;min-height:37px;max-width:100%}
+body button:is(.on,.sel,.active,.selected,.dark,.current,[aria-pressed=true],[aria-selected=true]),body .btn{background:var(--pine)!important;color:#fffdf4!important;border-color:var(--pine)!important}
+body button:is(.on,.sel,.active,.selected,[aria-pressed=true],[aria-selected=true]) :is(small,b,span,strong){color:inherit!important}
+body button:hover{border-color:var(--pine)!important}
+body :focus-visible{outline:3px solid #c17543;outline-offset:3px}
+body :is(nav,.tools,.tabs,.filters,.ctrl,.stepnav,.pills):has(button){border-color:var(--rule)!important;box-shadow:none!important;gap:7px}
+body :is(.stick,.sticky,#tools):has(button){background:var(--paper)!important;box-shadow:none!important;border-color:var(--rule)!important}
+body :is(.map,.paper,.panel,.chart,.box,.card,article,dialog):not(.on,.bad,.ok,#cover){border-radius:14px!important;background-color:var(--card)!important;border-color:var(--rule)!important;box-shadow:0 3px 14px #42260905!important}
+body :is(.map,.paper,.panel,.chart,.box,.card,article):not(#cover):has(svg){outline:1px solid var(--rule);outline-offset:-1px}
+body :is(.note,.tip,.notice,.advice):not(.bad,.error,.warn){border-left:3px solid var(--rust)!important;border-radius:0 9px 9px 0!important;color:#584635!important;background:#f1eade!important;padding:11px 15px!important}
+body table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+body table :is(td,th){border-color:var(--rule)!important;line-height:1.6}
+body table th{background:#e7ece2!important;color:var(--pine)!important;font-weight:650}
+body table tr:hover td:not(.bad,.ok,.warn,.red){box-shadow:inset 0 0 0 100px #6576570b}
+body dialog::backdrop{background:#1f3029c4}
+body svg{font-family:var(--copy)}
+body :is(.scroll,.table-wrap){-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+html body{font-size:15px!important;padding-inline:14px!important}
+#allRounds .folio-brand{font-size:18px;gap:6px}
+.folio-brand span{height:29px;width:29px;border-width:8px}
+#allRounds .folio-bar{padding:10px 0;gap:13px}
+#allRounds a,#endRounds a{font-size:14px}
+#allRounds .folio-index{padding:6px 10px}
+#allRounds .folio-meta{padding:12px 0 5px;gap:2px 12px}
+#allRounds .folio-meta div,#allRounds .folio-meta a{font-size:13px}
+body h1{font-size:clamp(25px,6.9vw,32px)!important}
+body h1+p,body .hero:has(h1) p,body .intro p{font-size:15px!important;margin-bottom:14px!important}
+body h1+small{font-size:14px!important}
+body :is(nav,.tools,.tabs,.filters,.ctrl,.pills):has(button){gap:5px}
+body :is(button,select):not([hidden]){min-height:36px}
+body :is(.map,.paper,.panel,.chart,.box,.card,article){min-width:0}
+}
+@media(max-width:370px){#allRounds .folio-bar{gap:8px}#allRounds .folio-bar a:not(.folio-brand){font-size:13px}#allRounds .folio-index{padding:5px 7px}}

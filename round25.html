@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>25 · 东南角的 350 mm</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:16px;background:#f3efe6;color:#213f38;font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;font-size:14px}a{color:inherit}section,.hero{padding:20px;background:#fffdf7;border-radius:16px;margin:14px 0}.hero{background:#183e37;color:#fcf4df}h1,h2,h3,p{margin:8px 0}h1{font-size:clamp(25px,4vw,39px)}h2{font-size:22px}h3{font-size:17px}small,.sub{font-size:13px;color:#766350}.hero small{color:#ecc58c}button,input{font:inherit;border:1px solid #cec5b7;border-radius:9px;padding:7px 10px;background:#fdfaf3;color:inherit}button{cursor:pointer;font-size:14px}.on{background:#205549;color:white}.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.duo>*{min-width:0}svg{display:block;width:100%;height:auto;max-height:500px}svg text{font-family:system-ui,sans-serif}#app svg{cursor:zoom-in}.hint,.bad{padding:12px;border-radius:9px;background:#e4eee6;margin:10px 0}.bad{background:#f6e0cc}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;border-bottom:1px solid #dad6c9;text-align:center}th{color:#79604c}tr.sel{background:#e4eee6}input{width:72px}label{font-size:14px}#paper{display:none}[hidden]{display:none!important}dialog{border:0;border-radius:12px;max-width:96vw;max-height:92vh}dialog svg{min-width:740px;max-height:none}dialog button{position:sticky;top:0;left:0}#pos{width:100%;accent-color:#205549}.figure{background:#f9f5eb;border-radius:12px;padding:6px}.tag{font-weight:650;color:#985529}
+@media(max-width:690px){body{padding:10px;font-size:15px}.duo{display:block}.hero,section{padding:13px}button{padding:7px;font-size:13px}nav{gap:5px}td,th{font-size:12px;padding:6px 2px}h2{font-size:20px}}
+@page{size:A4;margin:12mm}@media print{#app,dialog{display:none}#paper{display:block}body{padding:0;background:white;font:13px/1.45 system-ui;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{break-after:page}.sheet:last-child{break-after:auto}.sheet svg{max-height:83mm}.sheet .large svg{max-height:108mm}.sheet td,.sheet th{padding:4px;font-size:12px}.sheet p{margin:5px 0}.sheet h3{font-size:15px}.sheet h2{font-size:20px}}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r25">全部方案</a><a href="round24.html">‹ 上一轮</a><a href="round26.html">下一轮 ›</a></div>
+<div class="folio-meta"><div>第 25 轮　 /　主卧与收纳</div><a href="round25.pdf">图册 PDF ↓</a></div></div><!--endlinks-->
+<main id="app"><header data-previous-ui=""><b>居所志　/　25</b><a href="round24.html">两房底图</a><a href="round25.pdf">下载图册 ↓</a></header>
+<div class="hero"><small>主卧东南角　/　退墙 350 mm</small><h1>柜深 950，最后一件怎么拿？</h1>先看 D 的下层深抽，再切到 B 看纵向挂杆。两者占地相同，改变的是手伸进去的距离和床尾站位。</div>
+<nav id="tabs"></nav><section><div id="intro"></div><div class="duo"><div><div id="top" class="figure"></div><div class="row" id="steps"></div><input id="pos" type="range" min="0" max="100" value="100" oninput="step=+this.value;move()"><div id="action"></div></div><div id="explain"></div></div></section>
+<section id="cuts"></section><section><h2>03　结构确定后，再算两房</h2><p>模拟每组 20 套，上下装分别挂。长衣 13 件、短厚外套 11 件是试算例值。客人的 353 宽柜格与入口次净衣均不计入。</p>
+<div class="row" id="inputs"></div><p><button onclick="reset()">恢复默认</button> <button onclick="reset(70)">改为每套 70 mm</button></p><div id="cap"></div></section><section id="loc"></section><section id="end"></section></main><div id="paper"></div><dialog id="zoom"><button onclick="this.parentElement.close()">关闭 ×</button><div></div></dialog><script>
+const $=x=>document.getElementById(x),ids='ABCDEF',green='#aacfc0',clay='#dc9b70',blue='#a7c6da',wood='#764933',cream='#f6e7c9',ink='#213e37'
+let sel=3,step=100,v=[60,13,11,800]
+const options=[
+['后排软袋','前排照常挂，后排藏低频软物','宽格后部放 470 × 300 × 440 软袋，窄格后部放 230 × 300 × 440 软袋。后区净深 332，预留 32 给前后间隙。','开双门，暂时取下前排长衣。抓长提带，把后袋拖至门口再提起。','适合备用薄毯。拿一次要动前排衣物，后排不计第二根杆。',0],
+['纵挂长衣','把长衣杆转 90°，从前往后排','宽格净宽 581，按衣物肩宽包络 500 试放。深度 890 先扣前后合计 90，按 800 的纵杆试算，再扣杆端 20。窄格仍双短挂，后放轻袋。','双门开足，人站在北侧。把挂杆拉向床尾，先取前件，再沿侧面拨开衣服取后件。','按行程 800，杆尾仍在柜内 87。门扇挡住侧面，后件须向前滑。需验证带载行程、铰链净口和衣肩宽。',800],
+['窄列拉篮','牺牲一列双短挂，改为深拉篮','右格净宽 323。每篮外宽暂按 255，左右各留 34 给导轨和铰链。上方保留轻物格，下方三篮各深 800。左侧照 A 处理。','打开右门，分次拉出单篮，从上方拿取。右侧靠窗，只能从北侧接近。','床尾数字是投影。窄列正对床南侧通道，实际还可借床侧站位。少了两根短挂杆，优先保留挂衣时不选。',850],
+['下层深抽','上面挂大衣，下面做深抽','宽格下方做两只独立内抽，抽盒外宽 500、深 800、单层净格高 220。宽格后面上部和窄格后面照 A 存轻件。','先移走电视车。开两扇 295 门，从北侧拉出一只抽屉，拿后半段的叠衣，关好再开另一只。','对比 500 深抽盒，两层各多 300 深，剩下的空间给门、背板和五金。最末端受门扇限制，常用物靠前。',850],
+['纵挂短衣','用两根纵向短杆换取挂衣余量','宽格上下各一根纵杆，净高各 1120。窄格改挂长衣。次卧内部同步改为 520 长挂、375 双短挂、353 客人专格，柜体外轮廓不变。','先开双门，只拉一层。上层需验证两人能否够到拉手，最里面一件仍须向前拨。','容量对五金长度很敏感。主卧长衣仅剩 5 件位置，次卧取衣更频繁。上下两层都需要独立核载。',800],
+['侧开排除','侧面没有可供开门的通道','南端距墙约 51，北边紧贴中柜，东面是原有墙体。不能把这块 350 当成可从阳台侧打开的柜门。','即使正面开门，南侧仍没有可站的位置。','剔除，不把不可达空间计入容量。',0]]
+function R(x,y,w,h,c,stroke=ink){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="3"/>'}
+function T(x,y,l,f=48,c=ink){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" dominant-baseline="central" font-size="'+f+'">'+l+'</text>'}
+function line(x,y,a,b,c=ink,w=4){return '<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function svg(w,h,s){return '<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'}
+function plan(i,n){
+let x=1220,y=540,k=Math.max(0,(n-30)/70),ang=Math.min(n/30,1)*Math.PI/2,travel=Math.round(options[i][5]*k),wide=i!==2
+let s=R(0,0,86,820,clay)+R(86,0,1134,1531,'#faf4e7')+R(x,0,600,540,'#d2b49c')+T(1520,250,'中柜',70)+R(x,y,940+10,940,wood)+R(x+42,y,890,581,cream)+R(x+42,y+599,890,323,cream)+R(x+600,0,350,540,ink)+R(2170,0,70,1531,ink)+R(0,1531,2240,48,ink)
+s+=line(x+600,540,x+600,1480,'#bd4b2d',9)+T(1510,435,'600',64)+T(1995,435,'＋350',64,'white')+T(640,85,'北 ↑　床尾净距 1134',68)+T(680,1440,'南侧余 51 ↓',60)
+s+=R(210,175,470,325,green)+T(445,336,'侧站',69)+T(610,i===2?880:1210,'← 朝床拉出',64)
+function leaf(a,b,f,open){let z=open?ang:0;return line(x,a,x-Math.sin(z)*b,a+f*b*Math.cos(z),wood,18)}
+s+=leaf(y,295,1,wide)+leaf(y+590,295,-1,wide)+leaf(y+940,350,-1,!wide)
+function rod(yy,w,count){let a=R(x+42,yy,540,w,green)+R(x+582,yy,332,w,'#f1c890')
+for(let j=0;j<count;j++)a+=line(x+65,yy+(j+.5)*w/count,x+545,yy+(j+.5)*w/count,ink,10)
+return a}
+s+=rod(y+599,323,5)+rod(y,581,9)
+if(i===1||i===4){
+let a=x+87-travel;s+=R(x+42,y,890,581,cream)+R(a,y+40,800,500,green)
+for(let j=0;j<13;j++)s+=line(a+25+j*60,y+55,a+25+j*60,y+523,ink,9)
+s+=line(a,y+290,a+800,y+290,wood,19)+T(a+400,y+180,'纵杆 800',65,'white')
+}else if(i===2||i===3){
+let b=i===2?y+633:y+40,w=i===2?255:500;s+=R(x+42,b-32,890,w+64,cream)+R(x+50-travel,b,800,w,blue)+line(x+590-travel,b,x+590-travel,b+w,wood,8)+T(x+450-travel,b+w/2,'深 800',66)
+}else if(i===0){s+=R(x+42,y,540,581,'#faf4e7')+R(x+600-k*920,y+55,300,470,clay)+T(x+750-k*920,y+290,'软袋',62)}
+else{s+=line(x,1480,2170,1480,'#bb3c23',20)+T(1720,1270,'侧开受阻',64)}
+return svg(2250,1590,s)}
+function section(i,side=false){
+let w=side?950:940,s=R(0,0,w,2600,wood),t=(x,y,a,b,c,l,m)=>R(x,y,a,b,c)+T(x+a/2,y+b/2-30,l,Math.min(59,(a-14)/l.length))+T(x+a/2,y+b/2+40,m,Math.min(47,(a-14)/m.length))
+function long(x,a){return t(x,42,a,520,cream,'床品','520')+t(x,580,a,1480,clay,'长挂','1480')+[2078,2316].map(y=>t(x,y,a,220,blue,'抽屉','格高 220')).join('')}
+function short(x,a){return t(x,42,a,200,cream,'薄件','200')+[260,1398].map(y=>t(x,y,a,1120,green,'短挂','1120')).join('')}
+function baskets(x,a){return t(x,42,a,940,cream,'轻物','940')+[1000,1518,2036].map(y=>t(x,y,a,500,blue,'拉篮','格高 500')).join('')}
+if(!side)s+=(i===4?short(0,581):long(0,581))+(i===2?baskets(599,323):i===4?long(599,323):short(599,323))
+else{
+s+=i===2?baskets(42,890):i===4?short(42,890):long(42,890)
+if(i===3||i===0)s+=t(582,580,332,1480,'#f3c889','软袋','深 300')
+if(i===3||i===2)for(let y of i===2?[1000,1518,2036]:[2078,2316])s+=t(50,y+20,800,i===2?450:180,blue,'抽盒外深 800','前后留量 90')
+if(i===4||i===1)for(let y of i===4?[260,1398]:[580])s+=line(87,y+95,887,y+95,wood,25)+T(487,y+235,'纵杆 800',57)
+s+=line(600,0,600,2600,'#b64e31',7)}
+return s}
+function cuts(i){return svg(2130,2870,T(490,80,'正面　581 / 323',77)+T(1630,80,(i===2?'窄格':'宽格')+'侧剖　门在左',72)+'<g transform="translate(12 170)">'+section(i)+'</g><g transform="translate(1160 170)">'+section(i,true)+'</g>')}
+const rule='<p>柜体 940 宽 × 950 深 × 2600 高。与中柜共用的北侧板已扣在中柜。正面净格 581 ＋ 隔板 18 ＋ 323 ＋ 南侧板 18。平面挂衣线仅示方向，不代表实际件数。三扇门按 295、295、350 分格。深度按门及前隙 42 ＋ 540 ＋ 332 ＋ 背板 18。</p><p>红线标原 600 深边界。后部可利用空间不等于多一排衣架。图示挂格高尚需扣杆位、五金。抽屉和拉篮均须先开门，一次只拉一个。</p>'
+function calc(i,[set,L,H,len]){
+let bars=[703,323,i===2?0:i===4?len:323],long=i===1?len:i===4?323:581,gl=i===4?520:353,gh=i===4?375:542
+let div=(x,y)=>Math.max(0,Math.floor((x-20)/y)),a=bars.map(x=>div(x,set)),daily=Math.min(20,a.reduce((x,y)=>x+y,0)),best=-1,arr
+for(let u=0;u<=a[0];u++)for(let b=0;b<=a[1];b++){
+let c=daily-u-b;if(c<0||c>a[2])continue
+let each=[u,b,c],extra=each.map((x,j)=>div(bars[j]-x*set,80)),score=extra.reduce((x,y)=>x+y,0)*10000+Math.min(...each.map((x,j)=>bars[j]?bars[j]-20-x*set-extra[j]*80:999))*10+b+u
+if(score>best){best=score;arr={each,extra}}}
+let ml=Math.min(L,div(long,60)),sl=Math.min(L-ml,div(gl,60)),mh=Math.min(H,2*arr.extra.reduce((x,y)=>x+y,0)+div(long-ml*60,80)),sh=Math.min(H-mh,div(gl-sl*60,80)+2*div(gh,80))
+let lack=[40-2*daily,L-ml-sl,H-mh-sh].map((x,j)=>x?['日常','长衣','厚衣'][j]+'差'+x:'').filter(Boolean).join('、')
+return {bars,long,gl,gh,daily,ml,sl,mh,sh,lack,arr}}
+function table(head,rows){return '<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(([i,...r])=>'<tr class="'+(i===sel?'sel':'')+'"><td>'+ids[i]+'</td>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function compare(vals){return table(['结构','主卧套','主长 / 厚','次长 / 厚','差额'],options.slice(0,5).map((o,i)=>{let q=calc(i,vals);return [i,q.daily*2,q.ml+' / '+q.mh,q.sl+' / '+q.sh,q.lack||'排下']}))}
+function detail(i,vals){
+let q=calc(i,vals)
+return '<div class="'+(q.lack?'bad':'hint')+'"><b>'+ids[i]+'　'+(q.lack||'按试算值排得下')+'</b>　主卧 '+2*q.daily+' 套，另挂 '+q.ml+' 长、'+q.mh+' 厚。次卧分担 '+q.sl+' 长、'+q.sh+' 厚。</div><p>主卧短挂每层按 '+q.bars.join(' ＋ ')+'，每组可放 '+q.arr.each.join(' ＋ ')+' 套。主卧长杆 '+q.long+'。次卧长杆 '+q.gl+'、双短杆各 '+q.gh+'。每杆先扣 20，按每套 '+vals[0]+'、每件长衣 60、每件短厚衣 80 逐段取整。</p>'}
+const notes='<h2>复尺时最值得验证的三件事</h2><p><b>先试挂。</b> 选 5 套常穿衣物，按日常松紧挂好。若超过 303 mm，D 的窄格就排不下 5 套。再试 10 套加一件厚外套是否在 683 内。衣物肩宽、长衣垂长也要实测。</p><p><b>再试抽。</b> D 的 800 深抽盒从门内 50 起步，要走 850 才全部露出。这是设计目标，五金型号未定。若只走 750，后端仍藏 100。让厂家用实物演示带载抽出、铰链避位和复位。若无法实现，缩短或用 A。</p><p><b>最后试站。</b> 按主卧实测长 4174、床架假设长 2090、退 350、前柜 600，床尾余 1134。D 抽盒前端原在门内 50，拉出 850 后净余 334。B 杆前端原在门内 87，拉出 800 后余 421。均不含拉手和衣物外凸。取物前移走电视车，关闭中柜门。图示站位只代表脚下范围，需实测能否从侧面够到后件。次卧仍需移电竞椅取衣。</p><p class="sub">按第 24 轮 C 的拟建墙体和 1320 × 600 次卧柜推演。东南角折墙、现场门窗收口、柜高与梁位尚待复尺。图示为设计比较，未选定五金，不能直接下单。</p>'
+function locator(){
+let s=R(0,0,4174,2891,'#f5e9d7')+R(3824,0,350,1891,ink)+R(0,370,2090,1810,clay)+T(1045,1275,'床架 2090 × 1810',126)+R(0,2211,420,680,green)+R(3450,20,374,800,green)+R(3224,820,600,1080,green)+R(3224,1900,950,940,'#edab60')+R(3824,1900,350,940,'#ae4d31')+T(3524,1360,'中柜',128)+T(3530,2350,'南柜',137)+T(3999,2350,'350',120,'white')+T(2657,1700,'← 1134 →',139)+T(2290,180,'北 ↑　房门',121)+line(2500,0,3400,0,'#fffdf7',30)+line(1264,2891,2911,2891,'#458079',36)+T(2087,2720,'飘窗 1647',127)
+return svg(4220,2940,'<g transform="translate(20 20)">'+s+'</g>')}
+const loc='<h2>04　回到主卧看位置</h2>'+locator()+'<p>深红色为东南角额外的 350。靠北的入口薄柜和中柜不变。图示只标主卧内侧的让位轮廓，完整隔墙、墨菲床、双桌及移椅路径见<a href="round24.html">上一轮平面</a>。</p>'
+function move(){
+let i=sel,o=options[i],d=Math.round(o[5]*Math.max(0,(step-30)/70))
+$('top').innerHTML=plan(i,step)
+$('steps').innerHTML=[0,30,65,100].map((n,j)=>'<button class="'+(step===n?'on':'')+'" onclick="step='+n+';move()">'+['收起','开门',i===0?'拖袋':'拉出一半','取物'][j]+'</button>').join('')
+$('action').innerHTML='<p class="sub">'+(i===5?'南侧仅 51，无法开门。':i===0?'演示前排长衣移走后拖出软袋。':d?'向床尾移动 '+d+'，床尾到伸出部件的投影净距 '+Math.min(1134,1134-d+([1,4].includes(i)?87:50))+'。':'先开门，再操作五金。')+' 图纸可点击放大。</p>'
+}
+function update(){
+$('cap').innerHTML=compare(v)+(sel===5?'':detail(sel,v))+'<small>按日常衣物全留主卧、长衣优先留主卧、余杆再放厚外套的次序分配。每人一层，零头不跨杆合并。纵杆长度试算仅影响 B、E，图示仍按 800。</small>'}
+function choose(i){sel=i;step=100;let o=options[i]
+$('tabs').innerHTML=options.map(([t],j)=>'<button class="'+(i===j?'on':'')+'" onclick="choose('+j+')">'+ids[j]+' '+t+'</button>').join('')
+$('intro').innerHTML='<span class="tag">01　/　'+ids[i]+' · '+o[0]+'</span><h2>'+o[1]+'</h2>'
+$('explain').innerHTML='<h3>怎么分</h3><p>'+o[2]+'</p><h3>怎么拿</h3><p>'+o[3]+'</p><div class="hint">'+o[4]+'</div>'
+$('cuts').innerHTML=i===5?'<h2>02　侧开排除</h2>'+locator():'<h2>02　正面与侧剖　/　'+ids[i]+'</h2><div class="duo"><div>'+cuts(i)+'</div><div>'+rule+'</div></div>'
+$('steps').hidden=i===5;$('pos').hidden=i===5;move();update()}
+function reset(s=60){v=[s,13,11,800];$('inputs').innerHTML=['每套 mm','长衣件数','短厚件数','纵杆 mm'].map((x,j)=>'<label>'+x+' <input type="number" min="'+[35,0,0,400][j]+'" max="'+[130,60,60,800][j]+'" value="'+v[j]+'" onchange="if(this.value&&this.checkValidity()){v['+j+']=+this.value;update()}else this.value=v['+j+']"></label>').join('');update()}
+$('loc').innerHTML=loc;$('end').innerHTML=notes;reset();choose(3)
+$('app').onclick=e=>{let a=e.target.closest('svg');if(a){$('zoom').querySelector('div').innerHTML=a.outerHTML;$('zoom').showModal()}}
+let count=0
+const page=(title,b)=>'<div class="sheet"><small>居所志　/　25　东南角　·　单位 mm　　 '+(++count)+'</small><h2>'+title+'</h2>'+b+'</div>'
+$('paper').innerHTML=page('退 350，东南角的 950 深怎么用？',locator()+rule+'<h3>默认 40 套 ＋ 13 长 ＋ 11 厚，每套 60</h3>'+compare(v)+'<p>A 后排软袋　 B 纵挂长衣　 C 窄列拉篮　 D 下层深抽　 E 纵挂短衣</p><p>F 侧开排除。柜南端仅余 51，北侧是中柜，东侧是墙。客人净宽 353 专格和入口次净衣区不计入。</p>')+options.slice(0,5).map((o,i)=>page(ids[i]+'　'+o[0]+'　/　'+o[1],'<div class="duo" style="grid-template-columns:1fr 1fr"><div>收起'+plan(i,0)+'</div><div>取物'+plan(i,100)+'</div></div><div class="duo large"><div>'+cuts(i)+'</div><div><h3>怎么分</h3><p>'+o[2]+'</p><h3>怎么拿</h3><p>'+o[3]+'</p><p>'+o[4]+'</p></div></div>'+detail(i,v))).join('')+page('每套变厚，或纵杆缩短，会怎样？','<h3>每套 70，纵杆 800</h3>'+compare([70,13,11,800])+'<h3>每套 60，纵杆 600</h3>'+compare([60,13,11,600])+notes)
+</script><!--endfolio--><div id="endRounds"><a href="round24.html">‹ 上一轮</a><a href="index.html#r25">全部方案 · 25 / 43</a><a href="round26.html">下一轮 ›</a></div><!--folioend--></html>

@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>北侧四案 · 厨餐与洗护</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3eb;color:#203e38;font:15px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1280px,95%);margin:auto;padding-bottom:45px}header,.flex,nav,.switch,.tools,.keys,.stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.flex{justify-content:space-between}header{padding:14px 0;border-bottom:1px solid #d8d4c9;font-size:14px}a{color:#236656;text-underline-offset:3px}header a{text-decoration:none}header b{letter-spacing:2px;color:#97522f}h1,h2,h3,p{margin:0}h1{font:600 clamp(25px,3vw,39px)/1.35 "PingFang SC",sans-serif;margin:18px 0 6px}h2{font-size:21px;margin:8px 0}h3{font-size:16px}small,footer,.muted{color:#526961;font-size:13px}button,select{color:inherit;background:#fffdf7;cursor:pointer;font:inherit;border:1px solid #c6cfc4;border-radius:8px;padding:7px 11px}button:hover{border-color:#316a54}button[aria-pressed=true]{background:#174c40;color:#fffef8;border-color:#174c40}nav{margin:16px 0 10px;flex-wrap:nowrap;gap:6px}nav button{flex:1;padding:11px 0;font-size:16px;font-weight:600}nav span{font:italic 21px Georgia;padding-right:7px}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:18px;align-items:start}.card{border:1px solid #ded9ce;border-radius:13px;overflow:hidden;background:#fffef9}.tools,.keys{padding:10px 12px;font-size:13px}.tools{border-bottom:1px solid #e8e6de}.tools select{margin-right:auto}.switch{gap:6px;padding:10px 10px 0}.switch button{flex:1;font-size:14px;padding:7px 2px}input{accent-color:#176351;margin:0 4px 0 0;vertical-align:middle}.keys{border-top:1px solid #e8e6de;justify-content:center;font-size:12px}.keys span:first-child{color:#a64e1a}svg{width:100%;display:block}svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;dominant-baseline:central;font-weight:580}#canvas{overflow:auto;max-height:79vh}#canvas.big svg{width:1050px}aside{padding:0 3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:11px 0}.stats div{padding:9px 0;background:#e2eade;border-radius:9px}.stats strong{display:block;font:600 23px Georgia}.stats small{font-size:12px}.walk{margin-top:12px;padding-top:10px;border-top:1px solid #dad8ca}.walk select{padding:3px 6px}.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}.paths button{font-size:14px;padding:8px 0}button:disabled{color:#848882;opacity:.65;cursor:default}.result,.warn{margin:10px 0;padding:12px 14px;border-radius:8px;background:#e1ede7;color:#155246}.warn{background:#f6e6d5;color:#803e21}.section{margin-top:24px;border-top:1px solid #d5d5c9;padding-top:12px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.compare article{padding:14px}.compare p{font-size:14px}.compare h3{display:flex;align-items:center;justify-content:space-between}.compare button{font-size:13px;padding:3px 10px}.compare svg{margin:8px auto;max-height:350px}.compare small{display:block;margin:5px 0;color:#94532f}details{border-top:1px solid #d8d6cc;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0}.print{display:none}
+@media(max-width:900px){.layout{display:flex;flex-direction:column;gap:4px}.layout>*{width:100%}main{width:94%}body{font-size:14px}h1{margin:10px 0 5px}header{padding:9px 0;font-size:13px}nav{gap:4px;margin:10px 0 7px}nav button{font-size:13px;padding:8px 0}nav span{font-size:16px;padding-right:3px}.switch{padding:7px 6px 0}.tools,.keys{padding:7px;gap:6px}.tools select,.tools button{padding:4px}.keys{font-size:11px}.compare{grid-template-columns:1fr}.walk{margin-top:5px}aside{display:flex;flex-direction:column}.walk{order:-1}#canvas.big svg{width:810px}h2{font-size:19px}.stats{margin:8px 0}.result,.warn{padding:9px 11px}.paths{margin:6px 0}.paths button{padding:6px 0}}
+@page{size:A3 portrait;margin:14mm}@media print{main{display:none}.print{display:block}.print section{break-after:page}.print section:last-child{break-after:auto}.print svg{height:221mm;margin:10px 0}.print h1{font-size:27px}.print h2{font-size:20px}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.print p{margin:9px 0}.print details{padding:9px 0}}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin:11px 0}td,th{padding:8px 4px;border-bottom:1px solid #d8d6cc}th{background:#e5eadc}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:#155246;font-weight:bold} @media screen and (max-width:580px){td,th{font-size:12px;padding:7px 2px}}
+</style><!--roundlinks--><link rel="stylesheet" href="folio.css" media="screen"><style>@media print{#allRounds,#endRounds,body>nav[data-previous-ui]+div[style*="text-align:center"]{display:none!important}}</style>
+<div id="allRounds" role="navigation" aria-label="方案导航">
+<div class="folio-bar"><a href="index.html" class="folio-brand"><span></span>居所志</a>
+<a class="folio-index" href="index.html#r4">全部方案</a><a href="round4.html">‹ 关联方案</a><a href="index.html#extras">专项 ›</a></div>
+<div class="folio-meta"><div>第 04 轮　 /　补充研究</div><a href="round5.html">第五轮三案</a></div></div><!--endlinks-->
+<main><header data-previous-ui=""><a href="./#design">← 装修首页</a><a href="round5.html"><b>第五轮三案 ↗</b></a><a href="round4.html">第四轮全屋 ↗</a></header>
+<h1>厨房往外走，八个人怎么坐？</h1>
+<p>餐桌收起 960，展开 1800 × 850。先看八席坐满，再切到「先撤北端椅」比较上菜路线。</p>
+<nav id="plans"></nav>
+<details id="tour" style="border:0;padding:0 0 14px">
+<summary>▶　D 方案 · 从入户走到阳台　<small>全屋漫游 01:49</small></summary>
+<video controls playsinline preload="none" poster="./home-walk.jpg" style="display:block;background:#172822;width:100%;max-height:68vh;aspect-ratio:16/9;margin:9px auto;border-radius:12px" src="./home-walk.mp4"></video>
+<div class="chapters" aria-label="选择房间"></div>
+<p style="margin-top:8px"><small>北侧 D ＋ 第四轮南厅 · 24 个镜头 · 无声　<a href="./home-walk.mp4">全屏单独观看 ↗</a></small></p>
+<small>按两人餐桌和客床放下的状态展示。炭灰台盆与马桶、墨绿色淋浴墙、柚木色柜体。窗外为示意，梁高、窗型与材质待复核。</small>
+</details>
+<style>
+.chapters{display:flex;gap:6px;flex-wrap:wrap}.chapters button{font-size:13px;padding:6px 10px;border-radius:7px}.chapters button small{color:inherit;font-variant-numeric:tabular-nums;font-size:11px;opacity:.8}
+@media(max-width:620px){.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.chapters button{font-size:13px;padding:6px 1px}.chapters button small{display:block}}
+</style>
+<script>
+(()=>{
+ const video=document.querySelector('#tour video'),box=document.querySelector('.chapters')
+ const stops=[[0,'入户玄关'],[7,'餐厨'],[16,'回游门'],[25,'家政柜'],[28,'双人淋浴'],[32,'独厕'],[35,'双龙头盆'],[40,'客房'],[53,'主卧'],[63,'衣柜梳妆'],[72,'客厅'],[81,'电竞桌'],[86,'钢琴'],[90,'阳台'],[99,'回望全屋']]
+ const highlight=()=>Array.from(box.children).forEach((el,n)=>el.setAttribute('aria-pressed',video.currentTime>=stops[n][0]&&video.currentTime<(stops[n+1]?.[0]||110)))
+ for(const [sec,label] of stops){
+ const btn=document.createElement('button')
+ btn.innerHTML=label+' <small>'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</small>'
+ btn.onclick=()=>{video.currentTime=sec+.25;video.play().catch(()=>{});if(video.getBoundingClientRect().top<0)video.scrollIntoView({block:'start'})}
+ box.appendChild(btn)}
+ video.addEventListener('timeupdate',highlight);highlight()
+})()
+</script>
+
+<div class="layout"><div class="card" id="paper"><div class="switch" id="mode"></div>
+<div class="tools"><select id="crop" aria-label="查看局部"><option>北侧全图</option><option>厨房玄关</option><option>卫浴家政</option><option>八席餐厅</option></select><label><input type="checkbox" id="dim" checked>尺寸</label><label><input type="checkbox" id="ops">操作</label><label><input type="checkbox" id="beam">梁柱</label><button id="zoom">放大</button></div>
+<div id="canvas"></div><div class="keys"><span>橙框 操作</span><span>绿虚线 活动门</span><span>蓝线 路径</span><span>北 ↑　mm</span></div></div>
+<aside><div id="caption"></div><div class="walk"><div class="flex"><h3>走一遍</h3><select id="size" aria-label="通行测试方块边长"><option>550 mm</option><option selected>650 mm</option><option>750 mm</option></select></div><div id="walk" class="paths"></div><div id="report" aria-live="polite"></div><p class="muted">再点一次可清除。测试按方块占地找路，门打开、椅子在图示位置。真实起身、端盘和会车需要更多空间。</p></div></aside></div>
+<div class="section"><div class="flex"><h2>同一比例看四案</h2><button onclick="print()">打印五页对比</button></div>
+<p>四张小图固定为八席。按图面尺寸，餐桌加南北两端的椅子共长 2760。北端椅向西偏 185，给上菜留空间。西侧先入座，桌子再归位。</p><div class="compare" id="compare"></div></div>
+<div id="notes"><h2>八席状态下的取舍</h2>
+<table><tr><th>比较项</th><th>A 齐墙</th><th>B 转角</th><th>C 并排</th><th>D 回游</th></tr>
+<tr><td>厨房约 ㎡</td><td>7.45</td><td>7.68</td><td>7.74</td><td>7.46</td></tr>
+<tr><td>厨房占北区</td><td>45%</td><td>46%</td><td>46%</td><td>45%</td></tr>
+<tr><td>淋浴长边</td><td>2000</td><td>2000</td><td>1800</td><td>1900</td></tr>
+<tr><td>客床侧净空</td><td>900</td><td>900</td><td>900</td><td>740</td></tr>
+<tr><td>连续备菜</td><td>1200</td><td>1700</td><td>1200</td><td>1200</td></tr>
+<tr><td>650 上菜</td><td>通过</td><td>先撤椅</td><td>通过</td><td>通过</td></tr>
+<tr><td>进洗护区</td><td>柱西</td><td>柱西</td><td>柱西</td><td>双入口</td></tr></table>
+<p class="muted">北区比例以原图 A 房、原卫、厨房及小阳台的标注合计 16.69 ㎡ 为参照，包括向餐厅借的部分，仅比较面积分配。客床侧净空按第四轮南墙内侧 5380 计算。750 方块在四案八席状态均不能完成上菜全程。</p>
+<details open><summary>我推荐 A，想要回游再看 D</summary>
+<p>A 把淋浴和独厕东墙拉齐，取消原来凸出的直角。厨房开口附近向南扩 500，保留 2000 × 1200 双喷和 1400 × 900 独厕。玄关沿东墙收纳，换鞋凳用完收起。八席东侧椅后约 700，西侧局部只有 330，西边不能当通道。</p>
+<p>D 确实能绕行，但要把洗衣机排到客床背面、加一道可封闭门，客房北墙南移 160，床侧由 900 降至约 740。双喷宽度少 100。淋浴出来会遇到穿行的人，新增门口与冰箱取物范围临近。优先实测北侧交界，再决定是否值得换。</p>
+</details>
+<details open><summary>厨房多了多少实际使用空间</summary>
+<p>面积按 4448 × 1454 的北侧矩形加向南扩出的局部计算，含原分隔拆除后的地面，不扣橱柜。A 约 7.45 ㎡，B 约 7.68 ㎡，C 约 7.74 ㎡，D 约 7.46 ㎡。扩大只在门口一段，水槽前局部仍约 854，第二个人宜站灶前或餐桌一侧。</p>
+<p>A、C、D 的台面按 3005 长计，扣除水槽与灶台模块后有 1200 连续备菜面。B 沿两侧共 4699，扣掉 600 深角、805 槽位和 900 灶位后约 2394 分段可用，其中连续直段 1700。尺寸均按模块占位，实际可用长度还受收边、灶旁留空和小家电影响。</p>
+<p>日常模式桌居中靠南，聚餐时移桌再展开，长边各三椅、两端各一椅。每椅按 440 见方，另试后撤 310。八人时同侧每人桌沿 600，四角可能碰膝。北端开席前再落座最省事。主案不依赖固定卡座。</p>
+</details>
+<details><summary>怎么看测试结果与尺寸限制</summary>
+<p>图上方块以 50 为步长，起终点在标记点附近 280 以内找空位。只计算北侧至客厅前段，不借南侧绕行。卫浴路线从门外算起。路径分段变色，缺口表示本段没有找到通路。完整回路仅在 D 有第二个厨房入口时提供。</p>
+<p>操作图层叠加洗切、掌勺站位、机门、餐椅后撤、换鞋及洗漱范围，颜色重叠处需错峰。路线测试不扣这些动态范围。门线表示整段轨道，需另外扣门扇叠合与门框。B 的转角伸到厨房出口，八人满座时必须先撤北端椅才能按图上菜。</p>
+<p>这组图沿用第四轮柱位和家具。梁线来自手绘，原北侧小阳台按并入规划。落地前复核梁柱、北窗、开口和燃气表实位、两道门的关闭条件、排污立管与抬地、双喷供水、排风和隔音。D 的隔墙局部暂按 100，客床转角沿用 80，需核加厚影响。图为方案对比，未核定施工尺寸。</p>
+</details>
+</div><footer>北侧局部研究 · 全屋其余位置参见 <a href="round4.html">第四轮</a>　<a href="round3.html">第三轮</a>　<a href="zoning.html">第二轮</a>　<a href="plans.html">第一轮</a></footer></main>
+<div class="print" id="print"></div><script>
+const styles=[
+['A','齐墙直排',500,4680,'厨房中段多出 500 深，卫浴朝餐厅一侧拉齐。','双喷、独厕都保留。台面仍是一字排，第二人主要靠餐桌备菜。洗护入口约 710，转角要实测。'],
+['B','转角厨房',620,4680,'增加一段转角台，让一个人洗切，另一个人守灶。','卫浴背墙在厨房内只有 620，硬放深 600 的柜子，门口会被切碎。改在入户侧转弯，灶靠转角短边，转角外侧留小家电和盛盘位。核排烟、侧墙及移门叠合。'],
+['C','卫浴并排',600,4520,'淋浴竖排靠东，独厕开向干区。','淋浴缩短 200，卫浴东侧向内退 160。厨房入口更宽，台盆深度缩到 430，入口约 680。淋浴门朝柱西过道，需做不透视遮挡。'],
+['D','北侧回游',500,4660,'淋浴挪到西北窗边，家政柜横放，留出从洗护区进厨房的第二道门。','原 A 和小阳台仅约 554 的接边，另向原卫借 296 才有 850 毛口。洗护区要让人穿过，冰箱、排风、管线和窗均需改位。']]
+const routes=['入户去客厅','冰箱到餐桌','淋浴到洗衣','洗手去独厕','洗护到厨房','完整回路']
+function build(n,meal,omit=false){
+const solid=[],areas=[],errors=[],[id,title,k,e]=styles[n],b=n===1,c=n===2,d=n===3
+let s='',dims='',ops=''
+function rect(x,y,w,h,col,r=0,stroke='none',sw=10,more=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+more+'/>'}
+function line(d,c='#615b50',w=15,dash=''){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'"/>'}
+function t(x,y,label,size=130,col='#303e37',rot=0){return '<text x="'+x+'" y="'+y+'" style="fill:'+col+'" font-size="'+size+'" transform="rotate('+rot+' '+x+' '+y+')">'+label+'</text>'}
+function block(x,y,w,h,id){
+for(let [a,b,c,d,name] of solid)if(!(name==='墙'&&id==='墙')&&Math.min(x+w,a+c)>Math.max(x,a)&&Math.min(y+h,b+d)>Math.max(y,b))errors.push([name,id])
+solid.push([x,y,w,h,id])}
+function wall(x,y,w,h){block(x,y,w,h,'墙');s+=rect(x,y,w,h,'#414941')}
+function obj(x,y,w,h,name,col='#d9ae82',angle=0,z=131,r=21,fg='#382d26'){
+ block(x,y,w,h,name||'座');s+=rect(x,y,w,h,col,r,'#685a4a',12);if(name)s+=t(x+w/2,y+h/2,name,z,fg,angle)}
+function win(x,y,w,h){s+=rect(x,y,w,h,'#e1f3f2',0,'#477879',16)+line('M'+(x+(w<h?w/2:0))+' '+(y+(w>h?h/2:0))+(w<h?'v'+h:'h'+w),'#477879',9)}
+function pad(x,y,w,h,name,ang=0){areas.push([x,y,w,h,name]);ops+=rect(x,y,w,h,'#f9c87344',18,'#bf611d',17,'stroke-dasharray="54 23"')+rect(x+w/2-(ang?85:Math.min(w/2,name.length*66)),y+h/2-(ang?Math.min(h/2,name.length*66):86),ang?170:Math.min(w,name.length*132),ang?Math.min(h,name.length*132):172,'#fff6e3',20)+t(x+w/2,y+h/2,name,110,'#97451b',ang)}
+function dim(x,y,len,label,v=false){
+ let l=v?'v':'h',q=v?'h':'v',a=v?x:x+len/2,b=v?y+len/2:y
+ dims+=line('M'+x+' '+y+l+len+'M'+x+' '+y+q+'-43'+q+'86M'+(v?x:x+len)+' '+(v?y+len:y)+q+'-43'+q+'86','#867460',9)
+ dims+=rect(a-(v?90:label.length*64),b-(v?label.length*64:90),v?180:label.length*128,v?label.length*128:180,'#fffaf0',8)+t(a,b,label,121,'#78583b',v?-90:0)}
+function chair(x,y,r=210){obj(x-r,y-r,2*r,2*r,'','#e7b564',0,115,r)}
+const wood='#ddaf82',wet='#accfc8',stone='#e6d5b6'
+s+=rect(0,0,7870,5350,'#f8ecd8')+rect(2190,-1574,4448,1574,'#eee5c9')+rect(e,0,6638-e,k,'#eee5c9')+rect(0,0,e,2630,'#e3efea')
+for(let y=0;y<5350;y+=600)s+=line('M0 '+y+'h7870','#906b4622',9)
+for(let w of [[-160,-160,160,5510],[0,-160,2190,160],[2030,-1734,160,1574],[2190,-1734,4448,160],[6638,-1734,160,1734],[6798,-160,130,160],[7780,-160,250,160],[7870,0,160,5370],[6638,0,100,k],[3760,2980,600,200],[4160,2580,200,400]])wall(...w)
+const shift=d?160:0
+wall(0,2630+shift,2250,120);wall(2250,2630+shift,80,520);wall(2330,3030+shift,400,120)
+obj(30,2750+shift,2190,1730,'客床展开 1500','#ce9979',0,147)
+obj(2270,3150+shift,420,635,'挂衣',wood,-90)
+wall(2690,3785+shift,40,630-shift);wall(0,5380,2300,100)
+s+=line('M2700 '+(3150+shift)+'V4420H2330V4590','#914862',42)+line('M2700 4420V5310','#914862',22,'46 40')
+obj(6930,3800,940,1820,'', '#414340');obj(3930,4060,440,1720,'','#395052')
+s+=t(7390,4230,'沙发',138,'white')+t(4150,4350,'电视',115,'white',-90)+t(5510,5020,'↓ 起居区',145)+t(4030,3080,'柱',126,'white')
+obj(7520,100,350,1780,'鞋柜 · 包 · 镜',wood,-90,141);obj(7520,2040,350,800,'网络柜','#a3b69d',-90)
+pad(7120,260,400,520,'凳')
+s+=line('M7780 0V-850M6930 0A850 850 0 0 1 7780 -850','#8f795e',15)+t(7330,-1040,'入户 ↓',178)
+const door=(x,y,w,h)=>s+=line('M'+x+' '+y+'l'+w+' '+h,'#12796a',33,'83 36')
+if(d){wall(3040,-120,e-3040,120);door(2190,-60,850,0)}
+else wall(2190,-120,e-2190,120)
+win(d?180:750,-160,d?1450:1210,160);win(2250,-1734,d?500:1050,160)
+s+=t(1040,-1250,'北 ↑',193)+line('M550 -900H1550 M550 -965V-835 M1550 -965V-835','#507460',20)+t(1050,-675,'1 m',146)
+if(d){obj(2790,-1574,710,690,'冰箱',wet);pad(2790,-884,710,610,'取物');s+=t(2460,-1260,'表·窗',126)}
+else{obj(2200,-860,690,730,'冰箱',wet);pad(2890,-860,780,730,'取物');s+=t(2780,-1330,'燃气表 · 通风',131)}
+obj(3533,-1574,805,600,'大槽·净水',wet);obj(4338,-1574,600,600,'洗碗',wood);obj(4938,-1574,600,600,'消毒',wood)
+if(b){
+obj(5538,-1574,1100,600,'转角备菜',stone)
+obj(6038,-974,600,900,'燃气灶',wood,-90)
+obj(6038,-74,600,694,'盛盘',stone,-90)
+pad(5220,-972,790,882,'掌勺',-90)
+}else{obj(5538,-1574,1000,600,'燃气灶',wood);pad(5580,-966,830,820,'掌勺')}
+pad(3550,-962,750,785,'洗切');pad(4338,-974,600,610,'机门')
+door(e,k,b?6038-e:6638-e,0)
+s+=t((e+(b?6038:6638))/2,k-230,'可封闭',132)
+dim(2190,-1940,4448,'合并后 4448');dim(8050,0,3800,'入户到沙发 3800',true)
+dim(6850,-1454,1454+k,'深 '+(1454+k),true)
+function shower(x,y,w,h,side){
+s+=rect(x,y,w,h,'#afd6cf')
+for(let i of [0,1])s+=rect(x+(side?235:w*(i?0.75:0.25))-115,y+(side?h*(i?0.75:0.25):240)-115,230,230,'#faffff',115,'#417c79',13)
+s+=t(x+w*.52,y+h*.53,'双人淋浴',145)+t(x+w*.52,y+h*.74,w+' × '+h,127)}
+function wc(x,y,v=false){
+s+=rect(x,y,v?900:1400,v?1400:900,'#cde1e0')
+if(v)obj(x+220,y+20,460,660,'','#fff',0,90,200)
+else obj(x+720,y+220,660,460,'','#fff',0,90,200)
+s+=t(x+(v?450:340),y+(v?910:335),'独厕',145)+t(x+(v?450:340),y+(v?1140:570),v?'900×1400':'1400×900',115)}
+if(!c&&!d){
+shower(2560,0,2000,1200);wc(3160,1320)
+wall(4560,0,120,2340);wall(2440,0,120,260);wall(2440,1060,120,260);wall(2560,1200,2000,120)
+wall(3040,1320,120,1020);s+=rect(3160,2220,840,120,'#e8e8d5');wall(4000,2220,560,120)
+door(2500,260,0,800);door(3160,2280,840,0);dim(2330,2500,710,'710')
+}else if(c){
+wc(2180,0,true);shower(3200,0,1200,1800,true)
+wall(2060,0,120,300);wall(2060,1100,120,420);wall(2180,1400,900,120)
+wall(3080,0,120,1920);wall(4400,0,120,1920);wall(3200,1800,180,120);wall(4180,1800,220,120)
+door(2120,300,0,800);door(3380,1860,800,0);dim(2280,1520,680,'680',true)
+}else{
+shower(0,0,1900,1200);wc(3140,0)
+wall(1900,0,120,1320);wall(0,1200,1000,120);wall(1800,1200,100,120);door(1000,1260,800,0)
+wall(3040,0,100,50);wall(3040,850,100,170);wall(3140,900,1400,120);wall(4540,0,120,1020);door(3090,50,0,800)
+dim(2190,175,850,'850')}
+if(!d){
+obj(0,0,700,700,'洗烘',wet);obj(0,700,700,650,'双迷你',wet);obj(0,1350,700,900,'清洁柜',wet,-90)
+obj(710,c?2200:2080,1200,c?430:550,'双龙头盆',wet);pad(700,0,690,1340,'机门',-90);pad(710,c?1440:1320,1200,760,'洗漱')
+}else{
+obj(0,2090,700,700,'洗烘',wet);obj(700,2090,650,700,'双迷你',wet);obj(1350,2090,900,700,'清洁柜',wet)
+obj(3240,1020,1300,550,'双龙头盆',wet);pad(0,1380,1350,710,'机门');pad(3240,1570,1300,800,'洗漱')}
+const top=meal?1320:k+1240,tw=850,th=meal?1800:960,tx=5490,cx=5915
+obj(tx,top,tw,th,meal?(omit?'上菜 · 1800':'八席 · 1800'):'两席 960','#ab6942',-90,143,100,'white')
+for(let y of [top-260,top+th+260]){if(omit&&y<top)continue;let px=meal&&y<top?5730:cx;chair(px,y,220);pad(px-207,y<top?y-530:y+220,414,310,'退')}
+if(meal)for(let y of [top+300,top+900,top+1500])for(let x of [5230,6600]){chair(x,y,220);pad(x<5400?4700:6820,y-198,310,396,'退')}
+if(meal){dim(6820,top+560,700,'700');if(!b&&!omit)dim(5950,1060,688,'688')}
+dim(e,k+90,(b?6038:6638)-e,'门线 '+((b?6038:6638)-e))
+const beams=line('M4390 -1574L4280 2890L4180 4580M3760 3080H7870','#b96231',32,'74 62')
+const point={in:[7120,420],lounge:[5350,4860],kitchen:[4910,-465],table:[7150,2230],cool:d?[3170,-445]:[3400,-550],shower:d?[1440,1700]:c?[3710,2360]:[1680,960],wash:d?[470,1700]:[1120,510],sink:d?[3700,1990]:[1430,1630],wc:d?[2600,550]:c?[1600,720]:[3430,2660],hall:[3340,3550],bridge:[2640,-450]}
+const m={solid,errors,s,dims,ops,beams,point}
+const pairs=[['in','lounge'],['cool','kitchen','table'],['shower','wash'],['sink','wc'],['sink','kitchen'],['hall','sink','bridge','kitchen','table','lounge','hall']]
+m.check=[550,650,750].map(size=>{let go=network(m,size);return pairs.map((a,j)=>j===5&&!d?null:a.slice(1).map((v,i)=>go(a[i],v)))})
+return m}
+function network(model,size){
+const point=model.point,r=size/2,st=50,ox=25,oy=-1575,w=160,h=202,bad=new Uint8Array(w*h)
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+ const x=ox+i*st,y=oy+j*st
+ if(x<r||x>7870-r||y>5350-r||y<-1574+r||(y<r&&(x<2190+r||x>6638-r)))bad[i+j*w]=1
+}
+for(const [x,y,a,b] of model.solid){
+const sx=Math.max(0,Math.floor((x-r-ox)/st)+1),ex=Math.min(w,Math.ceil((x+a+r-ox)/st))
+for(let j=Math.max(0,Math.floor((y-r-oy)/st)+1);j<Math.min(h,Math.ceil((y+b+r-oy)/st));j++)if(sx<ex)bad.fill(1,j*w+sx,j*w+ex)
+}
+const xy=v=>[ox+st*(v%w),oy+st*Math.floor(v/w)]
+function node(name){let [x,y]=point[name],pick=-1,dist=280**2
+for(let i=0;i<bad.length;i++)if(!bad[i]){let a=ox+st*(i%w),b=oy+st*Math.floor(i/w),d=(a-x)**2+(b-y)**2;if(d<dist){pick=i;dist=d}}return pick}
+const id=Object.fromEntries(Object.keys(point).map(t=>[t,node(t)]))
+function path(from,to){
+let start=id[from],end=id[to];if(start<0||end<0)return null
+let prev=new Int32Array(bad.length).fill(-1),queue=[start];prev[start]=start
+for(let k=0;k<queue.length&&prev[end]<0;k++){let c=queue[k];for(let v of [c+1,c-1,c+w,c-w])if(!bad[v]&&prev[v]===-1){prev[v]=c;queue.push(v)}}
+if(prev[end]<0)return null
+let a=[end];while(a.at(-1)!==start)a.push(prev[a.at(-1)])
+return a.reverse().filter((v,i,b)=>i===0||i===b.length-1||b[i-1]+b[i+1]!==2*v).map(xy)
+}
+return path}
+const models=styles.map((_,i)=>[build(i,false),build(i,true),build(i,true,true)])
+const $=id=>document.getElementById(id),views=['-350 -2110 8680 7640','1880 -2070 6450 3750','-300 -420 5160 3870','3500 -100 4780 4690'],modes=['日常模式','八席坐满','先撤北端椅']
+let i=Math.max(0,styles.findIndex(x=>'#'+x[0]===location.hash)),mode=1,r=i===3?5:1
+function draw(n,m,view=0,sel=-1,size=1,dim=true,ops=false,beam=false){
+let p=models[n][m],lines=''
+if(sel>=0)p.check[size][sel]?.forEach((a,k)=>{
+if(!a)return
+let pts=a.map(t=>t.join(',')).join(' '),color=['#1567ad','#175977','#5271cf'][k%3]
+lines+='<polyline points="'+pts+'" stroke="white" stroke-width="73" stroke-linejoin="round" fill="none"/><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="42" stroke-linejoin="round"/>'
+for(let [x,y] of [a[0],a.at(-1)])lines+='<circle cx="'+x+'" cy="'+y+'" r="55" stroke="white" stroke-width="14" fill="'+color+'"/>'
+})
+return '<svg role="img" aria-label="'+styles[n][1]+' · '+modes[m]+'" viewBox="'+views[view]+'">'+p.s+(beam?p.beams:'')+(dim?p.dims:'')+(ops?p.ops:'')+lines+'</svg>'}
+const notes=['门口向内约 1.35 米可供操作，洗切和掌勺可分边站。','转角短边挡住出餐口。北端最后坐，餐中先起身才能再端大盘。','玄关侧让出 160，代价是浅盆、短淋浴与转弯处收紧。','过洗护区、北门、厨房、餐厅再回到柱西，形成闭环。']
+function metrics(n){return '<div class="stats">'+[['向南扩出',styles[n][2]],['台面总长',n===1?4699:3005],['连续备菜',n===1?1700:1200]].map(([x,y])=>'<div><small>'+x+'</small><strong>'+y+'</strong></div>').join('')+'</div>'}
+let lastTour=-1
+$('tour').ontoggle=()=>{if(!$('tour').open)$('tour').querySelector('video').pause()}
+function render(){
+if(lastTour!==i){$('tour').open=i===3;lastTour=i}
+let a=styles[i],size=$('size').selectedIndex,p=models[i][mode],path=r<0?null:p.check[size][r],ok=path?.every(Boolean)
+$('canvas').innerHTML=draw(i,mode,$('crop').selectedIndex,r,size,$('dim').checked,$('ops').checked,$('beam').checked)
+$('caption').innerHTML='<h2>'+a[0]+'　'+a[1]+(i===0?' · 推荐':'')+'</h2><p>'+a[4]+'</p>'+metrics(i)+'<p>'+a[5]+'</p><div class="'+(i===1?'warn':'result')+'">'+notes[i]+'</div>'
+$('report').innerHTML=path?'<div class="'+(ok?'result':'warn')+'"><b>'+routes[r]+' · '+(ok?'可达':'有段未通过')+'</b>　'+(ok?Math.round(path.reduce((sum,leg)=>sum+leg.slice(1).reduce((v,t,k)=>v+Math.hypot(t[0]-leg[k][0],t[1]-leg[k][1]),0),0)/100)/10+' 米左右':i===1&&mode===1?'试试「先撤北端椅」。':'试切换较小方块查看窄口。')+'</div>':'<p>选择路线查看。</p>'
+for(let [id,idx] of [['plans',i],['mode',mode],['walk',r]])Array.from($(id).children).forEach((el,j)=>{el.setAttribute('aria-pressed',j===idx);el.disabled=id==='walk'&&j===5&&i!==3})
+}
+function pick(n){i=n;history.replaceState(null,'','#'+styles[n][0]);if(i===3)r=5;else if(r===5)r=1;$('crop').selectedIndex=0;render()}
+function menu(id,labels,fn){$(id).innerHTML=labels.map(x=>'<button>'+x+'</button>').join('');Array.from($(id).children).forEach((el,j)=>el.onclick=()=>{fn(j);render()})}
+menu('plans',styles.map(a=>'<span>'+a[0]+'</span>'+a[1]),pick)
+menu('mode',modes,j=>mode=j)
+menu('walk',routes,j=>{r=r===j?-1:j;$('crop').selectedIndex=0;$('canvas').classList.remove('big');$('zoom').textContent='放大';if(innerWidth<901)$('paper').scrollIntoView()})
+for(let id of ['crop','dim','ops','beam','size'])$(id).onchange=()=>{$('canvas').scrollTo(0,0);render()}
+$('zoom').onclick=()=>{$('zoom').textContent=$('canvas').classList.toggle('big')?'还原':'放大'}
+$('compare').innerHTML=styles.map((a,n)=>'<article class="card"><h3>'+a[0]+'　'+a[1]+'<button>看大图</button></h3>'+draw(n,1)+'<small>南扩 '+a[2]+'　·　连续备菜 '+(n===1?1700:1200)+'　·　门线 '+(n===1?1358:6638-a[3])+'</small><p>'+notes[n]+'</p></article>').join('')
+Array.from($('compare').querySelectorAll('button')).forEach((el,n)=>el.onclick=()=>{mode=1;r=1;pick(n);$('plans').scrollIntoView()})
+$('print').innerHTML=styles.map((a,n)=>'<section><small>北侧深化　/　同尺度八席对照　·　北 ↑　·　单位 mm</small><h1>'+a[0]+'　'+a[1]+'</h1><p>'+a[4]+'</p>'+draw(n,1,0,n===3?5:-1,1,true,true,true)+metrics(n)+'<p>'+a[5]+'</p><p>'+notes[n]+'</p><p>橙框为操作范围，橙虚线为估计梁线，绿色虚线为门。D 的蓝线为回游测试。椅子按 440 占位。北侧为局部方案，南厅请对照第四轮全屋图。</p></section>').join('')+'<section><h1>北侧四案　/　建议与实测重点</h1>'+$('notes').innerHTML.replaceAll('<details>','<details open>')+'</section>'
+render()
+</script><!--endfolio--><div id="endRounds"><a href="round4.html">‹ 关联方案</a><a href="index.html#r4">全部方案 · 04 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>
