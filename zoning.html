@@ -157,4 +157,4 @@ $('zoom').onclick=()=>{$('zoom').textContent=$('plot').classList.toggle('zoom')?
 function sync(){let m=location.hash.match(/^#([abc])-(stay|day)$/);if(m){idx='abc'.indexOf(m[1]);overnight=m[2]==='stay'}render()}
 window.onhashchange=sync;sync();
 $('print').innerHTML=items.map((v,k)=>'<div class="sheet"><header><h1>0'+(k+1)+'　'+v[0]+'　/　'+v[2]+'</h1>第二轮 · 分区研究</header><div class="twins">'+[false,true].map(g=>'<div><h2>'+(g?'留宿 · 遮挡合拢':'日常 · 隔断收起')+'</h2><p>'+v[g?5:4]+'</p>'+diagram(k,g).html+'</div>').join('')+'</div><p><b>复核重点　</b>'+v[6]+'</p><small>棕虚线为估计梁线，紫色为遮挡，绿色为日常路线，红虚线为夜间如厕。图中为分区估算，未含家具校核。</small></div>').join('')+'<div class="sheet"><header><h1>04　空间比选与复核</h1>概念方案 · 不作施工依据</header>'+$('notes').innerHTML.replaceAll('<details>','<details open>')+'</div>';
-</script><!--endfolio--><div id="endRounds"><a href="plans.html">‹ 上一轮</a><a href="index.html#r2">全部方案 · 02 / 43</a><a href="round3.html">下一轮 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="plans.html">‹ 上一轮</a><a href="index.html#r2">全部方案 · 02 / 44</a><a href="round3.html">下一轮 ›</a></div><!--folioend--></html>

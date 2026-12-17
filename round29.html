@@ -23,4 +23,4 @@ const get=s=>document.querySelector(s),buttons=[...document.querySelectorAll('#s
 function move(x){slider.value=x;get('section').style.setProperty('--x',x+'%');act.forEach((b,j)=>b.classList.toggle('sel',+x==100-j*50))}
 function view(i){const a=document.querySelectorAll('article')[i];a.querySelectorAll('img').forEach((m,j)=>get('section').querySelectorAll('img')[j].src=m.src);get('#desc').textContent=a.querySelector('p').textContent;buttons.forEach((b,j)=>b.classList.toggle('sel',i===j))}
 buttons.forEach((b,i)=>b.onclick=()=>view(i));act.forEach((b,i)=>b.onclick=()=>move(100-50*i));slider.oninput=()=>move(slider.value);get('#mode').onclick=e=>{e.target.textContent=document.body.classList.toggle('all')?'回到滑动对比':'看全部对照图'};view(0);move(100)
-</script><!--endfolio--><div id="endRounds"><a href="round28.html">‹ 上一轮</a><a href="index.html#r29">全部方案 · 29 / 43</a><a href="round30.html">下一轮 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round28.html">‹ 上一轮</a><a href="index.html#r29">全部方案 · 29 / 44</a><a href="round30.html">下一轮 ›</a></div><!--folioend--></html>

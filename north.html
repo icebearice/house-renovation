@@ -229,4 +229,4 @@ $('compare').innerHTML=styles.map((a,n)=>'<article class="card"><h3>'+a[0]+'　'
 Array.from($('compare').querySelectorAll('button')).forEach((el,n)=>el.onclick=()=>{mode=1;r=1;pick(n);$('plans').scrollIntoView()})
 $('print').innerHTML=styles.map((a,n)=>'<section><small>北侧深化　/　同尺度八席对照　·　北 ↑　·　单位 mm</small><h1>'+a[0]+'　'+a[1]+'</h1><p>'+a[4]+'</p>'+draw(n,1,0,n===3?5:-1,1,true,true,true)+metrics(n)+'<p>'+a[5]+'</p><p>'+notes[n]+'</p><p>橙框为操作范围，橙虚线为估计梁线，绿色虚线为门。D 的蓝线为回游测试。椅子按 440 占位。北侧为局部方案，南厅请对照第四轮全屋图。</p></section>').join('')+'<section><h1>北侧四案　/　建议与实测重点</h1>'+$('notes').innerHTML.replaceAll('<details>','<details open>')+'</section>'
 render()
-</script><!--endfolio--><div id="endRounds"><a href="round4.html">‹ 关联方案</a><a href="index.html#r4">全部方案 · 04 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round4.html">‹ 关联方案</a><a href="index.html#r4">全部方案 · 04 / 44</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>

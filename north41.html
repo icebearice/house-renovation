@@ -210,4 +210,4 @@ $('#table').innerHTML='<table><tr><th>方案</th><th>生活柜</th><th>门洞</t
 render()
 $('#paper').innerHTML=[[1,2,0,true,90,'同门换开向'],[1,2,1,true,90,'门正对'],[1,2,2,true,90,'开足与枕位'],[1,2,2,true,45,'半开时的视线'],[2,3,6,true,90,'门洞放大'],[2,3,0,true,90,'床箱与原墙线'],[0,2,0,true,90,'A 与北枕'],[1,2,0,false,90,'收床'],[1,2,5,true,90,'全屋']].map(([a,c,v,b,d,t],i)=>'<div class="page"><h2>41 补图　/　'+t+'　 ·　'+(i+1)+'</h2><p>'+guides[v]+(i===5?' 紫线是原两卧隔墙，梁待复尺。':'')+'</p><div class="grid">'+card(a,v,b,d,i===5)+card(c,v,b,d,i===5)+'</div><p>居所志　/　单位 mm　·　北 ↑　·　同页同比例　·　门扇未计厚度与五金　·　非施工图</p></div>').join('')
 $('#paper').innerHTML+='<div class="page"><h2>41 补图　/　尺寸与复尺要点</h2>'+[...document.querySelectorAll('main section')].slice(1).map(n=>n.outerHTML).join('')+'</div>'
-</script><!--endfolio--><div id="endRounds"><a href="round41.html">‹ 关联方案</a><a href="index.html#r41">全部方案 · 41 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round41.html">‹ 关联方案</a><a href="index.html#r41">全部方案 · 41 / 44</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>

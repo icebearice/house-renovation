@@ -127,4 +127,4 @@ $('input').oninput=e=>setAngle(+e.target.value)
 document.addEventListener('click',e=>{let v=e.target.closest('figure svg');if(v){$('#cap').textContent=v.getAttribute('aria-label');$('#large').innerHTML=v.outerHTML;$('#dlg').showModal();$('#large').scrollTo(0,0)}})
 draw()
 $('.print').innerHTML=[[0,3,0,'转角放大 · 门扇停在离床最近处','门轴到床角的斜距减门扇宽度，原 E 约 99，E3 约 116。虚线为原墙位置。'],[0,3,1,'两卧门厅 · 门扇开足','凹口 344 × 280。原来主卧门正面直行投影 615，拉直后 900。主卧门轴侧仅 59，另一侧 95，门套待核。'],[1,2,1,'备选 · 更窄的门','E1 / E2 余量分别为 '+gap(1)+' 和 '+gap(2)+'。搬 800 深的桌子需实测门净口和转弯。'],[0,3,2,'全屋 · 北侧洄游保留','次卧放床时南桌移出。主卧门和新增柜门不能同时自由开启。床与墙线需现场复尺。']].map(([l,r,z,a,t])=>'<div class="sheet"><h1>36　/　'+a+'</h1><p>'+t+'</p><div class="pair">'+[l,r].map(k=>fig(k,z,z?90:nearest(k))).join('')+'</div><p>北 ↑　单位 mm　｜　按第 35 轮坐标试排，理想门扇线未含五金及安装偏差，非施工图。</p></div>').join('')
-</script><!--endfolio--><div id="endRounds"><a href="round35.html">‹ 上一轮</a><a href="index.html#r36">全部方案 · 36 / 43</a><a href="round37.html">下一轮 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round35.html">‹ 上一轮</a><a href="index.html#r36">全部方案 · 36 / 44</a><a href="round37.html">下一轮 ›</a></div><!--folioend--></html>

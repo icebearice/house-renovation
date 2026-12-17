@@ -259,4 +259,4 @@ for(const id of ['use','beam','dim'])$(id).onchange=render
 $('zoom').onclick=()=>{$('zoom').textContent=$('view').classList.toggle('large')?'还原':'放大'}
 render()
 $('print').innerHTML=[1,0,3].map((i,k)=>'<section class="page"><div class="eyebrow">第四轮　/　0'+(k+1)+'　　北 ↑　·　单位 mm　·　方案复尺前</div><h1>'+scenes[i]+'</h1><p>'+scenarios[i]+'</p>'+svg(i,0,true,true,i===3,-1)+'<p>橙色虚线表示估计梁位，紫线表示遮挡，绿色虚线表示活动门。第三张叠加家具操作范围。</p><p>'+notes[[5,3,2][k]][1]+' '+notes[[5,3,2][k]][2]+'</p><div class="note warning">'+document.querySelector('aside .warning').innerHTML+'</div></section>').join('')+'<section class="page"><h1>04　使用条件与复尺清单</h1>'+$('details4').innerHTML.replaceAll('<details>','<details open>').replace('id="facts"','')+'</section><section class="page"><h1>05　局部比较与面积</h1>'+$('compare').innerHTML+'</section>'
-</script><!--endfolio--><div id="endRounds"><a href="round3.html">‹ 上一轮</a><a href="index.html#r4">全部方案 · 04 / 43</a><a href="round5.html">下一轮 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round3.html">‹ 上一轮</a><a href="index.html#r4">全部方案 · 04 / 44</a><a href="round5.html">下一轮 ›</a></div><!--folioend--></html>

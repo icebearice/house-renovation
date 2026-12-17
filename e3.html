@@ -234,4 +234,4 @@ $('bed').onclick=()=>{fold=!fold;v=0;$('path').selectedIndex=0;render()}
 $('zoom').onclick=()=>{$('zoom').textContent=$('board').classList.toggle('big')?'恢复全图':'放大图纸'}
 window.onbeforeprint=()=>{$('print').innerHTML=titles.map((t,i)=>'<article><h2>E3 / '+names[i]+'　'+t+'　·　'+area[i].toFixed(2)+' ㎡</h2>'+tips[i]+draw(build(i),0,-1,true)+'<p>'+limits[i]+'</p>北 ↑　单位 mm　床已展开。浴缸未留安装量，门轨与锚固待核。</article>').join('')+'<article><h2>走道侧柜面与次卧面积</h2><div style="display:flex">'+titles.map((x,i)=>'<div style="width:33%">'+names[i]+'　'+x+elev(i)+'</div>').join('')+'</div>'+$('compare').innerHTML+'<p>净区估算已扣固定柜体、收口墙及东侧退让，计入床占地。立面高度示意。三案均取消独立更衣区，移门及内折门需核实实际净开。</p></article>'}
 render()
-</script><!--endfolio--><div id="endRounds"><a href="round6.html">‹ 关联方案</a><a href="index.html#r6">全部方案 · 06 / 43</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>
+</script><!--endfolio--><div id="endRounds"><a href="round6.html">‹ 关联方案</a><a href="index.html#r6">全部方案 · 06 / 44</a><a href="index.html#extras">专项 ›</a></div><!--folioend--></html>
