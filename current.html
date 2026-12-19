@@ -25,8 +25,12 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media(max-width:430px){.options{gap:5px;justify-content:space-between}.switch button,.outline{font-size:12px;padding:8px 7px}nav{gap:12px;font-size:13px}.tab{font-size:13px}.figure{padding:10px}.switch{padding:2px}.entry{font-size:15px}}
 @media(max-width:365px){.switch button,.outline{font-size:12px;padding:7px 4px}header{gap:4px}nav{gap:8px}.tab{font-size:12px}.logo{font-size:16px}.title h1{font-size:28px}}
 @media print{header,.tabs,.options,.changes,#enlarge,footer{display:none}body{background:white}.layout{display:grid;grid-template-columns:1fr 1fr}#map svg{height:auto}.figure,#story{break-inside:avoid}.title h1{font-size:27px}.entry{font-size:13px}.phone{display:none}}
+.audit{margin:20px 0 0;padding:0 18px;background:#fffdf7;border:1px solid var(--line);border-radius:12px}
+.audit summary{padding:13px 0;color:var(--green);font-size:16px;font-weight:600;cursor:pointer}
+.audit p{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
+.audit strong{color:var(--rust);margin-right:.6em}
 </style>
-<script src="current-data.js"></script><script src="current-plan.js"></script>
+<script src="current-data.js?v=56-audit1"></script><script src="current-plan.js?v=56-audit1"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -48,8 +52,13 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div id="readout" aria-live="polite"></div>
 </div>
 </div>
+<details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
+<p><strong>卫浴与次卧</strong>按第 56 轮后续的两张试排合图，两案都把原推车放在深 700 的生活柜。南侧柜背墙至次卧门墙 710，门洞 900。选项仅供比较，柜宽、朝向、是否放缸都未定。</p>
+<p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
+<p><strong>客餐厅</strong>按圆桌定位和东墙琴位试排。桌心距入户北墙 3180，距东墙 2110。通道按柜门关闭、琴凳收拢、餐椅未拉出测算。图上的洄游线只表示路径。</p>
+<p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
 <section class="changes"><h2>最近更新了什么</h2><div class="updates"></div></section>
-</main><footer><span>各轮图纸保留当时的方案，当前取舍以本页为准。</span><button id="up">回到全屋图 ↑</button><a href="index.html#archive">全部方案 ↗</a></footer>
+</main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html#archive">全部方案 ↗</a></footer>
 <dialog id="big" aria-label="放大全屋图"><div class="line"><span>平面试排 · 可滚动查看</span><button id="close">关闭 ×</button></div><div id="zoom"></div></dialog>
 <script>
 const {rooms,revision,changes}=window.homeStatus
@@ -62,7 +71,9 @@ document.querySelector('.updates').innerHTML=changes.map(([k,title,detail])=>'<a
 function draw(){
  el('map').innerHTML=window.drawCurrentPlan(opts)
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.hasAttribute('data-val')?Number(opts[b.dataset.mode])===Number(b.dataset.val):opts.route))
- const note=opts.tub?'试留缸位 1230 × 700，生活柜宽 820，放床后次卧柜前约 960。':'无缸对照用 1150 × 1550 淋浴，生活柜宽 900，放床后柜前约 1310。新增凹位的用途待定。'
+ const g=window.currentGeometry(opts.tub)
+ const wet=opts.tub?'有缸试排，预留缸位 '+g.wet+' × 700':'无缸对照，双淋浴 '+g.wet+' × '+g.bottom
+ const note=wet+'，生活柜 '+g.cabinet+' × 700。两案次卧衣柜均为 1100 × '+g.wardrobe+'，放床时柜前约 '+g.front+'。'+(opts.tub?'':'多出的 350 在柜前，衣柜容量不变。')
  const bed=opts.fold?'图上已收床，活动家具另排。':'图上床体按 2150 × 1850 展开。'
  el('readout').textContent=(opts.route?'虚线从餐厅经卧室外过道、北侧家政区、厨房再回餐厅。 ':'')+note+' '+bed
 }
