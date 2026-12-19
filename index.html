@@ -75,14 +75,14 @@ section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{
 <g fill="#658067" stroke="#658067" stroke-width="1.5"><path d="M348 74q-3-28 15-49m-15 49q-1-17-20-30" fill="none"/>
 <path d="M343 60q-26-1-27-23 21 0 27 23m9-11q13-18 29-15-5 19-29 15m4-15q-9-13 10-25 5 14-10 25Z"/></g>
 </svg></a>
-<div class="story"><span class="eyebrow">设计专题　/　客餐厨</span><h2 id="topic-name"><a href="topics/living/">起居与三餐</a></h2><p>三种琴位，五个日常场景</p></div>
-<div class="row"><a href="topics/living/#room">互动试摆 ↗</a><a href="topics/living/#kitchen">厨房 ↗</a><a href="topics/living/guide.pdf" aria-label="起居与三餐七页图册">图册 PDF ↓</a></div>
+<div class="story"><span class="eyebrow">设计专题　/　客餐厨</span><h2 id="topic-name"><a href="topics/living/">起居与三餐</a></h2><p>玄关收纳、钢琴与五种生活场景</p></div>
+<div class="row"><a href="topics/living/entry.html">玄关四案 ↗</a><a href="topics/living/#room">客厅 ↗</a><a href="topics/living/#kitchen">厨房 ↗</a><a href="topics/living/guide.pdf" aria-label="起居与三餐七页图册">图册 PDF ↓</a></div>
 </section>
 <div class="feature"><a href="round54.html" aria-label="次卧衣柜与放床取衣"><img src="r54-cover.jpg" width="144" height="90" style="display:block;border-radius:6px;object-fit:cover" alt="床侧看次卧北柜与入户门"></a><div><span class="eyebrow">本轮焦点　/　次卧衣柜与放床取衣</span><h3><a href="round54.html">放床以后，衣柜怎么开？</a></h3></div><div class="row"><a href="round54.html#compare">两案对照 ↗</a><a href="round54.html#clash">两门扫弧 ↗</a><a href="round54.html#all">12 套平面 ↗</a></div></div>
 </div>
 <section id="archive"><div class="heading"><h2>历轮方案</h2><div class="tools"><input type="search" id="q" placeholder="搜轮次、房间或家具" aria-label="搜索历轮方案"><button id="sort">最新在前 ↓</button></div></div>
 <div class="filters"><button class="active">全部</button><button>全屋</button><button>厨卫</button><button>主卧</button><button>次卧</button><button>客厅</button><button>收纳</button><span id="count" aria-live="polite">共 54 轮</span></div>
-<div id="matchedTopic" hidden><a href="topics/living/">设计专题　/　起居与三餐　↗</a></div>
+<div id="matchedTopic" hidden><a href="topics/living/">设计专题　/　起居与三餐　↗</a>　<a href="topics/living/entry.html">玄关四案 ↗</a></div>
 <ul id="rows"><li id="r54" data-key="次卧 主卧 收纳 衣柜 北门 开合 平开 合页 梁 西窗 侧柜 卧室 挂衣 取衣 床边 生活柜 卫浴 更衣 直帘 侧翻床 墨菲床 550 540 400 1100 1200 1350 c3 e2 e3 e4"><a class="item" href="round54.html"><i>54</i><span>次卧贴墙衣柜与放床取衣十二案</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round54.pdf" aria-label="第54轮 PDF">PDF ↓</a></li>
 <li id="r53" data-key="次卧 主卧 厨卫 收纳 北门 浴室 更衣区 推车 脱衣所 弧帘 遮挡 直帘 帘轨 生活柜 双淋浴 浴缸 镜子 视线 洄游 900 1500 1300 a2 a1-p c2+ c2-s c2-d c2-w t1 t2"><a class="item" href="round53.html"><i>53</i><span>浴室前室、更衣与生活柜十案</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round53.pdf" aria-label="第53轮 PDF">PDF ↓</a></li>
 <li id="r52" data-key="次卧 主卧 厨卫 客厅 收纳 北门 竖浴 横浴 出浴 取衣 洗漱台 过道 北廊 局部 折墙 洄游 入口 马桶 厕门 独厕 浴缸 双淋浴 门洞 避梁 横梁 生活柜 洗漱 镜子 墨菲床 侧翻床 900 1500 a1 a2 a3 b1 b2 b3 c0 c1 c2 c3 c4 d1 d2 e1 e2 e3 e4 e5"><a class="item" href="round52.html"><i>52</i><span>次卧北门与卫浴、生活柜重排</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round52.pdf" aria-label="第52轮 PDF">PDF ↓</a></li>
@@ -152,7 +152,7 @@ function filter(){
  row.hidden=!ok;if(ok)count++
  }
  tabs.forEach(t=>{let selected=t.textContent===topic;t.classList.toggle('active',selected);t.setAttribute('aria-pressed',selected)})
- const match=q&&!num&&['全部','客厅','厨卫','收纳'].includes(topic)&&q.split(/\s+/).every(x=>'设计专题 起居与三餐 客餐厨 客厅 餐厅 餐厨 厨房 电视墙 电视车 沙发 伸缩餐桌 餐边柜 钢琴 斗柜 移动边几 地毯 隔断 翻板 洄游 选品 观影 聚餐'.includes(x))
+ const match=q&&!num&&['全部','客厅','厨卫','收纳'].includes(topic)&&q.split(/\s+/).every(x=>'设计专题 起居与三餐 玄关 入户 隐藏 全身镜 镜子 鞋柜 挂衣 门背镜 客餐厨 客厅 餐厅 餐厨 厨房 电视墙 电视车 沙发 伸缩餐桌 餐边柜 钢琴 斗柜 移动边几 地毯 隔断 翻板 洄游 选品 观影 聚餐'.includes(x))
  $('matchedTopic').hidden=!match
  $('count').textContent='共 '+count+' 轮';$('empty').hidden=!!count||!!match
 }
