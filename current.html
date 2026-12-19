@@ -36,7 +36,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 #caseName{color:var(--green);font-size:14px;font-weight:650}
 @media(max-width:365px){.cases .switch button{font-size:12px;padding:5px 1px}#compareOld,#caseName{font-size:12px}}
 </style>
-<script src="current-data.js?v=57-2"></script><script src="current-plan.js?v=57-2"></script>
+<script src="current-data.js?v=57-3"></script><script src="current-plan.js?v=57-3"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -89,7 +89,7 @@ function draw(){
  const wet=opts.tub?'有缸，预留 '+g.wet+' × 700':'无缸，湿区 '+g.wet+' × '+g.bottom
  const note=g.id+' '+wet+'，生活柜 '+g.cabinet+' × 700。次卧衣柜 1100 × '+g.wardrobe+'，放床后柜前约 '+g.front+'。'+(opts.legacy?(opts.tub?'有缸图的凹位宽 1230。':'比同期有缸图多出的 350 在柜前，衣柜容量不变。'):g.id==='A0'?'保留柜后 120 隔墙。':g.id==='A1'?'用 30 封背替代柜后 120 隔墙，门前多 90，构造待核。':'柜后按 30 封背，湿区含 350 坐洗位。较 A1 柜前多 70，衣柜容量不变。')
  const bed=opts.fold?'图上已收床，活动家具另排。':'图上床体按 2150 × 1850 展开。'
- el('readout').textContent=(opts.route?'虚线从餐厅经卧室外过道、北侧家政区、厨房再回餐厅。 ':'')+note+' '+bed
+ el('readout').textContent=(opts.route?'虚线从餐厅经卧室外过道、北侧家政区、厨房再回餐厅。 ':'')+(list[opts.room].note||note+' '+bed)
 }
 function choose(scroll){
  const key=location.hash.slice(1),r=Object.hasOwn(list,key)?list[key]:rooms[0]
