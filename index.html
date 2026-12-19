@@ -24,13 +24,65 @@ footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-
 .hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:24px 0 12px}h1{font-size:clamp(28px,7.7vw,43px);margin:6px 0}h1 br{display:none}.hero p{font-size:14px}.hero .row{margin-top:14px;gap:22px}.green{padding:9px 14px}figure img{aspect-ratio:1.8}.eyebrow{font-size:11px}
 .feature{padding:10px}.feature svg{display:block;width:78px;height:69px}.feature h3{font:600 16px/1.5 system-ui;margin:2px 0}.feature .row{flex-basis:100%;justify-content:space-around;padding:0;gap:6px}.heading{display:block}.tools{margin-top:14px}.tools input{flex:1;width:0}.tools button{font-size:14px;white-space:nowrap}.filters button{padding:6px 11px}.filters{gap:6px}.item{font-size:15px;gap:8px;padding:14px 0}.item small{display:none}.item i{font-size:20px;min-width:24px}.item b{margin-left:auto}.pdf{padding:12px 3px 12px 8px;font-size:12px}
 section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{padding:18px;gap:8px}.work h2{width:100%;margin-bottom:6px}.work a{padding:8px 12px;font-size:14px}footer{font-size:12px}#back{font-size:13px;bottom:8px;right:8px}}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#topics,.highlights .feature{margin:0;min-width:0;display:grid;grid-template-columns:32% 1fr;grid-template-rows:auto 1fr;align-items:center;gap:6px 20px;padding:19px 22px;border-radius:12px}
+#topics{background:#eee5d4}
+.highlights .feature{background:#e8ece3}
+.highlights .feature>a,.cover{grid-row:1/3;display:block}
+.cover .still{display:block;width:100%;height:auto}
+.highlights .feature img{width:100%;height:auto;aspect-ratio:1.6}
+.highlights .eyebrow{font-size:12px;letter-spacing:.08em}
+#topics h2,.highlights .feature h3{font-size:clamp(20px,1.8vw,25px);margin:5px 0 0}
+#topics p{color:#636858;font-size:14px;margin:2px 0 0}
+.highlights .row{align-self:end;margin:0;padding:0;font-size:14px;gap:6px 17px;flex-wrap:wrap;color:var(--green);font-weight:500}
+.highlights a:focus-visible{outline-offset:1px}.highlights .row a{white-space:nowrap}
+#matchedTopic{margin:0 0 13px;color:var(--green);background:#eee5d4;padding:12px 16px;border-radius:6px;font-size:15px}
+@media(max-width:1090px){#topics,.highlights .feature{padding:16px;gap:9px 13px;grid-template-columns:28% 1fr}.highlights .row{grid-column:1/-1;gap:6px 15px;justify-content:space-between}.highlights .feature>a,.cover{grid-row:1}.highlights{gap:12px}}
+@media(max-width:850px){.highlights{grid-template-columns:1fr}#topics,.highlights .feature{grid-template-columns:130px 1fr;gap:6px 14px}.highlights .row{grid-column:2;justify-content:flex-start;gap:8px 26px}.highlights .feature>a,.cover{grid-row:1/3}.highlights .feature img{max-height:96px}.highlights .eyebrow{font-size:12px}}
+@media(max-width:730px){.highlights{gap:10px}.highlights .row{gap:6px 13px;font-size:13px}.highlights .eyebrow{font-size:11px}#topics h2,.highlights .feature h3{font-size:19px;margin:3px 0}#topics,.highlights .feature{padding:12px;grid-template-columns:26% 1fr;gap:5px 12px}#topics p{display:none}header nav{gap:12px;font-size:13px}header nav .green{padding:6px 8px}}
+@media(max-width:505px){#topics,.highlights .feature{grid-template-columns:29% 1fr}.highlights .row{grid-column:1/-1;justify-content:space-between;font-size:14px;padding-top:5px;margin-top:4px;border-top:1px solid #6a604c26}.highlights .feature>a,.cover{grid-row:1}.highlights .feature img{max-height:62px}.highlights .feature h3{font-size:17px}header nav{gap:10px}nav .category{font-size:0}nav .category:after{content:"专项";font-size:13px}}
+@media(max-width:370px){header nav{font-size:12px;gap:6px}header nav .green{padding:6px}nav .category:after{font-size:12px}.logo{font-size:16px;gap:4px}.logo svg{width:25px}.highlights .row{font-size:13px}.highlights .feature h3{font-size:16px}.highlights .eyebrow{font-size:10px}}
 </style></head><body id="top">
-<header><a class="logo" href="#top"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="#archive">全部方案</a><a href="#extras">专项</a><a href="#work" class="wide">项目资料</a><a class="green" href="workspace.html#design">工作台 ↗</a></nav></header>
+<header><a class="logo" href="#top"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="#topics">设计专题</a><a href="#archive">全部方案</a><a class="category" href="#extras">专项与影像</a><a href="#work" class="wide">项目资料</a><a class="green" href="workspace.html#design">工作台 ↗</a></nav></header>
 <main>
 <div class="hero"><div><span class="eyebrow">住宅改造　 /　 方案档案</span><h1>我们的<br>装修手记</h1><p>平面布局　·　空间收纳　·　奶油中古风</p><div class="row"><a class="green" href="round50.html">看第 50 轮　↗</a><a href="#archive">浏览 50 轮 ↓</a></div></div><figure><img src="living.png" width="1536" style="height:auto" alt="奶油墙面、柚木钢琴与移动电视的客厅配色参考"><figcaption>客厅 · AI 风格意向</figcaption></figure></div>
+<div class="highlights">
+<section id="topics" aria-labelledby="topic-name">
+<a class="cover" href="topics/living/" aria-label="进入起居与三餐"><svg viewBox="0 0 408 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="still">
+<path fill="#e9ddc4" d="M19 144V79a63 63 0 0 1 126 0v65Z"/>
+<path fill="#f8f1dc" d="M35 143V80a47 47 0 0 1 94 0v63Z"/>
+<circle fill="#e7ad4f" cx="68" cy="72" r="20"/>
+<path d="M35 108q54-12 94-38v73H35" fill="#9cad91"/>
+<path d="M35 114q41-18 94-9v38H35" fill="#487360"/>
+<path d="M81 32v104M35 93h94" stroke="#e9ddc4" stroke-width="4"/>
+<path d="M5 144h398" stroke="#9e764b" stroke-width="1.5"/>
+<path d="M204 1v46" stroke="#283b32" stroke-width="2"/>
+<ellipse cx="204" cy="50" rx="38" ry="5.5" fill="#efb555"/>
+<path fill="#c95330" d="M166 50a38 28 0 1 1 76 0Z"/>
+<path fill="#744329" d="M166 96h7l-5 48h-4ZM240 96h-7l5 48h4Z"/>
+<rect x="138" y="91" width="132" height="7" rx="3" fill="#b46c3d"/>
+<g id="chair-dining" fill="#263e34">
+<path d="M111 74h8l9 70h-4Zm42 39h6l3 31h-3Z"/><rect x="121" y="109" rx="2" width="42" height="6"/>
+<path d="M107 73q0-4 5-4h13q4 0 5 4l2 15q0 4-4 4h-14q-4 0-5-5Z"/>
+</g>
+<use href="#chair-dining" transform="translate(408) scale(-1 1)"/>
+<path d="M158 78h15v8q0 5-7 5t-8-5Z" fill="#d8532a"/><path d="M173 80q9 1 0 7" fill="none" stroke="#d8532a" stroke-width="2"/>
+<circle cx="226" cy="81" r="7" fill="#c44a28"/><circle cx="237" cy="80" r="7" fill="#e8a431"/>
+<path d="M215 82h34q-2 9-17 9t-17-9" fill="#335e4e"/>
+<path fill="#8e5437" d="M311 99h74v38h-74Zm4 38h4v7h-4Zm62 0h4v7h-4Z"/>
+<path d="M314 111h68m-68 12h68" stroke="#e6b379" stroke-width="1"/>
+<path fill="#2c4d40" d="M343 73h12v5c0 6 7 6 7 13q0 5-4 8h-18q-4-3-4-8c0-7 7-7 7-13Z"/>
+<g fill="#658067" stroke="#658067" stroke-width="1.5"><path d="M348 74q-3-28 15-49m-15 49q-1-17-20-30" fill="none"/>
+<path d="M343 60q-26-1-27-23 21 0 27 23m9-11q13-18 29-15-5 19-29 15m4-15q-9-13 10-25 5 14-10 25Z"/></g>
+</svg></a>
+<div class="story"><span class="eyebrow">设计专题　/　客餐厨</span><h2 id="topic-name"><a href="topics/living/">起居与三餐</a></h2><p>三种琴位，五个日常场景</p></div>
+<div class="row"><a href="topics/living/#room">互动试摆 ↗</a><a href="topics/living/#kitchen">厨房 ↗</a><a href="topics/living/guide.pdf" aria-label="起居与三餐七页图册">图册 PDF ↓</a></div>
+</section>
 <div class="feature"><a href="round50.html" aria-label="北廊进次卧"><img src="r50-cover.jpg" width="144" height="90" style="display:block;border-radius:6px;object-fit:cover" alt="从北廊望向次卧浅架"></a><div><span class="eyebrow">本轮焦点　/　北廊与次卧入口</span><h3><a href="round50.html">从淋浴门前拐进次卧</a></h3></div><div class="row"><a href="round50.html#pair">五案比较 ↗</a><a href="round50.html#old">原门扫弧 ↗</a><a href="round50.html#views">门口视角 ↗</a></div></div>
+</div>
 <section id="archive"><div class="heading"><h2>历轮方案</h2><div class="tools"><input type="search" id="q" placeholder="搜轮次、房间或家具" aria-label="搜索历轮方案"><button id="sort">最新在前 ↓</button></div></div>
 <div class="filters"><button class="active">全部</button><button>全屋</button><button>厨卫</button><button>主卧</button><button>次卧</button><button>客厅</button><button>收纳</button><span id="count" aria-live="polite">共 50 轮</span></div>
+<div id="matchedTopic" hidden><a href="topics/living/">设计专题　/　起居与三餐　↗</a></div>
 <ul id="rows"><li id="r50" data-key="次卧 主卧 厨卫 客厅 收纳 淋浴 卫浴 过道 北廊 洄游 原门 扫弧 碰床 门洞 避梁 横梁 生活柜 洗漱 镜子 墨菲床 侧翻床 单桌 移动桌 900 1500 850"><a class="item" href="round50.html"><i>50</i><span>北廊进次卧与原门扫弧</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round50.pdf" aria-label="第50轮 PDF">PDF ↓</a></li>
 <li id="r49" data-key="次卧 主卧 客厅 过道 双联动 双扇 推拉门 口袋门 门洞 门袋 西窗 侧翻床 电竞桌 移动桌 搬桌 过门 电脑桌 隔音 900 1300 1500 1540 1740"><a class="item" href="round49.html"><i>49</i><span>次卧双联动口袋门与搬桌路线</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round49.pdf" aria-label="第49轮 PDF">PDF ↓</a></li>
 <li id="r48" data-key="次卧 主卧 客厅 过道 视线 沙发 西窗 入口 视角 窗帘 推拉门 门洞 门袋 1000 1200 1250 1300 1400"><a class="item" href="round48.html"><i>48</i><span>次卧门位与客厅视线</span><small>次卧</small><b>↗</b></a><a class="pdf" href="round48.pdf" aria-label="第48轮 PDF">PDF ↓</a></li>
@@ -96,7 +148,9 @@ function filter(){
  row.hidden=!ok;if(ok)count++
  }
  tabs.forEach(t=>{let selected=t.textContent===topic;t.classList.toggle('active',selected);t.setAttribute('aria-pressed',selected)})
- $('count').textContent='共 '+count+' 轮';$('empty').hidden=!!count
+ const match=q&&!num&&['全部','客厅','厨卫','收纳'].includes(topic)&&q.split(/\s+/).every(x=>'设计专题 起居与三餐 客餐厨 客厅 餐厅 餐厨 厨房 电视墙 电视车 沙发 伸缩餐桌 餐边柜 钢琴 斗柜 移动边几 地毯 隔断 翻板 洄游 选品 观影 聚餐'.includes(x))
+ $('matchedTopic').hidden=!match
+ $('count').textContent='共 '+count+' 轮';$('empty').hidden=!!count||!!match
 }
 tabs.forEach(t=>t.onclick=()=>{topic=t.textContent;filter()})
 $('sort').onclick=()=>{asc=!asc;$('sort').textContent=asc?'最早在前 ↑':'最新在前 ↓';$('rows').append(...(asc?[...rows].reverse():rows))}
