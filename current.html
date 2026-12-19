@@ -36,7 +36,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 #caseName{color:var(--green);font-size:14px;font-weight:650}
 @media(max-width:365px){.cases .switch button{font-size:12px;padding:5px 1px}#compareOld,#caseName{font-size:12px}}
 </style>
-<script src="current-data.js?v=57-3"></script><script src="current-plan.js?v=57-3"></script>
+<script src="current-data.js?v=58-1"></script><script src="current-plan.js?v=58-1"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -44,6 +44,11 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点平面图看各区进展。尺寸单位为 mm，施工前需复尺。</p></div>
 <div class="layout">
 <div class="figure" id="plan">
+<div class="cases"><div class="switch" role="group" aria-label="第 58 轮新排法">
+<button data-alt="A">A 北面横排<small>西墙取衣</small></button>
+<button data-alt="B">B 北侧更衣<small>向南入浴</small></button>
+<button data-alt="C">C 东西互换<small>先核排污</small></button>
+</div></div>
 <div class="cases">
 <div class="switch" role="group" aria-label="卫浴试排"><button data-mode="tub" data-val="1" id="full">A0 有缸<small>保留隔墙</small></button><button data-mode="thin" id="thin">A1 有缸<small>独立封背</small></button><button data-mode="tub" data-val="0" id="dry">E1 无缸<small>留坐洗位</small></button></div>
 <button id="compareOld">上一版</button>
@@ -53,7 +58,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <button class="outline" data-mode="route">北侧洄游</button>
 </div>
 <div id="map"></div>
-<div class="line"><small>全屋试排 · 棕色数字为次卧门前宽</small><button id="enlarge">放大查看 ⤢</button></div>
+<div class="line"><small>全屋试排 · 棕字标新版柜前或旧版门前</small><button id="enlarge">放大查看 ⤢</button></div>
 </div>
 <div id="side">
 <div class="tabs" aria-label="按空间查看"></div>
@@ -62,6 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
+<p><strong>第 58 轮换位</strong>上排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
 <p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
 <p><strong>客餐厅</strong>按圆桌定位和东墙琴位试排。桌心距入户北墙 3180，距东墙 2110。通道按柜门关闭、琴凳收拢、餐椅未拉出测算。图上的洄游线只表示路径。</p>
@@ -80,11 +86,18 @@ document.querySelector('.updates').innerHTML=changes.map(([k,title,detail])=>'<a
 function draw(){
  el('map').innerHTML=window.drawCurrentPlan(opts)
  const g=window.currentGeometry(opts)
+ document.querySelectorAll('[data-alt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.alt===opts.alt)))
  document.querySelectorAll('[data-mode]').forEach(b=>{
    const k=b.dataset.mode
    const on=b.hasAttribute('data-val')?Number(opts[k])===Number(b.dataset.val)&&!(k==='tub'&&opts.thin):opts[k]
-   b.setAttribute('aria-pressed',on)
+   b.setAttribute('aria-pressed',on&&!(opts.alt&&['tub','thin'].includes(k)))
  })
+ if(g.alt){
+  el('caseName').textContent=g.id+' · 柜前 '+g.front
+  const labels={A:'泡缸和淋浴横排在北面，进帘向右入浴。',B:'北侧更衣，向南进入双淋浴。',C:'东侧洗浴，西侧洗漱。排污可行性待核。'}
+  el('readout').textContent=(list[opts.room].note||'')+labels[g.id]+'生活柜 '+g.cabinet+' × 700，次卧衣柜 1100 × 550。'+(opts.fold?'图上已收床。':'床展开 2150 × 1850，柜前 '+g.front+'。')+(opts.route?'虚线表示北侧洄游。':'')
+  return
+ }
  el('caseName').textContent=g.id+' · 门前 '+g.pass
  const wet=opts.tub?'有缸，预留 '+g.wet+' × 700':'无缸，湿区 '+g.wet+' × '+g.bottom
  const note=g.id+' '+wet+'，生活柜 '+g.cabinet+' × 700。次卧衣柜 1100 × '+g.wardrobe+'，放床后柜前约 '+g.front+'。'+(opts.legacy?(opts.tub?'有缸图的凹位宽 1230。':'比同期有缸图多出的 350 在柜前，衣柜容量不变。'):g.id==='A0'?'保留柜后 120 隔墙。':g.id==='A1'?'用 30 封背替代柜后 120 隔墙，门前多 90，构造待核。':'柜后按 30 封背，湿区含 350 坐洗位。较 A1 柜前多 70，衣柜容量不变。')
@@ -105,15 +118,22 @@ function choose(scroll){
    else if(el('plan').getBoundingClientRect().top<0)el('plan').scrollIntoView()
  }
 }
+document.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{
+ if(opts.legacy)el('compareOld').click()
+ opts.alt=b.dataset.alt
+ draw()
+})
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
  const k=b.dataset.mode
  if(k==='tub'||k==='thin'){
+   opts.alt=''
    opts.thin=k==='thin'
    opts.tub=opts.thin||b.dataset.val==='1'
  }else opts[k]=b.hasAttribute('data-val')?!!Number(b.dataset.val):!opts[k]
  draw()
 })
 el('compareOld').onclick=()=>{
+ opts.alt=''
  opts.legacy=!opts.legacy
  opts.thin=false
  el('thin').hidden=opts.legacy

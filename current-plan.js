@@ -1,6 +1,9 @@
 // 单位 mm。总图以北侧餐厅墙为 y=0，西墙为 x=0。卫浴切换时保留次卧门线。
 // 北侧卫浴与卧室凹位采用同一组选项，图和尺寸卡共用这些量线。
-window.currentGeometry = function({tub=true,thin=false,legacy=false}={}){
+window.alternatives58 = {"A":{"id":"A","wet":[700,0,2070,1230],"cab":[0,1350,700,2150],"dry":[700,1350,1550,2150],"bowl":[3485,120,3935,820],"sink":[3610,1460,4160,2960],"wc":[3260,120,4160,1320],"tub":[0,0,700,1230],"rail":[1532,1350,1568,2150],"door":[750,1230,1500,1350],"wcDoor":[3090,520,3260,1320],"parts":[[2070,0,2190,1350],[0,1230,750,1350],[1500,1230,2070,1350],[0,2150,1550,2270]],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"room":[[1200,2270,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2270,1130,2820],"gap":710,"top":2270,"cw":800},"B":{"id":"B","wet":[0,940,1490,2140],"cab":[0,0,700,820],"dry":[700,0,1540,820],"bowl":[3485,120,3935,820],"sink":[3610,1460,4160,2960],"wc":[3260,120,4160,1320],"tub":null,"rail":[1522,0,1558,820],"door":[735,820,1455,940],"wcDoor":[3090,520,3260,1320],"parts":[[0,820,735,940],[1455,820,1610,940],[1490,940,1610,2140],[0,2140,1610,2260]],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"room":[[1200,2260,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2260,1130,2810],"gap":720,"top":2260,"cw":820},"C":{"id":"C","wet":[3060,120,4160,1340],"cab":[3260,2280,4160,2980],"dry":[3260,1460,4160,2280],"bowl":[0,225,700,675],"sink":[0,1020,1500,1570],"wc":[0,0,1200,900],"tub":null,"rail":[3242,1460,3278,2280],"door":[3320,1340,4070,1460],"wcDoor":[1200,50,1370,850],"parts":[[2940,0,4160,120],[2940,120,3060,1340],[2940,1340,3320,1460],[4070,1340,4160,1460],[3240,2280,3260,2980],[3240,2980,3760,3100],[0,2190,1320,2310]],"walls":[[0,900,1500,1020],[1200,0,1370,50],[1200,850,1370,900]],"room":[[1200,2310,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2310,1130,2860],"gap":670,"top":2310,"cw":900}}
+window.currentGeometry = function({tub=true,thin=false,legacy=false,alt=''}={}){
+ const d=window.alternatives58[alt]
+ if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:1200,base:d.top,x:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:d}
  const id=legacy?'第 56 轮后':!tub?'E1':thin?'A1':'A0'
  const wet=tub?1230:1150, bottom=tub?1900:legacy?1550:1830
  const bay=legacy&&tub?1230:1200, back=legacy||id==='A0'?120:30
@@ -36,7 +39,7 @@ window.drawCurrentPlan = function(options={}){
   for(let j=0;j<2;j++)box(72,5943+j*903,385,770,'#e9dfce',68)
  }
  const robe=(x,y,w,h,k=3)=>{box(x,y,w,h,wood,14);for(let i=0;i<k;i++){let a=w>h;box(x+13+(a?i*w/k:0),y+13+(a?0:i*h/k),(a?w/k:w)-26,(a?h:h/k)-26,"#d6a477",6)}}
- const {id,wet,bottom,bay,base,x,wardrobe,cabinet,back,pass}=window.currentGeometry(options)
+ const {alt,id,wet,bottom,bay,base,x,wardrobe,cabinet,back,pass}=window.currentGeometry(options)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,"#f6eddb")
  box(0,2500,2400,2880,sand);box(0,5500,4174,2891,sand)
  box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,1500,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
@@ -60,6 +63,32 @@ window.drawCurrentPlan = function(options={}){
  // 柜端按 580 留空、500 过渡，实际开门净宽待复测。
  path("M7870 580L7470 1080V2350H7870Z",line,12,wood)
  // 卫浴与柜前
+ if(alt){
+  const rect=(z,c=W,r=0)=>box(z[0],z[1],z[2]-z[0],z[3]-z[1],c,r)
+  const mid=(z,t,size=171,c=ink)=>text((z[0]+z[2])/2,(z[1]+z[3])/2,t,size,c)
+  const {wet:water,cab,dry,bowl,sink,wc,tub:pool,rail,door,wcDoor}=alt
+  rect(water,'#b5d9d2');rect(dry,'#f5d3ad');rect(cab,wood,10);rect(wc,aqua)
+  if(pool){
+   rect(pool,teal,63)
+   box(55,55,590,1120,'#e7f4ee',89)
+  }
+  for(const p of [.23,.77])oval(water[0]+(water[2]-water[0])*p,id==='B'?water[3]-150:water[1]+150,73,paper,teal,18)
+  rect(bowl,'#486f69',180)
+  box(bowl[0]+55,bowl[1]+55,bowl[2]-bowl[0]-110,bowl[3]-bowl[1]-110,aqua,125)
+  rect(sink,teal,18)
+  box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
+  for(const j of [375,1125])oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
+  for(const z of [...alt.parts,...alt.walls,...alt.room,[4160,0,4360,2980],[3760,2980,4360,3180],[3574,4180,4294,4300],[4174,4300,4294,8391],[0,5380,2579,5500],[3479,5380,3574,5500]])rect(z)
+  for(const z of [door,wcDoor,rail]){
+   let a=(z[0]+z[2])/2,b=(z[1]+z[3])/2
+   path(z[2]-z[0]>z[3]-z[1]?'M'+z[0]+' '+b+'H'+z[2]:'M'+a+' '+z[1]+'V'+z[3],z===rail?'#994565':teal,23,'none','45 27')
+  }
+  mid(water,'双淋浴',192);if(pool)mid(pool,'缸',210)
+  mid(dry,'更衣');mid(cab,'生活柜',162);mid(sink,'盆',190)
+  if(id==='C')text(954,440,'厕',174)
+  else text(3700,1060,'独厕',209)
+  text(560,alt.ward[3]+alt.gap/2,''+alt.gap,185,'#88391e')
+ }else{
  box(0,0,wet,bottom,'#b5d9d2');box(x,0,2170-x,850,"#f5d3ad")
  for(const j of [300,tub?900:1160]){box(0,j-13,150,26,teal);oval(178,j,75,paper,teal)}
  if(tub){box(0,1200,wet,700,teal,65);box(68,1268,wet-136,564,'#e7f4ee',90)}
@@ -72,6 +101,7 @@ window.drawCurrentPlan = function(options={}){
  path("M2170 0V850","#994565",26,"none","55 29")
  path("M"+(wet+60)+" 50V800M3175 520V1320",teal,24,"none","50 32")
  ;[[wet,0,120,50],[wet,800,120,bottom-800],[0,bottom,Math.max(bay+120,x),120],[x,1550,2190-x,back],[bay,base,120,2380-base],[bay,2380,1420-bay,120],[2320,2380,200,120],[2400,2500,120,2880],[3090,0,1070,120],[3090,120,170,400],[3090,1320,1070,120],[4160,0,200,2980],[3760,2980,600,200],[3574,4180,720,120],[4174,4300,120,4091],[0,5380,2579,120],[3479,5380,95,120]].forEach(z=>box(...z))
+ }
  // 两卧与门洞
  robe(30,base,1100,wardrobe);guestBed()
  path('M1420 2500A900 900 0 0 0 2320 3400M3479 5500A900 900 0 0 1 2579 6400',line,19,'none','44 33')
@@ -109,10 +139,11 @@ window.drawCurrentPlan = function(options={}){
    main:'M0 5500H3574V4300H4174V8391H0Z',
    balcony:'M4294 7271H7870V8443H4294Z'
   }
+  if(alt)areas.wash='M0 0H4160V2980H2520V2380H1200V'+base+'H0Z'
   if(route){
-   const trace='M4960 3180V3480Q4960 3680 4670 3680H3330Q2870 3680 2870 3290V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1680Q5500 1840 5290 1840H5120Q4960 1840 4960 2070Z'
+   const trace=alt?'M4960 3180V3680H2870V2150H2600V-380H5280V1770H5120V2140H4960Z':'M4960 3180V3480Q4960 3680 4670 3680H3330Q2870 3680 2870 3290V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1680Q5500 1840 5290 1840H5120Q4960 1840 4960 2070Z'
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
-   for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
+   if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
   }
   for(const r of window.homeStatus.rooms.slice(1)){
    const active=room===r.id
@@ -128,6 +159,7 @@ window.drawCurrentPlan = function(options={}){
    text(3874,y-117,'干净',200);text(3874,y+117,'衣物',200)
   }
   text(2070,8610,'飘窗',229)
+  if(!alt){
   text(656,597,'双淋浴',244);if(tub)text(610,1552,'缸位',255)
   if(id==='E1')text(575,1655,'坐洗位',207)
   const mid=2380-pass/2
@@ -135,6 +167,7 @@ window.drawCurrentPlan = function(options={}){
   text(1920,mid,String(pass),215,'#88391e')
   text((x+2170)/2,420,'更衣',247);text((x+2170)/2,1200,'生活柜',221)
   text(3700,990,'独厕',251);text(3860,2180,'洗漱',213)
+  }
   text(1070,fold?3750:4280,'次卧',275);if(fold)text(1200,5150,'床已收起',207);text(1710,6715,'主卧',290)
   text(5730,3170,'餐厅',266);text(5780,5330,'客厅',291);text(6080,7830,'南阳台',270)
   path("M700 -710V-1530L548 -1170M700 -1530L852 -1170",ink,37);text(700,-1770,'北',210)
