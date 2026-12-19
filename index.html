@@ -24,6 +24,15 @@ footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-
 .hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:24px 0 12px}h1{font-size:clamp(28px,7.7vw,43px);margin:6px 0}h1 br{display:none}.hero p{font-size:14px}.hero .row{margin-top:14px;gap:22px}.green{padding:9px 14px}figure img{aspect-ratio:1.8}.eyebrow{font-size:11px}
 .feature{padding:10px}.feature svg{display:block;width:78px;height:69px}.feature h3{font:600 16px/1.5 system-ui;margin:2px 0}.feature .row{flex-basis:100%;justify-content:space-around;padding:0;gap:6px}.heading{display:block}.tools{margin-top:14px}.tools input{flex:1;width:0}.tools button{font-size:14px;white-space:nowrap}.filters button{padding:6px 11px}.filters{gap:6px}.item{font-size:15px;gap:8px;padding:14px 0}.item small{display:none}.item i{font-size:20px;min-width:24px}.item b{margin-left:auto}.pdf{padding:12px 3px 12px 8px;font-size:12px}
 section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{padding:18px;gap:8px}.work h2{width:100%;margin-bottom:6px}.work a{padding:8px 12px;font-size:14px}footer{font-size:12px}#back{font-size:13px;bottom:8px;right:8px}}
+
+.now{grid-template-columns:42% 58%;gap:0}.now>div{padding-right:25px}.now h1{font-size:clamp(36px,4vw,57px);letter-spacing:.02em}.now .row{gap:16px;margin-top:22px}.now p{max-width:25em;line-height:1.85;color:#4a584c}.now .green{padding:10px 16px}
+.plan-link{font-weight:650;color:var(--green)}.now-spaces{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:19px;font-size:14px;color:var(--green)}
+.now-spaces a{border-bottom:1px solid #bcc5b7;padding:3px 0}.now figure>img{object-position:center 58%}.preview{position:absolute;bottom:14px;left:14px;width:25%;max-width:178px;background:#fffcf4;border:1px solid #ffffffa8;border-radius:8px;box-shadow:0 3px 20px #171f252b;padding:9px 10px;text-align:center;font-weight:550;font-size:13px;color:var(--green)}.preview svg{display:block;width:100%;margin-bottom:6px}.preview:hover{transform:translateY(-2px)}
+@media(max-width:1070px){.now .row{gap:13px}.now>div{padding-right:15px}.now .green{padding:9px 12px}.now-spaces{gap:5px 13px}header nav{gap:18px}.now{grid-template-columns:46% 54%}.now figure>img{aspect-ratio:1.52}}
+@media(max-width:850px){header nav{gap:15px;font-size:14px}.now .row>a:last-child{display:none}.now-spaces{margin-top:12px}.now figure>img{aspect-ratio:1.18}.preview{width:34%}header .wide{display:none}}
+@media(max-width:730px){.now{margin-top:18px;gap:14px}.now>div{padding:0}.now h1{font-size:32px}.now p{font-size:15px;line-height:1.65;max-width:36em}.now .row{margin-top:15px;gap:20px}.now .row>a:last-child{display:inline}.now figure>img{aspect-ratio:2}.now-spaces{font-size:13px;gap:0 16px;margin-top:10px}.preview{width:25%;bottom:9px;left:9px;font-size:11px;padding:6px}.preview svg{margin:0}.now figcaption{right:8px;bottom:8px;font-size:11px}header nav .category{display:none}}
+@media(max-width:505px){.now .row>a:last-child{display:none}.now .row{gap:24px}.now-spaces{justify-content:space-between;gap:3px}.now h1{font-size:31px}.now-spaces a{padding:4px 0}.preview{width:26%}}
+@media(max-width:379px){header nav>a[href="#topics"]{display:none}.now-spaces{font-size:12px}.now .row{gap:16px;font-size:14px}}
 .highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #topics,.highlights .feature{margin:0;min-width:0;display:grid;grid-template-columns:32% 1fr;grid-template-rows:auto 1fr;align-items:center;gap:6px 20px;padding:19px 22px;border-radius:12px}
 #topics{background:#eee5d4}
@@ -43,9 +52,9 @@ section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{
 @media(max-width:505px){#topics,.highlights .feature{grid-template-columns:29% 1fr}.highlights .row{grid-column:1/-1;justify-content:space-between;font-size:14px;padding-top:5px;margin-top:4px;border-top:1px solid #6a604c26}.highlights .feature>a,.cover{grid-row:1}.highlights .feature img{max-height:62px}.highlights .feature h3{font-size:17px}header nav{gap:10px}nav .category{font-size:0}nav .category:after{content:"专项";font-size:13px}}
 @media(max-width:370px){header nav{font-size:12px;gap:6px}header nav .green{padding:6px}nav .category:after{font-size:12px}.logo{font-size:16px;gap:4px}.logo svg{width:25px}.highlights .row{font-size:13px}.highlights .feature h3{font-size:16px}.highlights .eyebrow{font-size:10px}}
 </style></head><body id="top">
-<header><a class="logo" href="#top"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="#topics">设计专题</a><a href="#archive">全部方案</a><a class="category" href="#extras">专项与影像</a><a href="#work" class="wide">项目资料</a><a class="green" href="workspace.html#design">工作台 ↗</a></nav></header>
+<header><a class="logo" href="#top"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a class="plan-link" href="current.html">全屋现状</a><a href="#topics">设计专题</a><a href="#archive">全部方案</a><a class="category" href="#extras">专项与影像</a><a href="#work" class="wide">项目资料</a><a class="green" href="workspace.html#design">工作台 ↗</a></nav></header>
 <main>
-<div class="hero"><div><span class="eyebrow">住宅改造　 /　 方案档案</span><h1>我们的<br>装修手记</h1><p>平面布局　·　空间收纳　·　奶油中古风</p><div class="row"><a class="green" href="round56.html">看第 56 轮　↗</a><a href="#archive">浏览 56 轮 ↓</a></div></div><figure><img src="living.png" width="1536" style="height:auto" alt="奶油墙面、柚木钢琴与移动电视的客厅配色参考"><figcaption>客厅 · AI 风格意向</figcaption></figure></div>
+<div class="hero now"><div><span class="eyebrow" id="version">居所志　 /　 住宅改造手记</span><h1>全屋设计现状</h1><p id="now-summary">从全屋平面进入各个房间，查看已确认的需求、当前试排和待定细节。</p><div class="row"><a class="green" href="current.html">看全屋平面　↗</a><a href="round56.html">看第 56 轮　↗</a><a href="#archive">浏览 56 轮 ↓</a></div><div class="now-spaces" aria-label="按空间查看当前进展"></div></div><figure><img src="living.png" width="1536" style="height:auto" alt="奶油墙面、柚木钢琴与移动电视的客厅配色参考"><figcaption>客厅 · AI 风格意向</figcaption><a class="preview" aria-label="打开全屋平面图" href="current.html"><span id="mini-plan"></span><span>全屋平面　↗</span></a></figure></div>
 <div class="highlights">
 <section id="topics" aria-labelledby="topic-name">
 <a class="cover" href="topics/living/" aria-label="进入起居与三餐"><svg viewBox="0 0 408 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="still">
@@ -142,6 +151,17 @@ section{margin:34px 0}h2{font-size:28px}.extras{grid-template-columns:1fr}.work{
 <section id="extras"><div class="heading"><h2>专项与影像</h2><a href="round43.html#door">180° 门专项 ↗</a></div><div class="extras"><div><a href="north41.html">北枕与 900 门洞 ↗</a><a class="pdf" href="north41.pdf">PDF ↓</a></div><div><a href="cabinet40.html">生活柜与洗衣推车 ↗</a></div><div><a href="bedroom5.html">主卧五案 · 墙与转角 ↗</a><a class="pdf" href="bedroom5.pdf">PDF ↓</a></div><div><a href="bedroom.html">主卧四案 · 床尾朝向 ↗</a><a class="pdf" href="bedroom.pdf">PDF ↓</a></div><div><a href="e3.html">E3 浴室东开门 ↗</a><a class="pdf" href="e3-compare.pdf">PDF ↓</a></div><div><a href="north.html">北侧厨餐与洗护四案 ↗</a></div><div><a href="study.html">全屋面积与家务动线 ↗</a></div><div><a href="assets/original-floor-plan.png">原始户型图 ↗</a></div><div><a href="home-walk.mp4">全屋漫游　▶</a></div><div><a href="d-tour.mp4">D 方案漫游　▶</a></div></div></section>
 <section class="work" id="work"><h2>装修工作台</h2><a href="workspace.html#design">设计器</a><a href="workspace.html#list">清单</a><a href="workspace.html#tasks">待办</a><a href="workspace.html#files">资料</a></section>
 </main><footer><span>居所志　/　我们的装修手记</span><a href="#top">回到顶部 ↑</a></footer><button id="back" hidden>↑ 筛选</button>
+<script src="current-data.js"></script>
+<script src="current-plan.js"></script>
+<script>
+if(window.homeStatus){
+ const {revision,intro,rooms,focus}=window.homeStatus
+ document.getElementById('version').textContent='装修手记　 /　 '+revision
+ document.getElementById('now-summary').textContent=intro
+ document.querySelector('.now-spaces').innerHTML=[focus,'guest','living','kitchen','main'].filter((k,i,a)=>a.indexOf(k)===i).map(id=>rooms.find(r=>r.id===id)).filter(Boolean).map(r=>'<a href="current.html#'+r.id+'">'+r.name+'</a>').join('')
+ if(window.drawCurrentPlan)document.getElementById('mini-plan').innerHTML=window.drawCurrentPlan({mini:true})
+}
+</script>
 <script>
 function chinese(d){let a='一二三四五六七八九';return d<10?a[d-1]:(d<20?'':a[Math.floor(d/10)-1])+'十'+(a[d%10-1]||'')}
 const $=id=>document.getElementById(id),rows=[...$('rows').children],tabs=[...document.querySelectorAll('.filters button')]

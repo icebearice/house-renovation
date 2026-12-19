@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
+<style>
+:root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+header,main,footer{width:min(93%,1210px);margin:auto}header,footer,.title,.line,.options,nav,.logo,.links,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.title,.line,.options{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}.logo,h1,h2,h3{font-family:Georgia,"Songti SC",STSong,serif;line-height:1.25}h1,h2,h3,p{margin:0}.logo{font-size:21px;letter-spacing:.08em;font-weight:650}.logo svg{width:40px}a{text-decoration:none;color:var(--green)}a:hover{color:var(--rust)}nav{font-size:15px;gap:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:hover{color:var(--rust)}:focus-visible{outline:3px solid #ae5527;outline-offset:3px}
+.title{margin:26px 0 20px}h1{font-size:clamp(32px,3.4vw,48px);margin:5px 0}small,.muted,footer{color:var(--muted);font-size:14px}.stamp{font-size:13px;color:var(--rust);font-weight:650;letter-spacing:.07em}
+.layout{display:grid;grid-template-columns:1.06fr 1fr;align-items:start;gap:24px}.figure{border-radius:15px;background:#f0ebdf;padding:15px 18px 13px;position:relative}.line{font-size:14px;gap:6px}.switch{padding:3px;background:#fffdf5;gap:0;border-radius:7px}.switch button,.outline{padding:6px 12px;border-radius:5px;font-size:14px;font-weight:550}
+button[aria-pressed=true],.outline[aria-pressed=true],.tab[aria-current=page]{background:var(--green);color:#fffdf5}.outline{border:1px solid #abc0b6}
+#map{margin:8px auto;position:relative}#map svg{display:block;margin:auto;width:100%;height:clamp(475px,61vh,732px);overflow:visible}#map text{pointer-events:none}.zone path{fill:transparent;stroke:none;cursor:pointer}.zone:hover path,.zone:focus-visible path{fill:#ffcc782b;stroke:#a25128;stroke-width:31}.zone.chosen path{fill:#f5ae4818;stroke:#a84921;stroke-width:48;stroke-linejoin:round}
+#enlarge{padding:1px 5px;color:var(--green);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:15px}.tab{display:flex;align-items:center;justify-content:center;font-size:15px;padding:10px 2px;border:1px solid var(--line);border-radius:8px;font-weight:550;white-space:nowrap}.tab:hover{border-color:var(--green)}
+#story{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:23px 25px;scroll-margin-top:14px}h2{font-size:clamp(24px,2vw,30px)}#story h2{margin:5px 0 15px}.entry{border-top:1px solid var(--line);padding:13px 0}.entry b{color:var(--green);font-size:14px;display:flex;align-items:center;gap:7px;margin-bottom:4px}.entry b:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}.entry.try b{color:#86582b}.entry.todo b{color:var(--rust)}.entry.todo b:before{background:none;border:1px solid currentColor}
+.links{padding-top:14px;border-top:1px solid var(--line);gap:8px 20px;font-size:14px;font-weight:600}.links a{border-bottom:1px solid #bcc8bc}
+#readout{font-size:14px;line-height:1.65;padding:13px 16px;background:#e7eddf;margin-top:13px;border-radius:9px;color:#355647}
+.changes{margin:32px 0 26px}.changes h2{margin-bottom:15px}.updates{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.updates a{border-top:2px solid #abbcaf;padding:14px 6px 0 0}.updates b{display:block;font-size:18px;margin:4px 0 6px}.updates p{font-size:15px;color:var(--muted)}
+footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96vw,980px);border:0;border-radius:12px;background:var(--paper);padding:12px;margin:auto;max-height:95dvh;color:var(--ink)}dialog::backdrop{background:#17372eba}dialog .line{position:sticky;top:0;background:var(--paper);z-index:1}dialog button{padding:6px 12px}#zoom{overflow:auto;max-height:80dvh}#zoom svg{width:100%;min-width:740px;display:block}#zoom text{pointer-events:none}.phone{display:none}
+@media(max-width:960px){.layout{grid-template-columns:.95fr 1.05fr;gap:14px}.figure{padding:12px}.tab{font-size:14px}.entry{font-size:15px}#story{padding:17px}.options{gap:6px}.switch button,.outline{padding:6px 8px;font-size:13px}.title{margin:18px 0}.title .muted{font-size:13px}}
+@media(max-width:780px){header{padding:14px 0}.logo{font-size:18px;gap:6px}.logo svg{width:30px}nav{gap:15px;font-size:14px}.layout{display:flex;flex-direction:column;align-items:stretch}.title{gap:5px}.title .muted{margin:0}.title h1{font-size:31px}.stamp{font-size:12px}.figure{padding:11px}.options{justify-content:space-around}.line,.line small{font-size:12px}#map svg{height:auto;max-height:72vh}.tabs{position:sticky;top:0;z-index:3;padding:8px 0;background:var(--paper);gap:5px;margin-bottom:4px}.tab{font-size:14px;padding:7px 0}.phone{display:inline}#story{scroll-margin-top:102px}#story h2{margin-bottom:10px}.updates{grid-template-columns:1fr;gap:12px}.updates a{padding-top:10px}.changes{margin-top:22px}.intro .muted{display:none}.layout{gap:0}footer{font-size:12px}#side{scroll-margin-top:0}.links{font-size:14px}.entry{padding:12px 0}#zoom svg{min-width:685px}#enlarge{font-size:13px}}
+@media(max-width:430px){.options{gap:5px;justify-content:space-between}.switch button,.outline{font-size:12px;padding:8px 7px}nav{gap:12px;font-size:13px}.tab{font-size:13px}.figure{padding:10px}.switch{padding:2px}.entry{font-size:15px}}
+@media(max-width:365px){.switch button,.outline{font-size:12px;padding:7px 4px}header{gap:4px}nav{gap:8px}.tab{font-size:12px}.logo{font-size:16px}.title h1{font-size:28px}}
+@media print{header,.tabs,.options,.changes,#enlarge,footer{display:none}body{background:white}.layout{display:grid;grid-template-columns:1fr 1fr}#map svg{height:auto}.figure,#story{break-inside:avoid}.title h1{font-size:27px}.entry{font-size:13px}.phone{display:none}}
+</style>
+<script src="current-data.js"></script><script src="current-plan.js"></script>
+</head>
+<body id="top">
+<header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
+<main>
+<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点平面图看各区进展。尺寸单位为 mm，施工前需复尺。</p></div>
+<div class="layout">
+<div class="figure" id="plan">
+<div class="options">
+<div class="switch" role="group" aria-label="浴缸试排"><button data-mode="tub" data-val="1">有缸</button><button data-mode="tub" data-val="0">无缸</button></div>
+<div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
+<button class="outline" data-mode="route">北侧洄游</button>
+</div>
+<div id="map"></div>
+<div class="line"><small>全屋合图 · 家具及门位为试排</small><button id="enlarge">放大查看 ⤢</button></div>
+</div>
+<div id="side">
+<div class="tabs" aria-label="按空间查看"></div>
+<div id="story" aria-live="polite"></div>
+<div id="readout" aria-live="polite"></div>
+</div>
+</div>
+<section class="changes"><h2>最近更新了什么</h2><div class="updates"></div></section>
+</main><footer><span>各轮图纸保留当时的方案，当前取舍以本页为准。</span><button id="up">回到全屋图 ↑</button><a href="index.html#archive">全部方案 ↗</a></footer>
+<dialog id="big" aria-label="放大全屋图"><div class="line"><span>平面试排 · 可滚动查看</span><button id="close">关闭 ×</button></div><div id="zoom"></div></dialog>
+<script>
+const {rooms,revision,changes}=window.homeStatus
+const el=id=>document.getElementById(id)
+const opts={room:'all',tub:true,fold:false,route:false}
+const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
+el('revision').textContent='更新至'+revision
+document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
+document.querySelector('.updates').innerHTML=changes.map(([k,title,detail])=>'<a href="#'+k+'"><span class="stamp">'+list[k].name+' ↗</span><b>'+title+'</b><p>'+detail+'</p></a>').join('')
+function draw(){
+ el('map').innerHTML=window.drawCurrentPlan(opts)
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.hasAttribute('data-val')?Number(opts[b.dataset.mode])===Number(b.dataset.val):opts.route))
+ const note=opts.tub?'试留缸位 1230 × 700，生活柜宽 820，放床后次卧柜前约 960。':'无缸对照用 1150 × 1550 淋浴，生活柜宽 900，放床后柜前约 1310。新增凹位的用途待定。'
+ const bed=opts.fold?'图上已收床，活动家具另排。':'图上床体按 2150 × 1850 展开。'
+ el('readout').textContent=(opts.route?'虚线从餐厅经卧室外过道、北侧家政区、厨房再回餐厅。 ':'')+note+' '+bed
+}
+function choose(scroll){
+ const key=location.hash.slice(1),r=Object.hasOwn(list,key)?list[key]:rooms[0]
+ opts.room=r.id
+ document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
+ el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','当前试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
+ el('backPlan').onclick=()=>el('plan').scrollIntoView()
+ draw()
+ document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
+ if(scroll&&key===r.id){
+   if(matchMedia('(max-width:780px)').matches)el('side').scrollIntoView()
+   else if(el('plan').getBoundingClientRect().top<0)el('plan').scrollIntoView()
+ }
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{opts[b.dataset.mode]=b.hasAttribute('data-val')?!!Number(b.dataset.val):!opts.route;draw()})
+el('up').onclick=()=>window.scrollTo(0,0)
+el('enlarge').onclick=()=>{el('zoom').innerHTML=window.drawCurrentPlan(opts);el('big').showModal()
+ const zoom=el('zoom'),area=zoom.querySelector('.chosen')
+ zoom.scrollTo(0,0)
+ if(area){
+  const a=area.getBoundingClientRect(),z=zoom.getBoundingClientRect()
+  zoom.scrollTo(a.left-z.left+(a.width-z.width)/2,a.top-z.top+(a.height-z.height)/2)
+ }}
+el('close').onclick=()=>el('big').close()
+el('big').onclick=e=>{if(e.target===el('big'))el('big').close()}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
+ const href=a.getAttribute('href')
+ if(href&&href.startsWith('#')&&Object.hasOwn(list,href.slice(1))){
+   if(el('big').open)el('big').close()
+   if(href===location.hash){e.preventDefault();choose(true)}
+ }
+})
+window.addEventListener('hashchange',()=>{if(!['#plan','#top'].includes(location.hash))choose(true)})
+choose(!!location.hash)
+</script></body></html>
