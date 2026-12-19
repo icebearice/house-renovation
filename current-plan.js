@@ -1,11 +1,14 @@
 // 单位 mm。总图以北侧餐厅墙为 y=0，西墙为 x=0。卫浴切换时保留次卧门线。
 // 北侧卫浴与卧室凹位采用同一组选项，图和尺寸卡共用这些量线。
-window.currentGeometry = function(tub){
- const wet=tub?1230:1150, bottom=tub?1900:1550, bay=tub?1230:1200
+window.currentGeometry = function({tub=true,thin=false,legacy=false}={}){
+ const id=legacy?'第 56 轮后':!tub?'E1':thin?'A1':'A0'
+ const wet=tub?1230:1150, bottom=tub?1900:legacy?1550:1830
+ const bay=legacy&&tub?1230:1200, back=legacy||id==='A0'?120:30
  const base=bottom+120, x=wet+120, wardrobe=550, cabinet=2170-x
- return {wet,bottom,bay,base,x,wardrobe,cabinet,front:3530-base-wardrobe}
+ return {id,wet,bottom,bay,base,x,wardrobe,cabinet,front:3530-base-wardrobe,back,pass:2380-1550-back}
 }
-window.drawCurrentPlan = function({mini=false,room="all",tub=true,fold=false,route=false}={}){
+window.drawCurrentPlan = function(options={}){
+ const {mini=false,room="all",tub=true,fold=false,route=false}=options
  const W="#273e36",paper="#fffcf3",teal="#577f78",wood="#bd8357",pale="#ebc59f",ink="#193c33",sand="#f0e2c9",aqua="#d3e8e3",line="#a97b50"
  let s='<svg viewBox="-350 -2110 8610 11300" xmlns="http://www.w3.org/2000/svg" role="'+(mini?'img':'group')+'" aria-label="当前全屋平面示意，上北下南"><defs><pattern id="tile" width="650" height="650" patternUnits="userSpaceOnUse"><path d="M650 0H0V650" stroke="#ccbda2" stroke-width="9" opacity=".38" fill="none"/></pattern></defs>'
  const path=(d,c,w,fill="none",dash="")=>s+='<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
@@ -33,7 +36,7 @@ window.drawCurrentPlan = function({mini=false,room="all",tub=true,fold=false,rou
   for(let j=0;j<2;j++)box(72,5943+j*903,385,770,'#e9dfce',68)
  }
  const robe=(x,y,w,h,k=3)=>{box(x,y,w,h,wood,14);for(let i=0;i<k;i++){let a=w>h;box(x+13+(a?i*w/k:0),y+13+(a?0:i*h/k),(a?w/k:w)-26,(a?h:h/k)-26,"#d6a477",6)}}
- const {wet,bottom,bay,base,x,wardrobe,cabinet}=window.currentGeometry(tub)
+ const {id,wet,bottom,bay,base,x,wardrobe,cabinet,back,pass}=window.currentGeometry(options)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,"#f6eddb")
  box(0,2500,2400,2880,sand);box(0,5500,4174,2891,sand)
  box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,1500,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
@@ -60,6 +63,7 @@ window.drawCurrentPlan = function({mini=false,room="all",tub=true,fold=false,rou
  box(0,0,wet,bottom,'#b5d9d2');box(x,0,2170-x,850,"#f5d3ad")
  for(const j of [300,tub?900:1160]){box(0,j-13,150,26,teal);oval(178,j,75,paper,teal)}
  if(tub){box(0,1200,wet,700,teal,65);box(68,1268,wet-136,564,'#e7f4ee',90)}
+ if(id==='E1')box(0,1480,1150,350,teal,13)
  box(x,850,cabinet,700,wood,17);box(2170,850,20,700);box(3260,120,900,1200,aqua)
  box(3485,120,450,700,"#486f69",191);box(3520,158,380,623,aqua,141);box(3485,120,450,164,teal,17)
  box(3610,1460,550,1500,teal,24);box(3650,1500,330,1420,aqua,112)
@@ -67,7 +71,7 @@ window.drawCurrentPlan = function({mini=false,room="all",tub=true,fold=false,rou
  path("M4142 1460V2760","#64d3ca",27)
  path("M2170 0V850","#994565",26,"none","55 29")
  path("M"+(wet+60)+" 50V800M3175 520V1320",teal,24,"none","50 32")
- ;[[wet,0,120,50],[wet,800,120,base-800],[0,bottom,wet,120],[x,1550,2190-x,120],[bay,base,120,2380-base],[bay,2380,1420-bay,120],[2320,2380,200,120],[2400,2500,120,2880],[3090,0,1070,120],[3090,120,170,400],[3090,1320,1070,120],[4160,0,200,2980],[3760,2980,600,200],[3574,4180,720,120],[4174,4300,120,4091],[0,5380,2579,120],[3479,5380,95,120]].forEach(z=>box(...z))
+ ;[[wet,0,120,50],[wet,800,120,bottom-800],[0,bottom,Math.max(bay+120,x),120],[x,1550,2190-x,back],[bay,base,120,2380-base],[bay,2380,1420-bay,120],[2320,2380,200,120],[2400,2500,120,2880],[3090,0,1070,120],[3090,120,170,400],[3090,1320,1070,120],[4160,0,200,2980],[3760,2980,600,200],[3574,4180,720,120],[4174,4300,120,4091],[0,5380,2579,120],[3479,5380,95,120]].forEach(z=>box(...z))
  // 两卧与门洞
  robe(30,base,1100,wardrobe);guestBed()
  path('M1420 2500A900 900 0 0 0 2320 3400M3479 5500A900 900 0 0 1 2579 6400',line,19,'none','44 33')
@@ -122,6 +126,10 @@ window.drawCurrentPlan = function({mini=false,room="all",tub=true,fold=false,rou
   text(580,base+275,'衣柜',228);text(3860,4890,'净衣',193);text(3850,6960,'衣柜',194)
   text(2070,8610,'飘窗',229)
   text(656,597,'双淋浴',244);if(tub)text(610,1552,'缸位',255)
+  if(id==='E1')text(575,1655,'坐洗位',207)
+  const mid=2380-pass/2
+  path('M1440 '+(2380-pass)+'h140m-70 0V2380m-70 0h140','#a24425',21)
+  text(1920,mid,String(pass),215,'#88391e')
   text((x+2170)/2,420,'更衣',247);text((x+2170)/2,1200,'生活柜',221)
   text(3700,990,'独厕',251);text(3860,2180,'洗漱',213)
   text(1070,fold?3750:4280,'次卧',275);if(fold)text(1200,5150,'床已收起',207);text(1710,6715,'主卧',290)
