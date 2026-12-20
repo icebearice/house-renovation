@@ -48,8 +48,29 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 }
 @media(max-width:500px){.newCases .switch{gap:0}.newCases .switch button{font-size:12px;padding:6px 0}.newCases .switch small{font-size:11px}}
 .cases61 .switch{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}.cases61 .switch button{padding-inline:0;font-size:12px}.cases61 .switch small{font-size:11px}@media(max-width:373px){.cases61 .switch button,.cases61 .switch small{font-size:10px}}
+#valetCard{border:1px solid var(--line);border-radius:14px;background:#fffdf7;margin:0 0 14px;padding:15px}
+#valetCard h2{font-size:21px;line-height:1.4}
+#valetCard small{color:var(--muted);font-size:13px}
+#valetCard .line{gap:5px}
+#valetCard .vcontrols{margin-top:9px}
+#valetCard button{font-size:14px;padding:6px 10px}
+#valetSketch svg{overflow:hidden;width:min(100%,max(260px,40vh),390px);height:auto;display:block;margin:9px auto 5px}
+.valetFacts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ccd9c6;background:#edf2e9;border-radius:8px}
+.valetFacts div{font-size:13px;text-align:center;color:#345647;padding:6px 0}
+.valetFacts b{font:650 21px/1.2 system-ui;display:block}
+.valetFacts .measured{background:#dce9dd;border-radius:6px;color:#174e3e}
+#valetCard[data-cabinet=open] .measured{background:#f0dfcf;color:#854025}
+#valetCard p{font-size:15px;margin:10px 0 0;line-height:1.58}
+#valetCard p.vkey{font-size:13px;color:var(--muted);margin-top:5px}
+@media(max-width:490px),(min-width:781px) and (max-width:1000px){
+ #valetCard{padding:10px}#valetCard button{font-size:13px;padding:7px}
+ #valetCard h2{font-size:18px}.valetFacts div{font-size:12px}#valetCard p{font-size:14px}
+ #valetCard p.vkey{font-size:12px}#valetCard small{font-size:12px}
+}
+@media(max-width:356px){#valetCard button{font-size:12px;padding:6px 5px}.valetFacts div{font-size:11px}}
+@media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
-<script src="current-data.js?v=61hangk4f3"></script><script src="current-plan.js?v=61hangf3"></script>
+<script src="current-data.js?v=61valet1"></script><script src="current-plan.js?v=61valet1"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -92,6 +113,16 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <div id="side">
 <div class="tabs" aria-label="按空间查看"></div>
+<section id="valetCard" aria-labelledby="valetTitle" hidden>
+<div class="line"><h2 id="valetTitle">中古挂衣车</h2><small>开门试停 · 同一辆车</small></div>
+<div class="line vcontrols">
+<div class="switch" role="group" aria-label="移动同一辆挂衣车"><button data-site="near" aria-pressed="true">床尾靠门</button><button data-site="far" aria-pressed="false">床尾靠窗</button></div>
+<button type="button" class="outline" id="tryLeaf" aria-pressed="false">打开对面柜门</button></div>
+<div id="valetSketch"></div>
+<div class="valetFacts"><div>床尾至柜面<b>1484</b></div><div>挂好衣物后<b>1044</b></div><div>开一扇 400<b>644</b></div></div>
+<p id="valetNote" aria-live="polite"></p>
+<p class="vkey">紫框含衣袖，绿虚线通往南侧床边。衣架、衣物和柜门按试排尺寸，未扣把手。单位 mm。</p>
+</section>
 <section id="doorCard" aria-labelledby="doorTitle" hidden>
 <div class="line"><h2 id="doorTitle">主卧入口</h2>
 <div class="switch" role="group" aria-label="查看主卧门状态"><button data-entry="closed">关门</button><button data-entry="open">开门</button><button data-entry="wardrobe">取衣</button></div></div>
@@ -105,7 +136,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
-<p><strong>主卧门位</strong>主卧门以入口衣柜北端为界。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看开门与取衣 ↗</a></p>
+<p><strong>主卧门位</strong>主卧门以入口衣柜北端为界。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看挂衣车、开门与取衣 ↗</a></p>
 <p><strong>第 61 轮干柜与湿更衣</strong>在首排七案切换。浅蓝为更衣区，蓝杆挂巾，白台放小物，紫色是挂衣占地。柜车表示干柜和下部车位。<a href="round61.html?v=2#D2-5">放大看浴袍与睡衣挂位 ↗</a></p>
 <p><strong>第 60 轮泡缸与车位</strong>第二排为本轮对照。A3、F 从外面侧取，E 在帘内分段停车。B3 留边过小，C2、D2 需另核长边握点。切到 59A 对照无缸。<a href="round60.html?v=pair1">看全部 14 种排法及无缸基准 ↗</a></p>
 <p><strong>第 59 轮停车与浅柜</strong>第二排五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
@@ -121,7 +152,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 const {rooms,revision,changes}=window.homeStatus
 const el=id=>document.getElementById(id)
 const preset=new URLSearchParams(location.search).get('opt')
-const opts={alt:(Object.hasOwn(window.alternatives61,preset)||Object.hasOwn(window.alternatives60,preset))?preset:'',room:'all',tub:true,thin:false,legacy:false,fold:false,route:false}
+const opts={valetSite:'near',valetOpen:false,alt:(Object.hasOwn(window.alternatives61,preset)||Object.hasOwn(window.alternatives60,preset))?preset:'',room:'all',tub:true,thin:false,legacy:false,fold:false,route:false}
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
 document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
@@ -132,8 +163,23 @@ const entryNotes={
  wardrobe:'先把房门开足，再开入口柜第一扇。按房门厚 40、柜门宽 380 试算，两扇间约 595，未扣把手。开着柜门转动房门会相撞。'
 }
 document.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>{opts.entryState=b.dataset.entry;draw()})
+document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{opts.valetSite=b.dataset.site;draw()})
+el('tryLeaf').onclick=()=>{opts.valetOpen=!opts.valetOpen;draw()}
+function showValet(isMain){
+ el('valetCard').hidden=!isMain
+ if(!isMain){el('valetSketch').replaceChildren();return}
+ const far=opts.valetSite==='far',open=opts.valetOpen
+ document.querySelectorAll('[data-site]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===opts.valetSite))
+ el('tryLeaf').textContent=open?'关上对面柜门':'打开对面柜门'
+ el('tryLeaf').setAttribute('aria-pressed',open)
+ el('valetCard').dataset.cabinet=open?'open':'closed'
+ el('valetSketch').innerHTML=window.drawCurrentPlan({...opts,valetView:true,entryState:'open'})
+ el('valetNote').textContent=(far?'车向南推 1030，仍在床尾，不停进飘窗前的过道。去取衣要多走一段。':'先试靠门端。从洗漱台回房，经过入口柜就能拿到第二天的衣服。')+(open?' 对面柜门全开只余 644，转身会紧。先关柜再通过。':' 车离床框 60，入口和南侧过道都留空。')
+ document.querySelectorAll('.valetFacts div').forEach((q,i)=>q.classList.toggle('measured',i===(open?2:1)))
+}
 function draw(){
  const isMain=opts.room==='main'
+ showValet(isMain)
  el('doorCard').hidden=!isMain
  if(isMain){
   const state=opts.entryState||'open'
@@ -181,7 +227,7 @@ function draw(){
 function choose(scroll){
  const key=location.hash.slice(1),r=Object.hasOwn(list,key)?list[key]:rooms[0]
  opts.room=r.id
- if(r.id!=='main')opts.entryState='open'
+ if(r.id!=='main'){opts.entryState='open';opts.valetOpen=false}
  document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
  el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','当前试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
@@ -189,7 +235,7 @@ function choose(scroll){
  draw()
  document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
  if(scroll&&key===r.id){
-   if(matchMedia('(max-width:780px)').matches)el('side').scrollIntoView()
+   if(key==='main'||matchMedia('(max-width:780px)').matches)el('side').scrollIntoView()
    else if(el('plan').getBoundingClientRect().top<0)el('plan').scrollIntoView()
  }
 }

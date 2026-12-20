@@ -18,14 +18,26 @@ window.mainEntry=Object.freeze({
  west:2520, east:3574, north:4180, south:4300, oldSouth:5500,
  hinge:2579, span:900, leaf:40, firstPanel:380, filler:30
 })
+// 主卧单套移动衣架。平面始终按挂衣后的外缘计算，两个位置共用一辆车。
+window.mainValet=Object.freeze({
+ wheelWidth:450,wheelDepth:350,height:1550,clothedWidth:520,clothedDepth:380,
+ foot:2090,margin:60,cabinet:3574,panel:400,
+ sites:Object.freeze({near:6000,far:7030})
+})
+window.positionValet=(site='near',opened=false)=>{
+ const v=window.mainValet,x=v.foot+v.margin,y=v.sites[site]||v.sites.near
+ const top=site==='far'?7140:5940
+ const right=x+v.clothedDepth,bottom=y+v.clothedWidth,leaf=v.cabinet-(opened?v.panel:0)
+ return {x,y,right,bottom,top,leaf,remaining:leaf-right,midX:(x+right)/2,midY:(y+bottom)/2}
+}
 window.drawCurrentPlan = function(options={}){
- const {mini=false,room="all",tub=true,fold=false,route=false,detail=false,entryState='open'}=options
+ const {mini=false,room="all",tub=true,fold=false,route=false,detail=false,entryState='open',valetSite='near',valetView=false,valetOpen=false}=options
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
  const rust='#b34824', tile=detail?'entry-tile':'tile'
- const scene=detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
- const desc=detail?'主卧入口局部，上北下南，门位于两段衣柜北侧。'+(shut?'关门':take?'开门取衣':'开门'):'当前全屋平面示意，上北下南'
+ const scene=valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
+ const desc=valetView?'主卧挂衣车停在床尾'+(valetSite==='far'?'靠窗端':'靠门端')+'，东侧衣柜'+(valetOpen?'开启一扇':'关闭'):detail?'主卧入口局部，上北下南，门位于两段衣柜北侧。'+(shut?'关门':take?'开门取衣':'开门'):'当前全屋平面示意，上北下南'
  const W="#273e36",paper="#fffcf3",teal="#577f78",wood="#bd8357",pale="#ebc59f",ink="#193c33",sand="#f0e2c9",aqua="#d3e8e3",line="#a97b50"
- let s='<svg viewBox="'+scene+'" xmlns="http://www.w3.org/2000/svg" role="'+(mini||detail?'img':'group')+'" aria-label="'+desc+'"><defs><pattern id="'+tile+'" width="650" height="650" patternUnits="userSpaceOnUse"><path d="M650 0H0V650" stroke="#ccbda2" stroke-width="9" opacity=".38" fill="none"/></pattern></defs>'
+ let s='<svg viewBox="'+scene+'" xmlns="http://www.w3.org/2000/svg" role="'+(mini||detail||valetView?'img':'group')+'" aria-label="'+desc+'"><defs><pattern id="'+tile+'" width="650" height="650" patternUnits="userSpaceOnUse"><path d="M650 0H0V650" stroke="#ccbda2" stroke-width="9" opacity=".38" fill="none"/></pattern></defs>'
  const path=(d,c,w,fill="none",dash="")=>s+='<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
  const box=(x,y,w,h,f=W,r=0,c="none",z=10)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+z+'"/>'
  const oval=(x,y,r,f,c="none",z=12)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+z+'"/>'
@@ -185,6 +197,80 @@ window.drawCurrentPlan = function(options={}){
  path("M-105 3166V4630M4294 7335H7870M2050 -890V-203M2150 -890V-203",teal,15)
  path("M4210 8391V8443H7934V7271",teal,38)
  path("M4280 8375H7860V7271",teal,13)
+ // 虚线外框包括肩袖和轮脚，窄实框为轮座。只有主卧局部放大时才试开床尾柜。
+ const v=window.mainValet,park=window.positionValet(valetSite,valetOpen&&!detail)
+ const plum='#803951',chan='#12665b'
+ const rack=()=>{
+  const {x,y,midX:u,midY:b}=park
+  s+='<g data-valet="'+valetSite+'" aria-label="中古移动衣架，含衣物 520 × 380">'
+  box(x,y,v.clothedDepth,v.clothedWidth,'#f7dde3',36,plum,valetView?12:17)
+  const left=u-v.wheelDepth/2,top=b-v.wheelWidth/2
+  box(left,top,v.wheelDepth,v.wheelWidth,'#f2cdba',23,'#ae7255',10)
+  for(const i of [-1,1]){
+   for(const j of [-1,1])box(u-19+132*i,b-33+182*j,38,66,W,13)
+   path('M'+(u+88*i)+' '+(b-164)+'v328','#925434',17)
+  }
+  path('M'+u+' '+(b-250)+'v500',plum,38)
+  for(const a of [-228,228])oval(u,b+a,26,'#eeb86a',plum,8)
+  s+='</g>'
+ }
+ if(!detail)rack()
+ if(valetOpen&&!detail){
+  const {top,leaf}=park
+  path('M3574 '+top+'A400 400 0 0 0 '+leaf+' '+(top+400),rust,11,'#cf712b1c','25 19')
+  box(leaf,top+390,400,20,rust,4)
+  oval(3574,top+400,20,rust)
+ }
+ if(valetView){
+  const {x,y,midX:u,midY:b,leaf,top,remaining,right}=park
+  const txt=(a,b,t,z=148,c=ink,bg=paper)=>{s+='<text x="'+a+'" y="'+b+'" dy=".34em" fill="'+c+'" font-size="'+z+'" font-weight="630" stroke="'+bg+'" paint-order="stroke" stroke-width="30" stroke-linejoin="round" text-anchor="middle">'+t+'</text>'}
+  const dim=(a,b,y,t,z=136)=>{path('M'+a+' '+y+'H'+b+'m0 -34v68M'+a+' '+(y-34)+'v68',ink,10);txt((a+b)/2,y,t,z)}
+  // 左上角是独立立面小样，不表示次卧里另放一辆车。
+  box(-158,3960,2578,1420,'#fffaf0',35)
+  path('M-30 5200H960','#dbd2bd',12)
+  for(const u of [240,636]){
+   oval(u,5149,48,W)
+   oval(u,5149,21,pale)
+  }
+  box(155,5052,580,53,'#744629',20)
+  path('M222 5050V4270H650V5050','#945338',32)
+  path('M438 4193q-16 -65 32 -58q40 9 0 53v38','#98743f',15)
+  path('M207 4318L374 4248H501L686 4318L755 4720L647 4745L599 4521L631 4839H258L274 4511L229 4740L123 4714Z','#275d53',10,'#548476')
+  path('M374 4248L444 4426L504 4248Z',W,5,'#fff9ee')
+  path('M371 4255L330 4330L388 4364L440 4440L520 4357L560 4328L503 4257M441 4440V4829','#d6e3ce',12)
+  for(const y of [4480,4550,4620])oval(461,y,10,paper)
+  path('M204 4703H683','#aa663d',26)
+  box(289,4696,326,290,'#985535',19)
+  path('M450 4717V4967M304 4961H597',pale,10)
+  txt(1610,4188,'单套穿搭 · 示意',139,plum)
+  txt(1610,4464,'车高约 1550',171)
+  txt(1610,4728,'底座 450 × 350',148)
+  txt(1610,5000,'衣肩朝南北',138,chan)
+  const routeLine='M3029 4410V5400L2850 5820V7700Q2850 8035 2515 8035H1200'
+  path(routeLine,chan,27,'none','62 39')
+  path('M1300 7978L1200 8035L1300 8092',chan,26)
+  txt(3120,4130,'门 900',130,rust)
+  txt(3840,4780,'入口柜',138)
+  txt(3840,4995,'1200',132)
+  dim(2520,3574,5310,'1054')
+  txt(1070,6680,'主卧',202)
+  txt(1070,6925,'床宽 1800',144)
+  txt(550,7845,'梳妆',119)
+  txt(2050,8610,'真飘窗',157)
+  const cabTitleY=valetSite==='far'?6150:7500
+  txt(3872,cabTitleY,'东墙柜',147)
+  txt(3872,cabTitleY+194,'2800',133)
+  txt(1050,5685,'北侧床边 370',135,rust)
+  txt(1510,7895,'南侧 711',130,chan)
+  if(valetOpen)txt(3875,top+217,'开 400',132,rust)
+  txt(u,b,'衣架',137,plum,'#f9e5da')
+  dim(right,leaf,valetOpen?top+435:b,String(remaining),149)
+  if(valetOpen)path('M3174 '+(top+400)+'v82',rust,10)
+  txt(1500,b,'挂衣后',124,plum)
+  txt(1500,b+155,'520 × 380',132,plum)
+  path('M1850 '+(b+59)+'H2145',plum,10)
+  return s+'</svg>'
+ }
  if(detail){
   const tag=(x,y,t,z=132,c=ink,bg=paper)=>{s+='<text x="'+x+'" y="'+y+'" dy=".35em" text-anchor="middle" font-size="'+z+'" font-weight="650" fill="'+c+'" stroke="'+bg+'" stroke-width="23" paint-order="stroke" stroke-linejoin="round">'+t+'</text>'}
   const dim=(l,r,y,v,col=ink)=>{
@@ -252,6 +338,7 @@ window.drawCurrentPlan = function(options={}){
   for(const y of [4890,6960]){
    text(3874,y-117,'干净',200);text(3874,y+117,'衣物',200)
   }
+  text(park.midX,park.midY,'衣架',175,plum)
   text(2070,8610,'飘窗',229)
   if(!alt){
   text(656,597,'双淋浴',244);if(tub)text(610,1552,'缸位',255)
