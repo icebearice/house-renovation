@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ee"><title>厨房动线 · 逆时针，水槽收进墙后｜居所志</title>
+<style>
+:root{--ink:#223c34;--green:#145d51;--muted:#53655d;--rule:#d9dcd0;--paper:#fffef8;--red:#a33e22}*{box-sizing:border-box}body{background:#f7f5ed;margin:0;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,.foot{width:min(1120px,94%);margin:auto}header,.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:18px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}.foot{border-top:1px solid var(--rule);border-bottom:0;margin:30px auto}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:650}header a{text-decoration:none}
+h1,h2{font-family:"Songti SC","STSong","Source Han Serif SC",serif;line-height:1.28;letter-spacing:.005em;margin:0 0 12px}h1{font-size:clamp(27px,4vw,45px)}h2{font-size:clamp(23px,3.1vw,33px)}h3{font-size:18px;margin:0;line-height:1.42}p{margin:.48em 0}
+.intro{padding:20px 0 11px}#lead{font-size:clamp(14px,2vw,17px);font-weight:570}#lead b{color:var(--green)}.links,.tools,.choices,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.links{gap:10px 21px;font-size:14px;margin:10px 0 0}
+section{margin:36px 0;scroll-margin-top:10px}.tag{color:var(--green);font-size:13px;font-weight:680;letter-spacing:.12em;margin-bottom:8px}#view{margin:0 0 16px}.tools,.bar{justify-content:space-between;gap:9px 12px;margin:7px 0 11px}.bar{margin-top:0}button{font:inherit;font-size:14px;border-radius:8px;cursor:pointer;color:var(--ink);padding:5px 12px;background:var(--paper);border:1px solid #cccfc4;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#185449;color:white;border-color:#185449}button:focus-visible{outline:3px solid #b37645;outline-offset:2px}
+.pair,.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article,.note,.table{background:var(--paper);border:1px solid var(--rule);padding:14px;border-radius:13px;min-width:0}.pic{width:100%;display:block;border:0;margin:5px 0;padding:0;position:relative;cursor:zoom-in;background:transparent}.pic:after{content:'放大 ↗';position:absolute;top:0;right:0;font-size:11px;opacity:.83;color:var(--green)}.pic svg{display:block;width:100%;height:auto}#plans .pic svg{height:min(55vh,590px);min-height:375px}#plans article{text-align:center}article p,.small,.bar{font-size:14px;color:var(--muted);margin:5px 0 0}#plans article p{font-weight:600;color:var(--green)}
+.note{margin:13px 0}.note b,.twocol b,td b{color:var(--green)}.warn{background:#f6e9d9;border-color:#e8d8bf}.warn b,.red{color:var(--red)}.twocol section{margin:0}.twocol .note{margin:0}.twocol{margin:12px 0}.table{overflow:hidden;margin:12px 0;padding:0}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.56}th,td{border-bottom:1px solid var(--rule);padding:10px 13px;vertical-align:top;overflow-wrap:anywhere}th{background:#e6eee6;color:#174a40}tr:last-child td{border-bottom:0}td:first-child{font-weight:650;width:20%}td:nth-child(2){width:30%;font-weight:570}.table tr:nth-child(even){background:#faf9f4}
+dialog{width:min(97vw,1280px);height:96dvh;max-width:100%;max-height:100%;border:0;border-radius:14px;padding:12px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#19332edb}body:has(dialog[open]){overflow:hidden}#large{height:calc(100% - 50px);overflow:auto;overscroll-behavior:contain}#large svg{display:block;margin:auto}#focusTitle{font-size:15px}.bar{flex-wrap:nowrap}.bar button{padding:5px 10px}.bar .choices{flex-wrap:nowrap}
+#print{display:none}
+@media(max-width:740px){body{font-size:15px}header,.foot{font-size:12px;gap:5px;padding:12px 0}.intro{padding:14px 0 6px}.links{gap:6px 12px;font-size:13px}.twocol{display:block}.twocol .note{margin:8px 0}.pair{gap:5px}article{padding:8px 5px;border-radius:9px}h3{font-size:14px}article p,.small{font-size:13px;line-height:1.55}.tools,.choices{gap:5px}.tools{justify-content:start}.tools button{padding:5px 8px;font-size:13px}#plans .pic svg{height:auto;min-height:0}.pic:after{content:'↗';font-size:12px;top:-6px}th,td{padding:8px 6px}table{font-size:13px}td:first-child{width:19%}td:nth-child(2){width:32%}.note{padding:11px}section{margin:27px 0}#focusTitle{font-size:13px}.bar button{font-size:12px;padding:5px}.bar{margin:0 0 6px;gap:4px}.bar .choices{flex-shrink:0}}
+@media(max-width:375px){.tools button{padding:4px 5px;font-size:12px}article p{font-size:11px}h3{font-size:12px}header{font-size:11px}td{font-size:12px}}
+@page{size:A4;margin:12mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:10.5pt;line-height:1.56}header,main,.foot,dialog{display:none!important}#print{display:block}.sheet{height:270mm;margin:0;position:relative;break-after:page}.sheet:last-child{break-after:auto}footer{position:absolute;bottom:0;width:100%;border-top:1px solid var(--rule);font-size:9pt;padding-top:2mm;color:var(--muted)}.sheet h2{font-size:22pt}.sheet h3{font-size:12pt}.sheet .pic:after{display:none}.sheet .pic svg{max-height:124mm}.sheet .solo .pic svg{max-height:170mm}.sheet article{padding:9px}.sheet .solo article,.sheet article{text-align:center}.sheet .note{padding:10px;margin:10px 0}.sheet .table td,.sheet .table th{font-size:9.5pt;padding:6px}.sheet .table{margin:9px 0}.sheet p{font-size:10pt}.sheet .tag{margin-bottom:10px}}
+.switches{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}.switches label{display:flex;align-items:center;gap:4px;cursor:pointer}input{accent-color:var(--green)}input[type=checkbox]{width:16px;height:16px;margin:0}select{border:1px solid #bfc7ba;background:#fffef9;color:var(--ink);font:inherit;font-size:15px;border-radius:7px;padding:6px 9px;min-width:0}.selects select{font-weight:650;width:100%}#plans{margin-top:8px}#plans article{padding:8px}#plans .pic svg{height:min(49vh,530px);min-height:360px}#num{display:flex;justify-content:space-between;gap:12px;background:#e2efe2;align-items:center;padding:12px;font-weight:650;border-radius:9px;flex-wrap:wrap}#num strong{font-size:20px}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:16px 0}.controls label{display:grid;gap:7px}.controls input{width:100%}.controls b{font-size:19px;margin-left:8px}#straight svg{height:330px}#sinks svg{max-height:450px}.switches label[hidden]{display:none}.diagramTitle{margin:24px 0 10px}.summary{color:var(--green);font-weight:630}.sheet .table{margin:9px 0}
+@media(max-width:740px){.selects select{font-size:13px;padding:6px 2px}.switches{font-size:12px;gap:7px 10px}.switches label{gap:3px}#plans article{padding:6px 3px}#plans .pic svg{height:auto;min-height:0}.controls{grid-template-columns:1fr 1fr;gap:8px}.controls label:last-child{grid-column:1/3}.controls input{min-width:0}.controls span{font-size:13px}.controls b{font-size:15px}.tools{gap:6px}.tools button{padding:5px 7px;font-size:12px}#plans h3{font-size:12px}#plans article p{font-size:12px}#plans .pic:after{top:0}#modes{gap:4px}.intro{padding:11px 0 2px}#lead p{margin:4px 0}h1{font-size:25px}}
+@media print{.sheet .pic svg{max-height:117mm}.sheet .pair{margin-bottom:10px}.sheet article{padding:9px}.sheet .pic:after{display:none}.sheet .note p{font-size:10pt}.sheet td{font-size:10pt!important}}
+#calc{display:grid;grid-template-columns:repeat(3,1fr);border-radius:9px;background:#e6eee8;text-align:center;gap:6px;margin:14px 0 0;padding:14px 2px}#calc span{font-size:14px;display:block}#calc strong{font-size:22px}#wall{width:100%}.trialbar{margin:12px 0}#wallRead{color:var(--green)}#view article h3{font-size:17px}.switches{margin:9px 0}.pair+.pair{margin-top:10px}.note+.pair{margin-top:15px}.bodycopy{max-width:880px}.selects{margin:8px 0}.sheet table td,.sheet table th{line-height:1.48}.mat td:first-child{width:15%}.mat td:nth-child(2){width:auto}#why .note{margin-bottom:0}
+@media(max-width:740px){#calc span{font-size:12px}#calc strong{font-size:17px}.tools button{padding:5px 7px}.links{gap:6px 12px}.mat :is(td,th){font-size:12px;padding:8px 5px}#view article h3{font-size:13px}.mat th{width:auto}.selects select{font-size:13px}.pair article h3{font-size:13px}#modes{gap:5px}.selects{margin:6px 0}}
+@media print{.sheet .table td,.sheet .table th{padding:6px;font-size:9.25pt!important}.sheet h2{font-size:20pt}.sheet p{font-size:10pt}.sheet .pair+.pair{margin-top:10px}.sheet .pic svg{max-height:112mm}.sheet h3{font-size:11.5pt}}
+@media screen and (max-width:560px){#trial .pair{grid-template-columns:1fr;gap:10px}#trial .pic svg{height:auto}#trial article h3{font-size:15px}}
+</style></head>
+<body><header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房研究 05　·　mm</span><a href="kitchen-05.pdf">图册 PDF ↓</a></header>
+<main><div class="intro">
+<h1>逆时针做饭，水槽收进墙后</h1>
+<div id="lead"><p><b>冰箱 → 万能台面 → 水槽 → 转角切配 → 北墙炒菜 → 西侧出餐</b></p>
+<p>冰箱固定在西南角，宽 850、深 600。进门右手整段台面都能用来备菜，出餐留在西侧。先看 A 和 B，比较水槽能藏进墙后多少。</p></div>
+<nav class="links"><a href="#bench">长台试摆</a><a href="#wallend">槽边放大</a><a href="#team">两人站位</a><a href="#width">墙长试算</a><a href="#list">全部尺寸</a></nav></div>
+<section id="view">
+<div class="tools"><div class="choices" id="modes"></div><div class="choices"><button data-pair="AB">齐墙 / 借 50</button><button data-pair="AC">齐墙 / 借 160</button><button data-pair="AD">齐墙 / 借 280</button></div></div>
+<div class="switches"><label id="flatLab"><input type="checkbox" id="flat">铺平翻板</label><label id="moveLab" hidden><input type="checkbox" id="move">炒菜人左移 80</label><label id="stackLab" hidden><input type="checkbox" id="stack">两机改在东侧并排</label><span>可左右换案，点图放大 ↗</span></div>
+<div class="pair selects"><select id="l" aria-label="左图方案"></select><select id="r" aria-label="右图方案"></select></div><div id="plans"></div>
+<p class="small" id="explain" aria-live="polite"></p>
+<div class="twocol" id="caseNote"></div>
+<div id="why"><div class="note"><b>优先试 A。</b> 把钻石角两边从 200 收到 150，800 槽柜刚好齐墙，680 槽体再往里退 60，右侧得到 1680 × 600 的完整台面。灶旁能接盘，沿翻板回到 730 的固定出餐台。</div>
+<div class="note warn"><b>若想保留原钻石角，先借 50。</b> B 的柜体越过墙端 50，水槽本体还在墙内 10。这 10 容易被安装误差吃掉。图上按东墙 1574 试排，原始图标的 1454 需另核。</div></div>
+</section>
+<section id="bench"><div class="tag">01　/　每天怎么用</div><h2>把最长的台面留给备菜和烘焙</h2>
+<p>站在东台前，左边接水槽，右边通餐厅。炒一道菜，顺手在转角切就够了。几道菜一起做，把长台铺开，洗好的菜、砧板和配菜碗都不用反复挪位。点下方按钮换场景。</p>
+<div class="choices trialbar"><button data-task="meal">一餐多菜</button><button data-task="get">取菜</button><button data-task="two">双人备菜</button><button data-task="dough">烘焙</button><button data-task="reset">收净</button></div>
+<div id="trial"></div><p id="useText" class="small" aria-live="polite"></p>
+<div id="loop"><div class="note"><b>出餐回到西侧。</b> 北墙灶左侧先留 450 接盘。家政口铺平时，经过 974 长的活动板就到冰箱旁 730 的固定台。收起翻板仍能在西台装盘，途中需手持餐盘跨过开口。</div>
+<p>单人快炒可以一路逆时针，洗完在东北角切，转向北墙下锅。两人做几道菜时，一人在东侧长台继续洗切，另一人在北墙炒菜，转角用来递配菜。这样不用每次都挤到转角。</p></div>
+</section>
+<section id="wallend"><div class="tag">02　/　水槽在墙内多少</div><h2>分开量柜端、槽沿和龙头</h2>
+<div id="detailPair"></div>
+<div id="sizing"><p>入户墙端为 0，往北是原墙，往南是餐厅。这里的“墙后”按沿墙投影判断，斜着经过门口仍可能看到水槽。槽体按外沿 680 × 440 居中放在 800 × 600 槽柜内，南北各留 60。龙头在靠墙的长边中点。</p>
+<div class="table mat"><table><thead><tr><th>方案</th><th>槽柜借用</th><th>槽体南沿</th><th>龙头退进</th><th>万能台长</th></tr></thead><tbody>
+<tr><td>A</td><td>0</td><td><b>退 60</b></td><td>400</td><td>1680</td></tr>
+<tr><td>B</td><td>50</td><td>退 10</td><td>350</td><td>1630</td></tr>
+<tr><td>C</td><td>160</td><td>越线 100</td><td>240</td><td>1520</td></tr>
+<tr><td>D</td><td>280</td><td>越线 220</td><td>120</td><td>1400</td></tr>
+</tbody></table></div></div>
+<div id="fit"><div class="note"><b>为什么借 50？</b> 200 转角加两边原台深，沿东墙共占 800。再排 800 槽柜，已比墙长 1574 多 26。另试留 24 衔接，合计借 50。24 是比较用的收口假设。槽后不新增窗，折窗只沿连续台面外侧布置。</div></div>
+<div id="larger"><h3>再往南挪，新增的是哪一段？</h3><p>C 和 D 保留各 200 的钻石角，槽柜向南移动，新增长度留在转角和水槽之间。C 多出 110 直边，D 多出 230，均相对 B。长台的损失与这段增加值相同。</p></div>
+<div id="chains"><div class="table mat"><table><thead><tr><th>方案</th><th>角位</th><th>槽前直边</th><th>槽柜</th><th>整段台面</th><th>总长</th></tr></thead><tbody>
+<tr><td>A</td><td>750</td><td>24</td><td>800</td><td>1680</td><td>3254</td></tr>
+<tr><td>B</td><td>800</td><td>24</td><td>800</td><td>1630</td><td>3254</td></tr>
+<tr><td>C</td><td>800</td><td>134</td><td>800</td><td>1520</td><td>3254</td></tr>
+<tr><td>D</td><td>800</td><td>254</td><td>800</td><td>1400</td><td>3254</td></tr>
+</tbody></table></div><p>北台沿墙 2198。A 排成 450 ＋ 24 ＋ 900 ＋ 74 ＋ 750，B 至 D 为 450 ＋ 24 ＋ 900 ＋ 24 ＋ 800。角位在北、东两排重复标长，台面面积只算一次。</p></div>
+<button data-pair="CD" data-screen="detail">对比 C 和 D 的槽边 ↗</button></section>
+<section id="team"><div class="tag">03　/　动作复核</div><h2>一人洗菜，一人炒菜</h2>
+<div id="peoplePair"></div><div id="peopleText"><p>每人用 520 × 360 的矩形试站，身体离台 80。A 两人居中时站位框重叠 26 × 126，B 重叠 26 × 76。只要炒菜人左移 80，矩形就能横向错开 54。图上灶具始终不动。</p>
+<div class="note"><b>若经常同时操作，值得试 C。</b> 不调整站姿时，C 的两人轮廓刚好错开 34，D 错开 154。矩形分开只能说明静态投影不重叠。弯腰、转锅和伸肘还要按人试站。</div>
+<p>如果两人都在东侧长台，A 两人站位框按四分点布置，沿台还隔 320。过道 998 扣离台 80 和身体厚度 360，身后剩 558。先取齐食材，冰箱门关闭后才有这段空间。</p></div>
+<button data-pair="AC" data-screen="both">试一下 A 与 C 的站位 ↗</button>
+<h3 class="diagramTitle">洗碗机贴着水槽，消毒柜放哪边？</h3>
+<div id="machinePair"></div>
+<div id="machineText"><div class="note"><b>先按西侧消毒柜排。</b> 洗碗机在槽柜南边隔 30，和水槽同排。消毒柜放出餐台下，拿碗不用横穿过道。两边若都拉出 600，会在 998 的过道内相碰 202，须错时打开。</div>
+<p>想同时打开，可将两机都放东侧台下。消毒柜从入户线往南 980 到 1580，各案都避开洗碗机。这样消毒柜正对冰箱，柜门和冰箱门要错开。两种布置均不在长台上分区。</p>
+<p class="small">虚线是试拉范围。单台打开后局部余 398，未计把手。净水器留在槽下，待核滤芯抽出、下水和龙头软管。设备需按实际机型重新核图。</p></div></section>
+<section id="around"><div class="tag">04　/　沿用全屋位置</div><h2>从家政口看到餐厅</h2><div id="whole"></div>
+<div id="roomText"><div class="note"><b>冰箱沿西墙从 ＋730 到 ＋1580。</b> 按 850 × 600 的完成外廓试摆，连门、散热和把手能否齐柜仍待确认。固定台 730 ＋ 冰箱 850 ＋ 移门槽 100 ＋ 餐边柜 1500 ＝ 3180，正好齐 L 柱南沿。</div>
+<p>两排台面间净距 998。仍按上版移门收纳深 680 画，门口局部为 918。若门套与收口合计伸进 18 以上，净宽会低于 900。入户左侧满深柜到右台 912，餐椅背到台端沿南北相隔 500。</p>
+<p>翻板北片深 450，南片深 600，各跨 487。铺平时暂停通行，收起后暂按占 60 计算。折窗、移门与西侧独立隔断仅标位置，转角不预设固定柱。</p></div>
+<a href="../../current.html?v=61k5#kitchen">查看全屋试排 · 厨房暂用 A ↗</a></section>
+<section id="list"><div class="tag">05　/　逐段尺寸</div><h2>设备与柜体分别占多少</h2>
+<div id="dimensions"><div class="table"><table><thead><tr><th>位置</th><th>沿墙长 × 深</th><th>位置及余量</th></tr></thead><tbody>
+<tr><td>北侧灶柜</td><td>900 × 600</td><td>距西界 474 至 1374。北墙按实墙，灶左留 450 接盘，另有 24 收边。</td></tr>
+<tr><td>灶具面板</td><td>860 × 460</td><td>宽按 860，深暂试 460。居中后两端各 20，前后各 70。开孔另核。</td></tr>
+<tr><td>东北角</td><td>A 750 见方<br>其余 800 见方</td><td>台面各补 150 或 200，45° 斜边约 212 或 283。未计转角柜五金。</td></tr>
+<tr><td>切配</td><td>砧板 400 × 300</td><td>斜放 45°。按 A 试摆，板边距灶面横向投影约 79，距槽体纵向投影约 69。边角由整块台面支承。</td></tr>
+<tr><td>东侧水槽</td><td>柜 800 × 600<br>槽 680 × 440</td><td>水槽外沿距台前 70，后留 90，靠墙居中设抽拉龙头，槽下净水。</td></tr>
+<tr><td>东侧长台</td><td>1400～1680 × 600</td><td>从槽柜南端到 ＋1680。台面不指定固定用途，折窗沿此段。</td></tr>
+<tr><td>洗碗机</td><td>600 × 600</td><td>A 从 ＋30 到 ＋630。其余各案随水槽南移，柜间衔接 30。</td></tr>
+<tr><td>西侧翻板</td><td>487 × 450<br>487 × 600</td><td>总跨 974，北半片窄 150，底下保留洄游口。收起按 60 试扣。</td></tr>
+<tr><td>出餐台</td><td>730 × 600</td><td>从 0 到 ＋730。消毒柜宽 600，暂按两端各余 65。</td></tr>
+<tr><td>冰箱</td><td>850 × 600</td><td>西侧朝东开，正对长台。若完成深度超过 698，前方不足 900。</td></tr>
+<tr><td>餐边柜</td><td>1500 × 300</td><td>从 ＋1680 到 ＋3180。到圆桌西沿 600，圆桌东沿到钢琴 860。</td></tr>
+</tbody></table></div></div>
+<div id="check"><p class="small">本轮为平面试排。灶面尺寸不等于开孔尺寸，需按所选产品核验灶侧距、转角、烟机安装和排烟条件。翻板支撑、龙头转动、门窗封闭和柜体检修均未确认。</p></div></section>
+<section id="width"><div class="tag">06　/　墙长变化</div><h2>现场墙短一点，要借多少？</h2>
+<div id="wallNote"><p>沿厨房东侧从北墙完成面量到入户墙端。改造合图用 1574，原图标 1454，量线终点可能相差一段墙厚。试算保持槽柜 800、衔接至少 24 和入户端到餐厅 1680 不变。</p></div>
+<div class="note"><div class="tools"><label for="wall"><b>东墙实用长度　<span id="wallRead"></span></b></label><select id="leg" aria-label="钻石角"><option value="150">钻石角各 150</option><option value="200">钻石角各 200</option></select></div>
+<input type="range" id="wall" min="1400" max="1700" step="1" value="1574"><div class="choices"><button data-wall="1454">原图 1454</button><button data-wall="1574">合图 1574</button></div>
+<div id="calc" aria-live="polite"></div><p id="math"></p><p class="small">只试算东侧长度，主图仍采用合图坐标。西侧开口请分开量。</p></div>
+<div id="wallRows"><div class="table mat"><table><thead><tr><th>墙长</th><th>角位</th><th>至少借用</th><th>槽体南沿</th><th>万能台长</th></tr></thead><tbody>
+<tr><td>1574</td><td>750</td><td>0</td><td>退 60</td><td>1680</td></tr>
+<tr><td>1574</td><td>800</td><td>50</td><td>退 10</td><td>1630</td></tr>
+<tr><td>1454</td><td>750</td><td>120</td><td>越线 60</td><td>1560</td></tr>
+<tr><td>1454</td><td>800</td><td>170</td><td>越线 110</td><td>1510</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>另外复尺两处。</b> 家政口 974 收板后暂余 914，洗烘柜外另有 804 与 924 两条墙线，整条洄游尚未确认净宽。厨房 2198 加家政 2170 合计 4368，旧量 4261，相差 107。若全落到厨房，998 走道会减至 891，北墙柜体也须重排。</div></div></section>
+</main>
+<div class="foot"><a href="kitchen.html?v=k6">厨房 06 · 阶段定稿</a><a href="kitchen-04.html">厨房 04 · 原顺时针方案</a><a href="kitchen-03.html">厨房 03 · 两道门线</a><a href="../../current.html?v=61k5#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
+<dialog><div class="bar"><b id="focusTitle"></b><div class="choices"><button id="bigger">放大 ＋</button><button id="fit">适应</button><button id="close">关闭</button></div></div><div id="large"></div></dialog>
+<div id="print"></div>
+<script>
+const previous=new URLSearchParams(location.search).get('v')
+if(location.protocol.startsWith('http')&&['k2','k3','k4'].includes(previous)){location.replace('kitchen-0'+previous[1]+'.html'+location.search+location.hash)}
+const $=s=>document.querySelector(s),ink='#263d36',wall='#384b45',cream='#fffdf6',paper='#f6f1e7',grey='#62736b',gr='#09665f',red='#a63e23',och='#8e551e',blue='#295e78',pine='#dfede4',orange='#f1b58b',wood='#d8aa78',pale='#f3dab6'
+function canvas(view,title){
+ let s='<svg role="img" aria-label="'+title+'" xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" font-family="PingFang SC,Microsoft YaHei,sans-serif" stroke-linejoin="round">'
+ function r(x,y,w,h,f,a='none',b=6,rad=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+f+'" stroke="'+a+'" stroke-width="'+b+'"/>'}
+ function p(d,f='none',a=ink,b=7,dash=''){s+='<path d="'+d+'" fill="'+f+'" stroke="'+a+'" stroke-width="'+b+'" stroke-dasharray="'+dash+'"/>'}
+ const l=(x,y,X,Y,c=grey,b=6,d='')=>p('M'+x+' '+y+'L'+X+' '+Y,'none',c,b,d)
+ function c(x,y,R,f='none',a=ink,b=7){s+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+f+'" stroke="'+a+'" stroke-width="'+b+'"/>'}
+ function t(x,y,a,b=100,f=ink,angle=0,w=620,bg='none'){s+='<text text-anchor="middle" transform="translate('+x+' '+y+') rotate('+angle+')" fill="'+f+'" font-size="'+b+'" dy=".34em" font-weight="'+w+'" stroke="'+bg+'" stroke-width="'+(b*.22)+'" paint-order="stroke">'+a+'</text>'}
+ function h(x,X,y,a,b=95,f=gr,bg=cream){l(x,y,X,y,f,6);for(let i of [x,X])l(i,y-28,i,y+28,f,7);t((x+X)/2,y,a,b,f,0,660,bg)}
+ function v(y,Y,x,a,b=95,f=gr,bg=cream){l(x,y,x,Y,f,6);for(let i of [y,Y])l(x-28,i,x+28,i,f,7);t(x,(y+Y)/2,a,b,f,-90,660,bg)}
+ function rot(x,y,deg,fn){s+='<g transform="translate('+x+' '+y+') rotate('+deg+')">';fn();s+='</g>'}
+ return {r,p,l,c,t,h,v,rot,out:()=>s+'</svg>'}
+}
+function context(g,flat){
+ const {r,t,l,p,c,h,v}=g
+ r(-2170,-1574,2170,1574,'#f1f6ed')
+ r(-2350,-1654,2350,80,wall);r(-2350,-1574,180,1574,wall)
+ for(const [x,w,a,b] of [[-2170,650,'洗衣','650'],[-1520,650,'烘干','双迷你'],[-870,800,'清洁','800']]){
+  r(x,-1574,w,650,'#c3d7cb',wall);t(x+w/2,-1346,a,126);t(x+w/2,-1120,b,100)
+ }
+ l(-2260,-870,-2260,-200,'#9edee3',51);t(-2000,-480,'西窗',108,blue,-90)
+ t(-1065,-633,'家政',149);t(-1105,-399,'804 或 924',114,gr)
+ r(-1270,-120,1270,120,'#f1ccae');l(-1270,-120,0,-120,red,8,'40 25');r(-1270,0,1270,120,wall)
+ h(-2170,-1270,38,'900',126)
+ r(2198,0,1312,2350,paper);r(2278,-170,212,170,wall);r(3340,-170,320,170,wall);r(3510,0,150,4040,wall)
+ p('M3340 0H3510V2350H3110V390L3340 140Z',wood,ink)
+ for(let a of [390,660,750,1650,1850])l(3110,a,3510,a,ink)
+ t(3310,1645,'玄关柜',126,ink,-90)
+ t(2880,165,'入户 ↓',124);p('M3340 -850A850 850 0 0 0 2490 0','none',grey,7,'35 22');l(3340,-850,3340,0,ink,23)
+ h(2490,3340,-310,'850',117);h(2198,3110,1070,'912',122)
+ r(1175,2180,450,500,'#e7d8bf',och,10,88);r(1175,3680,450,500,'#e7d8bf',och,10,88)
+ c(1400,3180,500,'#eedbbf',och,11);t(1400,3180,'Ø1000',141,och)
+ r(2760,2500,650,1550,'#596761',ink);t(3085,3275,'钢琴 1550',121,cream,-90)
+ v(1680,2180,1010,'500',113,red);h(300,900,3180,'600',113);h(1900,2760,3180,'860',117)
+ t(-1370,935,'北 ↑',180);t(-1320,1275,flat?'家政口铺平':'家政口收板',128,gr);t(-1290,1555,'餐区位置不变',126,grey)
+}
+function pair(a,b,cla=''){return '<div class="pair '+cla+'">'+a+b+'</div>'}
+function fig(title,svg,sub=''){return '<article><h3>'+title+'</h3><button type="button" class="pic" aria-label="放大 '+title+'">'+svg+'</button>'+(sub?'<p>'+sub+'</p>':'')+'</article>'}
+const cases={
+ A:{title:'整柜齐墙',d:0,L:150,tag:'先看这案',note:'槽柜南端齐原墙，槽体再退 60。钻石角两边各收 50，转角可斜放砧板，保留最长的连续台面。'},
+ B:{title:'只借 50',d:50,L:200,tag:'保留大转角',note:'钻石角恢复到两边各 200。柜端越线 50，槽体仍退 10。若装饰收边、槽沿或安装偏差超过 10，就失去这点余量。'},
+ C:{title:'借 160',d:160,L:200,tag:'双人对照',note:'槽体越线 100。洗菜人往南让出 160，两个人正对各自设备时，示意轮廓刚刚错开。'},
+ D:{title:'借 280',d:280,L:200,tag:'原设想对照',note:'槽体越线 220。转角后有 254 直边，万能台面回到 1400。只有更在意双人站位时再考虑。'}
+}
+const ids=Object.keys(cases)
+const modes={plan:'平面尺寸',detail:'槽边放大',step:'逆时针走一遍',both:'两人做饭',base:'台下设备',all:'看餐厨全区'}
+function model(id){
+ const o=cases[id],{d,L}=o
+ return {...o,id,length:1680-d,start:d-800,rim:d-60,faucet:d-400,straight:174+d-L,diag:Math.round(L*Math.SQRT2),front:174+d,face:224-L}
+}
+const side=n=>n===0?'齐墙':n<0?'退进 '+(-n):'越线 '+n
+function foot(o,move=false){
+ if(move)return '炒菜人左移 80，横向间隔 54'
+ return o.d<126?'站位框重叠 26 × '+(126-o.d):'站位框南北间隔 '+(o.d-126)
+}
+function overhead(id,mode='plan',flat=true,move=false,stack=false){
+ const o=model(id),{d,L,length,start,faucet,rim}=o
+ const full=mode==='all',flow=mode==='step',people=mode==='both',base=mode==='base',small=mode==='plan'
+ const g=canvas(full?'-2460 -1960 6280 6290':'-468 -1975 3440 4010',id+' '+o.title+' · '+modes[mode])
+ const {r,t,l,c,h,v,p,rot}=g
+ if(full){r(0,1680,2198,1500,paper);context(g,flat);r(-600,2980,600,200,wall);t(-300,3080,'L 柱',112,cream);r(0,1680,300,1500,'#bb885a',ink);t(150,2430,'餐边柜 1500',125,cream,-90)}
+ r(0,-1574,2198,3254,'#f5f1e7');r(-200,0,200,2980,wall);r(0,-1654,2278,80,wall);r(2198,-1574,80,1574,wall)
+ h(0,2198,-1815,'开间 2198',109)
+ r(0,-1574,2198,600,pale,ink)
+ r(1598,-974,600,2654,pale,ink)
+ r(474,-1574,900,600,'#6d7c73',ink,6)
+ r(494,-1504,860,460,'#293f3a',ink,7,29)
+ for(const x of [655,1193]){c(x,-1274,115,'none','#b4ad8d',10);c(x,-1274,68,'none','#b4ad8d',7)}
+ t(924,-1274,'860',98,cream);t(237,-1350,'灶旁',96,och);t(237,-1182,'450',96,och)
+ p('M'+(1598-L)+' -1574H2198V'+(-974+L)+'H1598L'+(1598-L)+' -974Z','#f4d296',ink,6)
+ p('M'+(1598-L)+' -974H1598V'+(-974+L)+'Z','#c58045',och,5)
+ t(1852,-1430,'钻石角',104,och);t(1960,-1303,'各 '+L,87,och)
+ if(!base)rot(1680,-1056,45,()=>{
+  r(-200,-150,400,300,'#fffae5',och,9,15);l(-156,-118,156,-118,och,6)
+  t(0,0,'切配',98,och)
+ })
+ if(flat){
+  r(0,-974,450,487,'#c6ddd3',gr,7)
+  r(0,-487,600,487,'#c6ddd3',gr,7)
+  l(0,-487,450,-487,gr,8,'23 18')
+  t(225,-799,'翻板',104,gr);t(225,-634,'深 450',84,gr);t(300,-240,'深 600',97,gr)
+ }else{
+  r(0,-60,600,60,wood,och)
+  v(-974,-60,268,'暂余 914',97,gr,pine)
+  if(!people&&!flow&&!base)t(788,-634,'← 家政',107,gr)
+ }
+ if(!full)v(-974,0,-265,'家政口 974',99)
+ l(0,-974,0,0,gr,11,'38 22')
+ r(0,0,600,730,'#cc9765',ink)
+ t(300,260,'出餐',117);t(300,457,'730',113)
+ r(0,730,600,850,'#b6ccd0',ink,8,15)
+ l(544,730,544,1580,blue,9);l(544,1155,600,1155,blue,8)
+ t(272,1071,'冰箱',119,blue);t(275,1250,'850×600',94,blue)
+ r(0,1580,680,100,gr);l(54,1610,564,1610,cream,10);l(54,1650,564,1650,cream,10)
+ l(680,1680,2198,1680,gr,12,'40 22')
+ r(1598,start,600,800,'#92babe',blue,7)
+ r(1668,start+60,440,680,'#e8f5f2',blue,9,38)
+ c(1874,start+158,27,'#bbdcd5',blue)
+ c(2156,faucet,21,blue,blue);l(2156,faucet,2038,faucet,blue,18)
+ t(1865,start+347,base?'槽下净水':'单槽',base?86:104,blue);t(1862,start+505,'680×440',78,blue)
+ r(1598,d,600,length,'#fff4d7',och,7)
+ if(!base)t(1898,d+length/2,'万能台面 '+length,116,och,-90)
+ if(d)l(2198,0,2198,d,red,18)
+ l(2198,d,2198,1680,gr,15,'38 23')
+ l(1567,0,full?2490:2885,0,red,11,'32 16')
+ if(!full){
+  v(-1574,0,2735,'实墙 1574',99,red)
+  v(start,d,2374,'柜 800',96,blue)
+  t(2692,117,'入户线',97,red)
+  v(d,1680,2374,length,105,och)
+  t(2690,993,'入户 ↓',109,gr)
+  t(1040,1854,'门线 ＋1680　·　餐厅 ↓',104,gr)
+  v(0,730,-346,'730',96);v(730,1580,-346,'850',96)
+ }else if(d)t(2630,-215,'入户线',97,red)
+ if(flow){
+  const pts=[[852,1155],[1338,998],[1338,faucet],[1202,-681],[924,-713],[851,358]]
+  for(let i=1;i<pts.length;i++){
+   const [x,y]=pts[i-1],[X,Y]=pts[i],a=Math.atan2(Y-y,X-x)
+   l(x,y,X,Y,red,17)
+   rot((x+X)/2,(y+Y)/2,a*180/Math.PI,()=>p('M-30 -35L34 0L-30 35Z',red,red,5))
+  }
+  pts.forEach(([x,y],i)=>{c(x,y,87,red,cream,7);t(x,y,i+1,105,cream)})
+ }else if(people){
+  const x=664-(move?80:0),y=faucet-260
+  for(const [a,b,w,H,name,k] of [[x,-894,520,360,'炒',och],[1158,y,360,520,'洗',gr]]){
+   p('M'+a+' '+b+'h'+w+'v'+H+'h-'+w+'Z',k===och?'#fde2c6':'#b9dcd1',k,9,'24 16')
+   t(a+w/2,b+H/2,name,121,k)
+  }
+  if(!move&&d<126)r(1158,y,26,126-d,red,red,6)
+  t(1099,602,move?'左移 80':'居中站',110,ink)
+  t(1099,796,move?'横隔 54':d<126?'重叠 26':'纵隔 '+(d-126),98,!move&&d<126?red:gr)
+ }else if(base){
+  const a=d+30,b=stack?980:65
+  function bay(x,y,name){
+   r(x,y,600,600,'#a9d3ca',gr,8);t(x+300,y+215,name,108);t(x+300,y+397,'600',106)
+   const u=x===0?600:998
+   p('M'+u+' '+y+'h600v600h-600Z','#d3e6f0',blue,7,'29 17')
+  }
+  bay(1598,a,'洗碗机');bay(stack?1598:0,b,'消毒柜')
+  if(!stack){
+   const y=Math.max(a,b),Y=Math.min(a,b)+600
+   r(998,y,202,Y-y,'#df8c6b',red,7)
+   t(1099,y+(Y-y)/2,202,84,red,-90,700,cream)
+   t(1099,1100,'不能同开',104,red)
+  }else{
+   t(1298,a+300,'伸 600',96,blue);t(1298,1280,'伸 600',96,blue)
+   t(801,1208,'398',87,blue)
+  }
+
+ }else{
+  h(600,1598,412,'998',107,gr,paper)
+  if(flat)t(1027,-582,'厨房',119,gr)
+  if(!full){t(1099,896,'北 ↑',102,grey);h(680,1598,1434,'口 918',94,gr,paper)}
+ }
+ return g.out()
+}
+function closeup(id){
+ const {d,L,length,straight,start,rim,faucet}=model(id),g=canvas('800 -1840 2510 2490','转角与东墙局部 · '+id)
+ const {r,l,c,t,p,rot,h,v}=g
+ r(810,-1574,1388,600,pale,ink)
+ r(1598,-974,600,1540,'#fff4d7',ink)
+ r(810,-1654,1468,80,wall);r(2198,-1574,80,1574,wall)
+ r(810,-1574,564,600,'#586a63',ink)
+ r(810,-1504,544,460,wall,ink,6);c(1193,-1274,118,'none','#ded4b4',9)
+ t(913,-1260,'灶',91,cream)
+ p('M'+(1598-L)+' -1574H2198V'+(-974+L)+'H1598L'+(1598-L)+' -974Z','#f2d1a0',ink,6)
+ p('M'+(1598-L)+' -974H1598V'+(-974+L)+'Z','#cd874c',och)
+ rot(1680,-1056,45,()=>{
+  r(-200,-150,400,300,'#fffce9',och,8,18)
+  t(0,0,'400×300',65,och)
+ })
+ t(1839,-1422,'各接 '+L,77,och)
+ h(1598-L,2198,-1740,'角位 '+(600+L),75)
+ r(1598,start,600,800,'#b5d5d4',blue,8)
+ r(1668,start+60,440,680,'#e7f3ef',blue,7,28)
+ c(2156,faucet,22,blue,blue);l(2156,faucet,2044,faucet,blue,15)
+ t(1884,faucet-67,'槽体',81,blue)
+ t(1880,faucet+58,'680×440',67,blue)
+ v(start,d,2440,'槽柜 800',78,blue);v(-1574,0,3110,'原墙 1574',91,red)
+ p('M1598 '+(-974+L)+'H2198V'+start+'H1598Z','#ebbb7f',och,5)
+ const y=(-974+L+start)/2
+ p('M1600 '+y+'H1440L1390 -527H890','none',och,6)
+ t(1118,-614,'直边 '+straight,76,och)
+ l(850,0,3220,0,red,10,'29 15');t(2877,98,'墙端 0',79,red)
+ if(d>0)l(2198,0,2198,d,red,17)
+ t(1172,-107,'柜端'+(d?' ＋'+d:'齐墙'),78,d?red:gr)
+ t(1172,161,'槽体'+side(rim),72,rim>0?red:gr)
+ l(1440,145,1668,rim,blue,5)
+ t(1908,452,'总长 '+length,76,och)
+ t(2803,-525,'龙头',80,blue);t(2803,-403,'退 '+(-faucet),76,blue)
+ return g.out()
+}
+function bench(id,action){
+ const {length:L,d}=model(id)
+ const g=canvas('-110 -170 1920 1375','面向东台，左近水槽，右近餐厅')
+ const {t,r,l,h,c,p}=g
+ r(0,0,L,600,'#fff2ce',och,6,4)
+ r(-78,0,78,600,'#9bc4c6',blue);t(-42,300,'水槽',57,blue,-90)
+ h(0,L,-91,L+' × 600',68)
+ l(730-d,1148,1580-d,1148,blue,14);t(1155-d,1083,'对面冰箱 850',63,blue)
+ const tray=(x,y,w,h,name,col='#f3c39b')=>{r(x,y,w,h,col,och,6,24);t(x+w/2,y+h/2-38,name,66);t(x+w/2,y+h/2+51,w+'×'+h,49)}
+ const dish=(x,y,R,txt)=>{c(x,y,R,'#fffff7',gr,6);c(x,y,R-18,'none',gr,3);t(x,y,txt,50,gr)}
+ const stand=(x,name)=>{p('M'+(x-260)+' 680h520v360h-520Z','#deece0',gr,6,'20 10');t(x,860,name,66,gr)}
+ if(action==='meal'){
+  tray(24,113,300,374,'沥水篮','#d2e8de')
+  const middle=L/2-58
+  tray(middle-250,125,500,350,'砧板')
+  for(const [x,y] of [[L-320,170],[L-120,302],[L-320,435]])dish(x,y,100,'碗')
+  stand(middle,'切配')
+ }else if(action==='get'){
+  tray(1155-d-225,140,450,320,'食材篮')
+  dish(162,323,118,'碗');dish(463,286,124,'碗')
+  stand(1155-d,'转身放下')
+ }else if(action==='two'){
+  for(let k of [1,3]){const x=L*k/4;tray(x-200,150,400,300,'砧板');stand(x,k===1?'左手位':'右手位')}
+  h(L/4+260,L*.75-260,863,Math.round(L/2-520)+'',56,gr)
+ }else if(action==='dough'){
+  tray(82,50,800,500,'揉面垫','#d2e8de')
+  dish(L-260,315,152,'面盆')
+  stand(482,'揉面')
+ }else {
+  t(L/2,293,'连续台面',87,och)
+  t(L/2,848,'不设分隔，随时换用途',59,gr)
+ }
+ return g.out()
+}
+let task='meal'
+const tasks={meal:'一餐多菜',get:'取菜',two:'双人备菜',dough:'烘焙',reset:'收净'}
+const trialText={meal:'洗好往右放，沥水篮、500 × 350 砧板和三只直径 200 的碗能一次摆开。切好成碗移到灶旁，转角用来接下一盘。',get:'冰箱正对台面，按 450 × 320 食材篮试放。放下后朝左就到水槽。示意冰箱已关门。',two:'两块 400 × 300 砧板同时摆放，各人占 520 × 360，离台 80。并肩备菜时身后只剩 558，补拿食材先让位。',dough:'按 800 × 500 揉面垫和直径 304 的面盆试放。垫子前后各余 50。',reset:'平时保持通长，台面不预设固定设备。临时物件用完归位。'}
+function benchView(){
+ for(let bt of document.querySelectorAll('[data-task]'))bt.setAttribute('aria-pressed',String(bt.dataset.task===task))
+ $('#trial').innerHTML=pair(...[a,b].map(id=>fig(id+'　'+tasks[task]+' · '+model(id).length,bench(id,task))))
+ $('#useText').textContent=trialText[task]
+}
+
+const brief={
+ plan:'红虚线是入户墙端，右手台面从槽柜一直到餐厅侧。绿色虚线表示门窗及家政口的预留位置，非新增墙体。',
+ detail:'上北下南。橙色短边从钻石角的末端量到槽柜。红虚线以北是原实墙，没有在水槽上方加窗。',
+ step:'① 冰箱取菜　→　② 在整段台面随手放　→　③ 洗　→　④ 左侧转角切配　→　⑤ 北墙炒　→　⑥ 西台出餐。编号表示顺序，台面不设固定落物区。',
+ both:'两人静态站位各按肩宽 520、身体厚 360，离台 80。红色小块表示投影重叠。切换左移只改变人的位置，灶具不动。',
+ base:'虚线按两台设备分别拉出 600。默认消毒柜在西侧，红块表示同时打开会相撞。勾选并排可把它移到东侧台下，台上仍然连续。',
+ all:'同一餐桌、钢琴、玄关与 L 柱位置。收板后看家政口，铺板后看出餐台。门线至北椅背的南北投影为 500。'
+}
+const query=new URLSearchParams(location.search)
+const safe=(key,list,f)=>list.includes(query.get(key))?query.get(key):f
+task=safe('task',Object.keys(tasks),'meal')
+let a=safe('l',ids,'A'),b=safe('r',ids,'B'),mode=safe('mode',Object.keys(brief),'plan'),flat=query.get('flat')!=='0',move=query.get('move')==='1',stack=query.get('stack')==='1'
+function card(id,m='plan',f=true,mv=false,ss=false,alt=''){
+ const o=model(id)
+ let note='槽体'+side(o.rim)+' · 台面 '+o.length
+ if(m==='both')note=foot(o,mv)
+ if(m==='base')note=ss?'两机净隔 '+(350-o.d)+'，拉开后余 398':'开门投影相撞 202 × '+(Math.min(o.d+630,665)-Math.max(o.d+30,65))
+ if(m==='detail')note='斜边约 '+o.diag+' · 槽前直边 '+o.straight
+ if(m==='all')note=f?'铺平 · 家政口暂停通行':'收起 · 厨房口暂余 914'
+ return fig(alt||id+'　'+o.title,m==='detail'?closeup(id):overhead(id,m,f,mv,ss),note)
+}
+function render(change=false){
+ $('#l').value=a;$('#r').value=b;benchView()
+ $('#plans').innerHTML=pair(card(a,mode,flat,move,stack),card(b,mode,flat,move,stack))
+ $('#explain').textContent=brief[mode]
+ $('#caseNote').innerHTML=[a,b].map(id=>{
+  const z=model(id)
+  return '<div class="note"><b>'+id+'　'+z.tag+'</b><p>'+z.note+'</p></div>'
+ }).join('')
+ for(let bt of document.querySelectorAll('[data-mode]'))bt.setAttribute('aria-pressed',bt.dataset.mode===mode?'true':'false')
+ for(let k of ['flat','move','stack'])$('#'+k).checked=({flat,move,stack})[k]
+ $('#moveLab').hidden=mode!=='both';$('#stackLab').hidden=mode!=='base';$('#flatLab').hidden=mode==='detail'
+ if(change&&location.protocol!=='file:')history.replaceState(null,'','?v=k5&l='+a+'&r='+b+'&mode='+mode+'&flat='+Number(flat)+'&move='+Number(move)+'&stack='+Number(stack)+'&task='+task+'#view')
+}
+function selectPair(x,y,m){
+ a=x;b=y;mode=m;render(true)
+}
+function lengthCalc(){
+ const H=Number($('#wall').value),L=Number($('#leg').value),eng=600+L+24+800,borrow=Math.max(0,eng-H),delta=borrow-60
+ $('#wallRead').textContent=H+' mm'
+ $('#calc').innerHTML='<div><span>柜体至少借用</span><strong>'+borrow+'</strong></div><div><span>槽体南沿</span><strong class="'+(delta>0?'red':'')+'">'+side(delta)+'</strong></div><div><span>连续台面长</span><strong>'+(1680-borrow)+'</strong></div>'
+ $('#math').textContent='角位 '+(600+L)+' ＋ 直边至少 24 ＋ 槽柜 800 ＝ '+eng+'。'+(borrow?'比可用墙长多 '+borrow+'。':'不必借用，直边可留 '+(H-1400-L)+'。')+' 龙头中心在墙内 '+(400-borrow)+'。'
+}
+function printPages(){
+ const out=[],el=id=>$('#'+id).innerHTML
+ function add(name,block){
+  out.push('<section class="sheet"><div class="tag">居所志　 /　厨房研究 05　　　北向上　·　mm</div><h2>'+name+'</h2>'+block+'<footer>厨房与家政　 /　 平面推演，尺寸和型号待复核　　　'+String(out.length+1).padStart(2,'0')+'</footer></section>')
+ }
+ add('逆时针做饭，水槽退到墙后',el('lead')+pair(card('A'),card('B'))+el('why'))
+ add('墙端、槽体和龙头',el('detailPair')+el('sizing')+el('fit'))
+ add('多借一点，切配区增加多少？',pair(card('C'),card('D'))+el('larger')+el('chains'))
+ add('从拿菜到上桌',pair(card('A','step',true,false,false,'A　铺板出餐'),card('A','step',false,false,false,'A　收板通行'))+'<p>'+brief.step+'</p>'+el('loop'))
+ add('同一段台面，换四种用法','<p>面朝东看，左接水槽，右到餐厅。这里按面向台面的方向展开，图上方靠东。物件用完收起，台面随时换用途。</p>'+pair(...['meal','two'].map(k=>fig('A　'+tasks[k],bench('A',k),trialText[k])))+pair(...['get','dough'].map(k=>fig('A　'+tasks[k],bench('A',k),trialText[k]))))
+ add('两个人一起下厨',el('peoplePair')+el('peopleText'))
+ add('柜门和设备打开以后',el('machinePair')+el('machineText'))
+ add('家政、入户和餐桌',el('whole')+el('roomText'))
+ add('设备与柜体逐项核对',el('dimensions')+el('check'))
+ add('按现场墙长复核',el('wallNote')+el('wallRows')+pair(card('A','detail'),card('B','detail')))
+ $('#print').innerHTML=out.join('')
+}
+function init(){
+ for(let bt of document.querySelectorAll('[data-task]'))bt.onclick=()=>{task=bt.dataset.task;benchView();if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('task',task);u.hash='bench';history.replaceState(null,'',u)}}
+ for(let k of ['l','r']){
+  const sel=$('#'+k)
+  sel.innerHTML=ids.map(id=>'<option value="'+id+'">'+id+'　'+cases[id].title+'</option>').join('')
+  sel.onchange=()=>{if(k==='l')a=sel.value;else b=sel.value;render(true)}
+ }
+ for(const bt of document.querySelectorAll('[data-pair]'))bt.onclick=()=>{selectPair(...bt.dataset.pair,bt.dataset.screen||'plan');$('#view').scrollIntoView()}
+ $('#modes').innerHTML=Object.entries(modes).map(([id,label])=>'<button data-mode="'+id+'">'+label+'</button>').join('')
+ for(let bt of document.querySelectorAll('[data-mode]'))bt.onclick=()=>{mode=bt.dataset.mode;render(true)}
+ $('#flat').onchange=e=>{flat=e.target.checked;render(true)}
+ $('#move').onchange=e=>{move=e.target.checked;render(true)}
+ $('#stack').onchange=e=>{stack=e.target.checked;render(true)}
+ $('#detailPair').innerHTML=pair(card('A','detail'),card('B','detail'))
+ $('#peoplePair').innerHTML=pair(card('A','both',true,false,false,'A　站在灶具正中'),card('A','both',true,true,false,'A　炒菜人左移 80'))
+ $('#machinePair').innerHTML=pair(card('A','base',true,false,false,'A　消毒柜靠出餐台'),card('A','base',true,false,true,'A　两机同在东侧'))
+ $('#whole').innerHTML=pair(card('A','all',true),card('A','all',false))
+ $('#wall').oninput=lengthCalc;$('#leg').onchange=lengthCalc
+ for(let bt of document.querySelectorAll('[data-wall]'))bt.onclick=()=>{$('#wall').value=bt.dataset.wall;lengthCalc()}
+ render();lengthCalc()
+ const d=$('dialog'),box=$('#large')
+ let scale=1
+ function zoom(fit=false){
+  const svg=box.querySelector('svg'),a=svg.viewBox.baseVal
+  const w=Math.min(box.clientWidth-10,(box.clientHeight-10)*a.width/a.height)
+  svg.style.width=(w*scale)+'px'
+  if(fit){box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;box.scrollTop=0}
+ }
+ document.addEventListener('click',e=>{
+  const pic=e.target.closest('button.pic')
+  if(!pic)return
+  $('#focusTitle').textContent=pic.parentNode.querySelector('h3').innerText
+  box.innerHTML=pic.innerHTML;d.showModal();scale=1;zoom(true)
+ })
+ $('#bigger').onclick=()=>{scale=Math.min(5,scale*1.5);zoom(true)}
+ $('#fit').onclick=()=>{scale=1;zoom(true)}
+ $('#close').onclick=()=>d.close()
+ window.addEventListener('resize',()=>{if(d.open)zoom()})
+ printPages()
+}
+init()
+</script></body></html>

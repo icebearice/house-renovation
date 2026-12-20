@@ -70,7 +70,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media(max-width:356px){#valetCard button{font-size:12px;padding:6px 5px}.valetFacts div{font-size:11px}}
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
-<script src="current-data.js?v=62west1"></script><script src="current-plan.js?v=62west1"></script>
+<script src="current-data.js?v=62k6"></script><script src="current-plan.js?v=62k6"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -109,7 +109,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
 <button class="outline" data-mode="route">北侧洄游</button>
 </div>
-<a id="eastCompare" href="topics/living/east.html?v=west1" style="display:block;margin:7px 0;padding:8px 10px;border-radius:7px;background:#e4eee4;color:#175446;text-align:center;font-size:14px;font-weight:650">全屋对照　玄关 2350 → 2600，琴与沙发南移 ↗</a>
+<a id="eastCompare" href="topics/living/east.html?v=westk6" style="display:block;margin:7px 0;padding:8px 10px;border-radius:7px;background:#e4eee4;color:#175446;text-align:center;font-size:14px;font-weight:650">全屋对照　玄关 2350 → 2600，琴与沙发南移 ↗</a>
 <div id="map"></div>
 <div class="line"><small>全屋试排 · 棕字标新版柜前或旧版门前</small><button id="enlarge">放大查看 ⤢</button></div>
 </div>
@@ -197,7 +197,7 @@ function draw(){
  const eastParams=new URLSearchParams({wet:opts.alt||(!opts.tub?'E1':opts.thin?'A1':'A0')})
  if(opts.fold)eastParams.set('fold','1')
  if(opts.route)eastParams.set('route','1')
- el('eastCompare').href='topics/living/east.html?v=west1&'+eastParams
+ el('eastCompare').href='topics/living/east.html?v=westk6&'+eastParams
  document.querySelectorAll('[data-alt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.alt===opts.alt)))
  document.querySelectorAll('[data-mode]').forEach(b=>{
    const k=b.dataset.mode
