@@ -18,19 +18,20 @@ dialog{padding:12px;border:0;background:#fffef9;color:var(--ink);width:min(98%,1
 @media(max-width:600px){header{padding:10px 0}nav{gap:12px;font-size:13px}header .logo{font-size:17px}header .logo svg{width:27px}.title{margin-top:12px}.over{font-size:11px}h1{font-size:clamp(21px,6.5vw,27px)}.intro{font-size:13px}.bar{position:sticky;top:0;background:var(--paper);z-index:2}.bar .group{width:100%;gap:4px}.bar button{flex:1;padding:7px 2px;font-size:13px;white-space:nowrap}#tools button{font-size:12px;padding:6px 3px}.map .line{padding:0 0 2px}.map .line b{font-size:15px}.map .line button,.map figcaption{font-size:12px}aside button,select{font-size:13px;padding:7px 8px}.layout{gap:12px}body,aside p{font-size:15px}dialog{padding:9px}dialog button{font-size:12px;padding:7px}dialog .line{font-size:13px;gap:5px}.links{margin:8px 0 16px}.links a{font-size:13px}}@media(max-width:375px){header nav{gap:8px;font-size:12px}.bar button{font-size:12px}h1{font-size:6.4vw}}
 @media print{.bar,aside,header,footer,dialog,.links,.map button{display:none!important}.map{break-inside:avoid}.map svg{height:78vh}body.both #maps{display:grid;grid-template-columns:1fr 1fr}main{width:100%}.layout{display:block}body{background:white}}
 </style>
-<script src="../../current-plan.js?v=62room"></script>
+<script src="../../current-plan.js?v=62west1"></script>
 </head>
-<body><header><a class="logo" href="../../index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="../../current.html?v=62room">全屋现状</a><a href="./">起居与三餐</a><a href="east-2600.png">高清图 ↗</a></nav></header>
+<body><header><a class="logo" href="../../index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="../../current.html?v=62west1">全屋现状</a><a href="./">起居与三餐</a><a href="east-2600.png?v=west1">高清图 ↗</a></nav></header>
 <main>
 <div class="title"><div class="over">全屋平面　 /　 东墙 7271 mm</div><h1>全屋对照 · 琴和沙发南移 250</h1>
-<p class="intro">圆桌、餐椅和墙线固定。钢琴、沙发各向阳台移 250，沙发南端到阳台门线从 971 变为 721。</p></div>
+<p class="intro">钢琴和沙发往阳台移 250，圆桌不动。西墙从过道往阳台依次放电视车、短斗柜和绿植。</p></div>
 <div class="bar"><div class="group" aria-label="切换全屋平面" id="layout"><button data-view="old">原位 2350</button><button data-view="new">南移后 2600</button><button data-view="both">并排对照</button></div>
 <div class="group" id="tools"><button data-flag="trace">原位虚线</button><button data-flag="play">拉出琴凳</button><button data-flag="flat">沙发全躺</button><button data-flag="route">北侧洄游</button></div></div>
 <div class="layout"><div id="maps"></div>
 <aside><section id="values" aria-live="polite"></section>
 <div>
-<section><h3>电视车停在哪里？</h3><div class="group"><button data-tv="align">跟沙发对中</button><button data-tv="park">停在原位</button></div>
-<p id="tvcopy" class="row"></p><div class="group"><button data-flag="drape">试留 200 窗帘</button><button data-flag="fold">次卧收床</button><button id="reset">恢复初始图</button></div></section>
+<section><h3>电视车与西墙</h3><div class="group"><button data-tv="park">日常靠墙</button><button data-tv="align">移出对中</button></div>
+<p id="tvcopy" class="row"></p>
+<p class="note">西墙长 3091。靠墙停放时，过道端留 20，电视车占 1720。往南隔 100 放短斗柜（宽 500、深 400），再隔 50 放绿植（冠幅 400）。剩下 301，预留窗帘 200 后余 101。</p><div class="group"><button data-flag="drape">显示 200 帘位</button><button data-flag="fold">次卧收床</button><button id="reset">恢复初始图</button></div></section>
 <section><h3>从门口沿东墙走向阳台</h3><table>
 <thead><tr><th>家具或留空</th><th>原位</th><th>南移后</th></tr></thead>
 <tbody><tr><td>玄关柜</td><td>2350</td><td>2600</td></tr>
@@ -42,10 +43,10 @@ dialog{padding:12px;border:0;background:#fffef9;color:var(--ink);width:min(98%,1
 <p class="note">新柜沿墙分成换鞋挂包 700、随手台 800、整列鞋柜 450、长衣和行李箱 650。最后一格深 520，从 1950 开始，比右手厨房台端 1680 靠南 270。两侧柜门关闭时，入口满深段净宽 912。</p></section>
 </div><section><h3>餐桌和沙发之间</h3><p class="row" id="check"></p><p class="note">圆桌直径 1000，桌心距北墙 3180、距东墙 2110。琴背留 100，凳面按 554 × 300 试放。餐椅按 450 × 500，未计后拉。图中净距按家具外框计算，人体另占空间。</p></section>
 <section><h3>共用的全屋底图</h3><div class="group"><label for="wet">卫浴试排</label><select id="wet"></select></div>
-<p class="note">默认沿用全屋 A0 的卫浴、次卧和主卧，包括主卧移动衣架。两图均用厨房第四版 B 与 1500 餐边柜，北墙两条线相差 120，仍待复尺。沙发按 2100 × 1000，背后留 100。南阳台暂取进深 1172。图为方案比选，门框、窗帘、梁位及五金需现场核实。</p></section>
+<p class="note">默认沿用全屋 A0 的卫浴、次卧和主卧，包括主卧移动衣架。两图均用厨房第五版 A 与 1500 餐边柜，北墙两条线相差 120，仍待复尺。沙发按 2100 × 1000，背后留 100。南阳台暂取进深 1172。电竞桌最后排，至少一张 1200 × 800，第二张可选。图中暂未定桌位。图为方案比选，门框、窗帘、梁位及五金需现场核实。</p></section>
 </aside></div>
-<div class="links"><a href="east-2600.png">南移后全屋图 ↗</a><a href="east-pair.png">并排高清图 ↗</a><a href="foyer.html?v=f3">玄关原六案</a><a href="kitchen.html?v=k4">厨房第四版</a></div>
-<footer><a href="../../current.html?v=62room#living">回全屋现状</a><span>尺寸单位 mm　·　上北下南</span></footer></main>
+<div class="links"><a href="east-2600.png?v=west1">南移后全屋图 ↗</a><a href="east-pair.png?v=west1">并排高清图 ↗</a><a href="foyer.html?v=f3">玄关原六案</a><a href="kitchen.html?v=k5">厨房第五版</a></div>
+<footer><a href="../../current.html?v=62west1#living">回全屋现状</a><span>尺寸单位 mm　·　上北下南</span></footer></main>
 <dialog id="detail"><div class="line"><b id="zoomtitle"></b><div class="group"><button id="side">切换原位</button><button id="fit">适应屏幕</button><button id="close">关闭</button></div></div><div id="large"></div></dialog>
 <script>
 const $=id=>document.getElementById(id)
@@ -57,22 +58,11 @@ const txt=(x,y,t,z=180,c=ink,rot=0,bg=beige,outline=25)=>'<text transform="trans
 const dim=(a,b,y,t,c=teal)=>line('M'+a+' '+(y-50)+'v100m0 -50H'+b+'m0 -50v100',c,10)+txt((a+b)/2,y,t,165,c)
 const idTag=(key,body)=>'<g data-key="'+key+'">'+body+'</g>'
 function coords(newer,opt){
- const add=newer?250:0,end=2350+add,piano=end+150,bench=piano+775,seat=piano+1550+150,mid=seat+1050,tail=seat+2100,tv=(opt.tv==='align'?mid:5250)-860
+ const add=newer?250:0,end=2350+add,piano=end+150,bench=piano+775,seat=piano+1550+150,mid=seat+1050,tail=seat+2100,tv=opt.tv==='align'?mid-860:4200,tvX=opt.tv==='align'?4774:4324,tvFront=tvX+535
  const benchX=opt.play?6470:6970,edge=opt.flat?6070:6770
  const behind=Math.round(Math.hypot(benchX-5760,Math.max(0,bench-277-3180))-500)
  const chair=Math.round(Math.min(Math.hypot(6770-5985,seat-4180),Math.hypot(edge-5985,seat+(opt.flat?200:0)-4180)))
- return {add,end,piano,bench,seat,mid,tail,tv,benchX,edge,behind,chair,gap:7271-tail,axis:mid-tv-860}
-}
-function prepKitchen(){
- let b=rect(4360,-1574,2198,3254,'#efe6ce')+rect(4360,-1574,2198,600,'#edc89d',5,gold)
- b+=rect(4690,-1574,800,600,'#b6d4cd',6,blue)+rect(4770,-1484,680,440,'#e9f1e9',43,blue)+circ(5110,-1414,34,blue)
- b+=rect(5504,-1354,400,300,'#ffecc7',26,gold)+rect(5958,-974,600,974,'#e9c497',4,gold)
- b+=rect(6028,-917,460,860,'#31423f',40,ink)
- for(const y of [-713,-261])b+=circ(6258,y,125,'none','#e8d4ae',12)+circ(6258,y,74,'none',beige)
- b+=rect(5958,0,600,680,'#e6b881',5,gold)+rect(5958,680,600,1000,'#fff4de',7,gold)
- b+=rect(4360,0,600,780,'#edcda8',5,gold)+rect(4360,780,680,800,'#91aea9',22,blue)+rect(4360,1580,680,100,teal,0)
- b+=line('M4360 -974V0 M5040 1680H6558V0',teal,19,'48 30')
- return b
+ return {add,end,piano,bench,seat,mid,tail,tv,tvX,tvFront,benchX,edge,behind,chair,gap:7271-tail,axis:mid-tv-860}
 }
 function makeEntry(n,o){
  const e=n?2600:2350,a=n?610:660,k=n?1950:1850
@@ -114,7 +104,7 @@ function furniture(g,o){
  b+=idTag('sofa',couch)
  let tv=rect(4324,g.tv,535,1720,'#d9bb91',35,gold)+rect(4712,g.tv+18,125,1684,'#2a3731',16)+rect(4837,g.tv+35,22,1650,teal)
  for(const y of [g.tv+220,g.tv+1500])tv+=rect(4352,y,430,64,'#846044',21)
- b+=idTag('tv',tv)
+ b+=idTag('tv','<g transform="translate('+(g.tvX-4324)+' 0)">'+tv+'</g>')
  b+=rect(6770,g.tail,1000,g.gap,'#dbe9d7',0)
  if(o.drape)b+=idTag('curtain',rect(4294,7071,3576,200,'#e7cda7',0)+line('M4294 7071H7870','#a67640',12,'44 33'))
  return b
@@ -123,8 +113,8 @@ function words(g,o){
  let b=''
  if(!o.route)b+=txt(3080,-508,'家政',229)+txt(5460,572,'厨房',222)
  else b+=txt(3060,-760,'家政',180)+txt(5660,292,'厨房',165,ink,90)
- b+=txt(5090,-1247,'单槽',180)+txt(5700,-1203,'切',145)+txt(4660,486,'落物',175)+txt(4690,1155,'冰箱',199)
- b+=txt(6260,351,'出餐',186)+txt(6250,1180,'空台 1000',150,ink,-90)
+ b+=txt(5284,-1260,'灶',187,beige,0,ink)+txt(6258,-399,'单槽',184)+txt(4660,334,'出餐',175)+txt(4660,1155,'冰箱',199)
+ b+=txt(6258,817,'万能台 1680',166,ink,-90)
  b+=txt(7280,-1250,'入户',210,ink)+line('M7279 -1080v498m-92 -122l92 122 92 -122',teal,26)
  b+=txt(7020,543,'玄关',203)+dim(6558,7470,1190,'912')
  b+=txt(7650,351,'换鞋',137,ink,90)+txt(7670,g.add?1090:1200,'随手台',165,ink,90)
@@ -133,9 +123,10 @@ function words(g,o){
  b+=txt(4514,2430,'餐边柜',178,ink,90)+txt(4055,3080,'L 柱',155,beige,0,'#273e36',26)
  b+=txt(5760,3050,'餐厅',225)+txt(5760,3320,'Ø 1000',173)
  b+=txt(7530,g.bench,'钢琴',217,beige,90,'#5c4031')
- b+=txt(7290,g.mid,'沙发',230,beige,0,'#3b4844',48)+txt(4518,g.tv+860,'电视车',200,ink,90)
- b+=txt(5500,g.mid-448,'客厅',251)+txt(5480,g.mid+375,o.flat?'全躺净距':'收起净距',161,muted)
- b+=dim(4859,g.edge,g.mid,g.edge-4859)
+ b+=txt(7290,g.mid,'沙发',230,beige,0,'#3b4844',48)+txt(g.tvX+194,g.tv+860,'电视车',200,ink,90)
+ const axisX=(g.tvFront+g.edge)/2
+ b+=txt(axisX,g.mid-448,'客厅',238)+txt(axisX,g.mid+375,o.flat?'全躺净距':'收起净距',157,muted)
+ b+=dim(g.tvFront,g.edge,g.mid,g.edge-g.tvFront)
  b+=txt(6080,7855,'南阳台',265)+txt(6080,8168,'门线 7271',168,muted)
  if(o.play){
   const y=Math.max(3180,g.bench-277),angle=Math.atan2(y-3180,g.benchX-5760)
@@ -164,13 +155,13 @@ function measure(g,o){
   for(const [l,r,y] of [[7050,7460,2350],[7120,7770,2500],[7120,7770,4050],[6770,7770,4200],[6770,7770,6300]]){
    b+=line('M'+l+' '+y+'H'+r,beige,31)+line('M'+l+' '+y+'H'+r,rust,18,'58 33')
   }
-  if(!g.axis)for(const y of [4390,6110])b+=line('M4324 '+y+'H4859',rust,22,'52 27')
+  if(!g.axis)for(const y of [4390,6110])b+=line('M4774 '+y+'H5309',rust,22,'52 27')
   for(const [xx,y] of [[6930,2500],[6590,4200],[6590,6300]]){
     b+=line('M'+xx+' '+y+'v250m-59 -83l59 83 59 -83',rust,24)
   }
  }
  if(g.axis){
-   b+=line('M4859 5250H5340',rust,14,'46 31')+txt(5520,6270,'偏北 250',165,rust)
+   b+=line('M4859 5060H5090',rust,14,'46 31')+txt(5420,6280,'电视偏北 '+g.axis,149,rust)
  }
  {
   b+=txt(7230, g.tail+(g.gap-(o.drape?200:0))/2, '余 '+(g.gap-(o.drape?200:0)),186,teal)
@@ -178,18 +169,18 @@ function measure(g,o){
  b+=txt(8595,7980,'mm',155,muted)
  return b
 }
-const defaults={view:'new',flat:false,play:false,route:false,fold:false,tv:'align',trace:false,drape:false,wet:'A0'}
+const defaults={view:'new',flat:false,play:false,route:false,fold:false,tv:'park',trace:false,drape:false,wet:'A0'}
 const sp=new URLSearchParams(location.search)
 const o={...defaults}
 for(const key of Object.keys(o))if(typeof o[key]==='boolean')o[key]=sp.get(key)==='1'
 if(['old','new','both'].includes(sp.get('view')))o.view=sp.get('view')
-if(sp.get('tv')==='park')o.tv='park'
+if(sp.get('tv')==='align')o.tv='align'
 const baths=['A0','A1','E1',...Object.keys(window.alternatives62),...Object.keys(window.alternatives61),...Object.keys(window.alternatives60),...Object.keys(window.alternatives59),...Object.keys(window.alternatives58)]
 if(baths.includes(sp.get('wet')))o.wet=sp.get('wet')
 $('wet').innerHTML=baths.map(id=>'<option>'+id+'</option>').join('')
 function whole(n,opt=o,suffix=''){
  const g=coords(n,opt)
- const eastStudy={scene:'-335 -2010 9600 11120',kitchen:prepKitchen(),entry:makeEntry(n,opt),furniture:furniture(g,opt),labels:words(g,opt),dims:measure(g,opt)}
+ const eastStudy={scene:'-335 -2010 9600 11120',entry:makeEntry(n,opt),furniture:furniture(g,opt),labels:words(g,opt),dims:measure(g,opt)}
  const options={eastStudy,alt:opt.wet,tub:opt.wet!=='E1',thin:opt.wet==='A1',fold:opt.fold,route:opt.route}
  return window.drawCurrentPlan(options).replaceAll('id="tile"','id="tile'+suffix+'"').replaceAll('url(#tile)','url(#tile'+suffix+')').replace('当前全屋平面示意，上北下南',(n?'南移 250 后':'原位')+'全屋平面，上北下南')
 }
@@ -206,8 +197,9 @@ function paint(){
   el.setAttribute('aria-pressed',flag?o[flag]:tv?o.tv===tv:o.view===view)
  })
  $('wet').value=o.wet
- $('values').innerHTML='<span class="over">'+(n?'南移后':'原位')+'　/　沙发到阳台门线</span><div><strong>'+g.gap+' mm</strong></div><p>'+(o.drape?'沿墙再扣 200 窗帘，沙发侧余 '+(g.gap-200)+'。':'这是沿东墙的余量。')+'电视车和沙发之间的主通道净宽约 '+(g.edge-4859)+'。</p>'
- $('tvcopy').textContent=!n?'原位电视车和沙发中心都在 5250。':g.axis?'电视车中心仍在 5250，偏向餐厅 250。柜车南端到门线 1161。':'电视车随沙发南移 250，两者中心都在 5500。车身从 4640 到 6360，离阳台门线 911。'
+ $('values').innerHTML='<span class="over">'+(n?'南移后':'原位')+'　/　沙发到阳台门线</span><div><strong>'+g.gap+' mm</strong></div><p>'+(o.drape?'沿墙再扣 200 窗帘，沙发侧余 '+(g.gap-200)+'。':'这是沿东墙的余量。')+'电视车和沙发之间的主通道净宽约 '+(g.edge-g.tvFront)+'。</p>'
+ const shift=o.view==='both'?'（原位 190，南移后 440）':String(g.mid-5060)
+ $('tvcopy').textContent=g.axis?'车靠过道端，电视中心比沙发中心偏北 '+shift+'。斗柜抽屉可拉开，绿植在阳台门内侧。':'先把车向沙发拉出 450，再向阳台移 '+shift+'，屏幕就能对中。车背和柜面只隔 50，观影时需关好抽屉。把手和轮脚需按实物核对。'
  $('check').textContent=(o.play?'弹琴时，琴凳往外拉 500，凳后到圆桌最近约 '+g.behind+'。从餐边柜侧绕行，最窄约 600。':'琴凳收拢时，凳后到圆桌最近约 '+g.behind+'。')+(o.flat?'脚托拉出后，':'沙发收起时，')+'南侧餐椅到沙发最近约 '+g.chair+'。'
 }
 let zoomNew=true
@@ -246,7 +238,7 @@ document.addEventListener('click',ev=>{
  if(b.id==='reset')Object.assign(o,defaults)
  if(flag){o[flag]=!o[flag];if(flag==='trace'&&o.trace&&o.view==='old')o.view='new'}
  if(view){o.view=view;if(view==='old')o.trace=false}
- if(tv){o.tv=tv;if(o.view==='old'&&tv==='park')o.view='new'}
+ if(tv)o.tv=tv
  sync()
 })
 $('wet').onchange=ev=>{o.wet=ev.target.value;sync()}
