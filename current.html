@@ -47,7 +47,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
  #doorCard button{font-size:13px;padding:6px 8px}
 }
 </style>
-<script src="current-data.js?v=58-door1"></script><script src="current-plan.js?v=58-door1"></script>
+<script src="current-data.js?v=59-1"></script><script src="current-plan.js?v=59-1"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -55,6 +55,13 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点平面图看各区进展。尺寸单位为 mm，施工前需复尺。</p></div>
 <div class="layout">
 <div class="figure" id="plan">
+<div class="cases"><div class="switch" role="group" aria-label="第 59 轮推车和浅柜">
+<button data-alt="59A">59A<small>分两角</small></button>
+<button data-alt="59B">59B<small>长帘</small></button>
+<button data-alt="59C">59C<small>帘外</small></button>
+<button data-alt="59D">59D<small>北墙</small></button>
+<button data-alt="59E">59E<small>横停</small></button>
+</div></div>
 <div class="cases"><div class="switch" role="group" aria-label="第 58 轮新排法">
 <button data-alt="A">A 北面横排<small>西墙取衣</small></button>
 <button data-alt="B">B 北侧更衣<small>向南入浴</small></button>
@@ -87,7 +94,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
 <p><strong>主卧门位</strong>主卧门以入口衣柜北端为界。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看开门与取衣 ↗</a></p>
-<p><strong>第 58 轮换位</strong>上排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
+<p><strong>第 59 轮停车与浅柜</strong>上排五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
+<p><strong>第 58 轮换位</strong>中排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
 <p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
 <p><strong>客餐厅</strong>按圆桌定位和东墙琴位试排。桌心距入户北墙 3180，距东墙 2110。通道按柜门关闭、琴凳收拢、餐椅未拉出测算。图上的洄游线只表示路径。</p>
@@ -131,6 +139,12 @@ function draw(){
  if(isMain){
   el('readout').textContent=list.main.note
   el('caseName').textContent=g.id+' · 主卧门洞 900'
+  return
+ }
+ if(g.alt?.cart){
+  const d=g.alt
+  el('caseName').textContent=g.id+' · 门前 '+d.front
+  el('readout').textContent=(list[opts.room].note||'')+d.name+'。生活柜 '+d.cw+' × '+d.dep+'，次卧门前净深 '+d.front+'，衣柜 1100 × 550。'+(opts.fold?'图上已收床。':'放床后柜前 '+d.gap+'。')+(d.flat?'横停需确认侧握点。':'红边为扶手。')+(opts.route?'虚线表示北侧洄游。':'')
   return
  }
  if(g.alt){
