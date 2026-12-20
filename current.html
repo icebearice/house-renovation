@@ -35,8 +35,19 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 #compareOld{font-size:13px;color:var(--green);padding:0 4px;text-decoration:underline;text-underline-offset:4px}
 #caseName{color:var(--green);font-size:14px;font-weight:650}
 @media(max-width:365px){.cases .switch button{font-size:12px;padding:5px 1px}#compareOld,#caseName{font-size:12px}}
+#doorCard{border:1px solid var(--line);border-radius:14px;background:#fffdf7;margin:0 0 14px;padding:15px}
+#doorCard .line{margin-bottom:10px}#doorCard h2{font-size:20px;margin:0}
+#doorCard .switch{background:#eee9dd;gap:2px}
+#doorCard button{font-size:14px;padding:6px 12px}
+#doorCard svg{display:block;border-radius:8px;width:100%;max-width:455px;margin:auto;font-family:system-ui,"PingFang SC",sans-serif}
+#doorCard p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ink)}
+#doorCard .door-key{font-size:13px;color:var(--rust);font-weight:600}
+@media (max-width:490px),(min-width:781px) and (max-width:1000px){
+ #doorCard{padding:10px}#doorCard .line{gap:6px}#doorCard h2{font-size:17px}
+ #doorCard button{font-size:13px;padding:6px 8px}
+}
 </style>
-<script src="current-data.js?v=58-1"></script><script src="current-plan.js?v=58-1"></script>
+<script src="current-data.js?v=58-door1"></script><script src="current-plan.js?v=58-door1"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -62,11 +73,20 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <div id="side">
 <div class="tabs" aria-label="按空间查看"></div>
+<section id="doorCard" aria-labelledby="doorTitle" hidden>
+<div class="line"><h2 id="doorTitle">主卧入口</h2>
+<div class="switch" role="group" aria-label="查看主卧门状态"><button data-entry="closed">关门</button><button data-entry="open">开门</button><button data-entry="wardrobe">取衣</button></div></div>
+<div id="entryPlan"></div>
+<p class="door-key">上北下南 · 橙色为主卧门 · 灰虚线为已取消的旧门位</p>
+<p id="doorNote" aria-live="polite"></p>
+<a href="master-entry.png" style="display:inline-block;margin-top:9px;font-size:14px;color:#235849;text-decoration:underline;text-underline-offset:4px">查看三种状态对照图 ↗</a>
+</section>
 <div id="story" aria-live="polite"></div>
 <div id="readout" aria-live="polite"></div>
 </div>
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
+<p><strong>主卧门位</strong>主卧门以入口衣柜北端为界。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看开门与取衣 ↗</a></p>
 <p><strong>第 58 轮换位</strong>上排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
 <p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
@@ -83,7 +103,23 @@ const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
 document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
 document.querySelector('.updates').innerHTML=changes.map(([k,title,detail])=>'<a href="#'+k+'"><span class="stamp">'+list[k].name+' ↗</span><b>'+title+'</b><p>'+detail+'</p></a>').join('')
+const entryNotes={
+ closed:'关门后，入口柜和柜前这段 1054 宽的过道都在主卧里。门外到 L 柱一侧的公共通道最窄 1000，次卧也从公区进出。',
+ open:'主卧门向北移 1200，门扇向内靠次卧一侧打开。柜前墙到柜面 1054，图中门洞 900，安装后通行净宽还要扣除门框等占位。',
+ wardrobe:'先把房门开足，再开入口柜第一扇。按房门厚 40、柜门宽 380 试算，两扇间约 595，未扣把手。开着柜门转动房门会相撞。'
+}
+document.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>{opts.entryState=b.dataset.entry;draw()})
 function draw(){
+ const isMain=opts.room==='main'
+ el('doorCard').hidden=!isMain
+ if(isMain){
+  const state=opts.entryState||'open'
+  el('entryPlan').innerHTML=window.drawCurrentPlan({...opts,detail:true})
+  el('doorNote').textContent=entryNotes[state]
+  document.querySelectorAll('[data-entry]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.entry===state))
+ }else{
+  el('entryPlan').replaceChildren()
+ }
  el('map').innerHTML=window.drawCurrentPlan(opts)
  const g=window.currentGeometry(opts)
  document.querySelectorAll('[data-alt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.alt===opts.alt)))
@@ -92,6 +128,11 @@ function draw(){
    const on=b.hasAttribute('data-val')?Number(opts[k])===Number(b.dataset.val)&&!(k==='tub'&&opts.thin):opts[k]
    b.setAttribute('aria-pressed',on&&!(opts.alt&&['tub','thin'].includes(k)))
  })
+ if(isMain){
+  el('readout').textContent=list.main.note
+  el('caseName').textContent=g.id+' · 主卧门洞 900'
+  return
+ }
  if(g.alt){
   el('caseName').textContent=g.id+' · 柜前 '+g.front
   const labels={A:'泡缸和淋浴横排在北面，进帘向右入浴。',B:'北侧更衣，向南进入双淋浴。',C:'东侧洗浴，西侧洗漱。排污可行性待核。'}
@@ -107,6 +148,7 @@ function draw(){
 function choose(scroll){
  const key=location.hash.slice(1),r=Object.hasOwn(list,key)?list[key]:rooms[0]
  opts.room=r.id
+ if(r.id!=='main')opts.entryState='open'
  document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
  el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','当前试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
