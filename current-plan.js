@@ -16,8 +16,8 @@ window.currentGeometry = function({tub=true,thin=false,legacy=false,alt=''}={}){
 }
 // 主卧门位和入口衣柜在所有卫浴试排中一致。门洞与开门扫弧暂按 900，五金另核。
 window.mainEntry=Object.freeze({
- west:2520, east:3574, north:4180, south:4300, oldSouth:5500,
- hinge:2579, span:900, leaf:40, firstPanel:380, filler:30
+ west:2520, east:3574, north:7271-2988, south:7271-2988+120, oldSouth:5500,
+ hinge:2579, span:900, leaf:40, firstPanel:380, filler:24, shortRun:1140, longRun:2800
 })
 // 主卧单套移动衣架。平面始终按挂衣后的外缘计算，两个位置共用一辆车。
 window.mainValet=Object.freeze({
@@ -27,7 +27,8 @@ window.mainValet=Object.freeze({
 })
 window.positionValet=(site='near',opened=false)=>{
  const v=window.mainValet,x=v.foot+v.margin,y=v.sites[site]||v.sites.near
- const top=site==='far'?7140:5940
+ const m=window.mainEntry
+ const top=m.south+m.filler+m.shortRun+(site==='far'?4:1)*v.panel
  const right=x+v.clothedDepth,bottom=y+v.clothedWidth,leaf=v.cabinet-(opened?v.panel:0)
  return {x,y,right,bottom,top,leaf,remaining:leaf-right,midX:(x+right)/2,midY:(y+bottom)/2}
 }
@@ -181,7 +182,9 @@ window.drawCurrentPlan = function(options={}){
  box(m.west,m.north,m.hinge-m.west,m.south-m.north)
  box(m.hinge+m.span,m.north,4294-m.hinge-m.span,m.south-m.north)
  // 关门、开门和取衣共用同一组墙与柜子。灰色只表示已取消的旧门线。
- robe(3574,4300,600,1200);robe(3574,5540,600,2800,7)
+ // 沿原墙连续排柜。3988 = 24 + 1140 + 2800 + 24，完成面与收口待核。
+ const shortStart=m.south+m.filler
+ robe(m.east,shortStart,600,m.shortRun);robe(m.east,shortStart+m.shortRun,600,m.longRun,7)
  const {hinge:h,south:y,span:w,leaf}=m
  const doorColor=(detail||room==='main')?rust:'#b15b35'
  if(!shut){
@@ -208,15 +211,16 @@ window.drawCurrentPlan = function(options={}){
  for(let i=0;i<42;i++){box(7150,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(7230,2633+i*30,105,14,W)}
  box(6770,4200,1000,2100,"#343b36",119)
  for(let i=0;i<2;i++)box(6810,4330+i*940,734,914,'#555b52',97)
- box(4324,4200,535,1720,'#bbad9280',30);box(4721,4218,115,1684,W,20)
- for(const y of [4420,5700])box(4352,y,462,73,'#6c756c',21)
+ box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
+ for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
  }
- // 客厅西墙，车柜间隔 100，斗柜 500，间隔 50，绿植冠幅 400，窗帘前再留 101。
- s+='<g data-key="chest"><title>短斗柜 500 × 400</title>'
- box(4324,6020,400,500,'#c28857',14,'#875a39',9)
- box(4344,6040,338,460,'#dca571',10)
- path('M4686 6034V6506M4705 6186V6354','#7c5234',12)
- s+='</g><g data-key="plant" transform="translate(4554 6770)"><title>绿植冠幅 400，盆径 260</title>'
+ // 沿原墙 2988，车与斗柜、斗柜与绿植各隔 50，帘位前另留 48。
+ const rolled=study&&study.rolled
+ s+='<g data-key="chest" transform="'+(rolled?'translate(7240 7000) rotate(-90)':'translate(4324 6073)')+'"><title>短斗柜 500 × 400</title>'
+ box(0,0,400,500,'#c28857',14,'#875a39',9)
+ box(20,20,338,460,'#dca571',10)
+ path('M362 14V486M381 166V334','#7c5234',12)
+ s+='</g><g data-key="plant" transform="translate(4554 6823)"><title>绿植冠幅 400，盆径 260</title>'
  oval(0,0,200,'#dae3c6','#90a47e',6)
  oval(0,0,130,'#cc8155','#a35f39',8);oval(0,0,114,'#684634')
  for(let i=0;i<8;i++){
@@ -288,7 +292,7 @@ window.drawCurrentPlan = function(options={}){
   path('M1300 7978L1200 8035L1300 8092',chan,26)
   txt(3120,4130,'门 900',130,rust)
   txt(3840,4780,'入口柜',138)
-  txt(3840,4995,'1200',132)
+  txt(3840,4995,'1140',132)
   dim(2520,3574,5310,'1054')
   txt(1070,6680,'主卧',202)
   txt(1070,6925,'床宽 1800',144)
@@ -320,11 +324,11 @@ window.drawCurrentPlan = function(options={}){
   tag(2940,3230,'↑ 去次卧',131)
   path('M5035 3660H3190Q3035 3660 3035 3815M2975 3750L3035 3815L3095 3750',teal,19)
   tag(4585,3440,'客厅来向',137)
-  path('M3750 3180H3620M3685 3180V4180M3620 4180H3750',ink,10)
-  tag(3685,3560,'1000',120)
+  path('M3750 3180H3620M3685 3180V4283M3620 4283H3750',ink,10)
+  tag(3685,3560,'1103',120)
   dim(h,h+w,4000,'门洞 900',rust)
   tag(3869,4660,'入口柜',128)
-  tag(3869,4890,'1200',152)
+  tag(3869,4890,'1140',152)
   tag(3869,5085,'× 600',120)
   tag(3874,5905,'东墙柜',126)
   tag(3874,6125,'2800',150)
@@ -352,7 +356,7 @@ window.drawCurrentPlan = function(options={}){
    living:'M4360 1680H6620V2380H7870V7271H4294V3180H4360Z',
    wash:'M0 0H4160V2980H3540V1550H'+x+'V'+bottom+'H0Z',
    guest:'M0 '+base+'H'+bay+'V2500H2400V5380H0Z',
-   main:'M0 5500H2520V4300H4174V8391H0Z',
+   main:'M0 5500H2520V4403H4174V8391H0Z',
    balcony:'M4294 7271H7870V8443H4294Z'
   }
   if(alt)areas.wash='M0 0H4160V2980H2520V2380H1200V'+base+'H0Z'
@@ -370,10 +374,12 @@ window.drawCurrentPlan = function(options={}){
   text(3110,route?-726:-525,'家政',235);text(5488,route?-131:584,'厨房',235);text(7050,1110,'玄关',244)
   text(4660,345,'出餐',179);text(6258,-624,'切配',168);text(6258,1103,'万能台',160);text(4660,1140,'冰箱',194);text(6219,126,'单槽',160);text(5384,-1274,'灶',196,paper,W)
   text(4510,2350,'餐',195);text(4510,2580,'边',195);text(4510,2810,'柜',195)
-  text(4070,3080,'L 柱',173);text(4518,4820,'电',207);text(4518,5060,'视',207);text(4495,5300,'车',207)
+  text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
   text(7513,3140,'钢',202);text(7513,3390,'琴',202);text(7300,5260,'沙发',232)
  }
-  text(4510,6270,'斗柜',156);text(5025,6770,'绿植',174)
+  text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
+  if(study&&study.desk)text(4554,6823,'绿植',138)
+  else text(5025,6823,'绿植',174)
   text(580,base+275,'衣柜',228)
   if(!route)text(3029,4000,'主卧门',185,rust)
   for(const y of [4890,6960]){
