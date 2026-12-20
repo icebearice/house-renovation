@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ec"><title>居所志 · 第 61 轮 · 干柜与湿更衣</title>
+<style>:root{--paper:#f6f4eb;--page:#fffdf7;--ink:#223d35;--muted:#566d62;--green:#175b4b;--line:#dadacc;--brown:#a84c2a;--tint:#e6efe6;--stick:58px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--stick);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body:has(dialog[open]){overflow:hidden}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:var(--green);background:transparent;padding:6px 10px;border:1px solid transparent;border-radius:7px;font-weight:600;line-height:1.3}
+button,select,a,summary{touch-action:manipulation}
+button:hover,select:hover{border-color:#95b4a2}
+button[aria-pressed=true],#next,.download{background:var(--green);color:white}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+main{max-width:1620px;margin:auto;padding:0 clamp(12px,2.1vw,36px) 45px}
+header,header nav,h1,.brand,footer,.pager,#modes,#intro,#shortcuts,.title,.cap,.numbers>div,.metrics>div,.conclusion,.tableTop,.bar,#zfoot,#tow,.switch,#pre{display:flex;gap:12px;align-items:center}
+header{min-height:55px;gap:18px}
+.brand{font:600 21px/1 Songti SC,serif;gap:8px}
+.brand svg{width:32px}
+header nav{margin-left:auto;gap:18px;font-size:14px;font-weight:560}
+.download{border-radius:7px;padding:5px 11px}
+h1{margin:0;font-size:19px}
+h1 span{font-size:13px;font-weight:500;padding-left:16px;border-left:1px solid var(--line);color:var(--muted)}
+#dock{position:sticky;top:0;background:var(--paper);z-index:3;display:grid;grid-template-columns:auto 1fr auto;gap:5px 14px;padding:6px 0;align-items:center;border-block:1px solid var(--line)}
+.switch{gap:0;background:#edece2;border-radius:10px;border:1px solid #cfd7ca;padding:3px}
+#dock button{font-size:14px;min-height:34px;white-space:nowrap}
+#modes{justify-content:center;gap:6px}
+#modes button[aria-pressed=true]{color:var(--green);background:#d9e9de;box-shadow:inset 0 -2px var(--green)}
+.pager{gap:6px}
+.pager button{border:1px solid #b5cbbd}
+#jump{width:66px;text-align:center}
+#tow{grid-column:1/-1;justify-content:center;gap:6px}
+#tow input{width:min(35vw,390px);accent-color:var(--green)}
+#intro,#pre{color:var(--muted);font-size:13px;justify-content:space-between;margin:8px 0}
+#pre{justify-content:center;flex-wrap:wrap}
+#shortcuts{gap:4px}
+#shortcuts button{padding:4px 12px}
+#shortcuts button[aria-pressed=true]{background:var(--tint);border:1px solid #bed3c1;color:var(--green)}
+#pick{margin:6px auto;text-align:center}
+#gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+article{container:case / inline-size;min-width:0;background:var(--page);border:1px solid var(--line);border-radius:14px;padding:0 clamp(12px,1.35vw,24px);scroll-margin-top:6px;overflow:hidden}
+article.active{border-color:#a3beae}
+.title{min-height:54px;border-bottom:1px solid var(--line);padding:6px 0;gap:11px}
+.title h2{display:flex;gap:11px;align-items:center;font-size:19px;margin:0;line-height:1.2;white-space:nowrap}
+.title i{font:650 16px/32px -apple-system,sans-serif;text-align:center;min-width:42px;color:#fff;background:#234f42;border-radius:6px}
+.tag,.title strong{font-size:13px;white-space:nowrap}
+.title strong{color:var(--brown)}
+.tag{background:#e5efe9;color:#185c50;font-weight:600;padding:2px 7px;border-radius:5px}
+.tag.tube{background:#f8ead9;color:#884322}
+.where{color:var(--muted);font-size:14px;margin-left:1em}
+.title button{font-size:13px;margin-left:auto;border-color:#c9d5cc;white-space:nowrap}
+.body{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,384px)}
+.draws{display:grid;grid-template-columns:1.18fr 1fr;min-width:0}
+.plot{min-width:0;border-radius:0;display:flex;flex-direction:column;width:100%;padding:0 14px 10px;cursor:zoom-in;border:0;align-items:stretch;color:var(--ink)}
+.plot:first-child{padding-left:0}
+.plot+.plot,.spec{border-left:1px solid #e7e5d9}
+.cap{height:41px;justify-content:space-between;font-size:15px;gap:2px;white-space:nowrap}
+.cap>span{font-size:13px;color:var(--muted);font-weight:500}
+.cap em{font-style:normal;font-size:16px;color:var(--green);margin-left:5px}
+.plot:hover .cap b{text-decoration:underline;text-underline-offset:4px}
+.art{display:block;height:clamp(300px,min(33vw,100dvh - 340px),630px);width:100%;margin:auto}
+.art svg{display:block;width:100%;height:100%}
+.spec{display:flex;flex-direction:column;justify-content:center;padding:12px 0 12px clamp(12px,1.4vw,24px);min-width:0}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;background:#e6efe7;border-radius:10px;padding:12px 16px}
+.numbers>div{display:grid;gap:0;color:#415f55;white-space:nowrap;font-size:13px}
+.numbers>div:nth-child(odd){border-right:1px solid #cbdccd}
+.numbers b{font-size:20px;color:var(--green);line-height:1.4}
+.numbers>div:nth-child(4) b{font-size:17px}
+.story p{font-size:15px;margin:14px 0;line-height:1.7}
+.metrics>div{border-top:1px solid #e7e2d7;padding:7px 0;font-size:14px;color:var(--muted);justify-content:space-between}
+.metrics b{color:var(--ink);font-weight:600}
+.conclusion{flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0;align-items:baseline;gap:6px 14px;font-size:14px}
+.conclusion p{margin:0;flex:1;color:#853b20}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.conclusion details[open]{width:100%}
+.extended{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+.extended p{color:#425c51;margin-top:4px}
+#gallery.compare{grid-template-columns:1fr 1fr}
+.compare article{padding-inline:12px}
+.pickside{padding:4px;min-width:0;max-width:70%}
+.compare .where,.compare .title strong{display:none}
+#matrix,#method{margin-top:30px;padding:clamp(14px,2vw,32px);border:1px solid var(--line);border-radius:14px;background:var(--page)}
+#matrix h2,#method h2{margin:0;font-size:24px}
+#matrix small,#grid p,#method p,footer{color:var(--muted)}
+.tableTop,footer{justify-content:space-between}
+#grid{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{border-block:1px solid var(--line);padding:10px;text-align:left}
+th{color:#516b5e;background:#ecf0e7}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--page)}
+td button{padding:2px}
+.shortlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shortlist button{text-align:left;padding:18px;background:#f4f0e7;font-size:14px;color:#55635a;font-weight:400;line-height:1.7}
+.shortlist b{display:block;font-size:16px;color:var(--green)}
+#method details{padding:11px 0;border-top:1px solid var(--line)}
+footer{margin-top:26px}
+dialog{padding:0;border:0;border-radius:15px;max-width:98vw;max-height:98dvh;width:1280px;height:96dvh;background:var(--page);color:var(--ink)}
+dialog::backdrop{background:#182821b8}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+.bar,#zfoot{padding:10px;gap:5px;border-bottom:1px solid var(--line)}
+#zfoot{justify-content:space-between;border-top:1px solid var(--line)}
+.bar b{flex:1}
+dialog button{border-color:var(--line);white-space:nowrap}
+#canvas{min-height:0;min-width:0;overflow:hidden;cursor:zoom-in;display:flex;touch-action:pan-y}
+#canvas svg{margin:auto;flex:none;display:block}
+#canvas.large{overflow:auto;cursor:zoom-out;touch-action:auto}
+@media(max-height:800px){
+ header{min-height:44px}
+ #intro,#pre{margin:5px 0}
+ #dock{padding-block:4px}
+ .title{min-height:46px}
+ .cap{height:34px}
+ .numbers{padding:9px 13px;gap:5px 10px}
+ .story p{font-size:14px;margin:9px 0;line-height:1.48}
+ .spec{padding-block:7px}
+ .metrics>div{padding-block:4px}
+ .conclusion{padding-block:8px}
+}
+@media(max-width:1100px){
+ #dock{gap:5px}
+ #dock button,#shortcuts button{font-size:13px;padding-inline:8px}
+ #modes{gap:2px}
+ #intro>span{display:none}
+ #shortcuts{width:100%;justify-content:space-between}
+ header nav{gap:12px;font-size:13px}
+ .where{display:none}
+}
+@media(max-width:995px){
+ #gallery.compare{grid-template-columns:minmax(0,1fr)}
+ #jump{width:53px;padding-inline:3px}
+ .pager{gap:3px}
+ .shortlist{grid-template-columns:1fr}
+ header{gap:10px}
+ h1{font-size:16px}
+}
+@media(max-width:815px){
+ #dock button{padding-inline:6px;font-size:12px}
+ #shortcuts button{padding-inline:5px}
+ .old{display:none}
+}
+@media(max-width:730px){
+ main{padding-inline:8px}
+ header{min-height:39px;gap:8px}
+ header nav{gap:10px;font-size:12px}
+ .brand{font-size:16px;gap:4px}
+ .brand svg{width:23px}
+ h1{font-size:15px}
+ h1 span{font-size:12px;padding:0;border:none}
+ .download{padding:4px 7px}
+ #dock{margin-inline:-8px;padding:4px 8px;grid-template-columns:1fr auto;gap:2px}
+ .switch{padding:2px;justify-self:start}
+ #modes{grid-column:1/-1;grid-row:2}
+ #modes button{flex:1}
+ #dock button{font-size:13px;min-height:31px;padding:4px 7px}
+ #tow{gap:2px}
+ #tow input{width:30vw}
+ #intro{margin:6px 0}
+ #shortcuts button span{display:none}
+ #shortcuts button{flex:1;padding:5px 3px;font-size:13px}
+ #pre{gap:0}
+ #pre button{padding:4px;font-size:12px}
+ article,#gallery.compare article{padding-inline:10px}
+ #gallery{gap:12px}
+ .extended{grid-template-columns:1fr}
+ .conclusion{font-size:13px}
+ dialog{font-size:12px}
+ dialog button{padding:5px;font-size:12px}
+ .bar,#zfoot{padding:6px}
+ .bar b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .tableTop{font-size:12px}
+ #matrix h2,#method h2{font-size:18px}
+ td,th{padding:6px;font-size:12px}
+ td:first-child button{max-width:96px;white-space:normal;text-align:left}
+}
+@media(max-width:500px){h1{font-size:0;gap:0}}
+@media(max-width:372px){
+ #dock button{padding-inline:4px;font-size:12px}
+ header nav{gap:7px}
+ .alllink{display:none}
+}
+@container case (max-width:940px){
+ .body{grid-template-columns:1fr}
+ .spec{padding:0;border:0}
+ .numbers{grid-template-columns:repeat(4,1fr);padding:7px 2px;gap:0}
+ .numbers>div{justify-items:center;border-right:1px solid #cbdccd}
+ .numbers>div:last-child{border:none}
+ .numbers>div b,.numbers>div:last-child b{font-size:17px}
+ .story{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0;align-items:center}
+ .story p{margin:0;font-size:14px}
+ .metrics>div{padding:3px 0;font-size:13px}
+ .title{min-height:46px}
+ .art{height:clamp(186px,min(43cqw,100dvh - 475px),445px)}
+ .plot:last-child{padding-right:0}
+ .where{display:none}
+ .cap{height:34px;font-size:14px}
+}
+@container case (max-width:680px){
+ .title{min-height:43px;gap:7px}
+ .title h2{font-size:15px;gap:6px}
+ .title button{font-size:12px;padding:5px}
+ .tag{font-size:11px;padding:2px 5px}
+ .title strong{display:none}
+ .title i{min-width:32px;line-height:27px;font-size:14px}
+ .draws{grid-template-columns:1.12fr 1fr}
+ .art{height:min(48cqw,294px)}
+ .plot{padding:0 6px 8px}
+ .cap{font-size:13px;height:32px}
+ .cap>span{font-size:11px}
+ .cap em{font-size:12px;margin-left:0}
+ .story{display:block;padding:7px 0}
+ .story p{font-size:13px;margin-bottom:6px}
+ .metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ .metrics>div{font-size:12px;padding:5px 0;gap:3px;white-space:nowrap}
+ .numbers>div{font-size:11px}
+ .numbers>div b,.numbers>div:last-child b{font-size:14px}
+ .conclusion{font-size:13px;gap:5px;padding-block:8px}
+ .pickside{font-size:13px;max-width:62%}
+}
+@container case (max-width:355px){
+ .title h2{font-size:14px}
+ .cap,.cap>span{font-size:11px}
+ .metrics{gap:0 7px}
+ .metrics>div{font-size:11px}
+ .numbers>div b,.numbers>div:last-child b{font-size:13px}
+ .conclusion,.story p{font-size:12px}
+}
+@container case (max-width:320px){
+ .title .tag{display:none}
+ .title h2{font-size:13px}
+ .metrics>div{font-size:10px}
+ .numbers>div b,.numbers>div:last-child b{font-size:12px}
+ .cap em{display:none}
+}
+@media(max-height:680px){#intro{display:none}.story p{margin-bottom:3px}.metrics>div{padding-block:2px}.conclusion{padding-block:5px}}
+@media(orientation:landscape) and (max-height:540px){
+ main{padding-inline:8px}
+ header{min-height:30px}
+ .brand{font-size:16px}
+ .brand svg{width:22px}
+ .download{padding:3px 6px}
+ #intro{display:none}
+ #dock{margin:0 -8px;grid-template-columns:auto minmax(0,1fr) auto;padding:2px 8px;gap:3px}
+ #dock button{min-height:27px;font-size:12px;padding:3px 5px;flex:none}
+ #modes{grid-row:1;grid-column:2}
+ #jump{font-size:12px;width:43px;padding:2px}
+ .switch{padding:1px}
+ article{padding-inline:8px}
+ .title{min-height:32px;padding:2px 0}
+ .title h2{font-size:14px}
+ .title i{font-size:13px;line-height:24px}
+ .title button{padding:3px 5px;font-size:12px}
+ .body{grid-template-columns:minmax(0,1fr) 28%}
+ .cap{height:24px;font-size:12px}
+ .cap>span{font-size:11px}
+ .plot{padding:0 6px 4px}
+ .plot:last-child{padding-right:6px}
+ .art{height:clamp(109px,100dvh - 180px,338px)}
+ #gallery[data-scene="3"] .art{height:clamp(100px,100dvh - 202px,310px)}
+ .spec{padding-left:6px;border-left:1px solid var(--line)}
+ .numbers{grid-template-columns:repeat(2,1fr);row-gap:4px}
+ .numbers>div{font-size:11px}
+ .numbers>div b,.numbers>div:last-child b{font-size:13px}
+ .numbers>div:nth-child(2){border:0}
+ .story{display:block;padding:4px 0}
+ .story p{font-size:12px;margin:0}
+ .metrics{display:none}
+ article:has(details[open]) .metrics{display:block}
+ .conclusion{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:623px){
+ #dock button{font-size:11px;padding:3px}
+ #modes{gap:0}
+ .story p{font-size:11px}
+}
+.narrowText{display:none}
+@container case (max-width:555px){.wideText{display:none}.narrowText{display:inline}}
+@media(orientation:landscape) and (max-height:540px){
+ .narrowText{display:inline}.wideText{display:none}
+}
+@media(max-height:650px) and (min-width:756px) and (max-height:650px) and (min-height:541px){
+ .art{height:clamp(178px,100dvh - 290px,330px)}
+ .numbers{padding:5px 8px}
+ .numbers b,.numbers>div:nth-child(4) b{font-size:15px}
+ .metrics>div{font-size:13px}
+ .story p{font-size:13px;margin:5px 0}
+}
+@media screen and (min-width:732px) and (max-width:1010px) and (min-height:541px) and (max-height:655px){
+ .art{height:clamp(125px,100dvh - 418px,226px)}
+ .story{padding-block:3px}
+ .story .metrics>div{padding:1px 0;font-size:12px}
+}
+</style></head>
+<body><main>
+<header><a class="brand" href="index.html#r61"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a>
+<h1><span>第 61 轮</span>干柜与湿更衣</h1>
+<nav><a class="old" href="round60.html?v=pair1">上一轮</a><a class="alllink" href="index.html#archive">历轮</a><a href="current.html?v=61a&amp;opt=61D2#wash">全屋</a><a href="#matrix">总表</a><a class="download" href="round61.pdf?v=1">图册 PDF ↓</a></nav></header>
+<div id="dock">
+<div class="switch"><button id="all">连看 7 案</button><button id="duo">双案对比</button></div>
+<nav id="modes" aria-label="使用场景"></nav>
+<div class="pager"><button id="prev">‹ 上一个</button><select id="jump" aria-label="跳转方案"></select><button id="next">下一个 ›</button></div>
+<div id="tow" hidden><button data-r="0">停车</button><button data-r=".34">拉出</button><input type="range" min="0" max="100" id="slider" value="0" aria-label="推车行程"><button data-r=".6">换手</button><button data-r="1">北推</button></div>
+</div>
+<div id="intro"><div id="shortcuts"></div><span>单位 mm　·　点图放大</span></div>
+<aside id="pick" hidden></aside><div id="pre" hidden></div>
+<section id="gallery" aria-label="全部方案"></section>
+<section id="matrix"><div class="tableTop"><div><small>第 61 轮　／　按场景选</small><h2>七案放在一起看</h2></div><a href="round61.pdf?v=1">下载对照图册 ↓</a></div>
+<div id="grid"></div>
+<div class="shortlist"><button data-pair="C-E1-1"><b>少走几步　C / E1 ↗</b>帘外独立取衣，还是帘内直接投衣？</button><button data-pair="D1-D2-3"><b>保留长挂　D1 / D2 ↗</b>推车靠帘，还是衣服靠帘？</button><button data-pair="A-B-1"><b>保留泡缸　A / B ↗</b>取衣时让出哪条路？</button></div></section>
+<section id="method"><h2>尺寸从哪里来</h2>
+<p>本轮按上一轮毫米底图试排，局部以西北内角为原点。中央梁柱、主卧和次卧入口、北侧洄游、1500 双龙头盆、900 × 1200 独厕均沿用。实测、设备选型和墙面完成厚度尚待确认。</p>
+<details><summary>图例与读法</summary><p>北在上。青绿为淋浴，浅蓝为湿更衣，木色为干柜，红虚线为隐私帘，橙色箭头指取衣面。条纹柜块是上柜投影，按「拉车」看它下方的车。绿色点划框固定为次卧门前 900 × 900。湿更衣尺寸为布置范围，挂巾、搁板和帘堆会占用其中一部分。</p></details>
+<details><summary>行走、开门和隐私如何核对</summary><p>用 25 网格试走，通道按直径 600 的人，独厕内按 450。取衣另加 500 × 500 静止站位。取衣距离从柜前站位到更衣站位，按网格折线计算，用于相对比较。两人同时用盆时各占 500，背后局部剩 590，去次卧或北口要让行。门前净深只看停车状态。</p><p>帘收拢按 110、浴门折入按 85～100。帘闭合时，从客厅、次卧口、北口及两盆位检查到更衣中心周围九点的直视与镜面一次反射。图示范围未发现直视，仍须核帘边、门缝及实际镜宽。两扇卧室门按洞口 900，净通行宽度还要扣门套五金。</p></details>
+<details><summary>柜内尺寸、取车与干湿分隔</summary><p>干柜板暂按 18，两个独立衣巾格按人分。随身台高 1140，临放台高 978，搭杆高 1650 可调，柜体只画到 1900，顶段待复尺。带独立长挂格的柜子按开放式试排。湿侧立面按分面示意，平台和巾杆的位置以平面为准。台面耐水，手机优先放干柜。</p><p>原车宽 430、长 650、高 910。独立车位按 500 × 700，侧取车格按 500 减一块 18 面板，剩 482。停车位与干净衣物分隔，预留可清洗双篮。取车演示假设厕门关闭、万向轮、长边可握，车门和五金已完全让开。以 550 和 600 身位、手到握点 550 内试三档北口西余量，分别为 10、25、45。北推到北口外 240 为止，未验证后续完整路线。</p><p>帘只遮视线。柜体防潮、排风、挡水、浴室地面与排水均待深化。上柜分面、临时格支撑、浴缸安装检修、原梁边界与墙体做法均需现场复核。本页是布局讨论稿，不能据图施工。</p></details>
+</section><footer><a href="round60.html?v=pair1">‹ 第 60 轮</a><a href="index.html#archive">历轮图纸</a><a href="#top" id="back">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-label="图纸放大"><div class="bar"><b id="ztitle"></b><button id="zswitch"></button><button id="zfit">放大</button><button id="close">关闭 ×</button></div><div id="canvas"></div><div id="zfoot"><button id="zprev">‹ 上一个</button><span id="zdesc"></span><button id="znext">下一个 ›</button></div></dialog>
+<script>
+const raw=[{"id":"D2","wet":[0,0,1200,1200],"tub":null,"door":[450,1200,1200,1320],"fold":[450,825,550,1320],"stack":[1260,2050,1320,2160],"rail":[1284,1320,1320,2160],"top":2280,"parts":[[1200,0,1320,1320],[0,1200,450,1320],[0,2160,1320,2280]],"room":[[1200,2280,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2280,1130,2830],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[2125,910],"change":[800,1740],"goal":[825,550],"pad":25,"hook":[0,1350,75,1870],"tray":[0,1880,150,2140],"cab":[1320,500,1770,1320],"side":"E","div":[],"park":[1320,0,2020,500],"wetBox":[0,1320,1320,2160],"cloth":[0,1350,260,2140],"cart":[1345,35,1995,465],"course":[[1670,250],[2540,250],[2540,-240]],"edge":1200,"gap":700,"cw":820,"dep":450,"dx":1320,"dy":840,"clear":730,"towelPoint":[85,1450],"towelStand":[575,1690],"arm":546,"wipe":[[825,550],[825,700],[850,700],[850,800],[875,800],[875,1350],[850,1350],[850,1450],[825,1450],[825,1500],[800,1500],[800,1525],[775,1525],[775,1550],[750,1550],[750,1575],[725,1575],[725,1600],[675,1600],[675,1625],[575,1625],[575,1700]],"ok":true,"front":1060,"occ":[[true,true,true],[true,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,true],[true,true,true]],"run":{"ok":true,"phase":"到北口","frames":[[1670,250,2325,250],[1694,250,2325,250],[1718,250,2325,250],[1742,250,2350,250],[1766,250,2375,250],[1790,250,2400,250],[1814,250,2425,250],[1838,250,2450,250],[1862,250,2475,250],[1886,250,2500,250],[1910,250,2525,250],[1934,250,2550,250],[1958,250,2575,250],[1982,250,2600,250],[2006,250,2625,250],[2030,250,2650,250],[2054,250,2675,250],[2078,250,2700,250],[2102,250,2725,250],[2126,250,2750,250],[2150,250,2775,250],[2150,250,2775,250],[2150,250,2775.3846153846152,258.2692307692308],[2150,250,2775.769230769231,266.53846153846155],[2150,250,2776.153846153846,274.8076923076923],[2150,250,2776.5384615384614,283.0769230769231],[2150,250,2776.923076923077,291.34615384615387],[2150,250,2777.3076923076924,299.61538461538464],[2150,250,2777.6923076923076,307.88461538461536],[2150,250,2778.076923076923,316.1538461538462],[2150,250,2778.4615384615386,324.4230769230769],[2150,250,2778.846153846154,332.6923076923077],[2150,250,2779.230769230769,340.96153846153845],[2150,250,2779.6153846153848,349.2307692307692],[2150,250,2780,357.5],[2150,250,2780.3846153846152,365.7692307692308],[2150,250,2780.769230769231,374.03846153846155],[2150,250,2781.153846153846,382.3076923076923],[2150,250,2781.5384615384614,390.5769230769231],[2150,250,2781.923076923077,398.8461538461538],[2150,250,2782.3076923076924,407.11538461538464],[2150,250,2782.6923076923076,415.38461538461536],[2150,250,2783.076923076923,423.6538461538462],[2150,250,2783.4615384615386,431.9230769230769],[2150,250,2783.846153846154,440.1923076923077],[2150,250,2784.230769230769,448.46153846153845],[2150,250,2784.6153846153848,456.7307692307692],[2150,250,2785,465],[2150,250,2784.336266203967,485.27497006134433],[2150,250,2782.3479070258813,505.463119588216],[2150,250,2779.0434369250015,525.4779998249998],[2150,250,2774.437006149611,545.2339039817814],[2150,250,2768.5483401434826,564.6462342439801],[2150,250,2761.402655078499,583.6318640331779],[2150,250,2753.030549875133,602.1094939678903],[2150,250,2743.4678751731763,620],[2150,250,2732.755579813789,637.2267722360766],[2150,250,2720.939535490283,653.7160429927034],[2150,250,2708.070340318483,669.3972026810213],[2150,250,2694.20310216783,684.2031021678297],[2150,250,2679.3972026810216,698.070340318483],[2150,250,2663.7160429927035,710.9395354902829],[2150,250,2647.2267722360766,722.7555798137889],[2150,250,2630,733.467875173176],[2150,250,2612.1094939678906,743.0305498751334],[2150,250,2593.631864033178,751.4026550784988],[2150,250,2574.64623424398,758.5483401434827],[2150,250,2555.2339039817816,764.4370061496112],[2150,250,2535.4779998249996,769.0434369250015],[2150,250,2515.463119588216,772.3479070258812],[2150,250,2495.2749700613444,774.336266203967],[2150,250,2475,775],[2150,250,2477.9545454545455,775],[2150,250,2480.909090909091,775],[2150,250,2483.8636363636365,775],[2150,250,2486.818181818182,775],[2150,250,2489.7727272727275,775],[2150,250,2492.7272727272725,775],[2150,250,2495.681818181818,775],[2150,250,2498.6363636363635,775],[2150,250,2501.590909090909,775],[2150,250,2504.5454545454545,775],[2150,250,2507.5,775],[2150,250,2510.4545454545455,775],[2150,250,2513.409090909091,775],[2150,250,2516.3636363636365,775],[2150,250,2519.318181818182,775],[2150,250,2522.2727272727275,775],[2150,250,2525.2272727272725,775],[2150,250,2528.181818181818,775],[2150,250,2531.1363636363635,775],[2150,250,2534.090909090909,775],[2150,250,2537.0454545454545,775],[2150,250,2540,775],[2167.7272727272725,250,2540,775],[2185.4545454545455,250,2540,775],[2203.181818181818,250,2540,775],[2220.909090909091,250,2540,775],[2238.6363636363635,250,2540,775],[2256.3636363636365,250,2540,775],[2274.090909090909,250,2540,775],[2291.818181818182,250,2540,775],[2309.5454545454545,250,2540,775],[2327.2727272727275,250,2540,775],[2345,250,2540,775],[2362.7272727272725,250,2540,775],[2380.4545454545455,250,2540,775],[2398.181818181818,250,2540,775],[2415.909090909091,250,2540,775],[2433.6363636363635,250,2540,775],[2451.3636363636365,250,2540,775],[2469.090909090909,250,2540,775],[2486.818181818182,250,2540,775],[2504.5454545454545,250,2540,775],[2522.272727272727,250,2540,775],[2540,250,2540,775],[2540,243,2540,768],[2540,236,2540,761],[2540,229,2540,754],[2540,222,2540,747],[2540,215,2540,740],[2540,208,2540,733],[2540,201,2540,726],[2540,194,2540,719],[2540,187,2540,712],[2540,180,2540,705],[2540,173,2540,698],[2540,166,2540,691],[2540,159,2540,684],[2540,152,2540,677],[2540,145,2540,670],[2540,138,2540,663],[2540,131,2540,656],[2540,124,2540,649],[2540,117,2540,642],[2540,110,2540,635],[2540,103,2540,628],[2540,96,2540,621],[2540,89,2540,614],[2540,82,2540,607],[2540,75,2540,600],[2540,68,2540,593],[2540,61,2540,586],[2540,54,2540,579],[2540,47,2540,572],[2540,40,2540,565],[2540,33,2540,558],[2540,26,2540,551],[2540,19,2540,544],[2540,12,2540,537],[2540,5,2540,530],[2540,-2,2540,523],[2540,-9,2540,516],[2540,-16,2540,509],[2540,-23,2540,502],[2540,-30,2540,495],[2540,-37,2540,488],[2540,-44,2540,481],[2540,-51,2540,474],[2540,-58,2540,467],[2540,-65,2540,460],[2540,-72,2540,453],[2540,-79,2540,446],[2540,-86,2540,439],[2540,-93,2540,432],[2540,-100,2540,425],[2540,-107,2540,418],[2540,-114,2540,411],[2540,-121,2540,404],[2540,-128,2540,397],[2540,-135,2540,390],[2540,-142,2540,383],[2540,-149,2540,376],[2540,-156,2540,369],[2540,-163,2540,362],[2540,-170,2540,355],[2540,-177,2540,348],[2540,-184,2540,341],[2540,-191,2540,334],[2540,-198,2540,327],[2540,-205,2540,320],[2540,-212,2540,313],[2540,-219,2540,306],[2540,-226,2540,299],[2540,-233,2540,292],[2540,-240,2540,285]],"idx":21},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,900],[2125,900]],"enter":[[2125,900],[2075,900],[2075,1450],[2050,1450],[2050,1500],[2025,1500],[2025,1525],[2000,1525],[2000,1550],[1975,1550],[1975,1575],[1950,1575],[1950,1600],[1900,1600],[1900,1625],[800,1625],[800,1750]],"wash":[[800,1750],[800,1500],[825,1500],[825,1450],[850,1450],[850,1350],[875,1350],[875,550],[825,550]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"C","wet":[0,960,1200,2160],"tub":null,"door":[450,840,1200,960],"fold":[450,840,535,1335],"stack":[1260,0,1320,110],"rail":[1284,0,1320,840],"top":2280,"parts":[[0,840,450,960],[1200,840,1320,960],[1200,960,1320,2160],[0,2160,1320,2280],[1320,1340,2190,1460]],"room":[[1200,2280,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2280,1130,2830],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[1750,425],"change":[775,430],"goal":[825,1650],"pad":25,"hook":[0,290,75,810],"tray":[0,20,150,280],"cab":[1320,840,2170,1340],"side":"N","div":[[1320,840,1470,1340],[1470,840,2170,858]],"park":[1470,840,2170,1340],"wetBox":[0,0,1320,840],"dock":[1320,840,2170,1340],"cloth":[0,20,260,810],"cart":[1495,875,2145,1305],"course":[[1820,1090],[2540,1090],[2540,-240]],"edge":1200,"gap":700,"cw":850,"dep":500,"dx":1320,"dy":840,"clear":730,"towelPoint":[85,690],"towelStand":[575,445],"arm":548,"wipe":[[825,1650],[825,1425],[850,1425],[850,450],[575,450]],"ok":true,"front":920,"occ":[[true,true,true],[true,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,false],[true,false,false]],"run":{"ok":true,"phase":"到北口","frames":[[1820,1090,2475,1150],[1844.8275862068965,1090,2475,1150],[1869.655172413793,1090,2475,1150],[1894.4827586206898,1090,2500,1150],[1919.3103448275863,1090,2525,1150],[1944.1379310344828,1090,2550,1175],[1968.9655172413793,1090,2575,1200],[1993.7931034482758,1090,2600,1225],[2018.6206896551723,1090,2625,1250],[2043.4482758620688,1090,2650,1275],[2068.2758620689656,1090,2675,1300],[2093.1034482758623,1090,2700,1325],[2117.9310344827586,1090,2725,1350],[2142.7586206896553,1090,2750,1375],[2167.5862068965516,1090,2775,1400],[2192.4137931034484,1090,2775,1425],[2217.2413793103447,1090,2800,1450],[2242.0689655172414,1090,2800,1475],[2266.8965517241377,1090,2800,1500],[2291.7241379310344,1090,2825,1525],[2316.551724137931,1090,2825,1525],[2341.3793103448274,1090,2825,1550],[2366.206896551724,1090,2825,1550],[2391.0344827586205,1090,2825,1575],[2415.862068965517,1090,2825,1575],[2440.689655172414,1090,2825,1575],[2465.5172413793102,1090,2850,1600],[2490.344827586207,1090,2850,1600],[2515.1724137931033,1090,2850,1600],[2540,1090,2875,1625],[2540,1090,2875,1625],[2540,1090,2863.8333333333335,1624.6666666666667],[2540,1090,2852.6666666666665,1624.3333333333333],[2540,1090,2841.5,1624],[2540,1090,2830.3333333333335,1623.6666666666667],[2540,1090,2819.1666666666665,1623.3333333333333],[2540,1090,2808,1623],[2540,1090,2796.8333333333335,1622.6666666666667],[2540,1090,2785.6666666666665,1622.3333333333333],[2540,1090,2774.5,1622],[2540,1090,2763.3333333333335,1621.6666666666667],[2540,1090,2752.1666666666665,1621.3333333333333],[2540,1090,2741,1621],[2540,1090,2729.8333333333335,1620.6666666666667],[2540,1090,2718.6666666666665,1620.3333333333333],[2540,1090,2707.5,1620],[2540,1090,2696.3333333333335,1619.6666666666667],[2540,1090,2685.1666666666665,1619.3333333333333],[2540,1090,2674,1619],[2540,1090,2662.8333333333335,1618.6666666666667],[2540,1090,2651.6666666666665,1618.3333333333333],[2540,1090,2640.5,1618],[2540,1090,2629.3333333333335,1617.6666666666667],[2540,1090,2618.1666666666665,1617.3333333333333],[2540,1090,2607,1617],[2540,1090,2595.8333333333335,1616.6666666666667],[2540,1090,2584.6666666666665,1616.3333333333333],[2540,1090,2573.5,1616],[2540,1090,2562.3333333333335,1615.6666666666667],[2540,1090,2551.1666666666665,1615.3333333333333],[2540,1090,2540,1615],[2540,1071,2540,1596],[2540,1052,2540,1577],[2540,1033,2540,1558],[2540,1014,2540,1539],[2540,995,2540,1520],[2540,976,2540,1501],[2540,957,2540,1482],[2540,938,2540,1463],[2540,919,2540,1444],[2540,900,2540,1425],[2540,881,2540,1406],[2540,862,2540,1387],[2540,843,2540,1368],[2540,824,2540,1349],[2540,805,2540,1330],[2540,786,2540,1311],[2540,767,2540,1292],[2540,748,2540,1273],[2540,729,2540,1254],[2540,710,2540,1235],[2540,691,2540,1216],[2540,672,2540,1197],[2540,653,2540,1178],[2540,634,2540,1159],[2540,615,2540,1140],[2540,596,2540,1121],[2540,577,2540,1102],[2540,558,2540,1083],[2540,539,2540,1064],[2540,520,2540,1045],[2540,501,2540,1026],[2540,482,2540,1007],[2540,463,2540,988],[2540,444,2540,969],[2540,425,2540,950],[2540,406,2540,931],[2540,387,2540,912],[2540,368,2540,893],[2540,349,2540,874],[2540,330,2540,855],[2540,311,2540,836],[2540,292,2540,817],[2540,273,2540,798],[2540,254,2540,779],[2540,235,2540,760],[2540,216,2540,741],[2540,197,2540,722],[2540,178,2540,703],[2540,159,2540,684],[2540,140,2540,665],[2540,121,2540,646],[2540,102,2540,627],[2540,83,2540,608],[2540,64,2540,589],[2540,45,2540,570],[2540,26,2540,551],[2540,7,2540,532],[2540,-12,2540,513],[2540,-31,2540,494],[2540,-50,2540,475],[2540,-69,2540,456],[2540,-88,2540,437],[2540,-107,2540,418],[2540,-126,2540,399],[2540,-145,2540,380],[2540,-164,2540,361],[2540,-183,2540,342],[2540,-202,2540,323],[2540,-221,2540,304],[2540,-240,2540,285]],"idx":30},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,425],[1750,425]],"enter":[[1750,425],[775,425]],"wash":[[775,425],[775,650],[800,650],[800,675],[825,675],[825,750],[850,750],[850,1425],[825,1425],[825,1650]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"E1","wet":[0,1020,1200,2170],"tub":null,"door":[450,900,1200,1020],"fold":[450,900,535,1395],"stack":[1490,790,1550,900],"rail":[1502,0,1538,900],"top":2290,"parts":[[0,900,450,1020],[1200,900,1320,1020],[1200,1020,1320,2170],[0,2170,1320,2290],[1320,1350,2190,1470],[2170,900,2190,1350]],"room":[[1200,2290,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2290,1130,2840],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[1920,480],"change":[1110,475],"goal":[810,1745],"pad":25,"hook":[760,0,1280,70],"tray":[1320,900,1520,1050],"cab":[1520,900,2170,1350],"side":"N","wetPart":[1320,900,1520,1350],"div":[],"park":[0,0,700,500],"wetBox":[700,0,1520,900],"cloth":[1320,900,1520,1350],"cart":[25,35,675,465],"course":[[350,250],[2540,250],[2540,-240]],"edge":1200,"gap":690,"cw":650,"dep":450,"dx":820,"dy":900,"clear":790,"towelPoint":[920,80],"towelStand":[1100,440],"arm":403,"wipe":[[800,1750],[800,1550],[825,1550],[825,1500],[850,1500],[850,775],[875,775],[875,750],[900,750],[900,725],[925,725],[925,700],[950,700],[950,675],[975,675],[975,625],[1000,625],[1000,525],[1025,525],[1025,450],[1100,450]],"ok":true,"front":910,"occ":[[true,true,true],[true,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,true],[true,true,true]],"run":{"ok":true,"phase":"到北口","frames":[[350,250,1025,300],[375,250,1025,300],[400,250,1025,300],[425,250,1050,300],[450,250,1075,300],[475,250,1100,300],[500,250,1125,300],[525,250,1150,300],[550,250,1175,300],[575,250,1200,300],[600,250,1225,300],[625,250,1250,300],[650,250,1275,300],[675,250,1300,300],[700,250,1325,300],[725,250,1350,300],[750,250,1375,300],[775,250,1400,300],[800,250,1425,300],[825,250,1450,300],[850,250,1475,300],[875,250,1500,300],[900,250,1525,300],[925,250,1550,300],[950,250,1575,300],[975,250,1600,300],[1000,250,1625,300],[1025,250,1650,300],[1050,250,1675,300],[1075,250,1700,300],[1100,250,1725,300],[1125,250,1750,300],[1150,250,1775,300],[1175,250,1800,300],[1200,250,1825,300],[1225,250,1850,300],[1250,250,1875,300],[1275,250,1900,300],[1300,250,1925,300],[1325,250,1950,300],[1350,250,1975,300],[1375,250,2000,300],[1400,250,2025,300],[1425,250,2050,300],[1450,250,2075,300],[1475,250,2100,300],[1500,250,2125,300],[1525,250,2150,300],[1550,250,2175,300],[1575,250,2200,300],[1600,250,2225,275],[1625,250,2250,275],[1650,250,2275,275],[1675,250,2300,275],[1700,250,2325,275],[1725,250,2350,275],[1750,250,2375,275],[1775,250,2400,275],[1800,250,2425,275],[1825,250,2450,275],[1850,250,2475,275],[1875,250,2500,275],[1900,250,2525,275],[1925,250,2550,275],[1950,250,2575,275],[1975,250,2600,275],[2000,250,2625,275],[2025,250,2650,275],[2050,250,2675,275],[2075,250,2700,275],[2100,250,2725,275],[2125,250,2750,275],[2150,250,2775,275],[2150,250,2775,275],[2150,250,2775.3846153846152,282.3076923076923],[2150,250,2775.769230769231,289.61538461538464],[2150,250,2776.153846153846,296.9230769230769],[2150,250,2776.5384615384614,304.2307692307692],[2150,250,2776.923076923077,311.53846153846155],[2150,250,2777.3076923076924,318.84615384615387],[2150,250,2777.6923076923076,326.15384615384613],[2150,250,2778.076923076923,333.46153846153845],[2150,250,2778.4615384615386,340.7692307692308],[2150,250,2778.846153846154,348.0769230769231],[2150,250,2779.230769230769,355.38461538461536],[2150,250,2779.6153846153848,362.6923076923077],[2150,250,2780,370],[2150,250,2780.3846153846152,377.3076923076923],[2150,250,2780.769230769231,384.61538461538464],[2150,250,2781.153846153846,391.9230769230769],[2150,250,2781.5384615384614,399.2307692307692],[2150,250,2781.923076923077,406.53846153846155],[2150,250,2782.3076923076924,413.8461538461538],[2150,250,2782.6923076923076,421.1538461538462],[2150,250,2783.076923076923,428.46153846153845],[2150,250,2783.4615384615386,435.7692307692308],[2150,250,2783.846153846154,443.0769230769231],[2150,250,2784.230769230769,450.38461538461536],[2150,250,2784.6153846153848,457.6923076923077],[2150,250,2785,465],[2150,250,2784.336266203967,485.27497006134433],[2150,250,2782.3479070258813,505.463119588216],[2150,250,2779.0434369250015,525.4779998249998],[2150,250,2774.437006149611,545.2339039817814],[2150,250,2768.5483401434826,564.6462342439801],[2150,250,2761.402655078499,583.6318640331779],[2150,250,2753.030549875133,602.1094939678903],[2150,250,2743.4678751731763,620],[2150,250,2732.755579813789,637.2267722360766],[2150,250,2720.939535490283,653.7160429927034],[2150,250,2708.070340318483,669.3972026810213],[2150,250,2694.20310216783,684.2031021678297],[2150,250,2679.3972026810216,698.070340318483],[2150,250,2663.7160429927035,710.9395354902829],[2150,250,2647.2267722360766,722.7555798137889],[2150,250,2630,733.467875173176],[2150,250,2612.1094939678906,743.0305498751334],[2150,250,2593.631864033178,751.4026550784988],[2150,250,2574.64623424398,758.5483401434827],[2150,250,2555.2339039817816,764.4370061496112],[2150,250,2535.4779998249996,769.0434369250015],[2150,250,2515.463119588216,772.3479070258812],[2150,250,2495.2749700613444,774.336266203967],[2150,250,2475,775],[2150,250,2477.9545454545455,775],[2150,250,2480.909090909091,775],[2150,250,2483.8636363636365,775],[2150,250,2486.818181818182,775],[2150,250,2489.7727272727275,775],[2150,250,2492.7272727272725,775],[2150,250,2495.681818181818,775],[2150,250,2498.6363636363635,775],[2150,250,2501.590909090909,775],[2150,250,2504.5454545454545,775],[2150,250,2507.5,775],[2150,250,2510.4545454545455,775],[2150,250,2513.409090909091,775],[2150,250,2516.3636363636365,775],[2150,250,2519.318181818182,775],[2150,250,2522.2727272727275,775],[2150,250,2525.2272727272725,775],[2150,250,2528.181818181818,775],[2150,250,2531.1363636363635,775],[2150,250,2534.090909090909,775],[2150,250,2537.0454545454545,775],[2150,250,2540,775],[2167.7272727272725,250,2540,775],[2185.4545454545455,250,2540,775],[2203.181818181818,250,2540,775],[2220.909090909091,250,2540,775],[2238.6363636363635,250,2540,775],[2256.3636363636365,250,2540,775],[2274.090909090909,250,2540,775],[2291.818181818182,250,2540,775],[2309.5454545454545,250,2540,775],[2327.2727272727275,250,2540,775],[2345,250,2540,775],[2362.7272727272725,250,2540,775],[2380.4545454545455,250,2540,775],[2398.181818181818,250,2540,775],[2415.909090909091,250,2540,775],[2433.6363636363635,250,2540,775],[2451.3636363636365,250,2540,775],[2469.090909090909,250,2540,775],[2486.818181818182,250,2540,775],[2504.5454545454545,250,2540,775],[2522.272727272727,250,2540,775],[2540,250,2540,775],[2540,243,2540,768],[2540,236,2540,761],[2540,229,2540,754],[2540,222,2540,747],[2540,215,2540,740],[2540,208,2540,733],[2540,201,2540,726],[2540,194,2540,719],[2540,187,2540,712],[2540,180,2540,705],[2540,173,2540,698],[2540,166,2540,691],[2540,159,2540,684],[2540,152,2540,677],[2540,145,2540,670],[2540,138,2540,663],[2540,131,2540,656],[2540,124,2540,649],[2540,117,2540,642],[2540,110,2540,635],[2540,103,2540,628],[2540,96,2540,621],[2540,89,2540,614],[2540,82,2540,607],[2540,75,2540,600],[2540,68,2540,593],[2540,61,2540,586],[2540,54,2540,579],[2540,47,2540,572],[2540,40,2540,565],[2540,33,2540,558],[2540,26,2540,551],[2540,19,2540,544],[2540,12,2540,537],[2540,5,2540,530],[2540,-2,2540,523],[2540,-9,2540,516],[2540,-16,2540,509],[2540,-23,2540,502],[2540,-30,2540,495],[2540,-37,2540,488],[2540,-44,2540,481],[2540,-51,2540,474],[2540,-58,2540,467],[2540,-65,2540,460],[2540,-72,2540,453],[2540,-79,2540,446],[2540,-86,2540,439],[2540,-93,2540,432],[2540,-100,2540,425],[2540,-107,2540,418],[2540,-114,2540,411],[2540,-121,2540,404],[2540,-128,2540,397],[2540,-135,2540,390],[2540,-142,2540,383],[2540,-149,2540,376],[2540,-156,2540,369],[2540,-163,2540,362],[2540,-170,2540,355],[2540,-177,2540,348],[2540,-184,2540,341],[2540,-191,2540,334],[2540,-198,2540,327],[2540,-205,2540,320],[2540,-212,2540,313],[2540,-219,2540,306],[2540,-226,2540,299],[2540,-233,2540,292],[2540,-240,2540,285]],"idx":73},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,475],[1925,475]],"enter":[[1925,475],[1100,475]],"wash":[[1100,475],[1025,475],[1025,525],[1000,525],[1000,625],[975,625],[975,675],[950,675],[950,700],[925,700],[925,725],[900,725],[900,750],[875,750],[875,775],[850,775],[850,1500],[825,1500],[825,1550],[800,1550],[800,1750]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"A","wet":[0,0,1230,1200],"tub":[0,1200,1230,1900],"door":[1230,50,1350,800],"fold":[855,50,1350,150],"stack":[2140,0,2200,110],"rail":[2152,0,2188,850],"top":2020,"parts":[[1230,0,1350,50],[1230,800,1350,1900],[0,1900,1350,2020],[1350,1350,2190,1470]],"room":[[1230,2020,1350,2380],[1230,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2020,1130,2570],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[1850,1825],"change":[1760,425],"goal":[680,695],"pad":25,"hook":[1490,0,2010,75],"tray":[1430,850,1810,970],"cab":[1350,970,2170,1470],"side":"S","wetPart":[1350,850,2170,970],"div":[[1350,850,1470,1350],[1470,850,2170,868]],"park":[1470,850,2170,1350],"wetBox":[1350,0,2170,850],"dock":[1350,850,2170,1350],"cloth":[1360,850,2160,970],"cart":[1495,885,2145,1315],"course":[[1820,1100],[2540,1100],[2540,-240]],"edge":1230,"gap":960,"cw":820,"dep":500,"dx":820,"dy":850,"clear":740,"towelPoint":[1580,80],"towelStand":[1760,425],"arm":390,"wipe":[[675,700],[675,475],[1375,475],[1375,450],[1475,450],[1475,425],[1750,425]],"ok":true,"front":910,"occ":[[false,true,true],[false,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,false],[true,false,false]],"run":{"ok":true,"phase":"到北口","frames":[[1820,1100,2475,1150],[1844.8275862068965,1100,2475,1150],[1869.655172413793,1100,2475,1150],[1894.4827586206898,1100,2500,1150],[1919.3103448275863,1100,2525,1150],[1944.1379310344828,1100,2550,1175],[1968.9655172413793,1100,2575,1200],[1993.7931034482758,1100,2600,1225],[2018.6206896551723,1100,2625,1250],[2043.4482758620688,1100,2650,1275],[2068.2758620689656,1100,2675,1300],[2093.1034482758623,1100,2700,1325],[2117.9310344827586,1100,2725,1350],[2142.7586206896553,1100,2750,1375],[2167.5862068965516,1100,2775,1400],[2192.4137931034484,1100,2775,1425],[2217.2413793103447,1100,2800,1450],[2242.0689655172414,1100,2800,1475],[2266.8965517241377,1100,2800,1500],[2291.7241379310344,1100,2825,1525],[2316.551724137931,1100,2825,1525],[2341.3793103448274,1100,2825,1550],[2366.206896551724,1100,2825,1575],[2391.0344827586205,1100,2825,1575],[2415.862068965517,1100,2850,1600],[2440.689655172414,1100,2850,1600],[2465.5172413793102,1100,2850,1600],[2490.344827586207,1100,2850,1600],[2515.1724137931033,1100,2850,1600],[2540,1100,2875,1625],[2540,1100,2875,1625],[2540,1100,2863.8333333333335,1625],[2540,1100,2852.6666666666665,1625],[2540,1100,2841.5,1625],[2540,1100,2830.3333333333335,1625],[2540,1100,2819.1666666666665,1625],[2540,1100,2808,1625],[2540,1100,2796.8333333333335,1625],[2540,1100,2785.6666666666665,1625],[2540,1100,2774.5,1625],[2540,1100,2763.3333333333335,1625],[2540,1100,2752.1666666666665,1625],[2540,1100,2741,1625],[2540,1100,2729.8333333333335,1625],[2540,1100,2718.6666666666665,1625],[2540,1100,2707.5,1625],[2540,1100,2696.3333333333335,1625],[2540,1100,2685.1666666666665,1625],[2540,1100,2674,1625],[2540,1100,2662.8333333333335,1625],[2540,1100,2651.6666666666665,1625],[2540,1100,2640.5,1625],[2540,1100,2629.3333333333335,1625],[2540,1100,2618.1666666666665,1625],[2540,1100,2607,1625],[2540,1100,2595.8333333333335,1625],[2540,1100,2584.6666666666665,1625],[2540,1100,2573.5,1625],[2540,1100,2562.3333333333335,1625],[2540,1100,2551.1666666666665,1625],[2540,1100,2540,1625],[2540,1080.857142857143,2540,1605.857142857143],[2540,1061.7142857142858,2540,1586.7142857142858],[2540,1042.5714285714287,2540,1567.5714285714287],[2540,1023.4285714285714,2540,1548.4285714285713],[2540,1004.2857142857143,2540,1529.2857142857142],[2540,985.1428571428571,2540,1510.142857142857],[2540,966,2540,1491],[2540,946.8571428571429,2540,1471.857142857143],[2540,927.7142857142858,2540,1452.7142857142858],[2540,908.5714285714286,2540,1433.5714285714287],[2540,889.4285714285714,2540,1414.4285714285713],[2540,870.2857142857142,2540,1395.2857142857142],[2540,851.1428571428571,2540,1376.142857142857],[2540,832,2540,1357],[2540,812.8571428571429,2540,1337.857142857143],[2540,793.7142857142858,2540,1318.7142857142858],[2540,774.5714285714286,2540,1299.5714285714284],[2540,755.4285714285714,2540,1280.4285714285716],[2540,736.2857142857142,2540,1261.2857142857142],[2540,717.1428571428571,2540,1242.142857142857],[2540,698,2540,1223],[2540,678.8571428571429,2540,1203.857142857143],[2540,659.7142857142858,2540,1184.7142857142858],[2540,640.5714285714286,2540,1165.5714285714284],[2540,621.4285714285714,2540,1146.4285714285716],[2540,602.2857142857142,2540,1127.2857142857142],[2540,583.1428571428571,2540,1108.142857142857],[2540,564,2540,1089],[2540,544.8571428571429,2540,1069.857142857143],[2540,525.7142857142857,2540,1050.7142857142858],[2540,506.57142857142856,2540,1031.5714285714284],[2540,487.42857142857144,2540,1012.4285714285714],[2540,468.28571428571433,2540,993.2857142857143],[2540,449.1428571428571,2540,974.1428571428571],[2540,430,2540,955],[2540,410.8571428571429,2540,935.8571428571429],[2540,391.71428571428567,2540,916.7142857142857],[2540,372.57142857142856,2540,897.5714285714286],[2540,353.42857142857144,2540,878.4285714285714],[2540,334.28571428571433,2540,859.2857142857143],[2540,315.1428571428571,2540,840.1428571428571],[2540,296,2540,821],[2540,276.8571428571429,2540,801.8571428571429],[2540,257.71428571428567,2540,782.7142857142857],[2540,238.57142857142856,2540,763.5714285714286],[2540,219.42857142857144,2540,744.4285714285714],[2540,200.28571428571433,2540,725.2857142857143],[2540,181.1428571428571,2540,706.1428571428571],[2540,162,2540,687],[2540,142.8571428571429,2540,667.8571428571429],[2540,123.71428571428567,2540,648.7142857142857],[2540,104.57142857142856,2540,629.5714285714286],[2540,85.42857142857144,2540,610.4285714285714],[2540,66.28571428571422,2540,591.2857142857142],[2540,47.14285714285711,2540,572.1428571428571],[2540,28,2540,553],[2540,8.85714285714289,2540,533.8571428571429],[2540,-10.28571428571422,2540,514.7142857142858],[2540,-29.42857142857133,2540,495.57142857142867],[2540,-48.57142857142867,2540,476.42857142857133],[2540,-67.71428571428578,2540,457.2857142857142],[2540,-86.85714285714289,2540,438.1428571428571],[2540,-106,2540,419],[2540,-125.14285714285711,2540,399.8571428571429],[2540,-144.28571428571422,2540,380.7142857142858],[2540,-163.42857142857133,2540,361.57142857142867],[2540,-182.57142857142867,2540,342.42857142857133],[2540,-201.71428571428578,2540,323.2857142857142],[2540,-220.8571428571429,2540,304.1428571428571],[2540,-240,2540,285]],"idx":30},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1825],[1850,1825]],"enter":[[1850,1825],[1850,1775],[2325,1775],[2325,1750],[2350,1750],[2350,1725],[2400,1725],[2400,1700],[2425,1700],[2425,1675],[2450,1675],[2450,1625],[2475,1625],[2475,1575],[2500,1575],[2500,425],[1750,425]],"wash":[[1750,425],[1475,425],[1475,450],[1375,450],[1375,475],[675,475],[675,700]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"D1","wet":[0,0,1200,1200],"tub":null,"door":[450,1200,1200,1320],"fold":[450,825,550,1320],"stack":[1260,1320,1320,1430],"rail":[1284,1320,1320,2160],"top":2280,"parts":[[1200,0,1320,1320],[0,1200,450,1320],[0,2160,1320,2280]],"room":[[1200,2280,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2280,1130,2830],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[2125,450],"change":[800,1740],"goal":[825,550],"pad":45,"hook":[0,1350,75,1870],"tray":[0,1880,150,2140],"cab":[1320,0,1770,900],"side":"E","div":[],"park":[1320,900,2020,1400],"wetBox":[0,1320,1320,2160],"cloth":[0,1350,260,2140],"cart":[1345,935,1995,1365],"course":[[1670,1150],[2560,1150],[2560,-240]],"edge":1200,"gap":700,"cw":900,"dep":450,"dx":1320,"dy":840,"clear":730,"towelPoint":[85,1450],"towelStand":[575,1690],"arm":546,"wipe":[[825,550],[825,700],[850,700],[850,800],[875,800],[875,1350],[850,1350],[850,1450],[825,1450],[825,1500],[800,1500],[800,1525],[775,1525],[775,1550],[750,1550],[750,1575],[725,1575],[725,1600],[675,1600],[675,1625],[575,1625],[575,1700]],"ok":true,"front":980,"occ":[[true,true,true],[true,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,true],[true,true,true]],"run":{"ok":true,"phase":"到北口","frames":[[1670,1150,2325,1175],[1694.7222222222222,1150,2325,1175],[1719.4444444444443,1150,2325,1175],[1744.1666666666667,1150,2350,1175],[1768.888888888889,1150,2375,1175],[1793.611111111111,1150,2400,1175],[1818.3333333333333,1150,2425,1175],[1843.0555555555557,1150,2450,1175],[1867.7777777777778,1150,2475,1175],[1892.5,1150,2500,1175],[1917.2222222222222,1150,2525,1200],[1941.9444444444443,1150,2550,1225],[1966.6666666666667,1150,2575,1250],[1991.388888888889,1150,2600,1275],[2016.111111111111,1150,2625,1300],[2040.8333333333333,1150,2650,1325],[2065.5555555555557,1150,2675,1350],[2090.277777777778,1150,2700,1375],[2115,1150,2725,1400],[2139.722222222222,1150,2750,1425],[2164.4444444444443,1150,2775,1450],[2189.1666666666665,1150,2775,1475],[2213.8888888888887,1150,2800,1500],[2238.6111111111113,1150,2825,1525],[2263.3333333333335,1150,2825,1525],[2288.0555555555557,1150,2825,1550],[2312.777777777778,1150,2825,1575],[2337.5,1150,2850,1600],[2362.222222222222,1150,2850,1600],[2386.9444444444443,1150,2875,1625],[2411.6666666666665,1150,2875,1625],[2436.3888888888887,1150,2875,1625],[2461.1111111111113,1150,2900,1650],[2485.8333333333335,1150,2900,1650],[2510.5555555555557,1150,2900,1650],[2535.277777777778,1150,2900,1650],[2560,1150,2900,1650],[2560,1150,2900,1650],[2560,1150,2888.6666666666665,1650.8333333333333],[2560,1150,2877.3333333333335,1651.6666666666667],[2560,1150,2866,1652.5],[2560,1150,2854.6666666666665,1653.3333333333333],[2560,1150,2843.3333333333335,1654.1666666666667],[2560,1150,2832,1655],[2560,1150,2820.6666666666665,1655.8333333333333],[2560,1150,2809.3333333333335,1656.6666666666667],[2560,1150,2798,1657.5],[2560,1150,2786.6666666666665,1658.3333333333333],[2560,1150,2775.3333333333335,1659.1666666666667],[2560,1150,2764,1660],[2560,1150,2752.6666666666665,1660.8333333333333],[2560,1150,2741.3333333333335,1661.6666666666667],[2560,1150,2730,1662.5],[2560,1150,2718.6666666666665,1663.3333333333333],[2560,1150,2707.3333333333335,1664.1666666666667],[2560,1150,2696,1665],[2560,1150,2684.6666666666665,1665.8333333333333],[2560,1150,2673.3333333333335,1666.6666666666667],[2560,1150,2662,1667.5],[2560,1150,2650.6666666666665,1668.3333333333333],[2560,1150,2639.3333333333335,1669.1666666666667],[2560,1150,2628,1670],[2560,1150,2616.6666666666665,1670.8333333333333],[2560,1150,2605.3333333333335,1671.6666666666667],[2560,1150,2594,1672.5],[2560,1150,2582.6666666666665,1673.3333333333333],[2560,1150,2571.3333333333335,1674.1666666666667],[2560,1150,2560,1675],[2560,1130.142857142857,2560,1655.142857142857],[2560,1110.2857142857142,2560,1635.2857142857142],[2560,1090.4285714285713,2560,1615.4285714285713],[2560,1070.5714285714287,2560,1595.5714285714287],[2560,1050.7142857142858,2560,1575.7142857142858],[2560,1030.857142857143,2560,1555.857142857143],[2560,1011,2560,1536],[2560,991.1428571428571,2560,1516.142857142857],[2560,971.2857142857142,2560,1496.2857142857142],[2560,951.4285714285714,2560,1476.4285714285713],[2560,931.5714285714286,2560,1456.5714285714287],[2560,911.7142857142858,2560,1436.7142857142858],[2560,891.8571428571429,2560,1416.857142857143],[2560,872,2560,1397],[2560,852.1428571428571,2560,1377.142857142857],[2560,832.2857142857142,2560,1357.2857142857142],[2560,812.4285714285714,2560,1337.4285714285716],[2560,792.5714285714286,2560,1317.5714285714284],[2560,772.7142857142858,2560,1297.7142857142858],[2560,752.8571428571429,2560,1277.857142857143],[2560,733,2560,1258],[2560,713.1428571428571,2560,1238.142857142857],[2560,693.2857142857142,2560,1218.2857142857142],[2560,673.4285714285714,2560,1198.4285714285716],[2560,653.5714285714286,2560,1178.5714285714284],[2560,633.7142857142857,2560,1158.7142857142858],[2560,613.8571428571429,2560,1138.857142857143],[2560,594,2560,1119],[2560,574.1428571428571,2560,1099.142857142857],[2560,554.2857142857143,2560,1079.2857142857142],[2560,534.4285714285714,2560,1059.4285714285716],[2560,514.5714285714286,2560,1039.5714285714284],[2560,494.71428571428567,2560,1019.7142857142857],[2560,474.8571428571429,2560,999.8571428571429],[2560,455,2560,980],[2560,435.1428571428571,2560,960.1428571428571],[2560,415.28571428571433,2560,940.2857142857143],[2560,395.42857142857144,2560,920.4285714285714],[2560,375.57142857142856,2560,900.5714285714286],[2560,355.71428571428567,2560,880.7142857142857],[2560,335.8571428571429,2560,860.8571428571429],[2560,316,2560,841],[2560,296.1428571428571,2560,821.1428571428571],[2560,276.28571428571433,2560,801.2857142857143],[2560,256.42857142857144,2560,781.4285714285714],[2560,236.57142857142856,2560,761.5714285714286],[2560,216.71428571428567,2560,741.7142857142857],[2560,196.8571428571429,2560,721.8571428571429],[2560,177,2560,702],[2560,157.1428571428571,2560,682.1428571428571],[2560,137.28571428571433,2560,662.2857142857143],[2560,117.42857142857133,2560,642.4285714285713],[2560,97.57142857142867,2560,622.5714285714287],[2560,77.71428571428578,2560,602.7142857142858],[2560,57.85714285714289,2560,582.8571428571429],[2560,38,2560,563],[2560,18.14285714285711,2560,543.1428571428571],[2560,-1.7142857142857792,2560,523.2857142857142],[2560,-21.57142857142867,2560,503.42857142857133],[2560,-41.42857142857133,2560,483.57142857142867],[2560,-61.28571428571422,2560,463.7142857142858],[2560,-81.14285714285711,2560,443.8571428571429],[2560,-101,2560,424],[2560,-120.85714285714289,2560,404.1428571428571],[2560,-140.71428571428578,2560,384.2857142857142],[2560,-160.57142857142867,2560,364.42857142857133],[2560,-180.42857142857133,2560,344.57142857142867],[2560,-200.28571428571422,2560,324.7142857142858],[2560,-220.1428571428571,2560,304.8571428571429],[2560,-240,2560,285]],"idx":37},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,450],[2125,450]],"enter":[[2125,450],[2125,600],[2150,600],[2150,625],[2200,625],[2200,650],[2225,650],[2225,675],[2250,675],[2250,700],[2275,700],[2275,725],[2300,725],[2300,775],[2325,775],[2325,1525],[2300,1525],[2300,1575],[2275,1575],[2275,1600],[2250,1600],[2250,1625],[2225,1625],[2225,1650],[2200,1650],[2200,1675],[2150,1675],[2150,1700],[2050,1700],[2050,1725],[1400,1725],[1400,1750],[800,1750]],"wash":[[800,1750],[800,1500],[825,1500],[825,1450],[850,1450],[850,1350],[875,1350],[875,550],[825,550]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"E2","wet":[0,1020,1200,2170],"tub":null,"door":[450,900,1200,1020],"fold":[450,900,535,1395],"stack":[1610,790,1670,900],"rail":[1622,0,1658,900],"top":2290,"parts":[[0,900,450,1020],[1200,900,1320,1020],[1200,1020,1320,2170],[0,2170,1320,2290],[1320,1350,2190,1470],[2170,900,2190,1350]],"room":[[1200,2290,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2290,1130,2840],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[1980,480],"change":[1170,475],"goal":[810,1745],"pad":25,"hook":[760,0,1280,70],"tray":[1320,900,1640,1050],"cab":[1640,900,2170,1350],"side":"N","wetPart":[1320,900,1640,1350],"div":[],"park":[0,0,700,500],"wetBox":[700,0,1640,900],"cloth":[1320,900,1640,1350],"cart":[25,35,675,465],"course":[[350,250],[2540,250],[2540,-240]],"edge":1200,"gap":690,"cw":530,"dep":450,"dx":940,"dy":900,"clear":790,"towelPoint":[920,80],"towelStand":[1100,440],"arm":403,"wipe":[[800,1750],[800,1550],[825,1550],[825,1500],[850,1500],[850,775],[875,775],[875,750],[900,750],[900,725],[925,725],[925,700],[950,700],[950,675],[975,675],[975,625],[1000,625],[1000,525],[1025,525],[1025,450],[1100,450]],"ok":true,"front":910,"occ":[[true,true,true],[true,true,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,true],[true,true,true]],"run":{"ok":true,"phase":"到北口","frames":[[350,250,1025,300],[375,250,1025,300],[400,250,1025,300],[425,250,1050,300],[450,250,1075,300],[475,250,1100,300],[500,250,1125,300],[525,250,1150,300],[550,250,1175,300],[575,250,1200,300],[600,250,1225,300],[625,250,1250,300],[650,250,1275,300],[675,250,1300,300],[700,250,1325,300],[725,250,1350,300],[750,250,1375,300],[775,250,1400,300],[800,250,1425,300],[825,250,1450,300],[850,250,1475,300],[875,250,1500,300],[900,250,1525,300],[925,250,1550,300],[950,250,1575,300],[975,250,1600,300],[1000,250,1625,300],[1025,250,1650,300],[1050,250,1675,300],[1075,250,1700,300],[1100,250,1725,300],[1125,250,1750,300],[1150,250,1775,300],[1175,250,1800,300],[1200,250,1825,300],[1225,250,1850,300],[1250,250,1875,300],[1275,250,1900,300],[1300,250,1925,300],[1325,250,1950,300],[1350,250,1975,300],[1375,250,2000,300],[1400,250,2025,300],[1425,250,2050,300],[1450,250,2075,300],[1475,250,2100,300],[1500,250,2125,300],[1525,250,2150,300],[1550,250,2175,300],[1575,250,2200,300],[1600,250,2225,275],[1625,250,2250,275],[1650,250,2275,275],[1675,250,2300,275],[1700,250,2325,275],[1725,250,2350,275],[1750,250,2375,275],[1775,250,2400,275],[1800,250,2425,275],[1825,250,2450,275],[1850,250,2475,275],[1875,250,2500,275],[1900,250,2525,275],[1925,250,2550,275],[1950,250,2575,275],[1975,250,2600,275],[2000,250,2625,275],[2025,250,2650,275],[2050,250,2675,275],[2075,250,2700,275],[2100,250,2725,275],[2125,250,2750,275],[2150,250,2775,275],[2150,250,2775,275],[2150,250,2775.3846153846152,282.3076923076923],[2150,250,2775.769230769231,289.61538461538464],[2150,250,2776.153846153846,296.9230769230769],[2150,250,2776.5384615384614,304.2307692307692],[2150,250,2776.923076923077,311.53846153846155],[2150,250,2777.3076923076924,318.84615384615387],[2150,250,2777.6923076923076,326.15384615384613],[2150,250,2778.076923076923,333.46153846153845],[2150,250,2778.4615384615386,340.7692307692308],[2150,250,2778.846153846154,348.0769230769231],[2150,250,2779.230769230769,355.38461538461536],[2150,250,2779.6153846153848,362.6923076923077],[2150,250,2780,370],[2150,250,2780.3846153846152,377.3076923076923],[2150,250,2780.769230769231,384.61538461538464],[2150,250,2781.153846153846,391.9230769230769],[2150,250,2781.5384615384614,399.2307692307692],[2150,250,2781.923076923077,406.53846153846155],[2150,250,2782.3076923076924,413.8461538461538],[2150,250,2782.6923076923076,421.1538461538462],[2150,250,2783.076923076923,428.46153846153845],[2150,250,2783.4615384615386,435.7692307692308],[2150,250,2783.846153846154,443.0769230769231],[2150,250,2784.230769230769,450.38461538461536],[2150,250,2784.6153846153848,457.6923076923077],[2150,250,2785,465],[2150,250,2784.336266203967,485.27497006134433],[2150,250,2782.3479070258813,505.463119588216],[2150,250,2779.0434369250015,525.4779998249998],[2150,250,2774.437006149611,545.2339039817814],[2150,250,2768.5483401434826,564.6462342439801],[2150,250,2761.402655078499,583.6318640331779],[2150,250,2753.030549875133,602.1094939678903],[2150,250,2743.4678751731763,620],[2150,250,2732.755579813789,637.2267722360766],[2150,250,2720.939535490283,653.7160429927034],[2150,250,2708.070340318483,669.3972026810213],[2150,250,2694.20310216783,684.2031021678297],[2150,250,2679.3972026810216,698.070340318483],[2150,250,2663.7160429927035,710.9395354902829],[2150,250,2647.2267722360766,722.7555798137889],[2150,250,2630,733.467875173176],[2150,250,2612.1094939678906,743.0305498751334],[2150,250,2593.631864033178,751.4026550784988],[2150,250,2574.64623424398,758.5483401434827],[2150,250,2555.2339039817816,764.4370061496112],[2150,250,2535.4779998249996,769.0434369250015],[2150,250,2515.463119588216,772.3479070258812],[2150,250,2495.2749700613444,774.336266203967],[2150,250,2475,775],[2150,250,2477.9545454545455,775],[2150,250,2480.909090909091,775],[2150,250,2483.8636363636365,775],[2150,250,2486.818181818182,775],[2150,250,2489.7727272727275,775],[2150,250,2492.7272727272725,775],[2150,250,2495.681818181818,775],[2150,250,2498.6363636363635,775],[2150,250,2501.590909090909,775],[2150,250,2504.5454545454545,775],[2150,250,2507.5,775],[2150,250,2510.4545454545455,775],[2150,250,2513.409090909091,775],[2150,250,2516.3636363636365,775],[2150,250,2519.318181818182,775],[2150,250,2522.2727272727275,775],[2150,250,2525.2272727272725,775],[2150,250,2528.181818181818,775],[2150,250,2531.1363636363635,775],[2150,250,2534.090909090909,775],[2150,250,2537.0454545454545,775],[2150,250,2540,775],[2167.7272727272725,250,2540,775],[2185.4545454545455,250,2540,775],[2203.181818181818,250,2540,775],[2220.909090909091,250,2540,775],[2238.6363636363635,250,2540,775],[2256.3636363636365,250,2540,775],[2274.090909090909,250,2540,775],[2291.818181818182,250,2540,775],[2309.5454545454545,250,2540,775],[2327.2727272727275,250,2540,775],[2345,250,2540,775],[2362.7272727272725,250,2540,775],[2380.4545454545455,250,2540,775],[2398.181818181818,250,2540,775],[2415.909090909091,250,2540,775],[2433.6363636363635,250,2540,775],[2451.3636363636365,250,2540,775],[2469.090909090909,250,2540,775],[2486.818181818182,250,2540,775],[2504.5454545454545,250,2540,775],[2522.272727272727,250,2540,775],[2540,250,2540,775],[2540,243,2540,768],[2540,236,2540,761],[2540,229,2540,754],[2540,222,2540,747],[2540,215,2540,740],[2540,208,2540,733],[2540,201,2540,726],[2540,194,2540,719],[2540,187,2540,712],[2540,180,2540,705],[2540,173,2540,698],[2540,166,2540,691],[2540,159,2540,684],[2540,152,2540,677],[2540,145,2540,670],[2540,138,2540,663],[2540,131,2540,656],[2540,124,2540,649],[2540,117,2540,642],[2540,110,2540,635],[2540,103,2540,628],[2540,96,2540,621],[2540,89,2540,614],[2540,82,2540,607],[2540,75,2540,600],[2540,68,2540,593],[2540,61,2540,586],[2540,54,2540,579],[2540,47,2540,572],[2540,40,2540,565],[2540,33,2540,558],[2540,26,2540,551],[2540,19,2540,544],[2540,12,2540,537],[2540,5,2540,530],[2540,-2,2540,523],[2540,-9,2540,516],[2540,-16,2540,509],[2540,-23,2540,502],[2540,-30,2540,495],[2540,-37,2540,488],[2540,-44,2540,481],[2540,-51,2540,474],[2540,-58,2540,467],[2540,-65,2540,460],[2540,-72,2540,453],[2540,-79,2540,446],[2540,-86,2540,439],[2540,-93,2540,432],[2540,-100,2540,425],[2540,-107,2540,418],[2540,-114,2540,411],[2540,-121,2540,404],[2540,-128,2540,397],[2540,-135,2540,390],[2540,-142,2540,383],[2540,-149,2540,376],[2540,-156,2540,369],[2540,-163,2540,362],[2540,-170,2540,355],[2540,-177,2540,348],[2540,-184,2540,341],[2540,-191,2540,334],[2540,-198,2540,327],[2540,-205,2540,320],[2540,-212,2540,313],[2540,-219,2540,306],[2540,-226,2540,299],[2540,-233,2540,292],[2540,-240,2540,285]],"idx":73},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,475],[1975,475]],"enter":[[1975,475],[1175,475]],"wash":[[1175,475],[1025,475],[1025,525],[1000,525],[1000,625],[975,625],[975,675],[950,675],[950,700],[925,700],[925,725],[900,725],[900,750],[875,750],[875,775],[850,775],[850,1500],[825,1500],[825,1550],[800,1550],[800,1750]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]},{"id":"B","wet":[0,0,1230,1200],"tub":[0,1200,1230,1900],"door":[1230,50,1350,800],"fold":[855,50,1350,150],"stack":[2140,0,2200,110],"rail":[2152,0,2188,850],"top":2020,"parts":[[1230,0,1350,50],[1230,800,1350,1900],[0,1900,1350,2020],[1350,1350,2190,1470]],"room":[[1230,2020,1350,2380],[1230,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2020,1130,2570],"wc":[3260,120,4160,1320],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"bowl":[3485,120,3935,820],"wcDoor":[3090,520,3260,1320],"sink":[3610,1460,4160,2960],"busy":[[3110,1585,3610,2085],[3110,2335,3610,2835]],"bed":[200,3530,2350,5380],"stand":[2525,1100],"change":[1760,425],"goal":[680,695],"pad":25,"hook":[1490,0,2010,75],"tray":[1350,850,1720,1000],"cab":[1720,850,2170,1350],"side":"E","wetPart":[1350,850,1720,1350],"div":[[1350,850,1470,1350],[1470,850,2170,868]],"park":[1470,850,2170,1350],"wetBox":[1350,0,2170,850],"dock":[1350,850,2170,1350],"cloth":[1350,850,1720,1350],"cart":[1495,885,2145,1315],"course":[[1820,1100],[2540,1100],[2540,-240]],"edge":1230,"gap":960,"cw":500,"dep":450,"dx":820,"dy":850,"clear":740,"towelPoint":[1580,80],"towelStand":[1760,425],"arm":390,"wipe":[[675,700],[675,475],[1375,475],[1375,450],[1475,450],[1475,425],[1750,425]],"ok":true,"front":910,"occ":[[true,false,true],[true,false,true]],"brush":[[true,true,true],[false,false,true]],"tests":[[true,true,false],[true,false,false]],"run":{"ok":true,"phase":"到北口","frames":[[1820,1100,2475,1150],[1844.8275862068965,1100,2475,1150],[1869.655172413793,1100,2475,1150],[1894.4827586206898,1100,2500,1150],[1919.3103448275863,1100,2525,1150],[1944.1379310344828,1100,2550,1175],[1968.9655172413793,1100,2575,1200],[1993.7931034482758,1100,2600,1225],[2018.6206896551723,1100,2625,1250],[2043.4482758620688,1100,2650,1275],[2068.2758620689656,1100,2675,1300],[2093.1034482758623,1100,2700,1325],[2117.9310344827586,1100,2725,1350],[2142.7586206896553,1100,2750,1375],[2167.5862068965516,1100,2775,1400],[2192.4137931034484,1100,2775,1425],[2217.2413793103447,1100,2800,1450],[2242.0689655172414,1100,2800,1475],[2266.8965517241377,1100,2800,1500],[2291.7241379310344,1100,2825,1525],[2316.551724137931,1100,2825,1525],[2341.3793103448274,1100,2825,1550],[2366.206896551724,1100,2825,1575],[2391.0344827586205,1100,2825,1575],[2415.862068965517,1100,2850,1600],[2440.689655172414,1100,2850,1600],[2465.5172413793102,1100,2850,1600],[2490.344827586207,1100,2850,1600],[2515.1724137931033,1100,2850,1600],[2540,1100,2875,1625],[2540,1100,2875,1625],[2540,1100,2863.8333333333335,1625],[2540,1100,2852.6666666666665,1625],[2540,1100,2841.5,1625],[2540,1100,2830.3333333333335,1625],[2540,1100,2819.1666666666665,1625],[2540,1100,2808,1625],[2540,1100,2796.8333333333335,1625],[2540,1100,2785.6666666666665,1625],[2540,1100,2774.5,1625],[2540,1100,2763.3333333333335,1625],[2540,1100,2752.1666666666665,1625],[2540,1100,2741,1625],[2540,1100,2729.8333333333335,1625],[2540,1100,2718.6666666666665,1625],[2540,1100,2707.5,1625],[2540,1100,2696.3333333333335,1625],[2540,1100,2685.1666666666665,1625],[2540,1100,2674,1625],[2540,1100,2662.8333333333335,1625],[2540,1100,2651.6666666666665,1625],[2540,1100,2640.5,1625],[2540,1100,2629.3333333333335,1625],[2540,1100,2618.1666666666665,1625],[2540,1100,2607,1625],[2540,1100,2595.8333333333335,1625],[2540,1100,2584.6666666666665,1625],[2540,1100,2573.5,1625],[2540,1100,2562.3333333333335,1625],[2540,1100,2551.1666666666665,1625],[2540,1100,2540,1625],[2540,1080.857142857143,2540,1605.857142857143],[2540,1061.7142857142858,2540,1586.7142857142858],[2540,1042.5714285714287,2540,1567.5714285714287],[2540,1023.4285714285714,2540,1548.4285714285713],[2540,1004.2857142857143,2540,1529.2857142857142],[2540,985.1428571428571,2540,1510.142857142857],[2540,966,2540,1491],[2540,946.8571428571429,2540,1471.857142857143],[2540,927.7142857142858,2540,1452.7142857142858],[2540,908.5714285714286,2540,1433.5714285714287],[2540,889.4285714285714,2540,1414.4285714285713],[2540,870.2857142857142,2540,1395.2857142857142],[2540,851.1428571428571,2540,1376.142857142857],[2540,832,2540,1357],[2540,812.8571428571429,2540,1337.857142857143],[2540,793.7142857142858,2540,1318.7142857142858],[2540,774.5714285714286,2540,1299.5714285714284],[2540,755.4285714285714,2540,1280.4285714285716],[2540,736.2857142857142,2540,1261.2857142857142],[2540,717.1428571428571,2540,1242.142857142857],[2540,698,2540,1223],[2540,678.8571428571429,2540,1203.857142857143],[2540,659.7142857142858,2540,1184.7142857142858],[2540,640.5714285714286,2540,1165.5714285714284],[2540,621.4285714285714,2540,1146.4285714285716],[2540,602.2857142857142,2540,1127.2857142857142],[2540,583.1428571428571,2540,1108.142857142857],[2540,564,2540,1089],[2540,544.8571428571429,2540,1069.857142857143],[2540,525.7142857142857,2540,1050.7142857142858],[2540,506.57142857142856,2540,1031.5714285714284],[2540,487.42857142857144,2540,1012.4285714285714],[2540,468.28571428571433,2540,993.2857142857143],[2540,449.1428571428571,2540,974.1428571428571],[2540,430,2540,955],[2540,410.8571428571429,2540,935.8571428571429],[2540,391.71428571428567,2540,916.7142857142857],[2540,372.57142857142856,2540,897.5714285714286],[2540,353.42857142857144,2540,878.4285714285714],[2540,334.28571428571433,2540,859.2857142857143],[2540,315.1428571428571,2540,840.1428571428571],[2540,296,2540,821],[2540,276.8571428571429,2540,801.8571428571429],[2540,257.71428571428567,2540,782.7142857142857],[2540,238.57142857142856,2540,763.5714285714286],[2540,219.42857142857144,2540,744.4285714285714],[2540,200.28571428571433,2540,725.2857142857143],[2540,181.1428571428571,2540,706.1428571428571],[2540,162,2540,687],[2540,142.8571428571429,2540,667.8571428571429],[2540,123.71428571428567,2540,648.7142857142857],[2540,104.57142857142856,2540,629.5714285714286],[2540,85.42857142857144,2540,610.4285714285714],[2540,66.28571428571422,2540,591.2857142857142],[2540,47.14285714285711,2540,572.1428571428571],[2540,28,2540,553],[2540,8.85714285714289,2540,533.8571428571429],[2540,-10.28571428571422,2540,514.7142857142858],[2540,-29.42857142857133,2540,495.57142857142867],[2540,-48.57142857142867,2540,476.42857142857133],[2540,-67.71428571428578,2540,457.2857142857142],[2540,-86.85714285714289,2540,438.1428571428571],[2540,-106,2540,419],[2540,-125.14285714285711,2540,399.8571428571429],[2540,-144.28571428571422,2540,380.7142857142858],[2540,-163.42857142857133,2540,361.57142857142867],[2540,-182.57142857142867,2540,342.42857142857133],[2540,-201.71428571428578,2540,323.2857142857142],[2540,-220.8571428571429,2540,304.1428571428571],[2540,-240,2540,285]],"idx":30},"views":[[0,0],[0,0],[0,0],[0,0],[0,0]],"leaves":["需挪步","需挪步","定点可取"],"approach":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,1100],[2525,1100]],"enter":[[2525,1100],[2525,425],[1750,425]],"wash":[[1750,425],[1475,425],[1475,450],[1375,450],[1375,475],[675,475],[675,700]],"toNorth":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,1750],[2975,1750],[2975,1725],[2925,1725],[2925,1700],[2900,1700],[2900,1675],[2850,1675],[2850,1625],[2825,1625],[2825,1600],[2800,1600],[2800,1525],[2775,1525],[2775,-250],[2650,-250]],"toDoor":[[4300,3650],[4300,3500],[3700,3500],[3700,3475],[3625,3475],[3625,3450],[3575,3450],[3575,3425],[3550,3425],[3550,3400],[3525,3400],[3525,3375],[3500,3375],[3500,3350],[3475,3350],[3475,3300],[3450,3300],[3450,3225],[3425,3225],[3425,3200],[3375,3200],[3375,3150],[3350,3150],[3350,3125],[3325,3125],[3325,3075],[3300,3075],[3300,2075],[1875,2075],[1875,3000]]}]
+const INFO={
+ D1:['沿墙挂衣，推车靠帘','优先看长挂','朝西取衣，往南绕过车位再进帘。干柜与推车各占一段墙，车把就在帘边。','取衣时两条路都能过。挂衣最多，取完衣进帘要绕车。','开帘前先把车拉到能取篮的位置。帘内留一个可拆洗的临时袋，穿好再倒入脏衣篮。','车位下沿比柜子多占 500。次卧门前按车位算，2380 减 1400，剩 980。','柜在北，车在南'],
+ D2:['推车靠北，衣柜靠帘','先试这案','在帘外转身拿衣服，沿柜边进更衣区。车退到北端，取衣少绕一段。','保留独立长挂，次卧门前最宽。车离脱衣点较远。','出浴后不用碰干柜。贴身衣物随手带进帘内，换下的衣物先入可洗袋，开帘后送到车里。','北墙停车，拉车要提前换手。长衣若鼓出柜外，需复核柜前站位。','车在北，柜在南'],
+ C:['帘外取衣，转身进帘','取衣顺路','走进 850 × 840 的小前室，面南取衣。右转进帘，擦干后在帘内穿好。','有人取衣也不占次卧门口。车占下部，浴袍要折搭。','更衣区与取衣位并排。临时换洗包放进帘内西侧格，脏衣仍需出帘后送入车内。','干柜面向北，车往东出。侧向取车余量紧，帘子只能遮视线，柜边和排风另核。','先取衣，向右进帘'],
+ A:['保留泡缸，干柜朝南','有缸首选','沿用上轮 A3 的下部车位。上柜改向次卧，背面给帘内留浅台，车照旧从东侧出。','保住泡缸和 960 柜前。拿衣服时，进次卧的人要等。','转身绕过柜子再进帘。湿侧只留 120 深的台面，临时衣物用挂袋，浴巾搭北墙。','上柜和下柜前后错开 120。上部要改背墙与支撑，不能直接在整墙上开洞。','上柜向南，车向东'],
+ B:['保留泡缸，从侧面取衣','有缸对照','保留 A3 的下部车位。上柜靠东开口，另一端给帘内用。取完向北走两步就到帘口。','次卧门口空出来了。取衣会挡北侧洄游，干柜也最窄。','湿侧正对更衣区，临时净衣放在防溅小格。推车从干柜下方拉出，取衣和拉车要错开。','820 横向分成湿侧 370、干侧 450 深。面东开口只有 500，两人衣物分格偏小。','柜车同向，湿格向北'],
+ E1:['车留帘内，干柜留宽','帘内投衣','一排柜子被帘线分成两段。在干区面南取衣，向右进帘，车停在最西侧。','脱衣能直接入篮。干柜保留 650，湿格只够小件。','车留在帘内，车位有独立挡水侧板。脏篮靠近湿手一侧，干净篮单独加盖。进出车时拉开帘。','湿段 200 毛宽，只试随手台和搭杆。备用衣物留在干侧，换洗衣物要提前带进帘。','湿段 200，干段 650'],
+ E2:['车留帘内，放宽湿格','少走一步','沿用 E1 的墙、柜和车，单把帘线东移 120。更衣区和湿格一起变宽。','帘内投衣，湿格能放一包换洗衣物。干柜缩到 530。','临时净衣放到湿段上部带盖的小格，手机放下层独立台。打开帘子再拉车。','更衣矩形从 820 增到 940，湿段从 200 增到 320。干柜两人各净 238，需试衣巾篮。','湿段 320，干段 530']
+}
+const fields=['title','tag','walk','reason','dirty','trade','layout']
+const modes=['平面','取衣','出浴','拉车','放床']
+const mm=r=>(r[2]-r[0])+' × '+(r[3]-r[1])
+const dims=d=>d.cw+' × '+d.dep
+const front=d=>({N:'北',E:'东',S:'南'})[d.side]
+const who=d=>({N:'南',E:'西',S:'北'})[d.side]
+const when=d=>d.id[0]==='E'?'帘内独停':d.dock?'柜下侧取':'帘外独停'
+const space=d=>d.id==='A'?'取衣挡次卧':d.id==='B'?'取衣挡洄游':'取衣可错身'
+const grip=d=>d.course[0][1]===250
+const isD=d=>d.id[0]==='D',isE=d=>d.id[0]==='E'
+const units=d=>[isD(d)?(d.cw-300-54)/2:(d.cw-54)/2,isD(d)?264:0]
+const slot=d=>d.id==='A'?'380 × 120':d.id==='B'?'370 × 150':isE(d)?(d.id==='E1'?'200':'320')+' × 150':'260 × 150'
+function setNotes(arr){
+ for(const d of arr){
+  fields.forEach((k,i)=>d[k]=INFO[d.id][i])
+  d.dist=d.enter.reduce((t,p,i,a)=>t+(i?Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1]):0),0)
+  d.carguide=grip(d)?'拉到车中心距西墙 2150，绕向右后角，扶住长边，横移到北口再向北推。':'从东侧扶手拉出，向车南侧换手，扶住长边向北推。'
+  d.forgot=isE(d)?'帘外干柜紧贴帘边。帘内可预放一套贴身衣物，临时拉开帘缝会暴露视线。':d.id==='C'?'干柜在帘口旁，开帘仍有走光风险。西墙单留一格放当次净衣。':d.tub?'柜内与湿侧背板隔开。忘拿衣服时无法隔柜取衣，进帘时把当次衣物放在湿侧防溅袋里。':'柜口隔着转角，关帘后摸不到。西墙留单独防溅格，放好本次净衣再进浴。'
+  d.move=d.tests[1].filter(Boolean).length===3?'两种身位、三档留边的取车路径均通过初筛。':'600 身位只通过西侧留 10 的路径，550 身位可留到 25。必须用实车试。'
+  d.note=isD(d)?'长挂格净宽 264，杆高 1650，向下留 1350。450 柜深采用开敞挂位，衣肩可能外伸。':isE(d)?'下部不停车，可放可洗篮。上部浴袍折搭，另找通风处晾湿巾。':'下部为独立车格，上部按人分两格。搭杆到篮口约 330，适合折搭，不计长挂。'
+  d.changeHint=isD(d)||d.id==='C'?'西侧用 260 深的开放格，预留两条浴巾、独立随手台和临时净衣格。前方还剩约 1060。':d.tub?'北墙搭两条浴巾，随手台设在南侧。挂袋、湿巾鼓出后要重测站位。':'北墙搭两条浴巾，随手台在帘内柜段。湿巾摊晾另找通风处。'
+ }
+ return arr
+}
+function facts(d,m){
+ const [u,h]=units(d)
+ return [
+  [['干柜宽深',dims(d)],['每人净宽',u+' × 2'],['湿侧台面',slot(d)],['垂直长挂',h?'净宽 264':'浴袍折搭']],
+  [['面朝',who(d)+'侧取衣'],['去更衣区','约 '+(Math.round(d.dist/10)/100).toFixed(2)+' m'],['去次卧',d.occ[1][0]?'能通过':'需等候'],['去北口',d.occ[1][1]?'能通过':'需等候']],
+  [['更衣范围',mm(d.wetBox)],['近巾平距',d.arm],['湿侧台面',slot(d)],['浴门洞','750']],
+  [['原车宽长','430 × 650'],['停车宽长','500 × 700'],['取车方向','向东拉'],['北口西余',d.pad+'（图示）']],
+  [['次卧门洞','900 内开'],['次卧门前',d.front+' 深'],['衣柜宽深','1100 × 550'],['放床柜前',d.gap+' 净距']]
+ ][m]
+}
+function explain(d,m){
+ return [
+  [d.walk,d.reason],
+  ['橙色人形是取衣人。实线进帘，虚线入浴。按取衣占位 500 见方，另一个人按 600 试走。',d.id==='A'?'在门前站住时，去次卧的路线中断。':d.id==='B'?'柜口离独厕墙约 920。站在这里会挡北口。':'取衣时，次卧、主卧和北口的路线都能通过。'],
+  [d.changeHint+' 蓝点为近侧巾，平距按图中擦身点估算。',d.dirty],
+  [d.carguide,d.move],
+  ['床体展开按 2150 × 1850 包络。北门内开 900，扫弧末端离床 130。柜门按 400、400、300 三扇试开。','前两扇需要挪步，末扇可原地取物。门前净深按停好车和柜门关闭计算。']
+ ][m]
+}
+
+// Millimetres. The small drawing inherits exactly the same geometry.
+const ink='#283f3e',pine='#155b50',teal='#267774',clay='#b04f2a',cream='#fffcf5',brass='#ad7839',blue='#315f84',rose='#a73f5e'
+const center=r=>[(r[0]+r[2])/2,(r[1]+r[3])/2]
+let serial=0
+function draw(w,h,x=0,y=0){
+ const uid='pic'+(++serial)+'_',url=s=>'url(#'+uid+s+')'
+ let out='<svg viewBox="'+[x,y,w,h].join(' ')+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><defs>'
+ for(let [k,a,b] of [['wood','#f1c694','#c98559'],['white','#fffefa','#e9dfcf'],['sea','#e2f2ef','#afdbd6'],['wall','#36524d','#283f3e'],['linen','#fffbf1','#dfceb3'],['door','#fff4dd','#f1c690'],['shadow','#8b5e4160','#ae795800']]){
+  out+='<linearGradient id="'+uid+k+'" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'
+ }
+ out+='<pattern id="'+uid+'tile" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M0 300V0H300" stroke="#fff" stroke-width="10" opacity=".65" fill="none"/></pattern><pattern id="'+uid+'stripe" width="94" height="94" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V94" stroke="#a67d3a" stroke-width="20" opacity=".24"/></pattern></defs>'
+ const R=([x,y,a,b],c,r=0,s='none',z=5,o=1)=>out+='<rect x="'+x+'" y="'+y+'" width="'+(a-x)+'" height="'+(b-y)+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+z+'" opacity="'+o+'"/>'
+ const P=(points,c,z=12,dash='',fill='none',o=1)=>out+='<path d="'+(Array.isArray(points)?'M'+points.map(p=>p.join(' ')).join('L'):points)+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+z+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+o+'" stroke-dasharray="'+dash+'"/>'
+ const O=(x,y,r,c,s='none',z=5)=>out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+z+'"/>'
+ const T=(x,y,v,f=130,c=ink,weight=600,angle=0,halo=0,align='middle')=>out+='<text text-anchor="'+align+'" transform="translate('+x+' '+y+') rotate('+angle+')" dy=".345em" fill="'+c+'" font-size="'+f+'" font-weight="'+weight+'" '+(halo?'paint-order="stroke" stroke="'+cream+'" stroke-width="'+halo+'" stroke-linejoin="round"':'')+'>'+v+'</text>'
+ const A=(p,c,z=18,dash='',l=70)=>{
+  const [a,b]=p.at(-2),[u,v]=p.at(-1),q=Math.atan2(v-b,u-a),i=l*Math.cos(q),j=l*Math.sin(q)
+  P(p,c,z,dash);P([[u-i-j*.62,v-j+i*.62],[u,v],[u-i+j*.62,v-j-i*.62]],c,z)
+ }
+ const dim=(x,y,a,b,t,f=110,c=pine,angle=0)=>{
+  const h=x===a,k=h?f*.25:0,l=h?0:f*.25
+  P([[x-k,y-l],[x+k,y+l]],c,f/18);P([[a-k,b-l],[a+k,b+l]],c,f/18);P([[x,y],[a,b]],c,f/22)
+  T((x+a)/2,(y+b)/2,t,f,c,630,angle,f*.28)
+ }
+ return {R,P,O,T,A,dim,url,done:()=>out+'</svg>'}
+}
+function plan(d,m,small=false,ratio=0,mini=false){
+ const bed=m===4,cart=m===3,isWet=m===2,walk=m===1
+ const {R,P,O,T,A,dim,url,done}=bed?draw(4690,5810,-170,-260):draw(4630,cart?4250:3860,-178,cart?-850:-460)
+ const carTop=d.run.frames.reduce((a,b)=>Math.min(a,b[1]),0)
+ const {door,wet,tub,rail,park,side,cab,cloth,hook,tray,stand,change,goal,ward,room,wetBox}=d
+ const pair=(x,y,t,v,f=140,c=ink)=>{
+  if(small||mini||!v)T(x,y,t,small?Math.min(f*1.5,253):f,c)
+  else{T(x,y-78,t,f,c);T(x,y+92,v,115,c,520)}
+ }
+ const ghost=(p,c,w=25)=>{P(p,cream,w+26);P(p,c,w)}
+ const man=(x,y,k,txt='',r=250)=>{
+  O(x,y,r,k,cream,21)
+  P('M'+(x-r*.59)+' '+(y+r*.22)+'q'+r*.59+' '+(-r*.58)+' '+r*1.18+' 0',cream,r*.28)
+  O(x,y-r*.18,r*.355,cream,k,11)
+  if(txt)T(x,y+r+92,txt,109,k,690,0,33)
+ }
+ const roomFill=[[0,d.top,1200,5380],[0,2500,2400,5380]]
+ R([0,0,4160,5380],'#f5efe2');R([2190,-920,3090,0],'#f3eedf')
+ for(const s of roomFill)R(s,'#eee1d1')
+ R([2190,0,3090,1440],'#edf0e3')
+ R([1420,1480,2320,2380],'#dfede1',25,pine,5)
+ P('M1420 2380V1480H2320V2380',pine,10,'38 32')
+ if(!cart&&!walk&&!isWet){
+  pair(1870,1935,'门前',d.front+' 净深',151,pine)
+  if(small||mini)T(1870,2160,d.front,182,pine)
+ }
+ R(wet,url('sea'));R(wet,url('tile'));R(wetBox,'#cde2ed');R(wetBox,url('tile'))
+ if(isE(d))R([0,500,700,900],'#cde2ed')
+ if(d.id==='C')R([1320,0,2170,840],'#e6eddf')
+ if(d.id==='C'&&!walk&&!isWet)pair(1745,410,'取衣','850 × 840',151,pine)
+ if(tub){
+  R(tub,'#589a96',70)
+  R([55,1250,1175,1848],cream,88,teal,12)
+  R([154,1300,1080,1798],'#e2f1ed',155,'#b9dcd5',9)
+  O(977,1550,30,'#99c1ba')
+  pair(565,1550,'泡缸','1200 × 700',148)
+ }
+ const [wx,wy]=center(wet)
+ for(const u of [.235,.765]){
+  const x=tub?129:wet[2]*u,y=tub?wet[3]*u:isD(d)?120:wet[3]-120
+  P(tub?[[0,y],[x,y]]:[[x,isD(d)?0:wet[3]],[x,y]],teal,25)
+  O(x,y,82,cream,teal,13)
+  for(let i=0;i<5;i++)O(x+42*Math.cos(i*1.257),y+42*Math.sin(i*1.257),7,teal)
+ }
+ if(!walk&&!isWet)pair(wx+(tub?46:0),wy,'双淋浴',mm(wet),159)
+ if(!cart&&!walk&&!isWet&&!bed&&!mini)pair(center(wetBox)[0]+(isD(d)||d.id==='C'?120:0),center(wetBox)[1],'更衣',mm(wetBox),140,blue)
+ if(bed||mini)T(...center(wetBox),'更衣',183,blue)
+ if(!cart&&!walk&&!isWet&&(isD(d)||d.id==='C'))R(cloth,'#80a9ba',16,blue,6)
+ if(d.wetPart)R(d.wetPart,'#89b6c8',4,blue,8)
+ if(isWet){
+  if(isD(d)||d.id==='C')R(cloth,'#afd1dc',10,blue,9)
+  R(hook,blue,24);R(tray,'#fffbf2',8,blue,12)
+  const [tx,ty]=center(tray)
+  O(tx,ty,32,blue)
+ }
+ R(d.wc,'#e7ece6');R(d.bowl,'#b4c9c2',189,ink,10)
+ R([3540,236,3895,745],cream,146,ink,6)
+ R([3480,120,3935,292],'#789890',19)
+ pair(3700,1050,'独厕','900 × 1200',153)
+ R(d.sink,'#56827c',29,ink,9)
+ R([3660,1510,4105,2910],'#dcece6',85,'#264d45',10)
+ for(let y of [1835,2585]){O(4050,y,36,ink);P([[4050,y],[3935,y]],ink,27)}
+ T(3855,2205,small?'双龙头':'双龙头盆 1500',small?193:136,ink,600,-90)
+ for(const z of [...d.parts,...d.walls,...room,[-118,-120,0,3166],[0,-118,2190,0],[3090,-118,4360,0],[4160,0,4360,2980],[3760,2980,4360,3180],...bed?[[-118,4630,0,5500],[0,5380,2520,5500],[3574,4180,4294,4300],[4174,4300,4294,5500],[2520,4180,2579,4300],[3479,4180,3574,4300]]:[]])R(z,url('wall'))
+ if(d.dock)R(d.dock,'#dab891')
+ const frames=d.run.frames,n=frames.length,k=d.run.idx-1,p=n-71
+ const carFrame=frames[Math.round(ratio<=.34?k*ratio/.34:ratio<=.6?k+(p-k)*(ratio-.34)/.26:p+(n-1-p)*(ratio-.6)/.4)]
+ const carAt=cart?[carFrame[0]-325,carFrame[1]-215,carFrame[0]+325,carFrame[1]+215]:d.cart
+ const faceEdge=([x,y,a,b])=>{P(side==='N'?[[x+20,y+16],[a-20,y+16]]:side==='S'?[[x+20,b-16],[a-20,b-16]]:[[a-16,y+20],[a-16,b-20]],'#943916',28)}
+ if(cart||!d.dock){
+  R(park,'#f9e5ba',22,'#b47d2a',10)
+  if(park[0]===0)R([0,0,700,500],url('stripe'))
+ }
+ if(!d.dock||!cart){
+  R(cab,url('wood'),7,'#9c5b33',8)
+  const [cx,cy]=center(cab)
+  if(!small&&!mini){
+   if(d.dock)R(cab,url('stripe'))
+   if(side==='E')T(cx,cy,(d.dock?'上柜 ':'干柜 ')+d.cw,117,'#522c16',620,-90)
+   else T(cx,cy,(d.dock?'上柜 ':'干柜 ')+d.cw,128,'#522c16')
+  }else T(cx,cy,d.dock?'柜下车':'干柜',side==='E'&&d.dock?142:202,'#542b12',620,side==='E'?-90:0)
+  faceEdge(cab)
+  if(d.dock&&!small&&!cart)P([[park[2]-14,park[1]+42],[park[2]-14,park[3]-42]],brass,26,'35 25')
+ }
+ if(isWet&&d.id==='A'){R(d.wetPart,'#a9c9d9');R(tray,cream,5,blue,10)}
+ if(d.id==='A'&&!cart)R(d.wetPart,'#8cbccd',0,blue,7)
+ if(d.wetPart&&d.id==='B')R(d.wetPart,'#87b4c5',5,blue,8)
+ if(d.wetPart&&d.id==='B'&&!cart&&!isWet)T(1535,1100,'湿格',115,blue,600,-90)
+ if(isWet&&d.wetPart){R(tray,cream,8,blue,11);O(...center(tray),29,blue)}
+ if(!cart&&!walk&&!isWet&&!bed&&!mini){
+  const [x,y,a,b]=cab,k=side==='E'?[[a+165,(y+b)/2],[a+45,(y+b)/2]]:side==='S'?[[(x+a)/2,b+157],[(x+a)/2,b+38]]:[[(x+a)/2,y-165],[(x+a)/2,y-36]]
+  A(k,clay,23,'',53)
+ }
+ if(!d.dock||cart){
+  if(cart){
+   const carPath=grip(d)?[center(park),[2150,250],d.course[1],d.course[2]]:d.course
+   P(carPath,cream,46);A(carPath,'#bd7522',22,'42 28',55)
+  }
+  let [x,y,a,b]=carAt
+  R(carAt,'#fff1c9',44,'#ad7434',16);R([x+41,y+38,a-57,b-38],'#f6c569',23)
+  P([[a-30,y+70],[a-30,b-70]],clay,36);T((x+a)/2-15,(y+b)/2,'车',small?196:142,'#74451d')
+ }
+ function gap(r,c){let [x,y,a,b]=r;P(b-y>a-x?[[(x+a)/2,y],[(x+a)/2,b]]:[[x,(y+b)/2],[a,(y+b)/2]],c,20,'53 31')}
+ gap(door,teal);gap(d.wcDoor,teal)
+ if((isE(d)&&cart)||walk){R(d.stack,rose,12);P([[rail[0]+18,rail[1]],[rail[0]+18,rail[3]]],rose,8,'27 31')}
+ else gap(rail,rose)
+ if(isWet)R(d.fold,'#709599',14)
+ R(ward,url('wood'),13,'#ac7146',6)
+ for(let x of [430,830])P([[x,ward[1]],[x,ward[3]]],'#b0784d',7)
+ pair(580,ward[1]+265,'衣柜','1100 × 550',140)
+ P('M1420 2440H2320',teal,16,'38 27')
+ P('M1420 2500A900 900 0 0 0 2320 3400',teal,11,'32 23')
+ P('M2320 2500V3400',pine,36)
+ if(!small&&!mini)T(1870,2440,'次卧门 900',110,ink,580,0,37)
+ if(!cart&&!isWet&&!mini)T(1560,3030,'次卧',small?190:147)
+ if(bed){
+  R(d.bed,'#be8358',48);R([240,3570,2310,5340],cream,48)
+  R([272,3660,2265,5200],'#c8d8c7',40)
+  for(let y of [3740,4490])R([1730,y,2190,y+610],cream,86,'#749885',12)
+  P([[1570,3660],[1570,5200]],'#94ac96',18)
+  T(920,4450,'侧翻床展开',small?212:164)
+  T(920,4690,'2150 × 1850',small?179:138)
+  for(let [x,w] of [[30,400],[430,400],[830,300]]){
+   const b=ward[3]
+   P('M'+(x+w)+' '+b+'a'+w+' '+w+' 0 0 1 -'+w+' '+w,'#97532f',9,'29 22')
+   P([[x,b],[x,b+w]],clay,21)
+  }
+  dim(630,ward[3],630,3530,d.gap,small?220:147,clay)
+  P([[2320,3400],[2780,3520]],clay,11)
+  T(3170,3560,'余 130',small?201:145,clay)
+  P([[-53,3166],[-53,4630]],teal,19)
+  P('M3479 4300a900 900 0 0 1 -900 900',pine,12,'29 28')
+  P([[2579,4300],[2579,5200]],pine,23)
+  T(3425,4800,'主卧',190)
+ }
+ if(!cart&&!mini){T(2660,-185,small?'北 ↑':'洄游 900 ↑',small?196:137,pine);T(3190,3090,'客厅 ↓',small?190:143,pine)}
+ if(cart){man(carFrame[2],carFrame[3],pine,'',275);T(3490,-505,'北口 ↑',small?180:136)}
+ if(walk){
+  ghost(d.enter,clay,26);A(d.wash,teal,24,'34 26',72)
+  R([stand[0]-250,stand[1]-250,stand[0]+250,stand[1]+250],'#bb49281a',14,clay,10)
+  man(...stand,clay,'',214);O(...change,75,cream,clay,26);O(...goal,59,teal,cream,13)
+  if(d.id==='A'||d.id==='B'){
+   let [x,y]=d.id==='A'?[1875,2200]:[2650,480]
+   T(x,y,'需等候',small?175:131,rose,650,0,40)
+  }
+ }
+ if(isWet){
+  A(d.wipe,blue,25,'40 27',66)
+  man(...d.towelStand,blue,'',234)
+  const [x,y]=d.towelPoint
+  P([[x,y],d.towelStand],blue,17,'28 28')
+  O(x,y,60,blue,cream,8)
+ }
+ return done()
+}
+
+// Fronts are shown looking at the cabinet. Heights use the finished floor as zero.
+function detail(d,m,small=false){
+ const {R,P,O,T,A,dim,url,done}=draw(2350,2420,0,-160)
+ const fog='#e4dbcb',wood='#ae6e42',dark='#734229',slate='#476766',wall='#fff7e7'
+ const f=small?110:73,g=small?90:62
+ const baseline=2075
+ function towel(x,y,w,h,shade){
+  R([x+8,y+8,x+w+12,y+h+16],'#472a1f1c',12)
+  R([x,y,x+w,y+h],shade,15,'#54412744',3)
+  R([x+w*.74,y+5,x+w*.85,y+h-15],'#ffffff25',9)
+  for(let ty of [y+h-44,y+h-32])P([[x+10,ty],[x+w-10,ty]],'#ffffffa0',5)
+ }
+ function cart(x,y,w=650){
+  const b=x+w
+  for(let i of [x+60,b-60]){
+   P([[i,y-123],[i,y-54]],slate,17)
+   O(i,y-42,41,ink);O(i,y-42,17,'#cdd1c7')
+  }
+  P([[x+8,y-105],[b-10,y-105],[b-10,y-848],[b-65,y-900],[x+35,y-900]],slate,19)
+  P([[x+30,y-100],[x+91,y-365],[b-20,y-555]],slate,15)
+  for(let h of [y-450,y-786]){
+   R([x+24,h,b-40,h+215],'#f6d89a',26,brass,6)
+   R([x+15,h-12,b-30,h+25],'#bf8639',9)
+   for(let i=x+50;i<b-53;i+=32)P([[i,h+50],[i,h+193]],'#c69448',7)
+   P([[x+7,h+220],[b-4,h+220]],slate,16)
+   if(!small){R([x+w/2-92,h+72,x+w/2+80,h+153],cream,11);T(x+w/2-6,h+110,h===y-450?'脏衣':'净衣',52,ink)}
+  }
+ }
+ if(m===3){
+  T(578,16,'扶手侧',f);T(1755,16,'车身侧面',f)
+  P([[1170,-74],[1170,2180]],fog,4)
+  for(let [x,w,r] of [[320,500,430],[1400,700,650]]){
+   const y=1450
+   R([x-18,y-978,x+w+18,y],url('wood'),6,wood,5);R([x,y-960,x+w,y],wall)
+   const gap=d.dock&&w===500?482:w
+   if(gap===482)R([x+482,y-960,x+500,y],wood)
+   cart(x+(gap-r)/2,y,r)
+   P([[x-65,y],[x+w+65,y]],ink,6)
+   dim(x,y-1080,x+gap,y-1080,'净 '+gap,g)
+   dim(x+(gap-r)/2,y+105,x+(gap+r)/2,y+105,r,g,clay)
+   dim(x-130,y-960,x-130,y,'960',g,pine,-90)
+  }
+  T(1165,1820,'车高 910　·　顶部留 50',f,ink)
+  T(1165,2010,d.dock?'柜内侧取，检查五金占位':'独立车位，核实把手与轮宽',g,clay)
+  return done()
+ }
+ if(m===4){
+  T(1175,20,'北柜三扇门，逐扇打开',f)
+  const x=485,y=740,w=1100
+  R([x-110,85,x,2010],ink);R([x,85,x+1240,190],ink)
+  R([x,190,x+w,740],url('wood'),9,wood,6)
+  for(let [l,h] of [[x,400],[x+400,400],[x+800,300]]){
+   P([[l,190],[l,740]],wood,6)
+   T(l+h/2,455,h,g)
+   P('M'+(l+h)+' '+y+'a'+h+' '+h+' 0 0 1 -'+h+' '+h,clay,7,'25 19')
+   P([[l,y],[l,y+h]],clay,19)
+  }
+  const b=y+d.gap
+  R([x,b,x+1270,b+308],'#c2d2be',23,slate,6)
+  T(x+635,b+151,'床沿',f)
+  dim(1900,y,1900,b,d.gap,f,clay,-90)
+  dim(300,y+400,300,b,d.gap-400,g,pine,-90)
+  T(1175,2150,'开 400 门扇后余 '+(d.gap-400),f,ink)
+  return done()
+ }
+ const w=d.cw,X=68+(900-w)/2,L=X+w
+ const [u,h]=units(d),end=L-(h?300:0),Y=v=>baseline-v
+ const wx=1330,ww=isD(d)||d.id==='C'?790:isE(d)?850:d.id==='B'?700:820
+ const seam=1165
+ P([[seam,-46],[seam,2205]],fog,4)
+ T(540,-68,'干区 · 面朝'+who(d),f,pine)
+ T(1750,-68,m===2?'出浴 · 随手取用':'湿区 · 更衣位',f,blue)
+ dim(X,79,L,79,w+' 宽',g,pine)
+ P([[35,baseline],[1108,baseline]],'#b8a787',5)
+ R([X+14,192,L+20,baseline+6],'#8355361f',11)
+ R([X,Y(1900),L,baseline],url('wood'),6,dark,5)
+ R([X+18,Y(1882),L-18,baseline-18],url('white'),0)
+ const board=(a,b,v)=>{R([a,Y(v),b,Y(v)+18],wood);R([a,Y(v)+18,b,Y(v)+65],url('shadow'))}
+ R([X+18,Y(1882),L-18,Y(1770)],url('shadow'))
+ if(h){
+  R([end-18,Y(1900),end+18,baseline],wood)
+  P([[end+18,Y(1650)],[L-18,Y(1650)]],dark,10)
+  const cx=end+150
+  for(let i of [-1,0,1]){
+   const k=cx+i*46,top=Y(1510)+i*20
+   P('M'+k+' '+top+'v-104 q-23 -38 13 -45',slate,6)
+   P([[k-26,top],[k+32,top],[k+49,top+143],[k+33,Y(480)+i*38],[k-34,Y(470)+i*38],[k-49,top+115],[k-26,top]],'#486558',3,'',['#c4c8a3','#577365','#cc8763'][i+1])
+  }
+  board(end+18,L,300)
+  T(cx,baseline-158,'长挂',small?81:65,ink)
+ }
+ const start=X+18,split=start+u
+ R([split,Y(1882),split+18,Y(1300)],wood)
+ for(let i of [0,1]){
+  let x=start+i*(u+18),right=x+u
+  P([[x,Y(1650)],[right,Y(1650)]],slate,13)
+  towel(x+u*.18,Y(1665),u*.6,218,i?'#c78454':'#659a8f')
+  R([x+13,Y(1430),right-13,Y(1320)],'#d6a069',8,'#ab7244',4)
+  for(let j=x+25;j<right-25;j+=16)P([[j,Y(1414)],[j,Y(1330)]],'#f3d8a5',4)
+  T(x+u/2,Y(1778),i?'乙':'甲',small?88:58,ink)
+ }
+ for(let y of [1320,1140,978])board(X,end,y)
+ T((X+end)/2,Y(1222),small?'随身':'随身物品',small?78:59)
+ T((X+end)/2,Y(1051),'净衣',small?78:59)
+ if(d.dock){
+  R([X+9,Y(960),L-9,baseline-8],url('wood'),4,'#85532e',4)
+  for(let x=X+26;x<L-16;x+=21)P([[x,Y(936)],[x,baseline-27]],'#76442628',4)
+  if(d.id==='B'){
+   R([X+10,Y(960),L-8,baseline],cream);cart(X+35,baseline,430)
+  }else{
+   T((X+L)/2,Y(570),'车在板后',small?94:76,dark)
+   T((X+L)/2,Y(382),d.id==='A'?'向右取 →':'← 向左取',small?84:61,dark)
+  }
+ }else{
+  R([X+10,Y(960),end-18,baseline-29],url('wood'),3,wood,4)
+  P([[X+15,Y(500)],[end-12,Y(500)]],wood,6)
+  for(let z of [875,420])P([[(X+end)/2-45,Y(z)],[(X+end)/2+45,Y(z)]],dark,9)
+  if(!small)T((X+end)/2,Y(650),'可洗篮',59,dark)
+ }
+ if(!small)for(let v of [1650,1140,978]){
+  P([[L,Y(v)],[L+27,Y(v)]],slate,4)
+  T(L+33,Y(v),v,51,slate,540,0,0,'start')
+ }
+ T(550,2183,'每人净宽 '+u,g,ink)
+ // Separate faces show the towel rail and the hand shelf; they may be on different walls.
+ const single=isD(d)||d.id==='C',w2=+slot(d).split(' ')[0],x2=1750-w2/2
+ R([1280,163,2220,baseline],'#e5f0f1',16)
+ for(let x=1320;x<=2200;x+=180)P([[x,169],[x,baseline]],'#d1e5e7',4)
+ for(let y=200;y<=baseline;y+=180)P([[1285,y],[2215,y]],'#d1e5e7',4)
+ T(1750,283,single?'西墙':'北墙',g,blue)
+ P([[1490,437],[2010,437]],blue,17)
+ for(let x of [1490,2010])O(x,437,16,slate)
+ towel(1516,406,217,376,'#3f8178');towel(1767,406,217,376,'#ce835c')
+ T(1750,892,'两巾共杆 520',g,blue)
+ R([1280,995,2220,1050],cream)
+ T(1750,1162,single?'同墙另一端':'南侧湿格',g,blue)
+ R([x2,1540,x2+w2,1580],slate,6)
+ R([x2+23,1425,x2+112,1541],ink,14)
+ R([x2+33,1438,x2+102,1519],'#bfd6d5',9)
+ if(w2>=250){O(x2+195,1512,24,'none',slate,7);O(x2+140,1512,24,'none',slate,7);P([[x2+164,1512],[x2+171,1512]],slate,4)}
+ dim(x2,1710,x2+w2,1710,w2,small?83:61,blue)
+ T(1750,1907,'湿手台 · 高 1050',g,blue)
+ P([[1250,baseline],[2240,baseline]],slate,6)
+ T(1750,2183,'分面示意',g,blue)
+ return done()
+}
+
+// Wet-side elevation, enlarged independently of the dry cabinet.
+function wetDetails(d,small){
+ const west=isD(d)||d.id==='C',wide=d.id==='E2'||d.id==='B'||west
+ const leftTop=!isD(d)
+ const {R,P,O,T,dim,url,done}=draw(1480,1580,0,0)
+ const [w,h]=slot(d).split(' × ').map(Number)
+ const x=leftTop?304:656,y=460,k=leftTop?858:318,sw=west?260:d.id==='A'?380:w
+ const t=small?69:51,s=small?57:43
+ T(740,76,west?'西墙 · 面朝西':'北墙与南面 · 分面看',t,ink)
+ R([140,181,1340,1360],'#e6f1f1',14)
+ for(let j=240;j<1350;j+=144)P([[140,j],[1340,j]],'#c9dfdf',3)
+ for(let j=220;j<1340;j+=144)P([[j,181],[j,1360]],'#c9dfdf',3)
+ if(!west)R([832,180,879,1365],cream)
+ const top=385
+ const xx=leftTop?249:675
+ dim(xx,264,xx+520,264,'520',s,blue)
+ P([[xx,top],[xx+520,top]],ink,13)
+ for(let a of [xx,xx+520])O(a,top,16,slate61)
+ for(let n=0;n<2;n++){
+  const tx=xx+20+n*252
+  R([tx+10,top-11,tx+227,top+599],'#182d391a',10)
+  R([tx,top-19,tx+217,top+590],n?'#d59064':'#509890',9)
+  for(let a of [1,2])P([[tx+8,top+489+a*18],[tx+209,top+489+a*18]],'#fffcf3b5',6)
+  P([[tx+171,top],[tx+171,top+570]],'#fffcf33b',14)
+  T(tx+108,top+270,n?'乙':'甲',t,cream)
+ }
+ const z=leftTop?(west?828:939):(xx-18-sw)
+ const Y=top+500
+ const color=wide?pine:blue
+ if(wide){
+  R([z,top-48,z+sw,top+295],url('wood'),6,'#7c5c43',4)
+  R([z+18,top-30,z+sw-18,top+274],'#faf2e1')
+  R([z+40,top+67,z+sw-40,top+211],color,15)
+  P([[z+65,top+67],[z+sw-65,top+67]],ink,12)
+  T(z+sw/2,top+143,'净衣',s,cream)
+ }else{
+  P([[z,top+45],[z+sw,top+45]],slate61,15)
+  R([z+18,top+72,z+sw-18,top+271],blue,16)
+  T(z+sw/2,top+161,'挂袋',s,cream)
+  for(let j of [z+36,z+sw-36])P([[j,top+48],[j,top+98]],blue,9)
+ }
+ R([z,Y,z+w,Y+24],ink,5)
+ R([z+35,Y-80,z+165,Y],slate61,10)
+ R([z+45,Y-72,z+150,Y-9],cream,5)
+ dim(z,Y+110,z+w,Y+110,w,s,blue)
+ T(xx+260,1135,'搭巾杆',s,pine)
+ T(z+w/2,1135,'随手台',s,pine)
+ T(xx+260,1230,'高 1550',s,ink)
+ T(z+w/2,1230,'高 1050',s,ink)
+ T(740,1480,'台深 '+h+'　·　'+(wide?'净衣单放':'衣物用挂袋'),t,blue)
+ return done()
+}
+const slate61='#395e61'
+
+const $=s=>document.getElementById(s)
+const DB=setNotes(raw),lookup=Object.fromEntries(DB.map(d=>[d.id,d])),ids=DB.map(d=>d.id)
+const pairs=[['D1','D2'],['C','E1'],['A','B'],['E1','E2'],['D2','C'],['A','D2']]
+let active='D2',sel=['D2','C'],m=0,compare=false,ratio=0,pin='',busy=false
+const title=d=>d.id+' · '+d.title
+const sideName=m=>m===2?'湿侧立面':m===3?'车位尺寸':m===4?'开柜余量':'干柜与湿侧'
+const tops=['卫浴平面','取衣站位','出浴路线','推车轨迹','放床与开门']
+const labels=['朱箭头取衣　粉虚线为帘','橙点取衣　蓝线入浴','蓝点标湿手取巾处','绿为人　黄为车','北侧开门　南侧放床']
+const order=()=>compare?sel:ids
+const options=id=>DB.map(t=>'<option value="'+t.id+'" '+(id===t.id?'selected':'')+'>'+title(t)+'</option>').join('')
+const legend=(d,m)=>m===2?'台面 '+slot(d):m===3?'430 × 650 × 910':m===4?'柜深 550':dims(d)+'　'+(d.side==='N'?'朝北':d.side==='S'?'朝南':'朝东')
+const stat=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>'
+function info(d,m){
+ const [why,down]=explain(d,m)
+ return '<div class="numbers">'+stat('次卧门前',d.front)+stat('衣柜前',d.gap)+stat('湿更衣',d.dx+'×'+d.dy)+stat('停车',when(d))+'</div><div class="story"><p>'+why+'</p><div class="metrics">'+facts(d,m).map(x=>stat(...x)).join('')+'</div></div>'
+}
+function graphic(d,i,m,s=false){
+ return i?(m===2?wetDetails(d,s):detail(d,m,s)):plan(d,m,s,ratio)
+}
+function entry(d,idx){
+ const head=compare?'<select class="pickside" aria-label="切换对比方案" data-slot="'+idx+'">'+options(d.id)+'</select>':'<h2><i>'+d.id+'</i>'+d.title+'</h2>'
+ const pair=compare?'<button data-open="'+d.id+'">单独看</button>':'<button class="pin" data-pin="'+d.id+'">＋ 对比</button>'
+ const cap=(a,b)=>'<span class="cap"><b>'+a+'</b><span>'+b+' <em>↗</em></span></span>'
+ const plots=[0,1].map(i=>'<button class="plot" data-zoom="'+i+'" aria-label="放大 '+title(d)+' '+(i?sideName(m):tops[m])+'">'+(i?cap(sideName(m),'<span class="wideText">'+legend(d,m)+'</span><span class="narrowText">'+(m===2?slot(d):m===4?'柜深 550':m===3?'车高 910':d.cw+'×'+d.dep)+'</span>'):cap(tops[m],'北 ↑'))+'<span class="art"></span></button>').join('')
+ const u=units(d)[0],tip=d.id==='A'?'柜后湿台深 120，面层与防水另核。':d.id==='B'?'东面取衣与取车共用站位。':'使用后湿巾另行通风晾挂。'
+ return '<article id="plan-'+d.id+'" data-id="'+d.id+'"><div class="title">'+head+'<span class="tag '+(d.tub?'tube':'')+'">'+(d.tub?'有缸':'无缸')+'</span><strong>'+d.tag+'</strong><span class="where">'+d.layout+'</span>'+pair+'</div>'+
+ '<div class="body"><div class="draws">'+plots+'</div><div class="spec">'+info(d,m)+'</div></div>'+
+ '<div class="conclusion"><p>'+explain(d,m)[1]+'</p><details><summary>尺寸与取舍</summary><div class="extended"><div><b>取衣与投衣</b><p>'+d.walk+d.dirty+'</p><p>'+d.forgot+'</p></div><div><b>柜宽 '+d.cw+' · 深 '+d.dep+'</b><p>两人各净宽 '+u+'，按 18 厚板。'+d.note+'</p><p>随身台高 1140，临放台高 978，搭杆高 1650 可调。车位若加顶板，暂按净高 960 试。上方到顶待量。</p></div><div><b>湿侧与边界</b><p>'+d.changeHint+'湿手台 '+slot(d)+'，高 1050。'+tip+'收帘后约 '+d.clear+' 宽。从选定擦身点到近侧巾杆平距约 '+d.arm+'。</p><p>'+d.trade+'</p></div><div><b>出车与让行</b><p>'+d.carguide+d.move+'</p><p>两人同时洗漱，去次卧或北口需让行。帘内隐私按闭帘检查，帘不隔湿。</p></div></div></details></div></article>'
+}
+const tabs=(tag,list)=>$(tag).innerHTML=list.map(([s,v])=>'<button '+v+'>'+s+'</button>').join('')
+$('jump').innerHTML=DB.map(d=>'<option value="'+d.id+'">'+d.id+'</option>').join('')
+tabs('modes',modes.map((s,i)=>[s,'data-mode="'+i+'"']))
+tabs('shortcuts',DB.map(d=>[d.id+'<span> '+({D1:'车靠帘',D2:'柜靠帘',C:'前室',A:'朝南',B:'朝东',E1:'宽干格',E2:'宽湿格'})[d.id]+'</span>','data-open="'+d.id+'"']))
+tabs('pre',pairs.map(p=>[p.join(' / '),'data-pair="'+p.join('-')+'"']))
+$('grid').innerHTML='<table><thead><tr>'+['方案','干柜宽深','湿更衣范围','次卧门前','放床柜前','取衣到更衣','推车','取衣占道'].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+DB.map(d=>'<tr><td><button data-open="'+d.id+'">'+title(d)+' ↗</button></td>'+[dims(d),mm(d.wetBox),d.front,d.gap,(Math.round(d.dist/10)/100).toFixed(2)+' m',when(d),space(d)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>距离按柜前至帘内站位的网格走线估算。更衣范围按墙、帘线与车位围合，未扣挂巾和台面。门前按停好车计。</p>'
+const on=(e,v)=>e.setAttribute('aria-pressed',String(v))
+function frag(){history.replaceState(null,'',location.href.split('#')[0]+'#'+(compare?sel.join('-'):active)+'-'+m)}
+function current(){
+ $('jump').value=active
+ document.querySelector('a[href*="opt=61"]').href='current.html?v=61a&opt=61'+active+'#wash'
+ document.querySelectorAll('#shortcuts button').forEach(b=>on(b,b.dataset.open===active))
+ document.querySelectorAll('article').forEach(n=>n.classList.toggle('active',!compare&&n.dataset.id===active))
+ frag()
+}
+function pinned(){
+ $('pick').hidden=!pin
+ $('pick').innerHTML=pin?'已选 '+pin+'，再选一案并排看。 <button data-pin="'+pin+'">取消</button>':''
+ document.querySelectorAll('.pin').forEach(b=>{b.textContent=b.dataset.pin===pin?'取消':pin?'与 '+pin+' 对比':'＋ 对比';on(b,b.dataset.pin===pin)})
+}
+function refresh(a,justMap=false){
+ const d=lookup[a.dataset.id],small=a.clientWidth<700
+ for(const [i,el] of [...a.querySelectorAll('.art')].entries())if(!justMap||!i)el.innerHTML=graphic(d,i,m,small)
+ a.dataset.small=small?'1':'0'
+}
+const observer=new ResizeObserver(es=>es.forEach(({target:t})=>{if(t.dataset.small!==String(Number(t.clientWidth<700)))refresh(t)}))
+function paint(){
+ on($('all'),!compare);on($('duo'),compare)
+ $('jump').hidden=compare;$('intro').hidden=compare;$('pre').hidden=!compare;$('tow').hidden=m!==3
+ $('prev').textContent=compare?'‹ 上一组':'‹ 上一个';$('next').textContent=compare?'下一组 ›':'下一个 ›'
+ for(let t of $('modes').children)on(t,+t.dataset.mode===m)
+ for(let t of $('pre').children)on(t,t.dataset.pair===sel.join('-'))
+ $('gallery').className=compare?'compare':''
+ $('gallery').dataset.scene=m
+ observer.disconnect()
+ $('gallery').innerHTML=order().map((id,i)=>entry(lookup[id],i)).join('')
+ for(const a of $('gallery').children){refresh(a);observer.observe(a)}
+ pinned();current();dockSize()
+}
+function dockSize(){document.documentElement.style.setProperty('--stick',$('dock').offsetHeight+'px')}
+new ResizeObserver(dockSize).observe($('dock'))
+const align=el=>el.scrollIntoView({block:'start',behavior:'instant'})
+function go(id){
+ active=id
+ if(compare){pin='';compare=false;paint()}else current()
+ align($('plan-'+id))
+}
+function pair(a,b,j=m){
+ compare=true;pin='';sel=[a,b];m=j;ratio=0;$('slider').value=0;paint();align($('pre'))
+}
+function step(dir){
+ if(compare){
+  const i=pairs.findIndex(p=>p.join()==sel.join())
+  pair(...pairs[((i<0?(dir===1?-1:0):i)+dir+pairs.length)%pairs.length])
+ }else go(ids[(ids.indexOf(active)+dir+ids.length)%ids.length])
+}
+function progress(v){
+ ratio=v;$('slider').value=100*v
+ for(const a of $('gallery').children)refresh(a,true)
+}
+$('slider').oninput=e=>progress(+e.target.value/100)
+$('all').onclick=()=>go(compare?sel[0]:ids[0])
+$('duo').onclick=()=>pair(...(pin?[pin,ids.find(k=>k!==pin)]:sel))
+$('jump').onchange=e=>go(e.target.value)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('back').onclick=e=>{e.preventDefault();scrollTo(0,0)}
+$('gallery').onchange=e=>{
+ const t=e.target
+ if(t.dataset.slot===undefined)return
+ const idx=+t.dataset.slot,anchor=t.closest('article').getBoundingClientRect().top
+ if(t.value===sel[1-idx])sel.reverse();else sel[idx]=t.value
+ paint();scrollBy(0,$('gallery').children[idx].getBoundingClientRect().top-anchor)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const a=b.dataset
+ if(a.mode!==undefined){
+  const id=compare?[...$('gallery').children].find(t=>t.getBoundingClientRect().bottom>$('dock').offsetHeight+24)?.dataset.id:active
+  m=+a.mode;ratio=0;$('slider').value=0;paint()
+  align(compare&&innerWidth>995?$('pre'):$('plan-'+(id||sel[0])))
+ }
+ if(a.open)go(a.open)
+ if(a.r!==undefined)progress(+a.r)
+ if(a.pair){const [x,y,z]=a.pair.split('-');pair(x,y,z===undefined?m:+z)}
+ if(a.pin){if(pin&&pin!==a.pin)pair(pin,a.pin);else{pin=pin?'':a.pin;pinned()}}
+ if(a.zoom!==undefined)zoom(b.closest('article').dataset.id,+a.zoom)
+})
+let scheduled=0
+window.addEventListener('scroll',()=>{
+ if(!scheduled)scheduled=requestAnimationFrame(()=>{
+  scheduled=0
+  if(compare||modal.open)return
+  const y=$('dock').offsetHeight+Math.min(175,innerHeight*.23)
+  const a=[...$('gallery').children].find(t=>{let r=t.getBoundingClientRect();return r.top<=y&&r.bottom>=y})
+  if(a&&active!==a.dataset.id){active=a.dataset.id;current()}
+ })
+},{passive:true})
+const modal=document.querySelector('dialog')
+let zId='',zSide=0,from='',touch=null
+function zoom(id,i){
+ from=zId=id;zSide=i;modal.showModal();display()
+}
+function display(){
+ const d=lookup[zId]
+ $('ztitle').textContent=title(d)
+ $('zdesc').textContent=zSide?legend(d,m):labels[m]
+ $('zswitch').textContent=zSide?'看平面':m===2?'看湿侧':m===3?'看车位':m===4?'看柜门':'看柜图'
+ $('canvas').innerHTML=graphic(d,zSide,m)
+ magnify(false)
+}
+function magnify(large,x=.5,y=.5){
+ const c=$('canvas'),s=c.firstChild,r=s.viewBox.baseVal,v=Math.min(c.clientWidth/r.width,c.clientHeight/r.height)*(large?2.1:1)
+ c.classList.toggle('large',large);$('zfit').textContent=large?'全图':'放大'
+ s.style.width=Math.floor(v*r.width)+'px';s.style.height=Math.floor(v*r.height)+'px'
+ c.scrollLeft=(c.scrollWidth-c.clientWidth)*x;c.scrollTop=(c.scrollHeight-c.clientHeight)*y
+}
+function flip(i){zId=order()[(order().indexOf(zId)+i+order().length)%order().length];display()}
+$('close').onclick=()=>modal.close()
+$('zprev').onclick=()=>flip(-1);$('znext').onclick=()=>flip(1)
+$('zswitch').onclick=()=>{zSide=1-zSide;display()}
+$('zfit').onclick=()=>magnify(!$('canvas').classList.contains('large'))
+$('canvas').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();magnify(!e.currentTarget.classList.contains('large'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}
+$('canvas').ontouchstart=e=>touch=!$('canvas').classList.contains('large')&&e.touches.length===1?e.touches[0]:null
+$('canvas').ontouchend=e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)flip(dx<0?1:-1);touch=null}
+new ResizeObserver(()=>{if(modal.open)magnify(false)}).observe($('canvas'))
+modal.onclose=()=>{if(zId!==from)align($('plan-'+zId))}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,select,textarea')||e.altKey||e.metaKey||e.ctrlKey)return
+ const k=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
+ if(k){e.preventDefault();modal.open?flip(k):step(k)}
+})
+const start=location.hash.slice(1).split('-')
+if(ids.includes(start[0])){
+ active=start[0];compare=ids.includes(start[1])&&start[0]!==start[1]
+ if(compare)sel=start.slice(0,2)
+ if(/^[0-4]$/.test(start.at(-1)))m=+start.at(-1)
+}
+paint()
+if(compare)align($('pre'))
+else if(active!==ids[0]||m)align($('plan-'+active))
+window.addEventListener('hashchange',()=>{
+ const [a,b,c]=location.hash.slice(1).split('-')
+ if(!ids.includes(a))return
+ if(ids.includes(b)&&b!==a){pair(a,b,/^[0-4]$/.test(c)?+c:0);return}
+ active=a;m=/^[0-4]$/.test(b)?+b:0;compare=false;pin='';ratio=0;$('slider').value=0
+ paint();go(a)
+})
+
+</script></body></html>

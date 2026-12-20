@@ -47,8 +47,9 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
  #doorCard button{font-size:13px;padding:6px 8px}
 }
 @media(max-width:500px){.newCases .switch{gap:0}.newCases .switch button{font-size:12px;padding:6px 0}.newCases .switch small{font-size:11px}}
+.cases61 .switch{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}.cases61 .switch button{padding-inline:0;font-size:12px}.cases61 .switch small{font-size:11px}@media(max-width:373px){.cases61 .switch button,.cases61 .switch small{font-size:10px}}
 </style>
-<script src="current-data.js?v=60-4e1"></script><script src="current-plan.js?v=60-4e1"></script>
+<script src="current-data.js?v=61a"></script><script src="current-plan.js?v=61a"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
@@ -56,6 +57,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点平面图看各区进展。尺寸单位为 mm，施工前需复尺。</p></div>
 <div class="layout">
 <div class="figure" id="plan">
+<div class="cases newCases cases61"><div class="switch" role="group" aria-label="第 61 轮干柜与湿更衣"><button data-alt="61D2">61D2<small>柜靠帘</small></button><button data-alt="61C">61C<small>前室</small></button><button data-alt="61E1">61E1<small>宽干柜</small></button><button data-alt="61A">61A<small>柜朝南</small></button><button data-alt="61D1">61D1<small>车靠帘</small></button><button data-alt="61E2">61E2<small>宽湿格</small></button><button data-alt="61B">61B<small>柜朝东</small></button></div></div>
+
 <div class="cases newCases"><div class="switch" role="group" aria-label="第 60 轮泡缸与推车">
 <button data-alt="60A3">60A3<small>侧取</small></button>
 <button data-alt="60E">60E<small>分段</small></button>
@@ -103,7 +106,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
 <p><strong>主卧门位</strong>主卧门以入口衣柜北端为界。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看开门与取衣 ↗</a></p>
-<p><strong>第 60 轮泡缸与车位</strong>最上排为本轮对照。A3、F 从外面侧取，E 在帘内分段停车。B3 留边过小，C2、D2 需另核长边握点。切到 59A 对照无缸。<a href="round60.html?v=pair1">看全部 14 种排法及无缸基准 ↗</a></p>
+<p><strong>第 61 轮干柜与湿更衣</strong>在首排七案切换。浅蓝为湿更衣，柜车表示干柜和下部车位。<a href="round61.html?v=1">看干柜分配、湿侧立面与拉车 ↗</a></p>
+<p><strong>第 60 轮泡缸与车位</strong>第二排为本轮对照。A3、F 从外面侧取，E 在帘内分段停车。B3 留边过小，C2、D2 需另核长边握点。切到 59A 对照无缸。<a href="round60.html?v=pair1">看全部 14 种排法及无缸基准 ↗</a></p>
 <p><strong>第 59 轮停车与浅柜</strong>第二排五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
 <p><strong>第 58 轮换位</strong>第三排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
@@ -117,7 +121,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 const {rooms,revision,changes}=window.homeStatus
 const el=id=>document.getElementById(id)
 const preset=new URLSearchParams(location.search).get('opt')
-const opts={alt:Object.hasOwn(window.alternatives60,preset)?preset:'',room:'all',tub:true,thin:false,legacy:false,fold:false,route:false}
+const opts={alt:(Object.hasOwn(window.alternatives61,preset)||Object.hasOwn(window.alternatives60,preset))?preset:'',room:'all',tub:true,thin:false,legacy:false,fold:false,route:false}
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
 document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
@@ -155,6 +159,10 @@ function draw(){
  if(g.alt?.cart){
   const d=g.alt
   el('caseName').textContent=g.id+' · 门前 '+d.front
+  if(d.source===61){
+   el('readout').textContent=d.name+'。干柜 '+d.cw+' × '+d.dep+'，次卧门前 '+d.front+'。'+(opts.fold?'床已收起。':'床展开后衣柜前余 '+d.gap+'。')+(d.dock?'柜车为上柜和侧取车位。':'推车单独停放。')
+   return
+  }
   el('readout').textContent=(list[opts.room].note||'')+d.name+'。生活柜 '+d.cw+' × '+d.dep+'，次卧门前净深 '+d.front+'，衣柜 1100 × 550。'+(opts.fold?'图上已收床。':'放床后柜前 '+d.gap+'。')+(d.hand==='S'||d.flat?'横停需确认侧握点。':g.id==='60B3'?'西侧余量不足，暂不采用。':'红边为扶手。')+(opts.route?'虚线表示北侧洄游。':'')
   return
  }
