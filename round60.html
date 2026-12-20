@@ -222,11 +222,51 @@ html:has(dialog[open]){overflow:hidden}
  .sheet td button{border:0;background:none;padding:0;text-align:left}
  .sheet h3{margin:18px 0 5px}
  .sheet p{font-size:16px;line-height:1.5}
-}</style></head><body>
+}
+.pocket{margin:12px 0 2px;text-align:left;border-top:1px solid #dfd7c9;padding-top:12px}
+.cabline{display:flex;align-items:center;justify-content:space-between;margin:1px 0 6px;gap:9px}
+.cabline b{font-size:17px;color:#1d4e45}
+.cabline span{font-size:13px;color:#526c62}
+.explain60{font-size:15px;line-height:1.6;margin:5px 0 9px}
+.pocket .cabclick{display:block;position:relative;background:#fffdf8;padding:7px 3px 4px;width:100%;border-radius:9px;border:1px solid #e6dccd;cursor:zoom-in}
+.cabclick:hover{border-color:#4d927e}
+.cabclick .cabillus,.plot .cabillus{display:block;width:100%;height:auto;max-height:530px}
+dl.sizes60{font-size:14px;margin:8px 0 5px}
+.sizes60>div{display:grid;grid-template-columns:6.4em 1fr;border-bottom:1px solid #e8e3db;gap:.45em;padding:5px 0;line-height:1.55}
+.sizes60>div:first-child{border-top:1px solid #e8e3db}
+.sizes60 dt{color:#587266}
+.sizes60 dd{margin:0;font-variant-numeric:tabular-nums;color:#24392e;font-weight:550}
+.cabhint{font-size:13px;color:#5c6c61;margin:8px 0 6px}
+#cards .pane .actions{padding-top:10px}
+#cards .cabline span{white-space:nowrap}
+#opening .shelfLink{color:#8d441d;margin-right:6px}
+@media(max-width:730px){
+ .pocket{margin-top:11px}
+ .sizes60>div{grid-template-columns:5.65em 1fr;gap:5px}
+ .explain60{font-size:14px}
+ dl.sizes60{font-size:13px}
+ .pocket .cabclick{padding-inline:0}
+ .cabline b{font-size:16px}
+ #cards .pocket .cabillus{max-height:460px}
+}
+@media print{
+ .sheet .cabbook{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;margin:18px 0 0}
+ .sheet .cabbook .enlarged{display:flex;flex-direction:column;justify-content:center;background:#fffdf8;border:1px solid #d8d1c0;padding:14px;border-radius:12px}
+ .sheet .enlarged svg{width:100%;height:620px}
+ .sheet .cabbook .plan-in svg{height:374px}
+ .sheet .cabbook .plan-in{display:flex;justify-content:center}
+ .sheet .enlarged p{font-size:17px;margin:10px 12px}
+ .sheet .cabbook h2{font-size:22px;margin:7px 0}
+ .sheet .cabbook dl.sizes60{font-size:18px}
+ .sheet .cabbook .sizes60>div{padding:5px 0;grid-template-columns:115px 1fr}
+ .sheet .cabbook .foot{font-size:17px;line-height:1.5}
+ .sheet .cabbook .warn{font-size:17px;color:#904322}
+}
+</style></head><body>
 <main>
-<header><a style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#234639;font:700 21px serif" href="index.html"><svg style="width:31px" viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><b>第 60 轮　/　北 ↑ · mm</b><div class="row"><a href="round59.html">‹ 上一轮</a><a href="index.html#r60">历轮</a><a href="current.html?v=60-1&amp;opt=60A3#wash">全屋对照</a><a class="download" href="round60.pdf">图册 PDF ↓</a></div></header>
+<header><a style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#234639;font:700 21px serif" href="index.html"><svg style="width:31px" viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><b>第 60 轮　/　北 ↑ · mm</b><div class="row"><a href="round59.html">‹ 上一轮</a><a href="index.html#r60">历轮</a><a href="current.html?v=60-1&amp;opt=60A3#wash">全屋对照</a><a class="download" href="round60.pdf?v=cab1">图册 PDF ↓</a></div></header>
 <h1>放回浴缸，车从哪边出来？</h1>
-<p id="opening">14 种排法加无缸基准 R。先看 A3、E、F，另有两种要换握点。<a href="#choices">尺寸总表 ↓</a></p>
+<p id="opening">每张平面都配一张生活柜尺寸图。<a class="shelfLink" href="round60-cabinets.pdf">15 张柜图 PDF ↓</a><a href="#choices">尺寸总表 ↓</a></p>
 <div id="trio"></div>
 <div id="dock">
  <div class="switcher" role="group" aria-label="阅读方式">
@@ -244,7 +284,7 @@ html:has(dialog[open]){overflow:hidden}
 <p class="subtle">A 北淋、B 南淋、C 西缸、D 东缸。1 独立、2 横拉、3 短边取车。E 分柜，F 湿区错位。缸体按 1200 × 700，长边留 1230。横向滑动可看完整数据。</p>
 <div class="table" id="tables"></div>
 <section class="review" id="review"></section>
-<footer><div class="row"><a href="round59.html">‹ 第 59 轮</a><a href="index.html">居所志首页</a><a href="round60.pdf">图册 PDF ↓</a></div><p>第 60 轮 · 方案讨论稿。沿用前轮尺寸，尚未新增实测。不得按图拆改或加工。</p></footer>
+<footer><div class="row"><a href="round59.html">‹ 第 59 轮</a><a href="index.html">居所志首页</a><a href="round60.pdf?v=cab1">图册 PDF ↓</a></div><p>第 60 轮 · 方案讨论稿。沿用前轮尺寸，尚未新增实测。不得按图拆改或加工。</p></footer>
 </main>
 <dialog aria-labelledby="zoomTitle">
  <div class="zoomHead"><h2 id="zoomTitle"></h2><button id="fit" aria-pressed="false">放大</button><button id="dismiss" aria-label="关闭大图">关闭</button></div>
@@ -260,17 +300,17 @@ const $=id=>document.getElementById(id),byId=Object.fromEntries(DB.map(d=>[d.id,
 const sizeText=b=>(b[2]-b[0])+' × '+(b[3]-b[1])
 const dimsList=['平面','拉车','柜内','更衣','门口','开柜']
 const legend=[
- '黄色是车，红边是原扶手，紫色虚线是更衣帘。绿色方框保留次卧门前 900 × 900，红块标出冲突。点图可放大。',
+ '黄色标出下层车位，红边是扶手。紫虚线是帘，绿框是次卧门前 900 × 900。往下看生活柜正面和取车方向。',
  '滑杆前半段试拉，后半段看转向。A3、F 蓝圆换手推车，其他可试方案后段只验车身。橙色虚线为车身中心轨迹。未通过的停在最后可达点。',
- '从更衣区看正面，再看右边的侧口或剖面。车高 910，车格净高暂按 960。上部只画日常使用区。图中尺寸为试排值。',
+ '左图是站在更衣区看到的立面。右上看朝向，右下看取车口。尺寸单位 mm，台面和挂杆均从完成地面量起。',
  '绿线进帘，橙线进浴。两段按先后画，浴门折起为蓝块。帘子关闭后再进浴室。未走通的路不画。',
  '按门洞全宽向北量，标注单位 mm。灰色为同时洗漱的两处站位。蓝线为无人洗漱时的进房路线。两种状态分开验算。',
  '三扇衣柜门分别开启，按 400、400、300 试。橙字为最大一扇开启后离床的距离，蓝线为柜门关闭时的进房路线。'
 ]
 let chosen=['A3','R'],mode=0,pull=50
-const pairs=[['有缸和无缸','A3','R',0],['侧拉或直推','A3','E',1],['长浴袍放哪','A3','F',2],['南柜与北柜','A3','B3',1],['西缸与西淋','C2','D2',3],['保住次卧','A3','E',5],['独立停车','A1','C1',4],['同柜两个方向','A3','A2',1]]
+const pairs=[['柜内对照','A3','E',2],['有缸和无缸','A3','R',0],['侧拉或直推','E','A3',1],['长浴袍放哪','A3','F',2],['南柜与北柜','A3','B3',1],['西缸与西淋','C2','D2',3],['保住次卧','A3','E',5],['独立停车','A1','C1',4],['同柜两个方向','A3','A2',1]]
 const guide={
- A3:['先看','北淋南缸，柜子正面对更衣区，车从东侧短边拉出。与 R 相比，门前同为 910，次卧柜前多了 270。','取车要到帘外，关帘时无法直接投衣。西侧余 25 时只通过了 550 身位，换手后还要能推车框。'],
+ A3:['先看','北淋南缸，柜子上面拿衣，下面停车。取车须走到过道，从柜子东侧拉出。与 R 相比，门前同为 910，次卧柜前多了 270。','取车要到帘外，关帘时无法直接投衣。西侧余 25 时只通过了 550 身位，换手后还要能推车框。'],
  R:['无缸基准','保留第 59 轮 A 的独立西北角停车。拉帘后可以直接投衣，850 宽柜能留一格长挂。','更衣范围最大。车先经过更衣区才到北口。放床后柜前 690，较 A3 少 270。'],
  F:['长挂优先','把淋浴收窄到 1100，向南加长，柜子因此能加到 950。缸端错开 130，转角藏在湿区与柜后。','次卧门前 920，代价是衣柜前降到 700。柜内净长挂格约 214，浴袍厚度需试。'],
  E:['帘内投衣','西侧浴缸，东侧淋浴。西柜分成 320 宽的长挂段和 500 宽的车格段，车头朝东。上柜深 500，只有车位要 700。','车格比柜面突出 200，更衣净宽只剩 700。取整车要打开帘子，靠近帘口的转身和浴门五金需放样。'],
@@ -293,6 +333,7 @@ function internal(d){
  if(d.id==='R'||d.id.endsWith('1'))return [0,234,'车位分开']
  if(d.id==='E')return [500,284,'向东直拉']
  if(['A3','B3','F'].includes(d.id))return [700,d.cw-736,'东侧取车']
+ if(d.id==='D3')return [700,d.cw-736,'短边出车']
  return [700,d.cw-754,d.id.endsWith('2')?'正面横拉':'短边出车']
 }
 const testText=d=>d.turn.length?'车身到北口西边留 10、25、45 三档，550 身位通过前两档，600 只通过第一档。模拟在 25 处换手推车框，手必须够得到南侧长边。':guide[d.id][2]
@@ -301,7 +342,7 @@ function facts(d,m){
  return [
  [['柜宽',d.cw],['柜深',d.dep],['门前净深',d.front],['衣柜前',d.gap]],
  [['原扶手',d.id.endsWith('1')?'停位失败':d.grip?'可拉':'受限'],['另握长边',d.changeGrip?'可试':d.aux.length?'未通过':'—'],['550 身位',d.ok?'首段可行':'未采用'],['600 身位',d.ok?(d.big?'首段可行':'未通过'):'未采用']],
- [['柜总宽',d.cw],['车格宽',slot||'独立'],['剩余净格',h],['取车方式',acc]],
+ [['柜总宽',d.cw],['每人净宽',spec60(d).unit],['旁格净宽',h],['取车方式',acc]],
  [['更衣宽',d.id==='D1'?'占用':d.dx],['更衣深',d.id==='B1'?'占用':d.dy],['帘口暂余',d.clear],['浴门洞',d.gh]],
  [['门洞',900],['门前净深',d.front],['衣柜前',d.gap],['北侧通路',d.id==='C1'?370:900]],
  [['衣柜宽',1100],['衣柜前',d.gap],['开柜后余',d.gap-400],['门尖距床',130]]][m]
@@ -312,7 +353,7 @@ function note(d,m){
  const [slot,h,acc]=internal(d)
  if(m===0)return [b,c,'双淋浴 '+sizeText(d.wet)+(d.tub?'　·　泡缸 1200 × 700':'　·　不放浴缸')]
  if(m===1)return [d.turn.length?'先握红色扶手往东拉 720，再绕到南侧，改推车框向北。保持车身方向，按脚轮可横移试。':d.changeGrip?'短边扶手无法直拉。图中临时增加蓝色长边握点，试拉出第一段。后半程只检查车身。':b,testText(d),d.turn.length?'半程看拉出，终点看换手北推':d.ok?'首段看站位，后段仅看车':'不按通过案计']
- if(m===2)return [slot?'扣掉车位和侧板，剩余净格 '+h+'。'+(h>=200?'可以试挂浴袍，先核衣架和两件衣物厚度。':'这格不按双浴袍长挂计。上面放两人衣巾，浴袍需折搭。'):'车不进柜，先试 270 毛宽的单独长挂区。其余留给两人衣巾、横杆和随身物品。',!d.ok?c:t==='E'?'车格靠下，突出 200。需检查篮子抽取和更衣时的小腿空间。':t==='R'?'独立停，长挂格按净宽 234 试画。柜深 450，需实测衣架与浴袍外伸。':'车格上沿约 978，手机、钥匙等放在约 1140 高的独立格。衣架、柜门收口和支撑需复核。',acc+'　·　'+(slot?'车格净高试留 960':'独立角落停车')]
+ if(m===2)return [spec60(d).pos,d.ok?spec60(d).robe:c,acc+'　·　'+(slot?'车格净高试留 960':'独立角落停车')]
  if(m===3)return [d.wash&&d.enter?'进帘取衣，再开浴门。闭帘后五个视点对更衣中心九点的直视和一次镜面反射均被挡住。':'车占了更衣位，先排除此案。',!d.ok?c:'折门收起暂占 '+Math.min(...[d.fold[2]-d.fold[0],d.fold[3]-d.fold[1]])+'，帘子暂扣 110。帘缝、把手与踏入泡缸动作需另核。','更衣 '+sizeText(d.dry)+'　·　门洞 '+d.gh]
  if(m===4)return ['次卧 900 门洞向北量，停车后全宽范围最近障碍距门 '+d.front+'。'+(d.paths[0]?'单人进房路径可达。':'模拟进房受阻。'),d.ok?'两人各占 500 见方洗漱时，靠南站位背后余 590。600 身位不能同时去次卧和北口，需要让步。':c,'门前净深 '+d.front+'　·　'+(d.front>=900?'保留 900 方框':'未保住方框')]
  return ['床展开 2150 × 1850。北柜贴墙，三门均取西侧合页。前两扇要挪步，第三扇可站定取衣。','开柜余量只计门边至床沿。未验证两人交错、五金和床体实际突出量。'+(d.ok?'':c),'相对无缸 R，衣柜前 '+(d.gap===690?'不变':'多 '+(d.gap-690))]
@@ -330,8 +371,229 @@ const checks=[
  ['取车时为什么对 15 毫米敏感','用直径 550、600 的圆模拟站位，伸手上限 550，每步不超过 25。北口西侧给车留 10、25、45 三档。A3、F 按 550 可到 25，600 只到 10。B3 只有 550 和 10 组合能走。这是离散模拟，无法确定真实临界值。'],
  ['哪些动作还没验证','A3、F 转向时需要改推南侧车框，假设脚轮可横移和手能换位。其他方案后段只核车体。取车按厕门关闭，未叠加洗漱、帘布晃动和同时出入。两人站在盆前时，背后 590 需让行。'],
  ['施工前要核什么','缸体按 1200 × 700，长向先留 1230。宽向未加边沿和检修余量。需复核实物、排水、防水、结构和满水承载。门框、墙体及完成面尺寸沿用此前平面，未新增测量。B 组南端为 30 厚遮挡板，其余主要隔墙按 120。'],
- ['柜内是否已经定了','仍保留两个人各自的衣巾口、搭衣杆和独立随身物品台。车高 910，净高留 960，18 厚水平板上方试做净衣台。柜格按 18 板估算，侧口按靠墙一侧直用墙面估算。净格不含铰链与收边，需带衣架、浴袍和实车放样。']
+ ['柜内是否已经定了','仍保留两个人各自的衣巾口、搭衣杆和独立随身物品台。车高 910，净高留 960，18 厚水平板上方试做净衣台。随身物台面离地 1140，搭衣杆与浴袍杆试放 1650。柜格按 18 板估算，侧口按靠墙一侧直用墙面估算。净格不含铰链与收边，需带衣架、浴袍和实车放样。']
 ]
+
+// 以原平面为坐标基准。面向柜体时，画面从左到右依次为东→西、西→东或南→北。
+const spec60=d=>{
+ const id=d.id, detached=id==='R'||id.endsWith('1'), split=id==='E', exit=['A3','B3','F'].includes(id), wall=['C3','D3'].includes(id)
+ const front=d.dir,face={N:'南',E:'西',S:'北'}[front],orient={N:'东在左',S:'东在右',E:'北在右'}[front]
+ const w=d.cw,dep=d.dep
+ const slot=detached?0:split?500:700
+ const a=d.cab,b=d.bay
+ const start=detached?0:front==='N'?a[2]-b[2]:front==='E'?a[3]-b[3]:b[0]-a[0]
+ const left=detached||start>0
+ const rw=detached?234:w-slot-(exit||split||id==='D3'?36:54)
+ const tall=rw>=200
+ const run=tall?rw+36:0
+ const pitch=w-run
+ const unit=(pitch-54)/2
+ const bayW=exit?482:split?500:700
+ const entry=detached?'柜外独立停':exit?'东侧取车':wall?'端口被墙挡':split?'正面直拉':'正面横拉'
+ const where=detached?{R:'帘内西北角',A1:'南柜背后',B1:'北柜前面',C1:'浴室东端',D1:'更衣区南角'}[id]:''
+ const move={N:'北',E:'东',S:'南',W:'西'}[d.direction]
+ const pos=exit?'人在帘内面朝'+face+'拿衣服。下半部是封板，去帘外过道，面对西侧柜口，向东拉车。':detached?'人在帘内面朝'+face+'拿衣服。车停在'+where+'，柜底不留车位。':wall?'从更衣区面朝西拿衣服。扶手朝'+move+'，端口紧贴'+(id==='C3'?'浴缸墙':'次卧墙')+'，车拉不出来。':split?'从更衣区面朝西。左下拉车，右边挂浴袍。车位向前伸出 200，拉整车前先收帘。':'从帘内面朝'+face+'拿衣服。推车长边朝人，短边扶手贴侧板，横拉要从长边发力。'
+ const back=detached?'独立位 700 × 500，车身 650 × 430，高 910。':exit?'东端净口 482 宽 × 960 高。车身宽 430，左右余量合计 52。':split?'车格净宽 500 × 深 700 × 高 960。车宽 430，前后留量共 50。':wall?'拟留车位长 700、深 500、净高 960，短边没有出口。':'车位净宽 700 × 深 500 × 高 960。车长 650，扶手在短边。'
+ const robe=tall?'长挂净宽 '+rw+'，衣架杆试放在离地 1650，可调。':('窄格净宽 '+rw+'，不计为双浴袍长挂位。浴袍需折搭。')
+ return {id,front,face,orient,detached,split,exit,wall,w,dep,slot,start,left,rw,tall,run,pitch,unit,bayW,entry,where,move,pos,back,robe}
+}
+function cabinet(d){
+ const {id,front,face,orient,detached,split,exit,wall,w,dep,slot,start,left,rw,tall,run,pitch,unit,bayW,entry,where,move}=spec60(d)
+ const ink='#213c37',green='#126252',oak='#925230',timber='#c8814b',cream='#fffaf0',red='#ab4223',blue='#3f6872',sand='#f1e2cc',gold='#ffcf65'
+ let s=''
+ const rect=(x,y,a,b,f,r=0,st='none',sw=0)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+r+'" fill="'+f+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+ const path=(p,c=ink,k=7,f='none',dash='')=>{s+='<path d="'+p+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+k+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ const line=(x,y,a,b,c,k,d)=>path('M'+x+' '+y+'L'+a+' '+b,c,k,'none',d)
+ const label=(x,y,t,z=73,c=ink,ang=0,wt=600)=>{s+='<text transform="translate('+x+' '+y+') rotate('+ang+')" dy=".35em" text-anchor="middle" font-size="'+z+'" fill="'+c+'" font-weight="'+wt+'">'+t+'</text>'}
+ const hd=(x,y,width,t,col=green)=>{
+  line(x,y,x+width,y,col,4)
+  for(const n of [x,x+width])line(n,y-17,n,y+17,col,6)
+  const a=Array.from(t+'').reduce((n,c)=>n+(c.charCodeAt(0)>255?71:42),0)+30
+  rect(x+(width-a)/2,y-42,a,84,'#fffdf8')
+  label(x+width/2,y,t,70,col)
+ }
+ function arrow(x,y,dx,dy,col){
+  line(x,y,x+dx,y+dy,col,13)
+  const a=Math.sign(dx),b=Math.sign(dy)
+  for(let dir of [-1,1])line(x+dx,y+dy,x+dx-a*40+dir*b*27,y+dy-b*40+dir*a*27,col,12)
+ }
+ const ground=2110,Y=h=>ground-h
+ const x=Math.round(550-w/2),end=x+w,breakAt=x+(left?run:pitch)
+ const mx=left?breakAt:x,mainW=pitch,railZ=1650
+ const wood=(x0,y0,width,height)=>{rect(x0,y0,width,height,oak);rect(x0+2,y0+2,width-5,height-6,timber)}
+ function shelf(a,z,b){wood(a,Y(z),b,18);rect(a,Y(z)+18,b,12,'#28150014')}
+ const board=(a,z0,z1)=>wood(a,Y(z1),18,z1-z0)
+ function shirt(u,z,b,i){
+  const y=Y(z),l=u-b/2,a=i?'#de9860':'#65998d',e=i?'#aa6035':'#336d62'
+  path('M'+l+' '+(y+141)+'v-109q0-32 27-32h'+(b-49)+'q22 0 22 31v145q-40 12 -80 -2t-'+(b-80)+' 3Z',e,4,a)
+  rect(l+13,y+16,b*.29,138,i?'#edb780':'#8db8a9',8)
+  line(l+10,y+143,l+b-10,y+143,cream,9)
+ }
+ function towels(cx,b,z,i){
+  const a=cx-b/2,y=Y(z)
+  for(let j=0;j<3;j++){
+   const m=(j%2?1:-1)*6
+   rect(a+13+m,y-96-j*34,b-24,48,j%2?(i?'#db9062':'#6a9d91'):'#fffaf0',15,'#937755',3)
+  }
+  rect(a,y-109,b,109,'#c89a63',12,'#925a33',4)
+  for(let dx=19;dx<b-10;dx+=23)line(a+dx,y-90,a+dx,y-16,'#f2d4a3',7)
+  rect(a-4,y-111,b+8,20,'#ae7345',8)
+ }
+ function cart(cx,base,frontView,reverse=false){
+  const width=frontView?430:650,l=cx-width/2,r=cx+width/2,bar='#456361'
+  const wheel=(u)=>{rect(u-20,base-102,40,42,bar,8);rect(u-34,base-70,68,70,ink,34);rect(u-13,base-48,26,26,'#dadbc9',13)}
+  wheel(l+60);wheel(r-60)
+  if(frontView){
+   for(const a of [l+14,r-14])line(a,base-880,a,base-110,bar,17)
+   rect(l,base-910,width,38,red,16)
+  }else{
+   const u=reverse?l+12:r-12,v=reverse?1:-1
+   path('M'+u+' '+(base-894)+'l'+v*82+' 130l'+v*76+' 458l'+(-v*90)+' 206',bar,20)
+   line(u,base-896,u+v*60,base-896,red,28)
+  }
+  for(let i=0;i<2;i++){
+   const j=base-127-i*370,c=frontView?cx:cx+(reverse?53:-53),b=width-(frontView?54:161)
+   rect(c-b/2,j-238,b,231,gold,27,'#885525',6)
+   rect(c-b/2-9,j-240,b+18,29,'#e4aa46',13,'#91571a',5)
+   for(let a=c-b/2+25;a<c+b/2-10;a+=32)rect(a,j-189,11,116,'#f0b853',5)
+   rect(c-102,j-162,204,95,'#ffe4a0',24)
+   label(c,j-116,i?'上篮':'下篮',63)
+   line(c-b/2-13,j,c+b/2+13,j,bar,14)
+  }
+  line(l+19,base-103,r-19,base-103,bar,15)
+ }
+ // 生活柜正立面，裁到上层隔板。离地标高统一从同一个完成面起算。
+ rect(0,0,2180,2340,'#fffdf8')
+ line(1110,0,1110,2310,'#e1dace',4)
+ label(550,63,'① 取衣正面 · 面朝'+face,80)
+ hd(x,189,w,'总宽 '+w)
+ rect(x,Y(1838),w,1838,sand,0,oak,4)
+ rect(mx+15,Y(1820),pitch-30,842,'#f7ead8')
+ for(const u of [mx,mx+pitch-18])board(u,978,1838)
+ board(mx+18+unit,1320,1820)
+ for(let i=0;i<2;i++){
+  const l=mx+18+i*(unit+18),c=l+unit/2
+  label(c,Y(1745),i?'乙':'甲',75,i?oak:green)
+  line(l+12,Y(railZ),l+unit-12,Y(railZ),ink,14)
+  shirt(c,railZ,Math.min(157,unit-48),i)
+  towels(c,unit-45,1320,i)
+ }
+ for(const h of [978,1140,1320])shelf(mx,h,pitch)
+ shelf(x,1838,w)
+ // 随身物与净衣用实体层板分隔。
+ const u=mx+pitch/2
+ rect(mx+38,Y(1182),92,36,ink,9)
+ rect(mx+47,Y(1177),70,21,'#739f9e',5)
+ label(u+24,Y(1227),'随身物',68,green)
+ label(u,Y(1051),'净衣台',66,ink)
+ if(detached){
+  for(const col of [mx,mx+pitch-18])board(col,0,978)
+  shelf(mx,482,pitch);shelf(mx,18,pitch)
+  label(u,Y(720),'日用品',70,oak);label(u,Y(248),'留空',65,oak)
+ }else{
+  const f=x+start
+  rect(f,Y(960),slot,960,'#fffcf4',0,oak,6)
+  if(exit||wall){
+   rect(f+5,Y(960)+5,slot-10,950,'#d9a36d',3)
+   rect(f+24,Y(960)+27,slot-48,904,'#e6bc8f',4,'#b47947',4)
+   for(let r=60;r<slot-24;r+=51)line(f+r,Y(910),f+r,Y(59),'#dfb083',3)
+   label(f+slot/2,Y(601),'板后停车',87,ink)
+   label(f+slot/2,Y(447),wall?'端口遇墙':left?'右侧出车 →':'← 左侧出车',73,red)
+   label(f+slot/2,Y(308),'正面不开',64,oak)
+  }else cart(f+slot/2,ground,split,['C2','D2','A2'].includes(id))
+ }
+ const rx=left?x:end-rw-36
+ if(tall){
+  board(rx,0,1838);board(rx+rw+18,0,1838)
+  const q=rx+18+rw/2,z=Y(1650)
+  line(rx+19,z,rx+rw+17,z,ink,14)
+  path('M'+q+' '+z+'v75',ink,8)
+  const body=rw-36
+  rect(q-body/2,z+76,body,1034,'#548d80',28,'#326c5e',6)
+  path('M'+(q-body/2+17)+' '+(z+85)+'l'+(body/2-17)+' 185l'+(body/2-17)+' -185','#f1e0c5',9)
+  line(q-body/2,z+489,q+body/2,z+489,'#e4cfaf',15)
+  label(q,z+756,'浴袍',67,'#fff',-90)
+  label(q,Y(294),rw,69,green)
+ }else{
+  const behind=left?x+18:x+start+slot+18
+  rect(behind,Y(960),rw,960,'#b7895d')
+  label(behind+rw/2,Y(480),'净 '+rw,56,'#fffdf8',-90)
+ }
+ line(x-48,ground,end+48,ground,ink,7)
+ if(detached)label(550,2223,'车停柜外 · 长挂净 '+rw,70,green)
+ else hd(x+start,2221,slot,(split?'车格净宽 ':exit?'车位长 ':'车格宽 ')+slot)
+ // 俯视定位始终上北下南。通过原平面投影画柜、车和两面出入方向。
+ label(1650,63,'俯视定位 · 北 ↑',77)
+ const mm=detached?d.cab:[Math.min(d.cab[0],d.bay[0]),Math.min(d.cab[1],d.bay[1]),Math.max(d.cab[2],d.bay[2]),Math.max(d.cab[3],d.bay[3])]
+ const k=Math.min(655/(mm[2]-mm[0]),390/(mm[3]-mm[1]))
+ const tx=v=>1620+(v-(mm[2]+mm[0])/2)*k,ty=v=>475+(v-(mm[3]+mm[1])/2)*k
+ const record=(a,col,stroke)=>rect(tx(a[0]),ty(a[1]),(a[2]-a[0])*k,(a[3]-a[1])*k,col,9,stroke,7)
+ record(d.cab,'#d5a06d',oak)
+ const f=d.cab
+ if(!detached){
+  record(d.bay,'#ffecc5','#b77827')
+  record(d.cart,gold,'#ae6c25')
+  const a=d.cart
+  const e=d.hand==='E'?a[2]:a[0]
+  if(d.hand==='E')line(tx(e)-6,ty(a[1])+12,tx(e)-6,ty(a[3])-12,red,18)
+  else line(tx(a[0])+14,ty(d.hand==='S'?a[3]:a[1]),tx(a[2])-14,ty(d.hand==='S'?a[3]:a[1]),red,17)
+  label((tx(a[0])+tx(a[2]))/2,(ty(a[1])+ty(a[3]))/2,'车',69)
+ }else label(1620,475,'柜',72)
+ const centerX=(tx(f[0])+tx(f[2]))/2
+ if(front==='N')arrow(centerX,ty(f[1])-102,0,90,green)
+ if(front==='S')arrow(centerX,ty(f[3])+102,0,-90,green)
+ if(front==='E')arrow(tx(f[2])+120,split?358:475,-104,0,green)
+ if(exit)arrow(tx(f[2])+15,475,129,0,red)
+ if(wall)line(tx(f[0]),ty(d.hand==='S'?f[3]:f[1]),tx(f[2]),ty(d.hand==='S'?f[3]:f[1]),red,32)
+ label(1650,844,detached?'车在'+where:exit?'绿箭头取衣 · 红箭头取车':split?'车格向前多出 200':wall?'红线为挡墙':'橙红边是扶手',68,exit||wall?red:ink)
+ line(1160,927,2130,927,'#d9cebf',4)
+ const cross=id.endsWith('2')
+ label(1640,1020,exit?'② 东侧口 · 面朝西':detached?'② 车在柜外':wall?'② 端口受阻':split?'② 侧剖 · 深 700':'② 侧剖 · 扶手端',77)
+ const wc=exit?482:cross?500:700,kx=1595-wc/2,high=exit||!detached?960:910
+ if(!detached){
+  rect(kx,Y(960),wc,960,'#f8eedc',0,oak,8)
+  shelf(kx,978,wc)
+ }
+ cart(1595,ground,exit||cross,front==='S'||id==='C2'||id==='D2'||id==='A2')
+ if(wall){rect(kx+5,Y(957),wc-10,951,'#efd7c3');label(1595,Y(500),id==='D3'?'次卧墙':'浴缸墙',84,red)}
+ line(kx-32,ground,kx+wc+33,ground,ink,7)
+ const xx=kx+wc+94
+ line(xx,Y(high),xx,ground,green,4)
+ for(const a of [Y(high),ground])line(xx-15,a,xx+15,a,green,6)
+ rect(xx-49,Y(high/2)-188,98,376,'#fffdf8')
+ label(xx,Y(high/2),detached?'车高 910':'净高 960',68,green,-90)
+ hd(kx,2221,wc,exit?'净口 482':cross?'深 500':detached?'车位 700':split?'深 700':'长 700')
+ return '<svg class="cabillus" viewBox="0 0 2180 2340" role="img" aria-label="'+id+' 生活柜正立面、俯视定位和取车口，单位毫米">'+s+'</svg>'
+}
+function shelfLines(d){
+ const z=spec60(d)
+ const total=z.split?'820 × 500，车段深 700':z.w+' × '+z.dep
+ const bay=z.detached?'独立位 700 × 500，车高 910':z.exit?'侧口净宽 482 × 净高 960，车位长 700':z.wall?'柜下 700 × 500，端口被墙挡':z.split?'开口 500 × 960，深 700，突出 200':'正面净宽 700 × 净高 960，深 500'
+ return [
+ ['柜体宽 × 深',total+' mm'],
+ ['两人衣巾格','每格净宽 '+z.unit+' × 高 500，搭杆离地 1650'],
+ ['随身物品','台面离地 1140，格内净高 162'],
+ ['净衣临放','台面离地 978，格内净高 144'],
+ [z.detached?'柜外停车':'推车下层',bay],
+ [z.tall?'浴袍长挂':'旁边窄格',z.tall?'净宽 '+z.rw+'，衣架杆离地 1650，可调':'净宽 '+z.rw+'，浴袍需折搭']
+ ]
+}
+const upperHint=d=>{
+ const z=spec60(d)
+ return (z.tall?'长挂格贯通上下。':'上层通宽，车位上方的横板支撑待核。')+'两格各宽 '+z.unit+'，按 ('+z.pitch+' − 3 × 18) ÷ 2 试算。'+(z.unit<250?'需先试装浴巾篮。':'')
+}
+function caption60(d){
+ const z=spec60(d)
+ return '<dl class="sizes60">'+shelfLines(d).map(([name,v])=>'<div><dt>'+name+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
+}
+function cabinetCard(d,inline){
+ const z=spec60(d)
+ return '<section class="pocket'+(inline?' inline60':'')+'" aria-label="'+d.id+' 生活柜分配">'+
+ '<div class="cabline"><b>'+d.id+'　生活柜分配</b><span>试排 · mm</span></div>'+
+ '<div class="explain60">'+z.pos+'</div>'+
+ (inline?'<button class="cabclick" aria-label="放大 '+d.id+' 生活柜尺寸图" onclick="zoom('+escId(d.id)+',false,2)">'+cabinet(d)+'</button>':'')+
+ caption60(d)+'<div class="cabhint">'+upperHint(d)+' 仅画离地 1838 以内，上方到顶待量。</div></section>'
+}
 
 function plan(d,m=0,mini=false,pct=pull){
  const {id,wet,tub,cab,dry,wc,sink,bowl,room,door,wcDoor,rail,stack,fold,parts,walls,ward,cart,bed,course}=d
@@ -349,7 +611,7 @@ function plan(d,m=0,mini=false,pct=pull){
  const pair=(b,a,z,s=133,t=114,col=ink)=>{
   let [x,y]=center(b);T(x,y-90,a,s,col);T(x,y+93,z,t,col)
  }
- if(m===2)return cabinet(d,{R,T,L,P,dim,arrow,out:()=>svg})
+ if(m===2)return cabinet(d)
  const a=[...parts,...walls,...room,[-120,-120,0,3166],[-120,4630,0,5500],[0,-120,2190,0],[3090,-120,4360,0],[4160,0,4360,2980],[3760,2980,4360,3180],[3574,4180,4294,4300],[4174,4300,4294,5500],[0,5380,2520,5500],[2520,4180,2579,4300],[3479,4180,3574,4300],[2559,4300,2599,5200]]
  R([0,0,4160,5500],fog);R([0,d.top,1200,5500],'#eee2d0');R([0,2500,2400,5500],'#eee2d0')
  R(wet,'#a7d9d0');R(cab,oak);R(dry,'#ffcd91');
@@ -407,11 +669,12 @@ function plan(d,m=0,mini=false,pct=pull){
   R(z,go?'#fffef9':ind?'#fed8af':'#ffda6b',38,'#935421',11)
   side(z,d.hand,red,44)
   if(d.changeGrip||(!d.grip&&d.aux.length))side(z,d.direction,blue,33)
-  T(...center(z),'车',mini?205:144,ink)
+  T(...center(z),!mini&&m===0&&!ind&&!ref59?'车位':'车',mini?205:136,ink)
  }
  if(!ind&&!ref59)R(d.bay,'#f8d38e',4,'#91522b',9)
  if(!load)car(cart)
  if(!ind&&!ref59)side(cab,d.dir,oak,23)
+
  if(mini){
   T(wx,wy,'浴',270);T(...center(dry),'更',186)
   if(tub)T(...center(tub),'缸',218)
@@ -510,85 +773,6 @@ function plan(d,m=0,mini=false,pct=pull){
  if(flag){R(flag,'#c84221',0,red,13,.30);T(...center(flag),ind?'占用':'墙挡',119,red,0,white)}
  return '<svg role="img" aria-label="'+id+' '+d.name+'" viewBox="-158 '+(load?'-640 4580 4540':'-304 4580 '+(cl?5850:4200))+'">'+svg+'</svg>'
 }
-function cabinet(d,{R,T,L,P,dim,arrow,out}){
- const w=d.cw,ink='#283e37',oak='#ac693f',blue='#2a6371',red='#b44223',gr='#146752',pale='#f5e6d0',paper='#fffdf8'
- const info=internal(d),[slot,hanging,access]=info
- const side=['A3','F','B3'].includes(d.id),flip=['B3','C3','C2','D2','B2'].includes(d.id)
- const x=135,y=2380,span=w-slot,l=x+(flip?0:slot),u=x+(flip?span:0),right=x+w
- const open=slot===0,sideW=side?d.dep:slot?700:700,sideX=1350
- const edgeBlocked=['C3','D3'].includes(d.id)
- const unit=(left,width,cat)=>{
-  const end=left+width,mid=left+width/2
-  R([left,290,end,y],cat?paper:pale,4,ink,9)
-  L(left,520,end,520,oak,16)
-  if(width>180)T(mid,400,cat?'叠放':'上层',60,ink)
-  if(!cat){
-   L(left+24,735,end-24,735,ink,16)
-   if(width>=190){
-    const a=Math.min(86,width/2-18)
-    P([[mid,724],[mid,797],[mid+a,876],[mid+a*.8,1900],[mid-a*.8,1900],[mid-a,876],[mid,797]],blue,10)
-    T(mid,1370,'长挂',61,blue,-90)
-   }else T(mid,1420,'窄格',56,red,-90)
-  }else{
-   const midY=930
-   for(let t of [midY,1140,1402])L(left,t,end,t,oak,17)
-   L(mid,520,mid,midY,oak,11)
-   for(let a of [left+width/4,left+width*.75]){
-    L(a-width*.16,665,a+width*.16,665,blue,17)
-    T(a,808,'衣巾',58,blue)
-   }
-   T(mid,1037,'随身物',61,ink)
-   T(mid,1270,'净衣台',61,ink)
-  }
- }
- if(!open)unit(l,span,false)
- if(!open)unit(u,slot,true)
- else{
-  R([l+270,290,l+span,y],paper,0,ink,10)
-  unit(l+270,span-270,true);unit(l,270,false)
-  T(l+(span+270)/2,1880,'日用',66,ink)
- }
- function trolley(left,width,front=false){
-  const mid=left+width/2,carW=front?430:650,base=y-910
-  if(front){
-   R([mid-215,base,mid+215,base+38],red,14)
-  }else{
-   const end=mid+(d.id==='B3'?-310:310)
-   L(end,base,end,y-75,red,23)
-  }
-  for(const a of [mid-carW*.35,mid+carW*.35])R([a-34,y-75,a+34,y-7],ink,34)
-  for(let j=0;j<2;j++){
-   let top=base+112+j*364
-   R([mid-carW*.45,top,mid+carW*.45,top+280],'#f8d474',30,oak,10)
-   T(mid,top+146,j?'下篮':'上篮',68,ink)
-  }
-  L(mid-carW*.45,y-94,mid+carW*.45,y-94,ink,19)
- }
- if(!open){
-  trolley(u,slot,d.id==='E')
-  if(side||edgeBlocked){
-   R([u,1420,u+slot,y],'#eed3b4',0,oak,10,.91)
-   T(u+slot/2,1850,'更衣侧封板',75,ink)
-   T(u+slot/2,1990,edgeBlocked?'端口遇墙':flip?'出口向右 →':'← 出口向左',64,edgeBlocked?red:ink)
-  }
- }
- T(x+w/2,125,'正面 · '+w+' 宽',79,ink)
- T(sideX+sideW/2,125,open?'独立车位':side?'东侧开口':d.id==='E'?'车格侧剖':'下层剖面',78,ink)
- if(!open){
-  R([sideX,290,sideX+(d.id==='E'?500:sideW),1402],pale,0,oak,10)
-  T(sideX+(d.id==='E'?250:sideW/2),705,'上柜',74,ink)
-  T(sideX+(d.id==='E'?250:sideW/2),859,'深 '+d.dep,64,ink)
-  R([sideX,1402,sideX+sideW,1420],oak)
- }
- R([sideX,1420,sideX+sideW,y],paper,0,ink,8)
- trolley(sideX,sideW,side)
- dim(sideX+sideW+86,open?1470:1420,sideX+sideW+86,y,open?'910 车高':'960',red,57)
- if(open)T(sideX+sideW/2,1080,'不占柜底',75,blue)
- dim(sideX,y+97,sideX+sideW,y+97,side?'500 毛深':open?'700 车位':'700',red,62)
- dim(x,y+97,right,y+97,w,red,62)
- T(1180,2710,open?'衣车分开 · 另找 700 × 500':side?'红边为扶手 · 侧口净深暂按 482':d.id==='E'?'车格比上柜向外多 200':'短边扶手能否握住，需看拉车图',71,ink)
- return '<svg role="img" aria-label="'+d.name+' 柜体" viewBox="-55 -60 2490 2900">'+out()+'</svg>'
-}
 
 let compare=false,active=0,pinned='',frame=0
 const modal=document.querySelector('dialog')
@@ -605,7 +789,8 @@ function card(d,i){
  return '<article id="plan-'+d.id+'" data-plan="'+d.id+'" class="pane'+(bad(d)?' excluded':'')+'">'+
  (compare?chooseBar:title)+'<div class="meta"><span>'+sub(d)+'</span>'+badge(d)+'</div>'+
  '<button class="plot" aria-label="放大 '+d.id+'" onclick="'+z+'">'+svgFor(d,mode)+'</button>'+
- nums(d)+'<div class="note">'+line+'</div><p>'+p+'</p><p class="warn">'+alert+'</p>'+
+ nums(d)+(mode===0?cabinetCard(d,true):'')+
+ (mode===2?cabinetCard(d,false)+'<p class="warn">'+alert+'</p>':'<div class="note">'+line+'</div><p>'+p+'</p><p class="warn">'+alert+'</p>')+
  '<div class="actions"><button onclick="'+z+'">放大看图 ↗</button>'+
  (compare?'<button onclick="showAll('+escId(d.id)+')">在全部方案中看</button>':'<button class="pick" onclick="pin('+escId(d.id)+')">加入对比</button>')+'</div></article>'
 }
@@ -747,13 +932,15 @@ function displayZoom(){
  $('zoomCount').textContent=id+'　'+(at+1)+' / '+deck.length
  setTabs($('zoomModes'),zoomMode)
  canvas.innerHTML=svgFor(d,zoomMode)
- $('zoomInfo').innerHTML=nums(d,zoomMode)+'<p>'+note(d,zoomMode)[0]+'</p>'
+ $('zoomInfo').innerHTML=nums(d,zoomMode)+'<p>'+(zoomMode===2?spec60(d).back:note(d,zoomMode)[0])+'</p>'
  fit(false)
 }
-function zoom(id,fromTable=false){
+let inlineFocus=false
+function zoom(id,fromTable=false,detailMode){
  deck=compare&&!fromTable?[...chosen]:DB.map(d=>d.id)
  at=deck.indexOf(id)
- zoomMode=mode
+ inlineFocus=detailMode===2&&mode===0
+ zoomMode=detailMode??mode
  origin=fromTable?'table':id
  modal.showModal()
  displayZoom()
@@ -787,12 +974,13 @@ modal.onclick=e=>{
 }
 modal.onclose=()=>{
  if(origin==='table')return
- const id=deck[at],changed=mode!==zoomMode
+ const id=deck[at],backToCab=inlineFocus&&zoomMode===2,changed=mode!==zoomMode&&!backToCab
  if(!compare){active=indexOf(id);updateActive()}
  if(changed){mode=zoomMode;render()}
  const card=$('plan-'+id)
- if(changed||id!==origin)align(card)
- card.querySelector('.plot').focus({preventScroll:true})
+ const focus=card.querySelector(backToCab?'.cabclick':'.plot')
+ if(changed||id!==origin)align(backToCab?card.querySelector('.pocket'):card)
+ focus.focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,[contenteditable]'))return
