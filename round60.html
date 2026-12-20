@@ -262,21 +262,282 @@ dl.sizes60{font-size:14px;margin:8px 0 5px}
  .sheet .cabbook .foot{font-size:17px;line-height:1.5}
  .sheet .cabbook .warn{font-size:17px;color:#904322}
 }
+
+/* One row per option. Keep the two documents together even on narrow screens. */
+.smallLabel{display:none}
+@media screen {
+ main{max-width:1600px;padding:0 clamp(12px,2.15vw,34px) 60px}
+ main>header{flex-wrap:nowrap;justify-content:flex-start;min-height:56px;border:none;padding:8px 0;letter-spacing:0;gap:17px}
+ main>header h1{font-size:19px;margin:0;display:flex;align-items:center;gap:14px;line-height:1.2}
+ main>header h1 span{font-size:13px;font-weight:550;padding-left:16px;border-left:1px solid #d3d7cb;color:#678077}
+ main>header>.row{margin-left:auto;gap:16px;width:auto;white-space:nowrap;font-size:14px}
+ main>header>.row a{text-decoration:none}
+ main>header>.row a:hover{text-decoration:underline}
+ #dock{padding:6px 0;background:#f6f4ec;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 12px}
+ #dock .switcher button,#dock .tabs button,#dock .pager button{min-height:34px;padding:6px 11px;font-size:14px}
+ #dock .pager{gap:6px}
+ #dock .pager button{background:transparent;border-color:#bfcfc4;color:#125c50;white-space:nowrap}
+ #dock #next{color:white;background:#155c4e;border-color:#155c4e}
+ #dock #modes{grid-row:1;grid-column:2;justify-content:center}
+ .jump60{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;color:#134d41;min-width:52px}
+ #counter{min-width:26px;font-size:15px}
+ .jump60:not(.pair60)::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}
+ .jump60 select{cursor:pointer;opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0}
+ .jump60:focus-within{outline:2px solid #b93e1a;border-radius:4px}
+ #trio{display:flex;align-items:center;gap:6px;margin:8px 0;color:#566e62;font-size:13px}
+ #trio button{font-size:13px;font-weight:600;display:block;border:1px solid transparent;border-radius:6px;padding:4px 10px;white-space:nowrap;margin:0;background:transparent}
+ #trio button[aria-pressed=true]{background:#e2ede5;color:#155b4c;border-color:#b7d5c6}
+ #trio button:hover{border-color:#89b6a2}
+ #trio .tip60{margin-left:auto}
+ #trio .jumpName{margin-right:5px}
+ #cards.gallery:is([data-mode="0"],[data-mode="2"]){grid-template-columns:minmax(0,1fr);gap:16px}
+ #cards .twin60{container-type:inline-size;container-name:pair;padding:0 clamp(12px,1.25vw,21px);scroll-margin-top:6px;overflow:visible}
+ #cards .twin60.isActive{box-shadow:none;border-color:#aac3b6}
+ .twin60 .spreadTitle{display:flex;align-items:center;gap:12px;min-height:52px;flex-wrap:nowrap;border-bottom:1px solid #e0e1d5;padding:7px 0}
+ .twin60 .spreadTitle h2{font-size:18px;white-space:nowrap;min-height:30px}
+ .twin60 .code{min-width:39px;height:30px;font-size:16px;border-radius:6px}
+ .twin60 .sub60{font-size:14px;color:#496759;white-space:nowrap}
+ .twin60 .spreadTitle button{line-height:1.3;white-space:nowrap;font-size:14px;color:#125c50;padding:5px 9px}
+ .twin60 .spreadTitle .pick,.twin60 .return60{margin-left:auto}
+ .twin60 .spreadTitle .pick[aria-pressed=true]{color:white}
+ .twin60 .compSelect{flex:1;min-width:0}
+ .twin60 .compSelect select{padding:3px 4px;font-size:16px}
+ .twin60 .compSelect button{min-width:31px;width:31px;font-size:18px}
+ .twin60 .spread60{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,24vw,380px);gap:0}
+ .drawings60{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;min-width:0}
+ .twin60 .spread60 .drawings60>button,#cards .twin60 .plot,.twin60 .pocket .cabclick{display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;position:relative;border:none;border-radius:0;background:none;min-width:0;width:100%;padding:0 clamp(10px,1vw,17px) 13px;cursor:zoom-in}
+ #cards .twin60 .drawings60 .plot:first-child{padding-left:0}
+ .spread60 .drawings60>button+button{box-shadow:-1px 0 0 #e9e7dd}
+ .cap60{display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;height:40px;color:#395e51;font-size:15px;white-space:nowrap}
+ .cap60 b{font-weight:600}
+ .cap60>span{font-weight:500;color:#557166;font-size:14px}
+ .cap60 i{display:inline-block;font-style:normal;font-size:15px;color:#285c4d;margin-left:5px}
+ .drawings60 button:hover .cap60 i{transform:translate(1px,-1px)}
+ .drawings60 button:hover .cap60 b{text-decoration:underline;text-underline-offset:4px}
+ #cards .twin60 .drawings60 button svg{margin:auto;width:100%;height:clamp(300px,min(33vw,calc(100dvh - 335px)),610px);max-height:none;overflow:visible;flex:none}
+ .spec60{border-left:1px solid #e9e7dd;min-width:0;padding:10px 0 12px clamp(14px,1.3vw,22px);align-self:stretch;display:flex;justify-content:center;flex-direction:column}
+ .quick60{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:11px 13px;border-radius:9px;background:#e8f0e8;color:#24493c}
+ .quick60>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+ .quick60>div:nth-child(odd){border-right:1px solid #c9dbcd;padding-right:10px}
+ .quick60 span{font-size:13px;white-space:nowrap}
+ .quick60 b{font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums;color:#145949;letter-spacing:-.02em}
+ .guide60{font-size:15px}
+ .walk60{padding:12px 0;line-height:1.65}
+ .tableHead60{font-size:15px;color:#224c3b;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+ .tableHead60 small{font-size:12px;font-weight:450;color:#637469}
+ #cards .spec60 .sizes60{font-size:14px;margin:5px 0 0}
+ #cards .spec60 .sizes60>div{gap:7px;grid-template-columns:5.1em 1fr;line-height:1.45;padding:6px 0}
+ .spec60 dd{overflow-wrap:anywhere}
+ .spec60 dd,.spec60 dt{margin:0}
+ .spec60 dt{white-space:nowrap}
+ .conclusion60{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;border-top:1px solid #e0e1d5;padding:9px 0;font-size:14px;color:#773c22}
+ .conclusion60>span{flex:1;line-height:1.55}
+ .conclusion60 .more60{border:none;padding:0;position:relative;color:#36564a}
+ .more60 summary{font-size:14px;font-weight:540;color:var(--g);white-space:nowrap}
+ .more60[open]{width:100%}
+ .more60[open] summary{margin-bottom:6px}
+ .more60>div{padding:3px 0;line-height:1.6}
+ #cards .cabOnly60{grid-template-columns:1.25fr 1fr}
+ .cabOnly60 .drawings60{grid-template-columns:1fr}
+ .cabOnly60 .spec60{padding-inline:clamp(15px,3vw,45px)}
+ #cards .cabOnly60 .drawings60 button svg{height:clamp(360px,min(45vw,calc(100dvh - 320px)),720px)}
+ #cards.duo .twin60{padding-inline:12px}
+ #cards.duo .sub60{display:none}
+ @media(max-height:800px){
+  main>header{min-height:44px;padding:5px 0}
+  #dock{padding:4px 0}
+  #trio{margin:5px 0}
+  .twin60 .spreadTitle{min-height:46px;padding:5px 0}
+  .twin60 .cap60{height:33px;font-size:14px}
+  .spec60{padding-block:7px}
+  .quick60{padding:8px 10px;gap:6px 10px}
+  .walk60{font-size:14px;line-height:1.45;padding:8px 0}
+  #cards .spec60 .sizes60{font-size:13px}
+  #cards .spec60 .sizes60>div{padding:4px 0}
+ }
+ @media(max-width:1100px){
+  main>header>.row{gap:10px;font-size:13px}
+  #dock{gap:6px}
+  #dock .switcher button,#dock .tabs button,#dock .pager button{font-size:13px;padding:5px 8px}
+  .jump60{min-width:42px}
+  #dock .pager{gap:3px}
+ }
+ @media(max-width:960px){#cards.duo:has(.twin60){grid-template-columns:1fr}}
+ @media(max-width:830px){
+  main>header h1{font-size:16px;gap:8px}
+  main>header .previous60{display:none}
+  main>header{gap:9px}
+  main>header h1 span{padding:0;border:none}
+  #dock .tabs button{padding-inline:5px}
+  #dock .switcher button{padding-inline:6px}
+  #dock .pager button{padding-inline:6px}
+  #dock .tabs{gap:0}
+ }
+ @media(max-width:730px){
+  main{padding-inline:8px}
+  main>header{padding:7px 0;min-height:40px;gap:6px}
+  main>header>a:first-child{font-size:16px!important;gap:5px!important}
+  main>header>a:first-child svg{width:23px!important}
+  main>header h1{font-size:15px;letter-spacing:0}
+  main>header h1 span{font-size:11px}
+  main>header>.row{gap:10px;line-height:1.2;font-size:12px;letter-spacing:0}
+  main>header .download{padding:6px 7px}
+  main>header .home60,main>header .toc60{display:none}
+  #trio{margin:6px 0;gap:3px;justify-content:space-between}
+  #trio button{font-size:13px;padding:4px 8px}
+  #trio .jumpName,#trio .tip60{display:none}
+  #dock{margin:0 -8px;padding:4px 8px;grid-template-columns:1fr auto;gap:2px}
+  #dock #modes{grid-row:2;grid-column:1/-1;justify-content:space-between}
+  #dock .switcher{padding:2px}
+  #dock .switcher button,#dock .tabs button,#dock .pager button{font-size:13px;padding:5px 8px;min-height:32px}
+  #dock .tabs button{flex:1}
+  #dock .pager{gap:4px}
+  .jump60{min-width:38px}
+  #counter{font-size:14px;min-width:21px}
+  #cards .twin60{padding-inline:10px}
+ }
+ @media(max-width:520px){
+  main>header h1{font-size:0;gap:0}
+  main>header h1 span{font-size:12px}
+ }
+ @media(max-width:370px){
+  #dock .pager{gap:2px}
+  #dock .switcher button,#dock .pager button{font-size:12px;padding-inline:5px}
+  #trio button{padding-inline:5px;font-size:12px}
+  main>header>.row{gap:7px}
+  main>header>.row a{font-size:11px}
+ }
+ @container pair (max-width:940px) {
+  #cards .twin60 .spread60{grid-template-columns:1fr}
+  .twin60 .spreadTitle{gap:8px;min-height:43px}
+  .twin60 .sub60{display:none}
+  .twin60 .spec60{padding:0;border:0}
+  .twin60 .quick60{grid-template-columns:repeat(4,1fr);padding:9px 12px;gap:0}
+  .twin60 .quick60>div{justify-content:center;border-right:1px solid #c9dbcd;padding:0 6px;gap:8px}
+  .twin60 .quick60>div:last-child{border:0}
+  .twin60 .guide60{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;padding:10px 0}
+  .twin60 .walk60{font-size:14px;padding:0;line-height:1.5}
+  .twin60 .tableHead60{display:none}
+  #cards .spec60 dl.sizes60{font-size:13px;margin:0}
+  #cards .spec60 dl.sizes60>div{padding:3px 0}
+  .twin60 .cap60{height:35px}
+  #cards .twin60 .drawings60 button svg{height:clamp(195px,min(46cqw,calc(100dvh - 530px)),460px)}
+  #cards .twin60 .cabOnly60 .drawings60 button svg{height:clamp(250px,min(65cqw,calc(100dvh - 530px)),550px)}
+  .twin60 .conclusion60{font-size:13px;gap:4px 10px}
+ }
+ @container pair (max-width:660px){
+  .twin60 .spreadTitle h2{font-size:16px;gap:6px}
+  .twin60 .code{min-width:31px;height:27px;font-size:14px}
+  .twin60 .spreadTitle .pill{font-size:11px}
+  .twin60 .spreadTitle button{font-size:12px;padding:5px 6px}
+  .twin60 .compSelect select{font-size:13px;padding-inline:0}
+  .twin60 .compSelect{gap:3px}
+  .twin60 .compSelect button{width:24px;min-width:24px;padding:3px 0}
+  #cards .twin60 .drawings60 button svg{height:min(47cqw,296px)}
+  #cards .twin60 .drawings60>button{padding:0 6px 7px}
+  #cards .twin60 .drawings60 .cabclick{padding-right:0}
+  .twin60 .cap60{height:31px;font-size:13px}
+  .cap60>span{font-size:12px}
+  .cap60 i{font-size:12px;margin-left:1px}
+  .twin60 .quick60{padding:7px 2px;border-radius:6px}
+  .twin60 .quick60>div{display:grid;gap:0;padding:0 2px;justify-items:center}
+  .twin60 .quick60 span{font-size:12px}
+  .twin60 .quick60 b{font-size:17px}
+  .twin60 .guide60{display:block;padding:6px 0}
+  .twin60 .walk60{font-size:13px;margin:0 0 6px}
+  #cards .spec60 dl.sizes60>div{font-size:13px;padding:3px 0}
+  .twin60 .conclusion60{font-size:13px;gap:6px;padding:7px 0}
+  .twin60 .more60 summary{font-size:13px}
+  .twin60 .drawings60 .fullLabel{display:none}
+  .twin60 .drawings60 .smallLabel{display:inline}
+  .twin60 .cabOnly60 .drawings60 .fullLabel{display:inline}
+  .twin60 .cabOnly60 .drawings60 .smallLabel{display:none}
+ }
+ @container pair (max-width:360px) {
+  .twin60 .spreadTitle{gap:5px}
+  .twin60 .spreadTitle h2{font-size:14px}
+  .twin60 .spreadTitle .pill{font-size:11px;padding:2px 4px}
+  .twin60 .spreadTitle button{padding:5px 4px;font-size:11px}
+  #cards .twin60 .spec60 dl.sizes60>div{font-size:12px;gap:4px}
+  .twin60 .quick60 span{font-size:11px}
+  .twin60 .walk60{font-size:12px}
+ }
+ @container pair (max-width:320px) {
+  .twin60 .spreadTitle .pill{display:none}
+  .twin60 .spreadTitle h2{font-size:13px}
+  .twin60 .cap60,.twin60 .cap60>span{font-size:11px}
+  .twin60 .quick60 span{font-size:11px}
+ }
+}
+@media screen and (min-width:375px) and (max-width:730px) {
+ main>header .home60{display:inline}
+}
+@media screen and (max-width:730px) and (max-height:740px) {
+ #trio{display:none}
+ main>header{min-height:34px;padding-block:4px}
+ .twin60 .quick60{padding-block:4px}
+ .twin60 .walk60{margin-bottom:4px;font-size:12px}
+ #cards .twin60 .spec60 dl.sizes60>div{padding:1px 0;line-height:1.32}
+ .twin60 .conclusion60{padding-block:4px}
+}
+@media screen and (max-height:650px), screen and (min-width:731px) and (max-width:1020px) and (max-height:705px), screen and (min-width:421px) and (max-width:730px) and (max-height:760px) {
+ #cards[data-mode="0"] .twin60:not(:has(.more60[open])) .dimensions60{display:none}
+}
+@media screen and (orientation:landscape) and (max-height:540px) {
+ main{padding-inline:8px}
+ main>header{min-height:30px;padding:2px 0}
+ main>header h1{font-size:15px}
+ main>header>.row{font-size:12px}
+ main>header .download{padding:4px 8px}
+ main>header>a:first-child{font-size:16px!important;gap:5px!important}
+ main>header>a:first-child svg{width:22px!important;height:23px!important}
+ #trio{display:none}
+ #dock{margin:0 -8px;padding:2px 8px;grid-template-columns:auto minmax(0,1fr) auto;gap:2px}
+ #dock #modes{grid-row:1;grid-column:2;justify-content:center;gap:0}
+ #dock .switcher{padding:1px}
+ #dock .switcher button,#dock .tabs button,#dock .pager button{font-size:12px;padding:3px 5px;min-height:28px;flex:none}
+ #dock .pager{gap:2px}
+ #cards .twin60{padding-inline:9px}
+ #cards .twin60 .spreadTitle{min-height:32px;padding:2px 0}
+ .twin60 .spreadTitle h2{font-size:14px;min-height:25px}
+ .twin60 .spreadTitle .code{height:23px;font-size:13px;min-width:29px}
+ .twin60 .spreadTitle .pill{font-size:11px;padding:2px 5px}
+ .twin60 .spreadTitle button{font-size:12px;padding:3px 6px}
+ #cards[data-mode="0"] .twin60 .spread60{grid-template-columns:minmax(0,1fr) 28%}
+ #cards[data-mode="0"] .twin60 .spec60{border-left:1px solid #e9e7dd;padding:3px 0 3px 9px}
+ #cards[data-mode="0"] .twin60 .cap60{height:24px;font-size:12px}
+ .twin60 .cap60>span{font-size:12px}
+ #cards[data-mode="0"] .twin60 .drawings60 button{padding:0 8px 4px}
+ #cards[data-mode="0"] .twin60 .drawings60 button svg{height:clamp(112px,calc(100dvh - 178px),355px)}
+ .twin60 .spread60:not(.cabOnly60) .drawings60 .fullLabel{display:none}
+ .twin60 .spread60:not(.cabOnly60) .drawings60 .smallLabel{display:inline}
+ #cards[data-mode="0"] .twin60 .quick60{grid-template-columns:1fr 1fr;gap:5px 0;padding:6px 2px}
+ .twin60 .quick60>div{display:grid;padding:0 2px;justify-items:center;gap:0}
+ .twin60 .quick60>div:nth-child(even){border:none}
+ .twin60 .quick60 span{font-size:11px}
+ .twin60 .quick60 b{font-size:16px}
+ .twin60 .guide60{display:block;padding:4px 0}
+ .twin60 .walk60{font-size:12px;line-height:1.4;padding:0;margin:0}
+ .twin60 .conclusion60{font-size:12px;padding:4px 0}
+ .twin60 .more60 summary{font-size:12px}
+}
+@media screen and (orientation:landscape) and (max-height:540px) and (max-width:620px) {
+ #dock .switcher button,#dock .tabs button,#dock .pager button{padding:3px;font-size:11px}
+ #dock .jump60{min-width:31px}
+ #dock .jump60 #counter{font-size:12px}
+}
 </style></head><body>
 <main>
-<header><a style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#234639;font:700 21px serif" href="index.html"><svg style="width:31px" viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><b>第 60 轮　/　北 ↑ · mm</b><div class="row"><a href="round59.html">‹ 上一轮</a><a href="index.html#r60">历轮</a><a href="current.html?v=60-1&amp;opt=60A3#wash">全屋对照</a><a class="download" href="round60.pdf?v=cab1">图册 PDF ↓</a></div></header>
-<h1>放回浴缸，车从哪边出来？</h1>
-<p id="opening">每张平面都配一张生活柜尺寸图。<a class="shelfLink" href="round60-cabinets.pdf">15 张柜图 PDF ↓</a><a href="#choices">尺寸总表 ↓</a></p>
-<div id="trio"></div>
+<header><a style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#234639;font:700 21px serif" href="index.html"><svg style="width:31px" viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><h1><span>第 60 轮</span>泡缸与推车</h1><div class="row"><a class="previous60" href="round59.html">上一轮</a><a href="index.html#r60">历轮</a><a class="home60" href="current.html?v=60-3&amp;opt=60A3#wash">全屋</a><a class="toc60" href="#choices">尺寸表</a><a href="round60-cabinets.pdf">柜图 PDF</a><a class="download" href="round60.pdf?v=cab1">图册 PDF ↓</a></div></header>
 <div id="dock">
  <div class="switcher" role="group" aria-label="阅读方式">
-  <button id="all">连看 15 图</button><button id="compare">双案对比</button>
+  <button id="all">连看 15 案</button><button id="compare">双案对比</button>
  </div>
  <div id="modes" class="tabs" role="group" aria-label="图纸内容"></div>
- <div class="pager"><button id="prev">‹ 上一个</button><b id="counter"></b><button id="next">下一个 ›</button></div>
+ <div class="pager"><button id="prev">‹ 上一个</button><label class="jump60"><b id="counter"></b><select aria-label="跳到指定方案" id="jump60"></select></label><button id="next">下一个 ›</button></div>
  <div id="trial" hidden><button id="park">停好</button><input id="slide" type="range" aria-label="拉出与转向进度" min="0" max="100" value="50"><output id="position">拉 100%</output><button id="out">拉出</button><button id="goNorth">北推</button></div><div id="pinBar" hidden></div>
 </div>
-<nav id="pairs" hidden aria-label="常用对照"></nav>
+<div id="trio" aria-label="直达方案"></div><nav id="pairs" hidden aria-label="常用对照"></nav>
 <div class="delta" id="diff" hidden></div>
 <div id="legend"></div>
 <div id="cards" class="gallery"></div>
@@ -300,7 +561,7 @@ const $=id=>document.getElementById(id),byId=Object.fromEntries(DB.map(d=>[d.id,
 const sizeText=b=>(b[2]-b[0])+' × '+(b[3]-b[1])
 const dimsList=['平面','拉车','柜内','更衣','门口','开柜']
 const legend=[
- '黄色标出下层车位，红边是扶手。紫虚线是帘，绿框是次卧门前 900 × 900。往下看生活柜正面和取车方向。',
+ '黄色标出下层车位，红边是扶手。紫虚线是帘，绿框是次卧门前 900 × 900。左看平面，右看生活柜。',
  '滑杆前半段试拉，后半段看转向。A3、F 蓝圆换手推车，其他可试方案后段只验车身。橙色虚线为车身中心轨迹。未通过的停在最后可达点。',
  '左图是站在更衣区看到的立面。右上看朝向，右下看取车口。尺寸单位 mm，台面和挂杆均从完成地面量起。',
  '绿线进帘，橙线进浴。两段按先后画，浴门折起为蓝块。帘子关闭后再进浴室。未走通的路不画。',
@@ -774,6 +1035,77 @@ function plan(d,m=0,mini=false,pct=pull){
  return '<svg role="img" aria-label="'+id+' '+d.name+'" viewBox="-158 '+(load?'-640 4580 4540':'-304 4580 '+(cl?5850:4200))+'">'+svg+'</svg>'
 }
 
+// Narrow previews keep the same geometry. Full labels remain in the enlarged drawing.
+function readingSize(s,cab){
+ return s.replace(/<text ([^>]+)>([^<]*)<\/text>/g,(full,props,txt)=>{
+  let content=txt,size=0
+  if(cab){
+   if(txt.startsWith('总宽 ')){content=txt;size=104}
+   if(txt.includes('取衣正面')){content='取衣面';size=109}
+   if(txt.includes('俯视定位')){content='俯视 ↑';size=109}
+   if(txt==='车'||txt==='柜')size=113
+   if(txt==='甲'||txt==='乙')size=115
+   if(txt==='上篮'||txt==='下篮'){content=txt[0];size=100}
+   if(txt==='板后停车'){content='板后停车';size=111}
+   if(txt==='端口遇墙')size=109
+   if(txt==='日用品'||txt==='留空')size=101
+   if(txt==='净衣台'||txt==='随身物'||txt==='浴袍')size=96
+   if(txt.startsWith('② ')){content=txt.split(' ·')[0].slice(2);size=106}
+   if(txt.startsWith('净口 ')||txt.startsWith('净高 ')||txt.startsWith('车高 ')||txt==='深 500'||txt==='深 700'){content=txt.split(' ').at(-1);size=95}
+   if(txt.startsWith('车格宽 ')||txt.startsWith('车位长 ')||txt.startsWith('车位 ')||txt.startsWith('长 ')){content=txt.split(' ').at(-1);size=107}
+   if(txt.startsWith('车停柜外')){content='独立停车';size=105}
+  }else{
+   if(txt==='双淋浴'){content='淋浴';size=252}
+   if(txt==='次卧衣柜'){content='衣柜';size=230}
+   if(txt==='双龙头 1500'){content='双龙头盆';size=210}
+   if(txt==='次卧门 900'){content='门 900';size=199}
+   if(txt==='门前预留'){content='门前';size=167}
+   if(txt==='900 × 900'){content='900';size=165}
+   if(txt==='缸位 1230'){content='泡缸';size=230}
+   if(txt==='独厕'||txt==='次卧'||txt==='更衣'||txt==='长挂'||txt==='占用'||txt==='墙挡'){size=txt==='长挂'?162:223}
+   if(txt==='车位'){content='车';size=232}
+   if(txt.startsWith('柜 ')){content='柜';size=221}
+   if(txt==='↑ 北'||txt==='洄游 900'||txt==='客厅方向 ↓'){size=185}
+   if(txt==='侧翻床已放下'){content='放床';size=207}
+   if(/^\d+$/.test(txt))size=232
+  }
+  const short=size?'<text class="smallLabel" '+props.replace(/font-size="[^"]*"/,'font-size="'+size+'"')+'>'+content+'</text>':''
+  return full.replace('<text ','<text class="fullLabel" ')+short
+ })
+}
+const verdict60={
+ A3:'门前和衣柜前都宽裕。取车得出帘，浴袍要折搭。',
+ R:'独立停车，能在帘内投衣。放床后衣柜前剩 690。',
+ F:'能单挂浴袍，淋浴收窄到 1100，衣柜前剩 700。',
+ E:'帘内可投衣。车位比柜面突出 200，更衣只剩 700 宽。',
+ B3:'车身西侧只留 10 才能拉出，余量太小。',
+ D2:'要从车身长边横拉，原扶手靠侧板，待试车。',
+ C2:'浴门靠帘口。原扶手被挡，需另找长边握点。',
+ A2:'向北拉车，人退到墙边时车还没出来。',
+ B2:'向南拉车时，人先碰到遮挡板。',
+ C3:'朝北取车，出口被浴缸下的墙挡住。',
+ D3:'朝南取车，出口对着次卧实墙和衣柜。',
+ A1:'车位侵入次卧门前 490，门前只剩 410。',
+ B1:'车占了更衣区，柜前连续空地只剩 490 深。',
+ C1:'车停在北口后，洄游通道只剩 370 宽。',
+ D1:'车挤占更衣位，不能正常换衣、进浴室。'
+}
+function spread60(d,top,z,actions,cabOnly=false){
+ const a=spec60(d),id=d.id
+ const vals=[['次卧门前',d.front],['衣柜前',d.gap],['每人净宽',a.unit],[a.tall?'长挂净宽':'窄格净宽',a.rw]]
+ const numberBar='<div class="quick60">'+vals.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'
+ const cap=(s,t)=>'<span class="cap60"><b>'+s+'</b><span>'+t+' <i aria-hidden="true">↗</i></span></span>'
+ const left='<button class="plot map60" aria-label="放大 '+id+' 平面图" onclick="'+z+'">'+cap('平面','北 ↑')+readingSize(plan(d,0),false)+'</button>'
+ const right='<button class="'+(cabOnly?'plot':'cabclick')+' join60" aria-label="放大 '+id+' 生活柜尺寸图" onclick="zoom('+escId(id)+',false,2)">'+cap('生活柜',a.w+' × '+a.dep)+readingSize(cabinet(d),true)+'</button>'
+ const child='<div class="drawings60">'+(cabOnly?'':left)+right+'</div>'
+ const table='<div class="dimensions60"><div class="tableHead60">生活柜尺寸 <small>试排 · mm</small></div>'+caption60(d)+'</div>'
+ const facts='<div class="guide60"><div class="walk60">'+a.pos+'</div>'+table+'</div>'
+ const detail='<details class="more60"><summary>尺寸与说明</summary><div>'+guide[id][1]+' '+guide[id][2]+'</div><div>'+a.back+' '+a.robe+' '+upperHint(d)+' 杆高可调，1838 以上待复尺。</div></details>'
+ return '<div class="spreadTitle">'+top+badge(d)+'<div class="sub60">'+sub(d).split(' · ')[0]+'　/　双淋浴 '+sizeText(d.wet)+'</div>'+actions+'</div>'+
+ '<div class="pocket spread60'+(cabOnly?' cabOnly60':'')+'">'+child+'<div class="spec60">'+numberBar+facts+'</div></div>'+
+ '<div class="conclusion60"><span>'+verdict60[id]+'</span>'+detail+'</div>'
+}
+
 let compare=false,active=0,pinned='',frame=0
 const modal=document.querySelector('dialog')
 const indexOf=id=>DB.findIndex(d=>d.id===id)
@@ -786,11 +1118,15 @@ function card(d,i){
  const chooseBar='<div class="compSelect"><button aria-label="上一个方案" onclick="shiftSide('+i+',-1)">‹</button><select aria-label="选择第 '+(i+1)+' 个方案" onchange="choose('+i+',this.value)">'+DB.map(t=>'<option value="'+t.id+'" '+(t.id===d.id?'selected':'')+'>'+t.id+'　'+t.name+'</option>').join('')+'</select><button aria-label="下一个方案" onclick="shiftSide('+i+',1)">›</button></div>'
  const title='<h2 class="cardTitle"><span class="code">'+d.id+'</span>'+d.name+'</h2>'
  const z='zoom('+escId(d.id)+')'
+ if(mode===0||mode===2){
+  const act=compare?'<button class="return60" onclick="showAll('+escId(d.id)+')">回到连看</button>':'<button class="pick" onclick="pin('+escId(d.id)+')">加入对比</button>'
+  return '<article id="plan-'+d.id+'" data-plan="'+d.id+'" class="pane twin60'+(bad(d)?' excluded':'')+'">'+spread60(d,compare?chooseBar:title,z,act,mode===2)+'</article>'
+ }
  return '<article id="plan-'+d.id+'" data-plan="'+d.id+'" class="pane'+(bad(d)?' excluded':'')+'">'+
  (compare?chooseBar:title)+'<div class="meta"><span>'+sub(d)+'</span>'+badge(d)+'</div>'+
  '<button class="plot" aria-label="放大 '+d.id+'" onclick="'+z+'">'+svgFor(d,mode)+'</button>'+
- nums(d)+(mode===0?cabinetCard(d,true):'')+
- (mode===2?cabinetCard(d,false)+'<p class="warn">'+alert+'</p>':'<div class="note">'+line+'</div><p>'+p+'</p><p class="warn">'+alert+'</p>')+
+ nums(d)+
+ '<div class="note">'+line+'</div><p>'+p+'</p><p class="warn">'+alert+'</p>'+
  '<div class="actions"><button onclick="'+z+'">放大看图 ↗</button>'+
  (compare?'<button onclick="showAll('+escId(d.id)+')">在全部方案中看</button>':'<button class="pick" onclick="pin('+escId(d.id)+')">加入对比</button>')+'</div></article>'
 }
@@ -811,6 +1147,10 @@ function urlState(){
 function updateActive(){
  const n=pairIndex(),label=compare?(n<0?'自选':(n+1)+'/'+pairs.length):DB[active].id
  $('counter').textContent=label
+ $('jump60').value=DB[active].id
+ $('jump60').disabled=compare
+ $('jump60').parentNode.classList.toggle('pair60',compare)
+ for(const btn of $('trio').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.jump===label))
  $('counter').title=compare?'对比组':'第 '+(active+1)+' 张，共 '+DB.length+' 张'
  for(const card of $('cards').children)card.classList.toggle('isActive',!compare&&card.dataset.plan===DB[active].id)
 }
@@ -834,6 +1174,10 @@ function render(){
  $('pairs').innerHTML=pairs.map(([s,a,b],i)=>'<button onclick="pick('+i+')" aria-pressed="'+(chosen[0]===a&&chosen[1]===b)+'">'+s+'</button>').join('')
  setTabs($('modes'),mode)
  $('legend').textContent=legend[mode]
+ $('legend').hidden=mode===0||mode===2
+ $('trio').hidden=compare
+ $('cards').dataset.mode=mode
+ $('dock').dataset.mode=mode
  $('cards').className=compare?'duo':'gallery'
  $('cards').innerHTML=(compare?chosen.map(id=>byId[id]):DB).map(card).join('')
  $('diff').textContent=comparison(...chosen.map(id=>byId[id]))
@@ -843,6 +1187,8 @@ function render(){
  refreshPins();updateActive();urlState()
 }
 function align(el){el.scrollIntoView({block:'start',behavior:'instant'})}
+$('jump60').innerHTML=DB.map(d=>'<option value="'+d.id+'">'+d.id+'　'+d.name+'</option>').join('')
+$('jump60').onchange=e=>showAll(e.target.value)
 function jump(i){
  active=cycle(i,DB.length)
  updateActive()
@@ -979,7 +1325,7 @@ modal.onclose=()=>{
  if(changed){mode=zoomMode;render()}
  const card=$('plan-'+id)
  const focus=card.querySelector(backToCab?'.cabclick':'.plot')
- if(changed||id!==origin)align(backToCab?card.querySelector('.pocket'):card)
+ if(changed||id!==origin)align(card)
  focus.focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
@@ -1009,7 +1355,8 @@ $('out').onclick=()=>tryPull(50)
 
 $('goNorth').onclick=()=>tryPull(100)
 
-$('trio').innerHTML=['A3','E','F','R'].map((id,i)=>'<button onclick="showAll(\''+id+'\')" aria-label="看 '+byId[id].name+'">'+plan(byId[id],0,true)+'<span><b>'+['A3 侧取','E 分段','F 长挂','R 无缸'][i]+'</b><small>'+['保住柜前','原把手直拉','缸端错位','上轮基准'][i]+'</small></span></button>').join('')
+$('trio').innerHTML='<span class="jumpName">直达</span>'+['A3','E','F','R'].map((id,i)=>'<button data-jump="'+id+'" onclick="showAll(\''+id+'\')">'+['A3 侧取','E 分段','F 长挂','R 无缸'][i]+'</button>').join('')+'<span class="tip60">点图放大　·　单位 mm</span>'
+updateActive()
 
 </script>
 </body></html>
