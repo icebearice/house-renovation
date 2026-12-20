@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf6ee"><meta name="description" content="挂衣、挂包与换鞋共用一格，鞋放低处。切换回家、开柜、换鞋、照镜与搬运，按实际鞋宽对比容量。"><title>玄关五案 · 同格换鞋 · 起居与三餐｜居所志</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf6ee"><meta name="description" content="同一面 2350 毫米的玄关墙，分开规划随手台、鞋柜和衣架。六种立面可切换，逐层核对鞋位与衣长。"><title>玄关六案 · 随手台与鞋柜 · 起居与三餐｜居所志</title>
 <style>
 :root{--p:#faf6ee;--ink:#263c36;--g:#166652;--accent:#a64725;--light:#e3ddcf;--mut:#5c6a61}
 *{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--ink);font:16px/1.62 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
@@ -41,44 +41,69 @@ main{max-width:1190px;width:94%;margin:25px auto 60px}a{color:var(--g);text-unde
 @media print{.page .cover svg{height:188px}.page .grid figure:first-child svg{height:430px}.page .grid figure:last-child svg{height:393px}.page .call{line-height:1.5}.page .sketch svg{height:185px}.page .sketch p{font-size:13px}.page .compareH svg{height:175px}.page .refs p{line-height:1.5;margin:4px 0}.page .refs h3{margin:7px 0 0;padding-top:6px;font-size:15px}.page .intro{line-height:1.5}.page .sidelist p{line-height:1.45}}
 .printHeights{display:flex;gap:12px;justify-content:space-evenly;color:var(--g);font-size:12px;text-align:center;margin:10px 0}.printHeights svg{height:119px}.printHeights b{display:block}
 @media screen and (max-width:380px){.picker button{font-size:12px;padding:6px}.picker b{font-size:12px;margin:0}}
+
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.tile{padding:14px;text-align:left}.tile svg{max-height:300px}.tile .note{font-size:14px}.tile b{font-size:17px}.tile.current{background:#f2f6ed}
+#display .actions{margin:8px 0 10px}.actions button{flex:1;padding:8px 4px}
+.miniJump{display:flex;gap:18px;margin-bottom:14px;font-size:14px;flex-wrap:wrap}
+.right svg{max-height:365px}.dimRow{font-weight:600;margin-bottom:4px}.mapkey{color:var(--accent)}
+.grid figure svg{max-height:562px}.grid{gap:30px}.picker{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+abbr{text-decoration:none}#stock .picker{margin-top:14px}.picker input{font:inherit;background:white;border:1px solid var(--light);padding:4px 8px;width:81px;border-radius:5px}
+a{cursor:pointer}.bars{margin:18px 0 8px}.bars div{display:flex;text-align:center;color:white;min-height:28px;line-height:1.2;margin:3px 0;gap:2px}.bars span{display:flex;min-width:0;align-items:center;justify-content:center;padding:6px 0;font-size:13px}
+.shoeList{display:flex;flex-direction:column;gap:5px}.showpair{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.showpair span{padding:4px 10px;border-radius:6px;background:#e7eee8}.splitDesk{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+#testShoe svg{max-height:175px}#tiles{margin-top:12px}.hint{border-bottom:1px solid var(--light);padding-bottom:13px;margin:8px 0}
+#details{line-height:1.7}#details h3,.refs h3{margin:12px 0 4px;color:var(--g)}.blueprint{background:#faf5e9;border-radius:10px;padding:10px}.smalltext{font-size:14px}
+@media screen and (max-width:900px){nav{grid-template-columns:repeat(3,1fr)}.grid{gap:12px}.tiles{grid-template-columns:1fr 1fr}.splitDesk{grid-template-columns:1fr}.grid figure svg{max-height:540px}}
+@media screen and (max-width:600px){.actions{display:grid;grid-template-columns:repeat(3,1fr)}.actions button{padding:6px 4px;font-size:13px}.tile b{font-size:14px}.tile{padding:7px}.tile .note{font-size:12px}.tiles{gap:7px}.miniJump{gap:12px;font-size:13px}.call{font-size:14px}.bars span{font-size:11px}.picker{gap:5px}.showpair{font-size:14px}#display{padding-top:8px}.picker button{padding:7px}.picker input{width:65px}.siterow{gap:12px}.grid .right svg{max-height:316px}nav button{font-size:14px}.splitDesk{gap:12px}}
+@media print{.page .cover svg{height:192px}.page .grid{gap:16px}.page .grid figure:first-child svg{height:442px}.page .grid figure:last-child svg{height:403px}.page .bars{margin:9px 0}.page .bars span{padding:4px 0}.page .sketch{gap:14px}.page .sketch svg{height:135px}.page .sketch p{font-size:14px}.page .dimRow{font-size:15px}.page .refs p{line-height:1.55}.page .grid .note{font-size:13px}.page .hint{margin:4px 0}.page .cover b{font-size:14px}.page .cover>div{padding:6px}.page .call{padding:9px 12px}.page .metrics{margin:8px 0}.page .desc{min-height:48px}.page h2{margin-top:12px}}
+@media print{
+ .page .grid{grid-template-columns:1fr 1fr;gap:18px}
+ .page .grid figure:first-child svg,.page .grid figure:last-child svg{height:352px}
+ .page .desc{min-height:23px}
+ .page .sketch{gap:12px}
+ .page .sketch svg{height:118px}
+ .page .sketch p{font-size:13px}
+ .page .cover svg{height:209px}
+ .page .miniMap{display:grid;grid-template-columns:190px 1fr;gap:15px;align-items:center;margin-top:13px}
+ .page .miniMap svg{height:246px}
+ .page .miniMap p{margin:4px 0}
+ .page .refs p{font-size:13.6px}
+}
+
+.zoom{color:var(--g);font-size:13px;padding:4px 9px;margin:4px 0}
+#zoomPane{border:none;border-radius:14px;background:#fffcf6;color:var(--ink);padding:15px;width:min(96vw,1000px);max-width:98vw}
+#zoomPane::backdrop{background:#172c27ac}
+#zoomPane .line{align-items:center;font-size:15px}
+#zoomPane button{padding:7px 13px;font-size:14px}
+#zoomStage{overflow:auto;max-height:69vh;padding:7px 0;margin:10px 0}
+#zoomStage svg{height:64vh;max-width:100%}
+#zoomStage.enlarged svg{width:max(800px,145%);height:auto;max-width:none}
+@media print{#zoomPane{display:none}}
 </style></head><body>
 <main id="top">
-<div class="sitehead"><a class="brand" href="../../index.html#topics"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><a href="./" style="margin-left:auto">起居与三餐</a><a class="wideOnly" href="../../current.html?v=61f2#entry">全屋现状</a><a class="book" href="foyer.pdf?v=f2">七页图册 PDF ↗</a></div>
-<div class="band"><span>起居与三餐　/　玄关 · 第二版</span><span>沿墙 2350 mm</span></div>
-<h1>衣包挂上，翻凳换鞋</h1>
-<p class="intro">挂衣、挂包和换鞋共用一格。A 案把省下的 400 毫米全部给随手台和低位鞋柜。高柜只放轻物。</p>
-<nav id="tabs" aria-label="五个方案"></nav>
+<div class="sitehead"><a class="brand" href="../../index.html#topics"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><a href="./" style="margin-left:auto">起居与三餐</a><a class="wideOnly" href="../../current.html?v=61f3#entry">全屋现状</a><a class="book" href="foyer.pdf?v=f3">八页图册 PDF ↗</a></div>
+
+<div class="band"><span>起居与三餐　 /　 玄关 · 第三版</span><span>沿墙 2350 mm</span></div>
+<h1>随手台收短，鞋柜留宽</h1>
+<p class="intro">从门边挂伞，挂好衣包，坐下换鞋。中段留给随手放的东西，向里再挂长衣。先看 A 和 B，两张台面一样长，差别在衣摆下方。</p>
+<div class="miniJump"><a href="#gallery">六案并排 ↓</a><a href="#stock">试排鞋子 ↓</a><a href="#seat">门边细节 ↓</a><a href="foyer-02.html">看上版 1100 台面 ↗</a></div>
+<nav id="tabs" aria-label="六个方案"></nav>
 <article id="display">
-<div class="picker" id="heights"><b>台高 mm</b></div>
+<div class="picker" id="heights"></div>
 <div id="mainView"></div>
 </article>
-<section class="sheet"><div class="t">01　/　试坐与开合</div><h2>包和外套都挂上，还能坐吗？</h2><div id="seatDetail"></div></section>
-<section class="box sheet"><div class="t">02　/　同一视角</div><h2>把台面抬高，看开口与柜门的比例</h2><p class="intro">开口上沿固定在 1700。点击下方任一高度，联动上面的立面和鞋层。台面宽度跟随所选方案。</p><div class="compareH" id="hPics"></div><div id="tray"></div></section>
-<section class="sheet"><div class="t">03　/　五案并排</div><h2>前面共用，里面怎么收尾？</h2><p class="intro">左边靠门，右边通往钢琴。点小图可直接切换。前三案保留独立衣架杆。</p><div class="tiles" id="tiles"></div></section>
-<section class="box sheet" id="stock"><div class="t">04　/　鞋柜容量</div><h2>只数台面以下的鞋</h2><p>一双的宽度包括两只鞋和鞋间空隙。宽鞋、高鞋请按实物试摆。两双日常鞋另放在下方悬空处，不计入柜内。</p><div class="picker" id="pairs"></div><div class="picker" id="levels"></div><div id="count"></div></section>
-<section class="box sheet" id="details"></section>
-<div class="siterow"><a href="../../current.html?v=61f2#entry">全屋现状 · 玄关</a><a href="kitchen.html?v=k3#edge">厨房与入户</a><a href="foyer-01.html">前版分列五案</a><a href="shoes.html">早期柜底对照</a><a href="foyer.pdf?v=f2">七页图册 ↗</a><a href="#top">回到顶部 ↑</a></div>
-</main><div id="paper" class="print"></div>
+<section class="sheet" id="gallery"><div class="t">01　/　同尺立面</div><h2>这 2350 毫米，怎么分最顺手？</h2><p class="intro">点图回到上方切换立面。浅色顶柜只放低频轻物。鞋数跟随台高和鞋宽变化，门边两双另算。</p><div class="tiles" id="tiles"></div></section>
+<section class="box sheet" id="stock"><div class="t">02　/　逐格排鞋</div><h2>两双能不能并排，直接看余量</h2><p>一双占宽含两只鞋和取放空隙。默认把 220 和 260 的鞋交替摆放，可切到同宽，或输入自己量的数。换层高后记得核对鞋面和鞋帮。</p>
+<div class="picker" id="pairs"></div><div class="picker"><label for="custom">实测每双占宽　</label><input id="custom" type="number" min="160" max="340" step="1" inputmode="numeric" placeholder="240" /> mm <button id="actual">试放</button><span class="note" id="reply" role="status"></span></div>
+<div class="picker" id="levels"></div><div class="picker" id="loss"></div><div id="count" aria-live="polite"></div></section>
+<section class="sheet"><div class="t">03　/　台面试放</div><h2>台面上还能搁个手袋吗？</h2><div id="tray"></div><div class="compareH" id="hPics"></div></section>
+<section class="box sheet" id="seat"><div class="t">04　/　从进门到换鞋</div><h2>伞放在第一步，折凳留在衣包下面</h2><div id="seatDetail"></div></section>
+<section class="sheet" id="details"></section>
+<div class="siterow"><a href="../../current.html?v=61f3#entry">全屋现状 · 玄关</a><a href="kitchen.html?v=k4#around">厨房与入户</a><a href="foyer-02.html">第二版 · 同格换鞋</a><a href="foyer-01.html">第一版 · 分列</a><a href="foyer.pdf?v=f3">八页图册 ↗</a><a href="#top">回到顶部 ↑</a></div>
+<dialog id="zoomPane" aria-labelledby="zoomName"><div class="line"><b id="zoomName"></b><button id="zclose">关闭 ×</button></div><div id="zoomStage"></div><div class="line"><button data-zoom="-1">上一案</button><button id="zscale">看细节</button><button data-zoom="1">下一案</button></div></dialog></main><div id="paper"  class="print"></div>
 <script>
 const $=id=>document.getElementById(id)
-const P=[
- ['A','长挂宽台',750,1100,'long','建议先看','随手台从 700 加宽到 1100。台下两格等宽，室内端保留 500 开放长挂。','500 宽的开放区留给衣架。杆高试取 1750，向外短杆沿进深布置，厚外套要核衣肩。'],
- ['B','大包靠门',850,1000,'long','挂区加宽','挂凳共用区再加宽 100，换一只横向大包试挂。台下分宽窄两格，末端仍可挂大衣。','背板放宽至 760，试挂宽 380 的手袋。两人共用时可多一只钩，包的厚度仍受门边限制。'],
- ['C','短挂加鞋',750,1100,'short','外套偏短','保留 A 的大台面。把长挂区下半段改成落地矮鞋柜，增加三层独立鞋位。','杆高 1750，矮柜顶高 720，扣 50 的衣摆余量，衣架钩到衣摆控制在 980 内。长衣另挂。'],
- ['D','整段长台',750,1600,'wide','鞋量优先','省去室内端的衣架杆。把剩下的 1600 全留给台面和三格低鞋柜，靠门依然有两只挂钩。','只有两段。台下以两片中隔支撑，柜底连续悬空到末端。隔板和层板跨度需柜厂复核。'],
- ['E','长台窄柜',750,1300,'store','有余量再选','手袋和快递可以在台面分开放。末端给伞具和护理用品留一列封闭窄柜，平常只用门边挂钩。','窄柜外宽 300，扣两片侧板约余 264。这里不计鞋位。如果常挂大衣，保留 A 的衣架杆。']
-]
-const params=new URLSearchParams(location.search)
-let plain=params.get('clean')==='1'
-let idx=Math.max(0,P.findIndex(v=>v[0]===params.get('plan'))),mode=0,pair=240,height=[950,1000,1050].includes(+params.get('h'))?+params.get('h'):1050,four=false
-function info(i,w=pair,h=height,less=four){
- const [id,name,entry,c,type,tag,lead,last]=P[i],tail=entry+c,end=2350-tail,mirror=entry-90,seat=i===1?435:380
- const rows=h===1050&&!less?5:4,cols=i===3?3:2
- const slots=i===1?[499,399]:Array(cols).fill((c-(cols+1)*18)/cols-24)
- const by=slots.map(x=>Math.floor(x/w)),per=by.reduce((s,v)=>s+v,0),extra=i===2?3*Math.floor((end-60)/w):0
- const total=per*rows+extra,clear=(h-180-30-rows*18)/rows
- return {i,id,name,entry,c,type,tag,lead,last,tail,end,mirror,seat,rows,cols,slots,by,per,extra,total,h,clear,w,bag:i===1?380:280}
-}
 
 const ink='#263b33', gr='#166452',sage='#9ab8a4', pale='#e3eee5', paper='#fffcf6',white='#fffaf1',oak='#ae724a',dk='#72412e',cream='#efe3cd',orange='#a84221',coal='#353935',light='#d1bea3'
 const R=(x,y,w,h,c,s='none',t=3,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+t+'"/>'
@@ -98,116 +123,188 @@ function shoe(x,y,w=110,col=gr){
  return G(x,y,path('M6 47Q6 0 55 0T104 47L105 93Q102 104 55 104T5 93Z',col,3,col)+R(0,91,110,14,cream,dk,2,4)+path('M22 50h66m-64 19h62',white,6),0,w/110)
 }
 
-function low(p,reveal,clean){
- const {entry:x,h,c,slots,rows,clear,by,w}=p,top=2400-h
- let b=R(x,top,c,h-180,oak,dk,6)
- let xx=x+18
- slots.forEach((slot,j)=>{
-  const inner=slot+24,m=xx+inner/2
+
+const buttons=(a,k,which)=>a.map(t=>'<button data-'+k+'="'+t[0]+'" aria-pressed="'+(t[0]===which)+'">'+t[1]+'</button>').join('')
+
+// 长度沿墙由门口向内，层高取自地面完成面。
+const P=[
+ {id:'A',name:'长衣落到底',entry:750,c:900,main:1100,cols:2,ledge:200,rail:500,
+  pitch:'把台面缩短的 200 留给挂袋和围巾。鞋柜维持 1100，大衣从旁边一直垂到下端。',
+  trade:'长外套最从容。挂袋小格占 200，真正能挂大衣的只有最右 500。小格净宽约 164，适合收折起来的布袋。'},
+ {id:'B',name:'长衣下加鞋',entry:750,c:900,main:900,cols:1,rail:700,low:500,n:2,
+  pitch:'把末端 700 全让给衣架，下面做两层矮鞋柜。对比 A，衣架区更宽，长衣有了长度限制。',
+  trade:'外套肩部最宽松。900 宽鞋柜试用整层板，需复核抗弯和固定。若中间加立板，鞋位要重新算。'},
+ {id:'C',name:'两级鞋柜',entry:750,c:900,main:1100,cols:2,ledge:200,rail:500,low:500,n:2,
+  pitch:'沿用 A 的 900 台面和 1100 鞋柜，再向长衣下方补两层。最里面的两双常穿鞋有独立位置。',
+  trade:'与 A 同样宽的长挂区，衣摆离地要求更高。低柜宽 500，单层两双 220 恰好用满，合页凸出或鞋再宽一点就放不下。'},
+ {id:'D',name:'门边放大包',entry:850,c:900,main:900,cols:1,rail:600,low:720,n:3,
+  pitch:'门边加宽 100，让手袋和外套多留一点距离。室内端挂夹克，下面排三层鞋。',
+  trade:'适合包多、长外套少。折凳与镜槽一起内移 100。台下整层跨度 864 要复核，长大衣改挂卧室。'},
+ {id:'E',name:'鞋位优先',entry:750,c:1000,main:1600,cols:3,rail:0,store:600,
+  pitch:'台面与对面厨房空台同长。下方三格鞋柜连到钢琴前，上方 600 留给背包和头盔。',
+  trade:'保留进门的衣钩和包钩，取消独立衣架杆。需要用衣架挂长外套时，优先看 A 或 F。'},
+ {id:'F',name:'先挂再放',entry:750,c:850,main:1100,cols:1,rail:500,store:250,first:true,
+  pitch:'衣架杆紧接门边，钥匙台移到靠钢琴一侧。最里面收一格小物，台下整层不分左右。',
+  trade:'放钥匙要多走 500。1100 整跨按带加强的层板试算，需复核挠度、加固件和门铰。做不到整跨时可用 A 的双格做法。'}
+]
+const params=new URLSearchParams(location.search)
+let plain=params.get('clean')==='1',idx=Math.max(0,P.findIndex(v=>v.id===params.get('plan')))
+let mode=[0,1,2,3,4,5].includes(+params.get('m'))?+params.get('m'):0
+let height=[950,1000,1050].includes(+params.get('h'))?+params.get('h'):1050
+let pair=+params.get('w'),four=params.get('four')==='1',loss=params.get('loss')==='0'?0:24
+if(!Number.isInteger(pair)||pair<160||pair>340)pair=0
+function info(i,w=pair,h=height,less=four,deduct=loss){
+ const p=P[i],x=p.entry,a=x-90,s=x-370,rows=h===1050&&!less?5:4
+ const start=x+(p.first?p.rail:0),q=start+p.c,rx=p.first?x:q+(p.ledge||0),sx=q
+ const stop=p.first?start:x,railBase=p.low||110
+ const zones=[{x:stop,w:p.main,cols:p.cols,rows,top:h,bottom:180}]
+ if(p.low)zones.push({x:stop+p.main,w:p.rail,cols:1,rows:p.n,top:p.low,bottom:90})
+ let total=0,seq=0,tight=false,small=0
+ for(const z of zones){
+  z.gap=(z.top-z.bottom-30-18*z.rows)/z.rows
+  z.inner=(z.w-(z.cols+1)*18)/z.cols
+  z.use=z.inner-deduct
+  z.count=0;z.cells=[]
+  for(let n=0;n<z.rows;n++){
+   z.cells[n]=[]
+   for(let col=0;col<z.cols;col++){
+    const sizes=[]
+    let free=z.use
+    while(true){
+     const v=w||[220,260][seq%2]
+     if(v>free)break
+     sizes.push(v);free-=v;seq++
+     if(v===220)small++
+     z.count++
+    }
+    if(free<10)tight=true
+    z.cells[n].push({sizes,free})
+   }
+  }
+  total+=z.count
+ }
+ return {...p,i,h,w,less,deduct,mirror:a,seat:s,bag:x===850?350:250,start,tail:q,rx,sx,stop,zones,rows,total,small,tight,railBase,drop:p.rail?1750-railBase-50:0}
+}
+const descShoe=w=>w?'每双 '+w:'220 与 260 交替'
+const floorN=n=>Math.floor(n+1e-6)
+const mainLabel=p=>p.zones.map(z=>z.w).join(' + ')
+const dimLine=p=>p.entry+' 门边 ＋ '+(p.first?p.rail+' 衣架 ＋ ':'')+p.c+' 台面'+(p.ledge?' ＋ '+p.ledge+' 小格':'')+(p.rail&&!p.first?' ＋ '+p.rail+' 衣架':'')+(p.store?' ＋ '+p.store+' 收纳':'')
+const railLine=p=>p.rail?'杆高 1750，下方到 '+p.railBase+'。扣 50 余量，杆到衣摆最多 '+p.drop+'。':'短外套挂门边，长衣另放。'
+
+function low(z,reveal,clean){
+ const y=2400-z.top,base=2400-z.bottom,X=z.x
+ let b=R(X,y,z.w,base-y,oak,dk,5)+R(X,y,z.w,30,dk)
+ if(z.bottom===90)b+=R(X,base,z.w,90,dk)
+ for(let c=0;c<z.cols;c++){
+  const left=X+18+c*(z.inner+18),mid=left+z.inner/2
   if(reveal){
-   b+=R(xx,top+30,inner,h-228,'#e6d1b4',dk,4)
-   for(let n=0;n<rows;n++){
-    let base=2202-n*(clear+18)
-    if(n)b+=R(xx,base,inner,18,dk)
-    for(let t=0;t<by[j];t++){
-     const start=m-w*by[j]/2+t*w,sw=(w-20)/2
-     for(let u=0;u<2;u++)b+=shoe(start+(sw+20)*u,base-105*sw/110,sw,n%2?dk:gr)
+   for(let n=0;n<z.rows;n++){
+    const cell=z.cells[n][c],bottom=base-18-n*(z.gap+18)
+    b+=R(left,bottom-z.gap,z.inner,z.gap,'#fff4dd','#8d6042',2)
+    let edge=mid-cell.sizes.reduce((a,x)=>a+x,0)/2
+    for(const size of cell.sizes){
+     const sw=Math.min((size-16)/2,120)
+     for(const side of [-1,1])b+=shoe(edge+size/2+side*(sw+10)/2-sw/2,bottom-105*sw/110,sw,size<=230?'#488674':size<=250?'#9a593c':'#344760')
+     edge+=size
     }
    }
   }else{
-   if(j)b+=path('M'+(xx-9)+' '+top+'V2220',dk,6)
-   b+=path('M'+m+' '+(top+25)+'V2220',dk,3)
-   if(!clean)b+=R(m-137,top+(2220-top)/2-49,274,98,'#915636','none',0,10)+T(m,top+(2220-top)/2,'鞋 '+(by[j]*rows)+' 双',58,white)
+   if(c)b+=path('M'+(left-9)+' '+(y+30)+'V'+base,'#6c4930',5)
+   const doors=z.inner>455?2:1
+   if(doors===2)b+=path('M'+mid+' '+(y+30)+'V'+base,'#845132',4)
+   for(let d=0;d<doors;d++)b+=circ(doors===2?mid+(d?36:-36):left+z.inner-38,y+101,12,'#f9d3a2')
   }
-  xx+=inner+18
- })
+ }
+ if(!clean&&!reveal){
+  const lab=z.bottom===90?'矮柜 '+z.w:'鞋柜 '+z.w,wd=z.bottom===90?335:419
+  b+=R(X+z.w/2-wd/2,(y+base)/2-33,wd,103,'#865435','none',0,14)+T(X+z.w/2,(y+base)/2+18,lab,z.bottom===90?59:69,white)
+ }
  return b
 }
-function front(i,m=0,mini=false,h=height,clean=plain){
- const p=info(i,pair,h,h===height?four:false),{entry:x,mirror:a,seat:s,c,type,end:w,tail:q,bag}=p,top=2400-h
- let b=R(0,0,2350,2220,cream,dk,7)+R(0,2220,q,180,'#e0c6a3')
- if(!mini&&!clean){
-  b+=dim(0,-45,x,'入户 '+x,62)+dim(x,-45,q,'台面 '+c,64)
-  if(w)b+=dim(q,-45,2350,w,60)
- }
- b+=R(0,0,x,350,'#f3e9d5',dk,5)+T(x/2,174,'轻物顶柜',63,dk)
- b+=R(0,350,a,1870,'#e5ceb0',dk,5)+R(0,350,a,28,'#c5ab85')
- b+=R(a,350,90,1870,ink)+R(a+28,720,34,1000,'#a2c5c3',white,3)+R(a+6,1100,78,238,ink)+T(a+45,1219,'抽拉镜',53,white,90)
- b+=T(a/2,520,'共用背板',63,dk)
- const bx=20+bag/2
- b+=circ(bx,1160,18,dk)+path('M'+(bx-bag*.3)+' 1340Q'+bx+' 992 '+(bx+bag*.3)+' 1340',dk,14)+R(20,1330,bag,280,'#a54929',dk,4,25)+path('M43 1362h'+(bag-46),cream,5)+T(bx,1470,'包',59,white)
- b+=coat(a-185,760,310,820,'#4a7363')+T(a-182,1134,'短衣',59,white)
- b+=R(s-195,1700,390,295,'#895538',dk,6,15)+R(s-185,1710,370,265,'#ba8054',dk,4,9)+T(s,1843,'折叠凳',67,white)
- b+=R(x,0,c,700,'#f7efdf',dk,6)
- const doors=Math.ceil(c/400)
- for(let n=1;n<doors;n++)b+=path('M'+(x+c*n/doors)+' 0V700','#b79e7c',4)
- b+=(clean?'':R(x+c/2-168,277,336,100,'#eee1c9','none',0,7))+T(x+c/2,327,'轻物收纳',61,dk)
- b+=R(x,700,c,top-700,'#d2a777',dk,4)+R(x+18,700,c-36,top-700,'#f5e1be')+R(x+24,706,c-48,21,'#fff9dd')+R(x+42,727,c-84,17,'#fceabf')
- b+=T(x+c/2,700+(top-700)*.36,'净宽 '+(c-36),83)+T(x+c/2,700+(top-700)*.56,'开口高 '+(1700-h),62,dk)
- b+=R(x+65,top-22,165,22,ink,'none',0,6)+R(x+244,top-22,165,22,'#52746a','none',0,5)+path('M'+(q-298)+' '+(top-42)+'h210l-25 42h-160Z',dk,4,'#b24e2e')
- b+=low(p,m===1,clean)+R(x,top,c,30,dk)
- if(w){
-  b+=R(q,0,w,350,'#f7efdf',dk,5)
-  if(type==='store')b+=R(q,350,w,1960,oak,dk,5)+R(q,2310,w,90,dk)+T(q+w/2,1200,'伞具 · 护理',60,white,90)
-  else{
-   const short=type==='short'
-   b+=R(q,350,w,short?1330:1940,'#e9d8ba',dk,5)+T(q+w/2,500,short?'短挂':'长挂',65)
-   b+=circ(q+w/2,650,16,coal)+coat(q+w/2,650,430,short?880:1280,'#647062',true)
-   if(short){
-    b+=R(q,1680,w,630,oak,dk,6)+R(q,2310,w,90,dk)
-    if(m===1){
-     for(let n=0;n<3;n++){
-      const base=2292-204*n
-      b+=R(q+18,base-186,w-36,186,cream,dk,4)
-      const k=p.extra/3,sw=(p.w-20)/2
-      for(let j=0;j<k;j++)for(let u=0;u<2;u++)b+=shoe(q+w/2-k*p.w/2+j*p.w+u*(sw+20),base-105*sw/110,sw)
-     }
-    }else b+=T(q+w/2,2005,'鞋 '+p.extra+' 双',64,white)
-   }else b+=R(q,2290,w,110,oak,dk,5)+T(q+w/2,2140,'开放衣架杆',61,dk)
-  }
- }
- b+=path('M-9 2400H2358M0 2220H'+q,dk,6)
- for(let t of [330,600])b+=shoe(t,2274)+shoe(t+130,2274)
- b+=T((q+825)/2,2310,'日常鞋 · 悬空 180',60,dk)
- if(!mini){
-  if(m===2)b+=R(s-195,1955,390,60,dk,ink,5,8)+G(s,1320,circ(0,0,102,dk)+R(-225,118,450,507,'#365b51',ink,4,80)+R(-160,584,143,422,coal,'none',0,34)+R(17,584,143,422,coal,'none',0,34)+R(-174,998,166,75,dk,'none',0,18)+R(9,998,166,75,dk,'none',0,18))
-  if(m===3)b+=R(a-125,720,340,1000,'#c3dad9',ink,6,10)+path('M'+(a-95)+' 960l140 -153m-72 154l111 -121',white,9)+T(a+45,1260,'镜面正视',58,ink,90)
-  b+=T(0,2520,'门边',66,gr,0,'start')+T(x+c/2,2520,'台高 '+h,70,gr)+T(2350,2520,'钢琴 →',66,gr,0,'end')
- }
- if(clean){
-  b=b.replace(/<text [^>]*>[^<]*<\/text>/g,'')
-  b+=path('M'+(x+30)+' '+(top-4)+'H'+(q-30),dk,5)
-  if(m!==1){
-   let start=x+18
-   for(const col of p.slots){
-    for(let u of [-1,1])b+=circ(start+(col+24)/2+u*43,top+132,13,ink)
-    start+=col+42
-   }
-  }
- }
- return svg(mini||clean?'-12 -10 2375 2425':'-25 -186 2400 2780',p.name+'立面图',b)
+function umb(x,y){
+ return G(x,y,path('M35 115V43Q35 -10 61 2Q81 8 81 47',ink,12)+path('M1 108H87L50 775H35Z',ink,3,'#406e6b')+path('M43 783v47M8 298h67',dk,10)+R(-12,824,112,50,dk,dk,4,8))
 }
+function front(i,m=0,mini=false,h=height,clean=plain){
+ const p=info(i,pair,h,h===height?four:false),{entry:x,mirror:a,seat:s,c,tail:q,bag,start:r}=p,top=2400-h
+ let b=R(0,0,2350,2220,cream,dk,5)+R(0,2220,2350,180,'#e9dac4')
+ if(!mini&&!clean){
+  b+=dim(0,-32,x,'门边 '+x,64)+dim(r,-32,q,'台 '+c,65)
+  if(p.first)b+=dim(x,-32,r,'挂 '+p.rail,60)
+  if(p.rail&&!p.first)b+=dim(q,-32,2350,'末段 '+(2350-q),60)
+  if(p.store)b+=dim(q,-32,2350,p.store,64)
+ }
+ // 低频顶柜统一底线，台上另加浅吊柜，保持操作区净高。
+ b+=R(0,0,2350,350,'#f8efde',dk,5)
+ for(let k=1;k<6;k++)b+=path('M'+2350*k/6+' 0V350','#c4ab8c',4)
+ b+=T(1175,174,'顶柜 · 低频轻物',63,dk)
+ b+=R(0,350,a,1870,'#ecd4b6',dk,4)+R(0,350,a,26,'#c5ab85')
+ b+=R(a,350,90,1870,ink)+R(a+29,720,32,1000,'#abc5c3')+R(a+5,1100,80,240,ink)+T(a+45,1220,'抽拉镜',54,white,90)
+ b+=T(a/2,545,'共用背板',66,dk)+umb(19,1526)+T(67,1243,'伞',64,gr)
+ const bx=135+bag/2
+ b+=circ(bx,1160,17,dk)+path('M'+(bx-bag*.3)+' 1340Q'+bx+' 994 '+(bx+bag*.3)+' 1340',dk,14)+R(135,1330,bag,280,'#a54929',dk,3,20)+path('M151 1360h'+(bag-32),cream,5)+T(bx,1460,'包',60,white)
+ b+=coat(a-137,760,255,820,'#4a7363')+T(a-137,1135,'短衣',58,white)
+ b+=R(s-195,1700,390,295,'#895538',dk,6,15)+R(s-185,1710,370,265,'#ba8054',dk,4,9)+T(s,1843,'折叠凳',67,white)
+ b+=R(r,350,c,350,'#f6ecd8',dk,4)+path('M'+(r+c/2)+' 350V700','#ba9978',4)
+ b+=R(r,700,c,top-700,'#be9366',dk,4)+R(r+18,700,c-36,top-700,'#f7e2bd')+R(r+24,706,c-48,19,'#ffffe4')+R(r+38,725,c-76,20,'#ffeec9')
+ b+=T(r+c/2,700+(top-700)*.35,'净宽 '+(c-36),79)+T(r+c/2,700+(top-700)*.57,'开口高 '+(1700-h),64,dk)
+ b+=R(r+55,top-22,165,22,ink,'none',0,6)+R(r+234,top-22,165,22,'#52746a','none',0,5)+path('M'+(q-298)+' '+(top-42)+'h210l-25 42h-160Z',dk,4,'#b24e2e')
+ if(p.ledge){
+  b+=R(q,350,p.ledge,top-350,'#dfc5a1',dk,5)+T(q+100,540,'200',59,dk)
+  b+=circ(q+100,840,18,dk)+path('M'+(q+47)+' 1045q53 -405 106 0',dk,13)+R(q+40,1035,120,220,'#b15e36',dk,4,10)
+ }
+ if(p.rail){
+  const mid=p.rx+p.rail/2
+  b+=R(p.rx,350,p.rail,2050-p.railBase,'#e3d0b2',dk,5)+T(mid,500,p.drop<1000?'短挂 '+p.rail:'长挂 '+p.rail,58)
+  b+=circ(mid,650,19,coal)+coat(mid,650,430,Math.min(p.drop,1280),'#667466',true)
+  b+=T(mid,1145,'≤ '+p.drop,61,white)
+  if(!p.low)b+=R(p.rx,2290,p.rail,110,dk)
+ }
+ if(p.store){
+  const w=p.store
+  b+=R(q,350,w,top-350,'#e2cbae',dk,4)+T(q+w/2,516,w,65)
+  if(p.first)b+=R(q,608,w,top-608,'#f4e9d8',dk,5)+T(q+w/2,937,'封闭格',60,dk,90)
+  else b+=R(q+38,top-420,410,420,'#527268',ink,4,42)+R(q+131,top-445,204,36,ink)+T(q+240,top-214,'背包',68,white)
+ }
+ for(const z of p.zones)b+=low(z,m===1,clean)
+ b+=path('M-10 2400H2360M0 2220H'+(p.stop+p.main),dk,6)
+ for(let t of [330,p.first?1250:600])b+=shoe(t,2274)+shoe(t+130,2274)
+ b+=T(p.stop+p.main/2+(p.first?100:55),2310,'日常鞋 · 悬空 180',59,dk)
+ if(!mini){
+  if(m===2)b+=R(s-195,1955,390,60,dk,ink,5,8)+G(s,1320,circ(0,0,102,dk)+R(-225,118,450,507,'#365b51',ink,4,80)+R(-160,584,143,422,coal,'none',0,34)+R(17,584,143,422,coal,'none',0,34)+R(-174,998,166,75,dk)+R(9,998,166,75,dk))
+  if(m===3)b+=R(a-125,720,340,1000,'#c2dedc',ink,6,10)+path('M'+(a-95)+' 960l140 -153m-72 154l111 -121',white,9)+T(a+45,1260,'镜面正视',58,ink,90)
+  if(m===5)b+=R(0,1350,133,962,'#c65c1622',orange,12,20)
+  b+=T(0,2515,'门边 → 通往钢琴',61,gr,0,'start')
+  for(const z of p.zones)b+=dim(z.x,2562,z.x+z.w,(z.bottom===90?'矮柜 ':'低柜 ')+z.w,60)
+ }
+ if(clean)b=b.replace(/<text [^>]*>[^<]*<\/text>/g,'')
+ return svg(mini?'0 -5 2355 2415':'-25 -164 2400 2765',p.name+'立面，左端靠门，右端靠钢琴',b)
+}
+
 function plan(i,m=0){
  const p=info(i),{entry:x,mirror:a,seat:s,bag,c,tail:q,end:w}=p
  let b=R(-1912,0,1912,2670,'#f6efe4')+R(-1912,0,600,1680,'#d9e5d9',gr,5)
- b+=R(-1912,0,600,680,'#bdd1c7',gr,5)+T(-1612,340,'灶背与出餐',67,ink,90)+T(-1612,1180,'空台 1000',76,gr,90)
+ b+=R(-1912,0,600,680,'#bdd1c7',gr,5)+T(-1612,340,'出餐 680',67,ink,90)+T(-1612,1180,'空台 1000',76,gr,90)
  b+=path('M-1912 0H-1020M-170 0H0V2660',ink,20)+path('M-1020 0H-170',gr,6,'none','22 15')+T(-585,-105,'入户 850 ↓',76)
  b+=path('M-170 0V140L-400 390V2350H0V0Z',dk,5,'#edd6b9')
  b+=R(-400,a,400,90,ink)+R(-390,a+24,363,42,'#bad2cc')
- b+=R(-400,x,400,c,'#d9a373',dk,6)+T(-200,x+c/2,'随手台 '+c,72,ink,90)
- if(w)b+=R(-400,q,400,w,p.type==='store'?oak:pale,dk,4)+T(-200,q+w/2,p.type==='store'?'窄柜':p.type==='long'?'长挂':'短挂',73,ink,90)
+ b+=R(-155,12,130,106,'#a4502e',dk,4,8)+circ(-85,65,26,cream)
+ b+=R(m===2?-380:-200,s-195,m===2?260:80,390,'#d2af88',dk,4)
+ b+=R(-400,p.start,400,c,'#d9a373',dk,5)+T(-200,p.start+c/2,'随手台 '+c,72,ink,90)
+ if(p.rail)b+=R(-400,p.rx,400,p.rail,pale,dk,5)+T(-200,p.rx+p.rail/2,'挂衣 '+p.rail,62,gr,90)
+ if(p.ledge||p.store)b+=R(-400,p.sx,400,p.ledge||p.store,'#d4c5a4',dk,4)
+ for(const z of p.zones)b+=path('M-422 '+(z.x+6)+'H-447V'+(z.x+z.w-6)+'H-422',orange,12)
  b+=R(-750,2500,650,163,coal)+T(-425,2579,'钢琴',72,white)+T(-225,2420,'150',60)
  if(m===4){
   b+=R(-1020,0,850,950,'#2d796225',gr,6)+path('M-170 140L-400 390V950H-170Z',orange,6,'#bf4c2c92')
   b+=T(-620,229,'直推试块',76,gr)+dim(-1020,1137,-400,'正对 620',70)+T(-904,1810,'直进 140',83,orange)+T(-940,1960,'橙色为干涉',70,orange)
- }else if(m===0||m===1){
-  for(const z of [330,600])for(let j=0;j<2;j++)b+=R(-330,z+130*j,300,110,'#dbeee4',gr,5,40)+R(-305,z+130*j+20,80,70,gr,'none',0,25)
+ }else if(m===0||m===1||m===5){
+  for(const z of [330,p.first?1250:600])for(let j=0;j<2;j++)b+=R(-330,z+130*j,300,110,'#dbeee4',gr,5,40)+R(-305,z+130*j+20,80,70,gr,'none',0,25)
   b+=path('M-1250 330H-365',gr,5,'none','19 11')+T(-855,246,'鞋位从 330 起',73,gr)
   b+=dim(-1312,1380,-400,'柜前 912',75)+T(-950,1930,'台端 1680',74)+T(-975,2050,'满深相对 1290',65,gr)
  }else{
-  b+=R(-160,20,140,bag,orange,'none',0,22)+R(-160,a-340,140,310,gr,'none',0,22)
+  b+=R(-160,135,140,bag,orange,'none',0,22)+R(-160,a-265,140,255,gr,'none',0,22)
   if(m===2){
-   b+=R(-380,s-195,260,390,'#ce8a60',dk,5,8)
+   b+=R(m===2?-380:-200,s-195,m===2?260:80,390,'#ce8a60',dk,5,8)
    b+=G(-300,s,R(-110,-260,220,520,'#588678',gr,5,90)+circ(0,0,90,ink)+path('M-65 -64l-411 -60M-65 64l-411 60',coal,70))
    b+=path('M-830 '+(s-216)+'v432',orange,6,'none','16 12')+dim(-1312,1150,-400,'柜前 912',70)+T(-883,1730,'腿脚另占 450',73,orange)+T(-868,1860,'试余 482',76,orange)
   }else{
@@ -215,24 +312,12 @@ function plan(i,m=0){
    b+=G(-735,a+1225,R(-260,-180,520,360,'#abd2c6',gr,6,105)+circ(0,0,99,gr))+T(-1000,a+835,'试站位',66)
   }
  }
+ if(m===5)b+=path('M-148 64H-740',orange,8)+T(-753,58,'伞托',60,orange,0,'end')
  return svg('-1955 -187 2070 2900','入户俯视图',b)
 }
 
 
-function closeup(){
- let z=path('M0 0H750V400H390L140 170H0Z',dk,4,cream)+R(660,0,90,400,ink)+R(685,12,40,380,'#acc5c1')
- z+=R(20,20,280,140,orange,'none',0,18)+T(160,91,'包 280',34,white)+R(320,20,310,140,gr,'none',0,18)+T(475,91,'外套 310',34,white)
- z+=R(185,120,390,260,'#b75c2020',dk,3,8)+R(120,190,520,220,'#90baab',gr,4,70)+T(380,300,'坐姿试占 520',37)
- z+=T(705,202,'镜槽 90',29,white,90)+path('M305 160V190M297 160H313M297 190H313',orange,3)+path('M304 175L68 260V320',orange,3)+T(64,353,'30',34,orange)
- z+=dim(0,-30,660,'共用背板 660',34)
- let b=path('M0 0V930H502',ink,6)+R(0,0,16,730,oak)
- b+=R(16,53,144,404,'#43745f',gr,4,12)+T(90,250,'短外套',38,white,90)
- b+=R(0,581,120,251,oak)+R(120,690,260,46,dk)
- b+=R(190,426,220,255,'#a8c8bb',gr,4,30)+circ(285,380,54,ink)+path('M285 666h164l46 241h68',coal,39)
- b+=path('M120 687V568H200V689',orange,4,'none','12 9')+T(362,120,'钩高 1600',43)+T(355,190,'衣长 820',43,gr)+T(374,263,'下摆 780',43,gr)
- b+=T(140,874,'悬空 180',40,gr)
- return '<div class="sketch"><figure>'+svg('-20 -135 800 590','挂衣包与坐凳的俯视关系',z)+'<figcaption>俯视 · 包与短衣左右错开，试挂厚度均为 140。衣包最外侧距墙 160，示意坐姿背部距墙 190，只差 30。</figcaption></figure><figure>'+svg('-35 -15 670 1000','坐下时衣服和人体的深度关系',b)+'<figcaption>侧看 · 高度方向压缩。折凳装在下段前移的基层上，收起上沿试控在 700 以内。衣摆到凳顶约余 80。</figcaption></figure></div><p class="hit">坐下时，背部和衣包处在同一高度，前后余量比衣摆离凳子多远更重要。按图试放薄外套和日常包。厚背包先搁台面，长外套挂到室内端。复尺时带包坐一次，检查肩膀、腰背和鞋跟。</p>'
-}
+
 function desk(p){
  const w=p.c-36
  let a=R(0,0,w,360,'#e2bf94',dk,4,10)
@@ -240,89 +325,145 @@ function desk(p){
  a+=R(30,223,190,92,'#b45e3d',dk,4,22)+T(125,270,'钥匙',31,white)
  a+=R(w-394,57,350,250,'#f5e7d2',dk,4,10)+T(w-219,160,'手袋或小箱',36)+T(w-219,222,'350 × 250',32,dk)
  a+=dim(246,232,w-420,w-666+' 留空',35)
- return '<div class="sketch" style="align-items:center;margin-top:16px">'+svg('-10 -12 '+(w+20)+' 386','台面实际试摆',a)+'<p>选中 '+p.id+' · 外宽 '+p.c+'，净宽 '+w+'，净深试取 360。两部手机和钥匙靠门摆，另一头放包。奶油色背板配柚木色台面，开口上沿藏灯，中间不加隔板。</p></div>'
+ return '<div class="sketch" style="align-items:center;margin-top:16px">'+svg('-10 -12 '+(w+20)+' 386','台面实际试摆',a)+'<p>选中 '+p.id+' · 外宽 '+p.c+'，净宽 '+w+'，净深试取 360。放下两部手机、钥匙和一只 350 宽的手袋，图中仍留出 '+(w-666)+' 的连续空位。奶油色背板配柚木色台面，开口上沿藏灯，中间不加隔板。</p></div>'
 }
-const actions=['回家','鞋层','坐下','拉镜','搬运']
-function action(p,m){
+
+const actions=['回家','看鞋层','坐下','拉镜','搬运','挂伞']
+function action(p,m=mode){
+ const finish=p.start+p.c
  return [
- '从门内沿墙量。第一双停在 330～570，另一双停在 600～840。上方挂包、挂短衣，下方翻凳，鞋位保持连通。图右是进门左手边。',
- '低柜每层 '+p.per+' 双 × '+p.rows+' 层'+(p.extra?'，另加末端矮柜 '+p.extra+' 双':'')+'。单层净高约 '+Math.floor(p.clear)+'，请给鞋面上方留出取放间隙。顶柜和地上两双都未计入。',
- '凳子试高 430，无落地支腿。坐下时先关入户门。按凳前沿距墙 380、腿脚另占 450 试算，前方只余 482。一次让一个人坐下换鞋。',
- '镜槽外宽 90，靠 400 深的侧板。镜面 340 × 1000，试装在离地 680～1680。立面展示镜子正面，俯视图表示转向，抽转五金和站位还需实测。',
- '门净宽暂按 850，门边 170。前 140 保持浅直段，满深处与门洞正对宽只有 620。橙色是按门宽直推的干涉区。大件能否错位进入，要按实际包装复核。'
+ '从门向里量，随手台在 '+p.start+'～'+finish+'，对面空台在 680～1680。'+(finish>1680?'随手台末端比空台多伸入 '+(finish-1680)+'。':'随手台末端比空台早结束 '+(1680-finish)+'。')+'柜深 400，通道仍为 912。',
+ '每格按净空试放。'+p.zones.map((z,j)=>(j?'矮柜':'台下')+z.rows+' 层，层净高约 '+floorN(z.gap)+'，共 '+z.count+' 双。').join('')+'底下两双另算。'+(p.tight?'部分格余量不足 10，需实物试排。':''),
+ '折凳宽 390，坐面高 430。凳前沿距墙 380，腿脚再试占 450，前方还剩 482。换鞋时先让同伴过去。背包过厚就先放台面。',
+ '90 宽的侧槽预留抽转镜，镜面试取 340 × 1000，离地 680～1680。镜转向室内，收凳后再照。五金、实际站位和反射范围待打样。',
+ '门宽暂按 850，门边 170。第一段 140 浅放，沿墙 390 后到满深。直推进来时与柜面同线的宽度只有 620，大件要借右手无墙一侧横移。图中仅验直推。',
+ '入门第一段放可取出的接水托，沿墙 106、进深 130，靠门挂单把收拢的伞。托盘不进鞋柜。开关、门套和伞柄最好一起试，厚伞或多把伞另核。'
  ][m]
 }
 function stats(p){
- return '<div class="metrics">'+[['台面净宽',p.c-36],['开口净高',1700-p.h],['低柜试放',p.total+' 双']].map(([s,n])=>'<div><span>'+s+'</span><b>'+n+'</b></div>').join('')+'</div>'
+ return '<div class="metrics">'+[['台面净宽',p.c-36],['可挂衣长',p.drop||'仅用钩'],['低柜试排',p.total+' 双']].map(([s,n])=>'<div><span>'+s+'</span><b>'+n+'</b></div>').join('')+'</div>'
 }
-function headline(p){
- return '<div class="line"><h2>'+p.id+'　'+p.name+'</h2><span class="tag">'+p.tag+'</span></div><p class="desc">'+p.lead+'</p>'
+function heading(p){
+ return '<h2>'+p.id+'　'+p.name+'</h2><p class="desc">'+p.pitch+'</p>'
+}
+function bars(p){
+ const bar=arr=>'<div>'+arr.filter(a=>a[0]).map(([size,t,col])=>'<span style="flex:'+size+';background:'+col+'">'+t+'</span>').join('')+'</div>'
+ return '<div class="bars">'+bar([[p.entry,'挂凳 '+p.entry,'#685649'],[p.first?p.rail:0,'挂 '+p.rail,gr],[p.c,'随手台 '+p.c,'#975135'],[p.ledge,p.ledge,'#716853'],[p.first?0:p.rail,'挂 '+p.rail,gr],[p.store,p.store,'#716853']])+bar([[p.entry,'门边 '+p.entry,'#685649'],[p.first?p.rail:0,'长衣',gr],[p.main,'鞋柜 '+p.main,'#8c4c31'],[p.low?p.rail:0,'矮 '+p.rail,'#ac6340'],[!p.first&&p.rail&&!p.low?p.rail:0,'长衣',gr]])+'</div>'
 }
 function about(p){
- return '<div class="sidelist">'+[
- ['门边 '+p.entry+'　同格挂放',p.mirror+' 共用开口加 90 镜槽。包钩高 1240，短衣钩高 1600。试放宽 '+p.bag+' 的包和 310 宽的短衣。'],
- ['台面 '+p.c+'　下方全收鞋','离地 '+p.h+'，净宽 '+(p.c-36)+'，净深试取 360。上方开口到 1700。鞋柜每层净高约 '+Math.floor(p.clear)+'，上柜只收轻物。'],
- [p.end?'室内端 '+p.end:'长台下分三格',p.last],
- ['取放余量','每格扣板和五金后的有效宽约 '+p.slots.map(n=>Math.floor(n)).join(' / ')+'。按一双 '+pair+' 算共 '+p.total+' 双。'+(pair===240?'改成 260 宽，试放 '+info(p.i,260).total+' 双。':'足宽不同，可调整中隔。')]
- ].map(k=>'<div><h3>'+k[0]+'</h3><p>'+k[1]+'</p></div>').join('')+'</div>'
+ return '<div class="sidelist"><div><h3>挂衣与取物</h3><p>'+railLine(p)+' '+p.trade+'</p></div><div><h3>下段分配</h3><p>'+p.zones.map(z=>z.w+' 宽，'+z.cols+' 格 × '+z.rows+' 层，约 '+z.count+' 双。').join('')+' 按'+descShoe(p.w)+'试排。'+(p.tight?'有格只余个位数毫米，别直接按满额订柜。':'')+'台面深约 360，净高 '+(1700-p.h)+'。</p></div></div>'
 }
 function table(){
- return '<div class="scroll"><table><thead><tr><th>方案</th><th>台净宽</th><th>每层</th><th>台下</th><th>末端矮柜</th><th>柜内合计</th><th>换 260 宽</th></tr></thead><tbody>'+P.map((v,i)=>{
- let p=info(i);return '<tr class="'+(idx===i?'hot':'')+'"><td>'+p.id+'　'+p.name+'</td><td>'+(p.c-36)+'</td><td>'+p.per+'</td><td>'+p.per*p.rows+'</td><td>'+p.extra+'</td><td><b>'+p.total+' 双</b></td><td>'+info(i,260).total+' 双</td></tr>'
+ return '<div class="scroll"><table><thead><tr><th>方案</th><th>台面外宽</th><th>下柜外宽</th><th>挂衣长度上限</th><th>当前试排</th><th>全 240</th><th>全 260</th></tr></thead><tbody>'+P.map((r,i)=>{
+ const p=info(i)
+ return '<tr class="'+(idx===i?'hot':'')+'"><td>'+p.id+' '+p.name+'</td><td>'+p.c+'</td><td>'+mainLabel(p)+'</td><td>'+(p.drop||'仅挂钩')+'</td><td><b>'+p.total+' 双</b></td><td>'+info(i,240).total+'</td><td>'+info(i,260).total+'</td></tr>'
  }).join('')+'</tbody></table></div>'
 }
-const sources='<div class="links">尺寸参考　<a href="https://www.emuca.com/wardrobes/accessories/hackpull-out-mirror-for-inside-wardrobe-textured-black-painted-steel-and-plastic-and-glass-7018054">Emuca 抽拉镜</a>　<a href="https://www.oj-naigai.co.jp/products/chair/olisu.html">OLISU 无腿凳</a>　<a href="https://www.sugicow.com/products/detail.php?dsn_tp=default&amp;product_id=216967">面装款尺寸</a></div>'
-const refs='<div class="refs"><h3>鞋柜净尺寸怎么算</h3><p>台板 30、柜底悬空 180，各层板和底板均按 18。A 的 1100 柜宽扣三片 18 立板，均分后每格 523，再给五金和拿取暂留 24，有效宽 499。每双 240 可排两双，260 只能排一双。宽窄鞋混放时先并排实测。B 将中隔偏移 50。</p><p>柜高先画到 2400，上柜从 1700 起只放轻物。鞋只放台下和 C 末端矮柜。五层按净高 150 算，若有厚底鞋可换四层，或各格单独调。靴子和鞋盒另核。图中两双日常鞋按单鞋 300 × 110 另放。</p><h3>先核同一格里的衣、包和凳</h3><p>包从挂点垂下 450，包底高 790。外套垂长 820，衣摆高 780。收凳上沿暂控在 700。下段安装面试离墙 120，收起再加 80，展开再加 260。折凳宽 390，A 从 185 到 575，偏离门边。折凳下方鞋位前沿在坐姿范围内最多进深 360，避免硬边凸过凳面。基层和固定方式由厂家现场复核。</p><p>抽拉镜单设在满深侧板旁，90 槽扣两片 18 后余 54，内深目标至少 380。试转时核对把手、滑轨和挂包。挂杆按前后方向试取 250，衣架宽 430。全身镜、凳与挂钩均需实物放样。</p><h3>入户与厨房</h3><p>门边 170 为估读，沿墙走 140 再用 250 转到 400 深。墙到台边暂按 1312，满深处净宽约 912。厨房按第三版试排，门内前 680 是灶背和出餐，余下 1000 为空台。若背挡向走道凸 80，局部只余 832。门套、台端和搬运路径待量。</p>'+sources+'</div>'
-const buttons=(a,k,which)=>a.map(t=>'<button data-'+k+'="'+t[0]+'" aria-pressed="'+(t[0]===which)+'">'+t[1]+'</button>').join('')
-$('tabs').innerHTML=P.map((r,i)=>'<button data-j="'+i+'">'+r[0]+' · '+r[1]+'</button>').join('')
-$('seatDetail').innerHTML=closeup()
-$('details').innerHTML='<div class="t">05　/　复尺清单</div><h2>把样品带到门口试一次</h2>'+refs
+function packing(p){
+ const z=p.zones[0],ratio=z.use
+ let v=R(0,0,ratio,110,'#f3e5ca',dk,2)
+ let xx=0
+ for(const w of z.cells[0][0].sizes){
+  v+=R(xx+1,1,w-2,108,w<=230?'#488674':w<=250?'#9a593c':'#344760')+T(xx+w/2,55,w,39,white)
+  xx+=w
+ }
+ const lines=p.zones.map((s,i)=>{
+  const grps=new Map()
+  for(const row of s.cells)for(const g of row){
+    const k=g.sizes.join(' + ')+'，余 '+(Math.round(g.free*10)/10)
+    grps.set(k,(grps.get(k)||0)+1)
+  }
+  return '<h3>'+(i?'末端矮柜':'台下鞋柜')+' · '+s.w+' 宽</h3><p>'+s.cols+' 格，每格净宽 '+Math.round(s.inner*10)/10+'，按 '+Math.round(s.use*10)/10+' 试摆。'+s.rows+' 层，每层净高约 '+floorN(s.gap)+'。</p><div class="showpair">'+[...grps].map(([k,v])=>'<span>'+k+'　× '+v+' 处</span>').join('')+'</div>'
+ }).join('')
+ return '<div class="splitDesk hint"><div id="testShoe"><h3>'+p.id+' 案 · 合计 '+p.total+' 双</h3><p class="note">主柜最下一层左格，米色部分是余量</p>'+svg('-4 -12 '+(ratio+8)+' 134','第一格鞋宽排列',v)+'<p>这格剩 '+Math.round((ratio-xx)*10)/10+' mm。'+(p.tight?'有格可用余量小于 10，请优先试放。':'')+'</p></div><div class="shoeList">'+lines+'</div></div>'
+}
+function closeup(p){
+ const a=p.mirror,s=p.seat
+ let g=path('M0 0H'+p.entry+'V400H390L140 170H0Z',dk,4,cream)+R(a,0,90,400,ink)+R(a+28,10,36,380,'#93aaa5')
+ g+=R(12,25,106,130,orange,dk,3,10)+T(65,90,'伞',37,white)+R(135,20,p.bag,140,dk,'none',0,16)+T(135+p.bag/2,90,'包 '+p.bag,33,white)+R(a-265,20,255,140,gr,'none',0,16)+T(a-138,90,'外套',34,white)
+ g+=R(s-195,120,390,260,'#9f674b26',dk,3,9)+R(s-260,190,520,220,'#9cbab0',gr,4,67)+T(s,300,'坐姿试占 520',37)
+ g+=T(a+45,202,'镜槽 90',29,white,90)+path('M305 160V190M297 160H313M297 190H313',orange,3)+path('M304 175L68 260V320',orange,3)+T(64,353,'30',34,orange)+dim(0,-30,a,'共用背板 '+a,34)
+ return '<div class="sketch"><figure>'+svg('-20 -124 '+(p.entry+40)+' 580','共用背板和伞托俯视',g)+'<figcaption>先放伞，再挂包。俯视左侧靠入户门，浅段深 170。伞托外缘距墙 155，试余 15。</figcaption></figure><div><h3>'+p.id+' · 门边 '+p.entry+'</h3><p>背板 '+a+'，侧镜槽 90。伞托落在沿墙 12～118，包从 135 开始挂。湿伞单独接水，托盘可取下倒水。门套突出、伞柄外伸都要复尺。</p><p>短衣钩高 1600，衣长 820，下摆离地 780。包钩高 1240，连带下垂约 450。凳子收起上沿控制在 700，衣摆余 80。坐下时，背部距墙按 190，衣包厚度加背板按 160，只有 30 余量。</p><p>大包先放台面。日常鞋放在下方悬空处，第一双从 330 起，第二双从 '+(p.first?1250:600)+' 起。坐下前留出落脚位。</p></div></div>'
+}
+const refs='<div class="refs"><h3>低柜能不能装到 40 双？</h3><p>按每双占宽 240、五层排满，六案中 E 最多 30 双，距 40 还差 10。高处和顶柜只放轻物，门边日常鞋不补进这个数字。</p><h3>每格的 24 毫米，从哪里来？</h3><p>18 厚立板，台板 30，主柜底悬空 180。每格净宽另预扣 24 给五金和拿取，这是试算余量。合页只占局部，可切换为不扣减的几何上限。A 的每格净宽 523，扣后余 499，摆 220 加 260 余 19。换两双 260 会差 21。实测时带四只鞋靠在一起量。</p><h3>量好再下单</h3><p>柜高先画到 2400，顶上封板和梁底待量。400 柜深包含门板和背板，核鞋底外长。衣架用沿进深的短杆，拿实物核肩宽、衣厚、挂钩到衣摆长度。折凳基层、镜轨、入口开关、门套和层板加固须复核。</p></div>'
+const sources='<div class="links">查看结构参考　<a href="https://www.emuca.com/wardrobes/accessories/hackpull-out-mirror-for-inside-wardrobe-textured-black-painted-steel-and-plastic-and-glass-7018054">抽转镜</a>　<a href="https://www.oj-naigai.co.jp/products/chair/olisu.html">折叠凳</a>。图中尺寸为预留值，五金型号待定。</div>'
+$('tabs').innerHTML=P.map((p,i)=>'<button data-j="'+i+'">'+p.id+' · '+p.name+'</button>').join('')
+$('details').innerHTML='<div class="t">05　/　复尺清单</div>'+refs+sources
 function render(){
  const p=info(idx)
  $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',idx===i))
  $('heights').innerHTML='<b>台高 mm</b>'+buttons([950,1000,1050].map(h=>[h,h]),'h',height)+'<button id="plain" aria-pressed="'+plain+'">'+(plain?'显示标注':'隐藏标注')+'</button>'
- $('mainView').innerHTML=headline(p)+'<div class="grid"><figure><div class="t">正立面　/　左边靠入户门</div>'+front(idx,mode)+'<figcaption>柜体外宽 '+p.entry+' ＋ '+p.c+(p.end?' ＋ '+p.end:'')+' ＝ 2350。前两段悬空，鞋都放在低处。</figcaption></figure><div class="right">'+stats(p)+'<div id="scenes" class="actions">'+buttons(actions.map((s,n)=>[n,s]),'m',mode)+'</div>'+plan(idx,mode)+'<div class="call" aria-live="polite">'+action(p,mode)+'</div><p class="note legend">上方为门口，图右为左手柜。厨房按第三版试排，尚未定案。</p></div></div>'+about(p)
+ $('mainView').innerHTML=heading(p)+'<div id="scenes" class="actions">'+buttons(actions.map((s,n)=>[n,s]),'m',mode)+'</div><div class="grid"><figure>'+front(idx,mode)+'<button class="zoom" data-open="front">放大立面 ↗</button><figcaption>正立面 · 左端靠门。'+dimLine(p)+'。</figcaption></figure><div class="right">'+stats(p)+'<p class="note">'+descShoe(p.w)+'，主柜 '+p.rows+' 层，柜外另放两双。<a href="#stock">换鞋宽 ↓</a></p><div class="call" aria-live="polite">'+action(p)+'</div>'+plan(idx,mode)+'<button class="zoom" data-open="plan">放大俯视 ↗</button><p class="note legend">俯视 · 上方入户，图右为进门左手。<span class="mapkey">橙线标鞋柜</span>。厨房沿用第四版空台，门宽 850 和门边 170 待量。</p></div></div>'+bars(p)+about(p)
  $('hPics').innerHTML=[950,1000,1050].map(h=>{
- const q=info(idx,pair,h,h===height?four:false);return '<button data-h="'+h+'" aria-pressed="'+(height===h)+'"><b>台高 '+h+'</b>'+front(idx,0,true,h,true)+'<p>开口高 '+(1700-h)+'</p><span class="note">'+q.rows+' 层 · 每层约 '+Math.floor(q.clear)+'</span></button>'
+ const a=info(idx,pair,h,h===height?four:false)
+ return '<button data-h="'+h+'" aria-pressed="'+(height===h)+'"><b>台高 '+h+'</b>'+front(idx,0,true,h,true)+'<p>开口高 '+(1700-h)+'</p><span class="note">'+a.rows+' 层 · 层高约 '+floorN(a.zones[0].gap)+'</span></button>'
  }).join('')
  $('tray').innerHTML=desk(p)
- $('tiles').innerHTML=P.map((r,i)=>'<button class="tile '+(idx===i?'current':'')+'" data-j="'+i+'"><b>'+r[0]+' · '+r[1]+'</b>'+front(i,0,true)+'<span class="note">外宽 '+r[3]+' · '+info(i).total+' 双</span></button>').join('')
- $('pairs').innerHTML='<b>一双占宽</b>'+buttons([220,240,260,280].map(t=>[t,t]),'p',pair)
- $('levels').innerHTML=height===1050?'<b>鞋层</b>'+buttons([[0,'五层 150'],[1,'四层 192']],'f',+four):'<b>当前四层，单层净高约 '+Math.floor(p.clear)+'</b><button data-h="1050">试 1050 高五层</button>'
- $('count').innerHTML=table()+'<p class="note marks">按每双 '+pair+' 宽、台高 '+height+'、台下 '+p.rows+' 层计算，每一格单独取整。底部两双另算。即使选 D，默认模型也只到 30 双，40 双仍有缺口。</p>'
+ $('tiles').innerHTML=P.map((o,i)=>{
+ const a=info(i)
+ return '<button class="tile '+(idx===i?'current':'')+'" data-j="'+i+'"><b>'+o.id+' · '+o.name+'</b>'+front(i,0,true,height,true)+'<span class="note">台面 '+a.c+' · '+a.total+' 双<br>鞋柜 '+mainLabel(a)+'<br>'+(a.drop?'可挂至 '+a.drop:'只用门边挂钩')+'</span></button>'
+ }).join('')
+ $('pairs').innerHTML='<b>每双占宽</b>'+buttons([[0,'220 / 260 混放'],...[220,240,250,260,280].map(t=>[t,t])],'p',pair)
+ $('levels').innerHTML=height===1050?'<b>主柜鞋层</b>'+buttons([[0,'五层 150'],[1,'四层 192']],'f',+four):'<b>当前四层，单层净高约 '+floorN(p.zones[0].gap)+'</b><button data-h="1050">试 1050 高五层</button>'
+ $('loss').innerHTML='<b>每格另留</b>'+buttons([[24,'24 mm · 五金和拿取'],[0,'不扣 · 理论上限']],'l',loss)
+ $('count').innerHTML=packing(p)+table()+'<p class="note marks">每双按占宽顺序逐格试排，装不下的下一双移到下一格。混放从 220 开始，接 260，依次重复。仅检验宽度，鞋高和外长另核。'+(loss===0?'目前未扣五金，满排值仅作上限。':'')+'</p>'
+ $('seatDetail').innerHTML=closeup(p)
+}
+function updateURL(){
+ if(!/^https?:$/.test(location.protocol))return
+ const u=new URL(location.href)
+ for(const [n,v] of Object.entries({plan:P[idx].id,h:height,m:mode,clean:+plain,w:pair,loss:loss===24?null:0,four:+four})){
+   if(v||n==='loss'&&v===0)u.searchParams.set(n,v)
+   else u.searchParams.delete(n)
+ }
+ history.replaceState(null,'',u)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
- const {m,j,p,h,f}=b.dataset,box=b.parentNode.id,old=b.parentNode.getBoundingClientRect().top
+ if(b.dataset.open||b.dataset.zoom){
+  const kind=b.dataset.open||$('zoomPane').dataset.kind
+  const last=+$('zoomPane').dataset.item||0
+  const item=b.dataset.open?idx:(last+(+b.dataset.zoom)+6)%6
+  const z=$('zoomPane')
+  z.dataset.kind=kind;z.dataset.item=item
+  $('zoomName').textContent=P[item].id+' · '+P[item].name+'　/　'+actions[mode]
+  $('zoomStage').innerHTML=kind==='front'?front(item,mode):plan(item,mode)
+  if(!z.open)z.showModal()
+  return
+ }
+ if(b.id==='zclose'){$('zoomPane').close();return}
+ if(b.id==='zscale'){$('zoomStage').classList.toggle('enlarged');b.textContent=$('zoomStage').classList.contains('enlarged')?'适应窗口':'看细节';return}
+ const {m,j,p,h,f,l}=b.dataset,box=b.parentNode.id,old=b.parentNode.getBoundingClientRect().top
  if(b.id==='plain')plain=!plain
  if(j!=null){idx=+j;mode=0}
  if(m!=null)mode=+m
- if(p!=null)pair=+p
+ if(p!=null){pair=+p;$('custom').value='';$('reply').textContent='';mode=1}
  if(h!=null){height=+h;four=false}
- if(f!=null)four=!!+f
- render()
- if(/^https?:$/.test(location.protocol)&&(j!=null||h!=null||b.id==='plain')){
- const u=new URL(location.href);u.searchParams.set('plan',P[idx][0]);u.searchParams.set('h',height);if(plain)u.searchParams.set('clean','1');else u.searchParams.delete('clean');history.replaceState(null,'',u)
+ if(f!=null){four=!!+f;mode=1}
+ if(l!=null){loss=+l;mode=1}
+ if(b.id==='actual'){
+  const v=+$('custom').value
+  if(!Number.isInteger(v)||v<160||v>340){$('reply').textContent='请输入 160 至 340 之间的整数';return}
+  pair=v;mode=1;$('reply').textContent='已按 '+v+' 试放'
  }
- if(box==='tiles')$('tabs').scrollIntoView()
- else{
- const el=$(box);if(el){window.scrollBy(0,el.getBoundingClientRect().top-old);el.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
- }
+ render();updateURL()
+ if(box==='tiles'||box==='hPics'){$('tabs').scrollIntoView();history.replaceState(null,'',location.href.split('#')[0]+'#tabs')}
+ else if(box){const el=$(box);if(el){window.scrollBy(0,el.getBoundingClientRect().top-old);el.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}}
 })
+$('custom').addEventListener('keydown',e=>{if(e.key==='Enter')$('actual').click()})
+if(pair&&![220,240,250,260,280].includes(pair))$('custom').value=pair
 render()
-
 function printBook(){
- const saved=[idx,pair,height,four,plain];idx=0;pair=240;height=1050;four=false;plain=false
- const page=(name,html,n)=>'<div class="page"><div class="band"><span>起居与三餐　 /　 玄关</span><span>'+name+'</span></div><div class="content">'+html+'</div><div class="pgfooter"><span>方案讨论稿　·　外宽 2350　·　单位 mm　·　完成面与五金待复尺</span><span>0'+n+'　 /　 07</span></div></div>'
-
- let s=page('同格换鞋 · 五案对照','<h1>衣包挂上，翻凳换鞋</h1><p class="intro">A 把第一段从 1150 合并到 750，省下 400 给台面与鞋柜。台面从 700 加宽到 1100，台高从 950 提到 1050。全册只统计低位鞋柜，柜底两双另算。</p><div class="cover">'+P.map((r,i)=>'<div>'+front(i,0,true)+'<b>'+r[0]+'　'+r[1]+' · '+info(i).total+' 双</b></div>').join('')+'<div class="recommend"><b>先看 A</b><p>要挂大衣，比较 A、B。短衣下还能放鞋，选 C。</p><p>愿意只用挂钩，再看 D 的长台和 E 的窄柜。</p></div></div>'+closeup(),1)
- for(let i=0;i<5;i++){
-  const p=info(i),m=[2,0,1,1,3][i]
-  s+=page('0'+(i+1)+'　/　'+p.tag,headline(p)+stats(p)+'<div class="grid"><figure>'+front(i,m===1?1:0)+'<figcaption>立面　·　左为门边。鞋只放在台面以下。</figcaption></figure><figure>'+plan(i,m)+'<figcaption>俯视　·　图右是进门左手边。</figcaption></figure></div><div class="call">'+action(p,m)+'</div>'+about(p)+'<p class="note">按一双占宽 240 的低帮鞋试排。板厚、五金、净空与实际衣物尺寸需复核。</p>',i+2)
+ const saved=[idx,pair,height,four,plain,loss];idx=0;pair=0;height=1050;four=false;plain=false;loss=24
+ const page=(name,html,n)=>'<div class="page"><div class="band"><span>起居与三餐　 /　 玄关 · 第三版</span><span>'+name+'</span></div><div class="content">'+html+'</div><div class="pgfooter"><span>方案讨论稿　·　沿墙 2350　·　单位 mm　·　尺寸与五金待复核</span><span>0'+n+'　 /　 08</span></div></div>'
+ let html=page('六案对照','<h1>随手台收短，鞋柜留宽</h1><p class="intro">把 1100 的随手台收至 900，台下仍能做到 1100。下面六种做法用同一比例绘制。鞋位按每双占宽 220、260 交替估算。柜高先画 2400，台高 1050，鞋柜悬空 180，顶柜只放轻物。</p><div class="cover">'+P.map((r,i)=>'<div>'+front(i,0,true,height,true)+'<b>'+r.id+'　'+r.name+' · '+info(i).total+' 双</b></div>').join('')+'</div><div class="miniMap">'+plan(0,0)+'<div><h2>先看 A 和 B</h2><p class="intro">两案都有 900 宽的台面。A 留足大衣下垂的高度，B 给衣架加宽 200，鞋子顺势收进大衣下面。门边浅段放接水托，不占鞋柜。</p>'+bars(info(0))+'<p class="note">A 案上下分配。台面右边的 200 小格给布袋或围巾。鞋柜在它下方延伸，长衣另留 500。左图上方入户，右侧为玄关，橙线标鞋柜。折凳打开坐下时，腿前约余 482，宜错身使用。</p></div></div>',1)
+ for(let i=0;i<P.length;i++){
+  const p=info(i)
+  html+=page('0'+(i+1)+'　/　'+p.name,heading(p)+stats(p)+'<div class="grid"><figure>'+front(i,0)+'<figcaption>正立面 · 左端靠门，右端通往钢琴。</figcaption></figure><figure>'+front(i,1)+'<figcaption>打开低柜 · 绿色每双 220，蓝色每双 260。日常鞋不计入柜内，计数只按宽度试排。</figcaption></figure></div>'+bars(p)+about(p)+'<div class="call">'+action(p,0)+'</div>'+desk(p),i+2)
  }
- s+=page('06　/　复尺与试放','<h2>台面抬高以后，低处能多收多少？</h2><p class="intro">A 的台高选 950 / 1000 / 1050，开口分别高 750 / 700 / 650。前两种排四层，约 16 双。1050 可试五层 20 双，或四层 16 双，留给高鞋。下表按 1050 高、五层、每双 240 计算。</p>'+table()+'<div class="printHeights">'+[950,1000,1050].map(h=>'<div>'+front(0,0,true,h,true)+'<b>台高 '+h+'　·　开口 '+(1700-h)+'</b></div>').join('')+'</div>'+refs,7)
- $('paper').innerHTML=s;[idx,pair,height,four,plain]=saved
+ html+=page('07　/　试放与复尺','<h2>先量衣长，再试鞋宽</h2><p class="intro">台高 1050 排五层，每层净高 150。改四层约 192，厚底鞋有更多取放余量。矮柜保留各自的层数。表中当前试排从 220 开始，和 260 交替，单独列出全 240 和全 260 作为对照。</p>'+table()+'<h2>进门第一步先放伞</h2>'+closeup(info(0))+refs,8)
+ $('paper').innerHTML=html;[idx,pair,height,four,plain,loss]=saved
 }
 window.addEventListener('beforeprint',printBook)
 </script></body></html>

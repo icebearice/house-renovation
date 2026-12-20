@@ -33,9 +33,9 @@ main{max-width:1190px;width:94%;margin:25px auto 60px}a{color:var(--g);text-unde
 }
 </style></head><body>
 <main id="top">
-<div class="sitehead"><a class="brand" href="../../index.html#topics"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><a href="./" style="margin-left:auto">起居与三餐</a><a class="wideOnly" href="../../current.html?v=61f2#entry">全屋现状</a><a class="book" href="foyer-01.pdf">七页图册 PDF ↗</a></div>
+<div class="sitehead"><a class="brand" href="../../index.html#topics"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><a href="./" style="margin-left:auto">起居与三餐</a><a class="wideOnly" href="../../current.html?v=61f3#entry">全屋现状</a><a class="book" href="foyer-01.pdf">七页图册 PDF ↗</a></div>
 <div class="band"><span>起居与三餐　/　玄关</span><span>2350 mm　·　五种排法</span></div>
-<p style="background:#e6efe7;padding:12px;border-radius:8px;margin:15px 0">这里保留早期分列布置。挂衣、挂包与折凳共用一格的修订版见 <a href="foyer.html?v=f2">同格换鞋五案 ↗</a>。</p><h1>前版 · 挂区与坐凳分列</h1>
+<p style="background:#e6efe7;padding:12px;border-radius:8px;margin:15px 0">这里保留早期分列布置。挂衣、挂包与折凳共用一格的修订版见 <a href="foyer.html?v=f3">玄关六案 ↗</a>。</p><h1>前版 · 挂区与坐凳分列</h1>
 <p class="intro">左手这面墙先服务换鞋和出门。第一段放挂钩、折叠凳和抽拉镜，第二段留整块台面，下方收鞋。最后一段，比较挂长衣、挂短衣、加鞋柜和留给其他收纳。</p>
 <nav id="tabs" aria-label="五种方案"></nav>
 <article id="display"></article>
@@ -44,7 +44,7 @@ main{max-width:1190px;width:94%;margin:25px auto 60px}a{color:var(--g);text-unde
 <section class="box sheet"><div class="t">02　/　先核鞋量</div><h2>换一双更宽的鞋，能少放多少？</h2><p>选一双鞋并排占用的总宽度，包含两只鞋之间的间隙。柜内只算放平的低帮鞋，柜底临时鞋另算。</p><div class="switch" id="pairs"></div><div id="count"></div></section>
 <section class="box sheet" id="details"></section>
 <p class="foot">用于方案讨论。单位 mm，墙长与柜深为试排值。此稿保留原有厨房空台、外开入户门、钢琴和餐桌位置。</p>
-<div class="siterow"><a href="../../current.html?v=61f2#entry">全屋现状 · 玄关</a><a href="shoes.html">前版换鞋 24 种组合</a><a href="entry.html">早期镜面四案</a><a href="foyer-01.pdf">五案图册 ↗</a><a href="#top">回到顶部 ↑</a></div>
+<div class="siterow"><a href="../../current.html?v=61f3#entry">全屋现状 · 玄关</a><a href="shoes.html">前版换鞋 24 种组合</a><a href="entry.html">早期镜面四案</a><a href="foyer-01.pdf">五案图册 ↗</a><a href="#top">回到顶部 ↑</a></div>
 </main><div id="paper" class="print"></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -249,7 +249,7 @@ mainView()
 function printBook(){
  const oldPair=pair,oldIdx=idx;pair=240;idx=0
  const page=(name,html,n)=>'<div class="page"><div class="band"><span>起居与三餐　 /　 玄关</span><span>'+name+'</span></div><div class="content">'+html+'</div><div class="pgfooter"><span>方案讨论稿　·　外宽 2350　·　单位 mm　·　完成面与五金待复尺</span><span>0'+n+'　 /　 07</span></div></div>'
- let s=page('同尺度对照','<p style="background:#e6efe7;padding:12px;border-radius:8px;margin:15px 0">这里保留早期分列布置。挂衣、挂包与折凳共用一格的修订版见 <a href="foyer.html?v=f2">同格换鞋五案 ↗</a>。</p><h1>前版 · 挂区与坐凳分列</h1><p class="intro">进门左手这面柜子，先安排挂衣、放包、换鞋、照镜和放东西。第一、二段下方留给两双日常鞋。最后一段按衣架和鞋量决定用途。</p><div class="cover">'+P.map((r,i)=>'<div>'+front(i,0,true)+'<b>'+r[0]+' · '+r[1]+'</b></div>').join('')+'<div class="recommend"><b>先看 A 和 C</b><p>有长外套，先看 A。短外套居多、想多留鞋位，先看 C。</p><p>搬大件先看 B。要冲 40 双，重点核 D 的鞋宽。余量充足才选 E。</p></div></div><p class="note">立面左边为门口，右边通往钢琴。深木色为封闭门板，浅色为敞口或浅色上柜。</p><p class="call">门边深 170 为旧照估计，净门宽 850 为试算。柜顶先画到 2400。台面净宽、柜内鞋量见第 7 页。以下用 A 试放随身物品。</p>'+zoom(),1)
+ let s=page('同尺度对照','<p style="background:#e6efe7;padding:12px;border-radius:8px;margin:15px 0">这里保留早期分列布置。挂衣、挂包与折凳共用一格的修订版见 <a href="foyer.html?v=f3">玄关六案 ↗</a>。</p><h1>前版 · 挂区与坐凳分列</h1><p class="intro">进门左手这面柜子，先安排挂衣、放包、换鞋、照镜和放东西。第一、二段下方留给两双日常鞋。最后一段按衣架和鞋量决定用途。</p><div class="cover">'+P.map((r,i)=>'<div>'+front(i,0,true)+'<b>'+r[0]+' · '+r[1]+'</b></div>').join('')+'<div class="recommend"><b>先看 A 和 C</b><p>有长外套，先看 A。短外套居多、想多留鞋位，先看 C。</p><p>搬大件先看 B。要冲 40 双，重点核 D 的鞋宽。余量充足才选 E。</p></div></div><p class="note">立面左边为门口，右边通往钢琴。深木色为封闭门板，浅色为敞口或浅色上柜。</p><p class="call">门边深 170 为旧照估计，净门宽 850 为试算。柜顶先画到 2400。台面净宽、柜内鞋量见第 7 页。以下用 A 试放随身物品。</p>'+zoom(),1)
  for(let i=0;i<5;i++){
   const p=info(i),m=[0,4,2,1,3][i]
   s+=page('0'+(i+1)+'　/　'+p.tag,title(i)+metrics(i)+'<div class="grid"><figure>'+front(i,i===3?1:0)+'<figcaption>正立面　·　'+orderTxt(p)+'</figcaption></figure><figure>'+plan(i,m)+'<figcaption>俯视　·　图右为左手柜，图上方入户。</figcaption></figure></div><div class="call">'+actionTxt(p,m)+'</div>'+detailRows(i)+'<p class="note">每双试占 240。柜底日常鞋另算，顶柜不计入。</p>',i+2)
