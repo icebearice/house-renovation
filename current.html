@@ -65,14 +65,20 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=robes65"></script><script src="current-plan.js?v=screen65"></script>
-<style>.figure .quick{grid-template-columns:repeat(4,1fr) 1.75fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style></head>
+<script src="current-data.js?v=robes65"></script><script src="current-plan.js?v=atlas65"></script>
+<style>.figure .quick{grid-template-columns:repeat(4,1fr) 1.75fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style><link rel="stylesheet" href="atlas.css?v=1"></head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
 <main>
-<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点图查看各区进展 · 尺寸为 mm，施工前需复尺</p></div>
+<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点选区域看局部图 · 图示尺寸为 mm，施工前需复尺</p></div>
 <div class="layout">
+<div id="drawing">
 <div class="figure" id="plan">
+<div class="atlasBar">
+  <h2 id="areaName">全屋</h2>
+  <a href="#all" id="overview">返回全屋</a>
+  <label class="measureSwitch"><input type="checkbox" id="dimensions">显示尺寸</label>
+</div>
 <div class="quick" role="group" aria-label="卫浴与次卧试排">
 <button data-quick="65A">纯帘</button>
 <button data-quick="65B">落地</button>
@@ -84,14 +90,16 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
 <button class="outline" data-mode="route">北侧洄游</button>
 </div>
-<div id="map"></div>
+<div id="map"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
+<div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
 <div id="readout" aria-live="polite"></div>
 <a id="eastCompare" href="topics/living/east.html?v=screen65">全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
 </div>
+<section id="measurements" aria-label="分项尺寸" hidden></section></div>
 <div id="side">
-<div class="tabs" aria-label="按空间查看"></div>
+<nav class="tabs" aria-label="按空间查看"></nav>
 <section id="valetCard" aria-labelledby="valetTitle" hidden>
 <div class="line"><h2 id="valetTitle">中古挂衣车</h2><small>开门试停 · 同一辆车</small></div>
 <div class="line vcontrols">
@@ -168,16 +176,18 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </dialog>
 <dialog id="big" aria-label="放大全屋图"><div class="line"><b id="zoomLabel">全屋试排</b>
 <div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
-<button id="close">关闭 ×</button></div><div id="zoom"></div></dialog>
-<script src="reader.js?v=1"></script>
+<button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label></div><div id="zoom"></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
+<script src="atlas.js?v=1"></script>
+<script src="reader.js?v=atlas65"></script>
 <script>
-const {rooms,revision,changes}=window.homeStatus
+const {revision,changes}=window.homeStatus
+const rooms=window.planAtlas.rooms
 const el=id=>document.getElementById(id)
 const reader=planReader(window.homeStatus.preview,()=>draw())
 const opts=reader.options
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
-document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
+document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+(x.short||x.name)+'</a>').join('')
 document.querySelector('.updates').innerHTML=changes.map(([k,title,detail])=>'<a href="#'+k+'"><span class="stamp">'+list[k].name+' ↗</span><b>'+title+'</b><p>'+detail+'</p></a>').join('')
 const entryNotes={
  closed:'关门后，入口柜和柜前这段 1054 宽的过道都在主卧里。L 柱南面到原墙北端按图为 1103，次卧也从公区进出。',
@@ -202,6 +212,7 @@ function showValet(isMain){
 function draw(){
  renderDrawing()
  reader.update(list[opts.room])
+ window.planAtlas.display(opts)
 }
 function renderDrawing(){
  const isMain=opts.room==='main'
@@ -215,7 +226,6 @@ function renderDrawing(){
  }else{
   el('entryPlan').replaceChildren()
  }
- el('map').innerHTML=window.drawCurrentPlan(opts)
  const g=window.currentGeometry(opts)
  const eastParams=new URLSearchParams({wet:opts.alt||(!opts.tub?'E1':opts.thin?'A1':'A0')})
  if(opts.fold)eastParams.set('fold','1')
@@ -276,12 +286,20 @@ function choose(scroll){
  document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
  el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','最新试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
- el('backPlan').onclick=()=>el('plan').scrollIntoView()
+ el('backPlan').onclick=()=>showPlan()
  draw()
  document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
- if(scroll&&key===r.id){
-   if(key==='main'||(key!=='all'&&matchMedia('(max-width:780px)').matches))el('side').scrollIntoView()
-   else if(el('plan').getBoundingClientRect().top<0)el('plan').scrollIntoView()
+ if(scroll&&key===r.id)showPlan()
+}
+function showPlan(){
+ const layout=document.querySelector('.layout')
+ if(layout.getBoundingClientRect().top<0 || matchMedia('(max-width:780px)').matches)layout.scrollIntoView({block:'start'})
+}
+for(const id of ['dimensions','bigDimensions']){
+ el(id).onchange=()=>{
+  opts.dims=el(id).checked
+  draw()
+  if(el('big').open)reader.refreshZoom()
  }
 }
 document.querySelectorAll('#plan [data-mode]').forEach(b=>b.onclick=()=>{
@@ -301,5 +319,5 @@ window.addEventListener('hashchange',()=>{if(!['#plan','#top'].includes(location
 window.addEventListener('popstate',()=>{reader.restore();choose(false)})
 const sharedMap=new URLSearchParams(location.search).get('view')==='plan'
 choose(!sharedMap && !!location.hash)
-if(sharedMap)el('plan').scrollIntoView()
+if(sharedMap)showPlan()
 </script></body></html>

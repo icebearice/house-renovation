@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+#drawing{min-width:0}
+.layout{scroll-margin-top:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:transparent;padding:0;margin-bottom:16px}
+.tab{padding:8px 0;min-height:41px;font-size:15px;background:#fffdf7}
+.tab[aria-current=page]{background:#214b40;color:#fffdf5}
+.tab:not([aria-current]):nth-child(n+11){background:#edf2ed;border-color:#d6e2d9}
+.atlasBar,.zoomTools,.mapfoot,.ledgerTitle{display:flex;align-items:center;gap:10px}
+.atlasBar{margin:0 0 9px}
+.atlasBar h2,.ledgerTitle h2{font:650 20px/1.35 "Songti SC",STSong,serif;margin:0;color:#1e473c}
+#overview{color:#336554;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#overview::before{content:"↖ ";font-size:.92em}
+.measureSwitch{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 11px;cursor:pointer;font-size:14px;font-weight:650;color:#264d41;background:#fffdf7;border:1px solid #dcd6c7;border-radius:8px;user-select:none}
+.measureSwitch input{margin:0;width:17px;height:17px;accent-color:var(--green)}
+#map{margin:7px auto 0;background:#fffcf4;overflow:hidden;border-radius:9px}
+#map svg{width:100%;display:block;overflow:hidden;height:auto;max-height:clamp(430px,62vh,740px)}
+#map.local svg{max-height:clamp(460px,65vh,730px);min-height:190px}
+#map .zone:hover path,#map .zone:focus-visible path,#zoom .zone:hover path{stroke-width:14}
+.mapfoot{justify-content:space-between;font-size:12px;padding:6px 2px;color:#686956}
+#plan .actions{padding-top:6px}
+#measurements{background:#fffcf5;padding:19px 21px;margin-top:14px;border:1px solid #ded9cd;border-radius:14px}
+.ledgerTitle{justify-content:space-between}
+.ledgerTitle span{font:500 13px system-ui;color:var(--muted)}
+#measurements h3{margin:18px 0 2px;font:650 14px/1.6 system-ui;color:var(--rust)}
+#measurements dl{margin:0}
+#measurements dl>div{display:flex;justify-content:space-between;border-bottom:1px solid #e6e1d5;padding:7px 0;gap:10px;font-size:15px;align-items:baseline}
+#measurements dd{font-weight:600;margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#214b40}
+#measurements dt{color:#454f43}
+#zoom{max-height:70vh;max-height:70dvh;background:#fffcf4}
+.zoomTools{justify-content:space-between;font-size:13px;color:#5f6c60;padding:6px 0}
+.zoomTools .measureSwitch{padding:5px 9px}
+#side .entry p{line-height:1.7}
+@media(min-width:781px) and (max-width:990px){
+  .tab{font-size:13px}
+  .tabs{gap:4px}
+  #drawing .actions button,#drawing .actions a{font-size:13px}
+  .figure .quick button{font-size:12px}
+}
+@media(max-width:780px){
+  .layout{display:flex;gap:0}
+  #side{display:contents}
+  #side>.tabs{position:static;order:-1;margin-bottom:9px;border:0;gap:5px}
+  #drawing{margin-bottom:13px}
+  .tab{font-size:14px;padding:5px 1px;min-height:36px;border-radius:7px}
+  .atlasBar h2,.ledgerTitle h2{font-size:18px}
+  .measureSwitch{font-size:13px;padding:7px 9px}
+  #overview{font-size:13px}
+  #measurements{padding:14px}
+  #measurements dl>div{font-size:14px}
+  #map svg{height:auto;max-height:62svh}
+  #map.local svg{max-height:64svh;min-height:140px}
+  #backPlan{display:inline-block}
+  #big .line button{min-height:34px}
+}
+@media(max-width:375px){
+  .tab{font-size:13px;min-height:34px}
+  .figure .quick button,#pick{font-size:11px}
+  #pick span{display:none}
+  #viewLabel{font-size:12px}
+  .mapfoot{font-size:11px}
+  #measurements dl>div{font-size:13px}
+}
+@media print{
+  .tabs,.actions,.quick,.options,.mapfoot,.measureSwitch,#overview,.zoomTools{display:none!important}
+  #measurements dl>div{font-size:11px;padding-block:3px}
+  #measurements h3{break-after:avoid}
+}
+.part path{fill:transparent;stroke:none;cursor:pointer;touch-action:manipulation}
+.part:focus-visible{outline:none}
+.part[aria-pressed=true] path,.part:focus-visible path{fill:#ffb94e36;stroke:#b34824;stroke-width:2;vector-effect:non-scaling-stroke}
+@media(hover:hover){.part:hover path{fill:#ffb94e25;stroke:#b34824;stroke-width:1.5;vector-effect:non-scaling-stroke}}
+.featureInfo{display:block;color:#fffdf7;font-weight:600;font-size:14px;text-align:center;padding:7px 4px;background:#245346;border-radius:7px;margin-top:5px}
+@media(max-width:780px){
+  #big{width:99vw;max-width:99vw;padding:5px 6px 8px}
+  #big .line{padding:5px 3px}
+  #zoom{max-height:68dvh}
+}

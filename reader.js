@@ -33,6 +33,7 @@ function planReader(preview, redraw) {
     const id = query.get('opt')
     change(variants.has(id) ? id : preview)
     Object.assign(options, {
+      dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
       fold:query.get('fold') === '1', route:query.get('route') === '1',
       valetSite:query.get('site') === 'far' ? 'far' : 'near',
       valetOpen:query.get('leaf') === '1',
@@ -69,6 +70,7 @@ function planReader(preview, redraw) {
     const main = options.room === 'main'
     const values = {
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
+      dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
       fold:options.fold && '1', route:options.route && '1',
       site:main && options.valetSite === 'far' && 'far', leaf:main && options.valetOpen && '1',
       entry:main && options.entryState !== 'open' && options.entryState
@@ -110,11 +112,14 @@ function planReader(preview, redraw) {
     byId('caseName').textContent = byId('caseName').textContent.replace(/^[^·]+·/, name+' ·')
     byId('viewLabel').textContent = '第 '+round+' 轮详图 ↗'
     byId('viewLabel').href = 'round'+round+'.html'
-    byId('zoomLabel').textContent = name+' · '+room.name
-    if (!['all','wash','guest'].includes(room.id)) {
+    byId('zoomLabel').textContent = room.name
+    byId('zoomTitle').textContent = name+' · 北 ↑'
+    byId('fit').textContent = '适应'
+    byId('fit').title = '显示完整选区'
+    if (!room.wet && !['all','wash','guest'].includes(room.id)) {
       byId('readout').textContent = room.note || room.trial
     }
-    if (round !== variants.get(preview).round && ['all','wash','guest'].includes(room.id)) {
+    if (round !== variants.get(preview).round && (room.wet || ['all','wash','guest'].includes(room.id))) {
       byId('readout').append(' 本图为历史对照，设计进展按最新一轮说明。')
     }
     const next = link(false)
@@ -134,30 +139,21 @@ function planReader(preview, redraw) {
     const ratio = view.width / view.height
     const height = parseFloat(getComputedStyle(zoom).maxHeight)
     const fit = Math.min(zoom.clientWidth, height * ratio)
-    const area = centerRoom && zoom.querySelector('.chosen path')
-    if (area) {
-      const room = area.getBBox()
-      const roomScale = Math.min((zoom.clientWidth - 28)/room.width, (height - 28)/room.height)
-      value = Math.min(3.5, roomScale * view.width / fit)
-    }
     factor = Math.min(5, Math.max(1, value))
     svg.style.width = Math.round(fit * factor) + 'px'
     byId('smaller').disabled = factor === 1
     byId('larger').disabled = factor === 5
-    if (area) {
-      const rect = area.getBoundingClientRect(), viewport = zoom.getBoundingClientRect()
-      zoom.scrollBy(rect.left - viewport.left + (rect.width - viewport.width)/2,
-        rect.top - viewport.top + (rect.height - viewport.height)/2)
-    } else if (centerRoom || factor === 1) {
+    if (centerRoom || factor === 1) {
       zoom.scrollTo((svg.clientWidth - zoom.clientWidth)/2, 0)
     } else {
       zoom.scrollTo(x * svg.clientWidth - zoom.clientWidth/2, y * svg.clientHeight - zoom.clientHeight/2)
     }
   }
   byId('enlarge').onclick = () => {
-    zoom.innerHTML = window.drawCurrentPlan(options)
+    byId('bigFeature').hidden=true
+    zoom.innerHTML = window.planAtlas.svg(options, true)
     big.showModal()
-    resize(1.55, true)
+    resize(1, true)
   }
   byId('fit').onclick = () => resize(1)
   byId('smaller').onclick = () => resize(factor / 1.4)
@@ -171,5 +167,11 @@ function planReader(preview, redraw) {
       if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close()
     }
   }
-  return {options, update, restore}
+  function refreshZoom(){
+    const width=zoom.querySelector('svg').style.width, x=zoom.scrollLeft, y=zoom.scrollTop
+    zoom.innerHTML=window.planAtlas.svg(options, true)
+    zoom.querySelector('svg').style.width=width
+    zoom.scrollTo(x,y)
+  }
+  return {options, update, restore, refreshZoom}
 }

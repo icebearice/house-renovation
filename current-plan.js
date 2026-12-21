@@ -43,7 +43,7 @@ window.drawCurrentPlan = function(options={}){
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
  const study=options.eastStudy
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
- const rust='#b34824', tile=detail?'entry-tile':'tile'
+ const rust='#b34824', tile=options.tileId||(detail?'entry-tile':valetView?'valet-tile':'tile')
  const scene=study?study.scene:valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
  const desc=valetView?'主卧挂衣车停在床尾'+(valetSite==='far'?'靠窗端':'靠门端')+'，东侧衣柜'+(valetOpen?'开启一扇':'关闭'):detail?'主卧入口局部，上北下南，门位于两段衣柜北侧。'+(shut?'关门':take?'开门取衣':'开门'):'当前全屋平面示意，上北下南'
  const W="#273e36",paper="#fffcf3",teal="#577f78",wood="#bd8357",pale="#ebc59f",ink="#193c33",sand="#f0e2c9",aqua="#d3e8e3",line="#a97b50"
@@ -51,7 +51,7 @@ window.drawCurrentPlan = function(options={}){
  const path=(d,c,w,fill="none",dash="")=>s+='<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
  const box=(x,y,w,h,f=W,r=0,c="none",z=10)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+z+'"/>'
  const oval=(x,y,r,f,c="none",z=12)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+z+'"/>'
- const text=(x,y,t,size=220,c=ink,stroke=paper)=>{if(!mini)s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" dy=".35em" stroke="'+stroke+'" paint-order="stroke" stroke-width="46" stroke-linejoin="round" text-anchor="middle" fill="'+c+'" font-weight="650">'+t+'</text>'}
+ const text=(x,y,t,size=220,c=ink,stroke=paper)=>{if(!mini&&!options.atlas)s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" dy=".35em" stroke="'+stroke+'" paint-order="stroke" stroke-width="46" stroke-linejoin="round" text-anchor="middle" fill="'+c+'" font-weight="650">'+t+'</text>'}
  const guestBed=()=>{
   // 南墙为翻转轴，展开后床垫长边东西向。床柜厚度只在收起时显示。
   if(fold){
@@ -176,14 +176,14 @@ window.drawCurrentPlan = function(options={}){
    path((alt.flat||alt.hand==='S')?'M'+(x1+20)+' '+(y2-12)+'H'+(x2-20):'M'+(x2-12)+' '+(y1+25)+'V'+(y2-25),'#ba4825',39)
    path('M1420 2380V1480H2320V2380',teal,14,'none','24 20')
   }
-  if(alt.source>=64){
+  if(!options.atlas&&alt.source>=64){
    const a=2380-alt.front/2
    path('M1910 2380V'+(a+110)+'M1910 '+(a-110)+'V'+(2380-alt.front),teal,12)
    text(1910,a,''+alt.front,160,teal)
-  }else if(alt.source>=63){
+  }else if(!options.atlas&&alt.source>=63){
    path('M'+alt.west+' 2380v-'+alt.front+'h900v'+alt.front,teal,14,'none','24 20')
    text(alt.west+450,2380-alt.front/2,''+alt.front,151,teal)
-  }else if(alt.dock)path('M1420 2380V1480H2320V2380',teal,14,'none','24 20')
+  }else if(!options.atlas&&alt.dock)path('M1420 2380V1480H2320V2380',teal,14,'none','24 20')
   if(id==='C')text(954,440,'厕',174)
   else text(3700,1060,'独厕',209)
   text(560,alt.ward[3]+alt.gap/2,''+alt.gap,185,'#88391e')
@@ -405,6 +405,7 @@ window.drawCurrentPlan = function(options={}){
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
    if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
   }
+ if(options.atlas)return s+'</svg>'
  if(study)s+=study.labels
  else{
   for(const r of window.homeStatus.rooms.slice(1)){
