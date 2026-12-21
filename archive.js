@@ -10,6 +10,8 @@
   const kitchen = 'topics/living/kitchen.html?v=k6flat'
   const east = 'topics/living/east.html?v=k6flat'
   const destinations = [
+    ['南缸北淋 · 墙上挂两件浴袍','robe65.html?v=1','第65轮补充 卫浴 生活柜 独立屏风 410 更衣 挂架 翻折 浴缸'],
+    ['浴室门 · 开到多宽','robe65.html?v=1#door','门洞 开口 折叠门 浴门 净宽 平开 内折 800 880 690'],
     ['屏风与帘 · 客厅走近','round65.html?v=1#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
     ['屏风与帘 · 次卧开门','round65.html?v=1#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=1#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
