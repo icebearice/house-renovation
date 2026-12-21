@@ -10,6 +10,9 @@
   const kitchen = 'topics/living/kitchen.html?v=k6flat'
   const east = 'topics/living/east.html?v=k6flat'
   const destinations = [
+    ['屏风与帘 · 客厅走近','round65.html?v=1#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
+    ['屏风与帘 · 次卧开门','round65.html?v=1#room','次卧 屏风 卫浴 视线 开门 效果图'],
+    ['屏风底脚与搬桌','round65.html?v=1#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
     ['厨房定稿 · 逆时针动线',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
     ['家政翻板 · 收板和铺板',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
     ['入户视角 · 水槽露出多少',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端'],
@@ -25,10 +28,10 @@
     ['客厅试放一张电竞桌',east+'&desk=1','客厅 书桌 电脑桌 1200×800 1200 800'],
     ['起居与三餐 · 客厅试摆','topics/living/#room','客厅 钢琴 沙发 圆桌 餐厅 餐边柜 斗柜 电视车 选品 设计专题 客餐厨'],
     ['移动电视 · 电视墙','topics/living/#wall','客厅 电视车 停车位 留白 75寸'],
-    ['主卧入口 · 挂衣车和柜门','current.html?v=reader1#main','主卧 收纳 飘窗 衣柜 次净衣 入口柜 门洞 开门 1054 3940'],
-    ['南阳台 · 开放、晾晒与活动','current.html?v=reader1#balcony','全屋 客厅 洗衣 晾衣 阳台'],
-    ['次卧现状 · 放床与开门','current.html?v=reader1#guest','次卧 收纳 墨菲床 侧翻床 衣柜 1500 1300 550 960 900'],
-    ['北侧洄游 · 全屋路线','current.html?v=reader1&route=1','全屋 厨卫 回游 动线 家政 过道'],
+    ['主卧入口 · 挂衣车和柜门','current.html?v=screen65#main','主卧 收纳 飘窗 衣柜 次净衣 入口柜 门洞 开门 1054 3940'],
+    ['南阳台 · 开放、晾晒与活动','current.html?v=screen65#balcony','全屋 客厅 洗衣 晾衣 阳台'],
+    ['次卧现状 · 放床与开门','current.html?v=screen65#guest','次卧 收纳 墨菲床 侧翻床 衣柜 1500 1300 550 960 900'],
+    ['北侧洄游 · 全屋路线','current.html?v=screen65&route=1','全屋 厨卫 回游 动线 家政 过道'],
     ['原始户型图','assets/original-floor-plan.png','全屋 原图 原户型 原始平面图'],
     ['全屋漫游 · 视频','home-walk.mp4','全屋 效果图 3D 影像 动画'],
     ['180° 门专项','round43.html#door','次卧 外开门 平开门 铰链 180度'],
@@ -110,7 +113,7 @@
     links.replaceChildren()
     if (scheme && ['全部','次卧','厨卫','全屋'].includes(topic)) {
       const a = document.createElement('a')
-      a.href = 'current.html?v=reader1&opt='+encodeURIComponent(scheme.id)+'#plan'
+      a.href = 'current.html?v=screen65&opt='+encodeURIComponent(scheme.id)+'#plan'
       a.textContent = '在全屋图中查看 '+code+' ↗'
       links.append(a)
     }

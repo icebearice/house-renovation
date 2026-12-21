@@ -65,8 +65,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=reader1"></script><script src="current-plan.js?v=north64"></script>
-</head>
+<script src="current-data.js?v=screen65"></script><script src="current-plan.js?v=screen65"></script>
+<style>.figure .quick{grid-template-columns:repeat(4,1fr) 1.75fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style></head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
 <main>
@@ -74,9 +74,10 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="layout">
 <div class="figure" id="plan">
 <div class="quick" role="group" aria-label="卫浴与次卧试排">
-<button data-quick="64O">64 开帘</button>
-<button data-quick="64C">64 关帘</button>
-<button data-quick="A0">57 基准</button>
+<button data-quick="65A">纯帘</button>
+<button data-quick="65B">落地</button>
+<button data-quick="65C">旋转</button>
+<button data-quick="65D">折叠</button>
 <button id="pick" aria-haspopup="dialog" aria-controls="choices">历轮对照 <span aria-hidden="true">⌄</span></button>
 </div>
 <div class="options"><span id="caseName"></span>
@@ -87,7 +88,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
 <div id="readout" aria-live="polite"></div>
-<a id="eastCompare" href="topics/living/east.html?v=north64">全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
+<a id="eastCompare" href="topics/living/east.html?v=screen65">全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
 </div>
 <div id="side">
 <div class="tabs" aria-label="按空间查看"></div>
@@ -114,6 +115,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
 <p><strong>主卧门位</strong>保留原电视墙，主卧门靠墙北端。靠门段和床尾段连续排柜。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看挂衣车、开门与取衣 ↗</a></p>
+<p><strong>第 65 轮屏风与帘</strong>比较四种遮挡。<a href="round65.html?v=1">两边看屏风 ↗</a></p>
 <p><strong>第 64 轮北柜与开合帘</strong>北缸南淋，移走短墙，开帘让出转弯空间。<a href="round64.html?v=1">开关帘与整桌试推 ↗</a></p>
 <p><strong>第 63 轮浴缸和次卧衣柜</strong>切换原 D、门前 810 版和双 1300。<a href="round63.html?v=1">同尺度看两案 ↗</a></p>
 <p><strong>第 62 轮帘内生活柜</strong>切换四案。红线是帘，紫色是挂衣，柜车表示上柜下车。<a href="round62.html?v=1">连看四案和柜体立面 ↗</a></p>
@@ -129,6 +131,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html?v=reader1#archive">全部方案 ↗</a></footer>
 <dialog id="choices" aria-labelledby="choiceTitle">
 <div class="line"><h2 id="choiceTitle">卫浴与次卧 · 历轮对照</h2><button id="dismiss">关闭 ×</button></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 65 轮屏风与帘"><button data-alt="65A">65A<small>纯帘</small></button><button data-alt="65B">65B<small>独立落地</small></button><button data-alt="65C">65C<small>单扇旋转</small></button><button data-alt="65D">65D<small>双扇折叠</small></button></div></div>
 <div class="cases"><div class="switch" role="group" aria-label="第 64 轮北柜开合帘"><button data-alt="64O">64O<small>北柜开帘</small></button><button data-alt="64C">64C<small>北柜关帘</small></button></div></div>
 <div class="cases"><div class="switch" role="group" aria-label="第 63 轮浴缸和次卧衣柜"><button data-alt="63D">63D<small>原 D</small></button><button data-alt="63M">63M<small>门前 810</small></button><button data-alt="63N">63N<small>双 1300</small></button></div></div>
 <div class="cases"><div class="switch" role="group" aria-label="第 62 轮生活柜进更衣区"><button data-alt="62A">62A<small>车靠帘</small></button><button data-alt="62B">62B<small>车在里</small></button><button data-alt="62C">62C<small>车在柜下</small></button><button data-alt="62D">62D<small>带泡缸</small></button></div></div>
@@ -218,7 +221,7 @@ function renderDrawing(){
  if(opts.fold)eastParams.set('fold','1')
  if(opts.route)eastParams.set('route','1')
  el('eastCompare').textContent=opts.legacy?'玄关南移对照 · 卫浴切回第 57 轮 ↗':'全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗'
- el('eastCompare').href='topics/living/east.html?v=north64&'+eastParams
+ el('eastCompare').href='topics/living/east.html?v=screen65&'+eastParams
  document.querySelectorAll('#plan [data-mode]').forEach(b=>{
    const value=opts[b.dataset.mode]
    b.setAttribute('aria-pressed',b.hasAttribute('data-val')?Number(value)===Number(b.dataset.val):value)
@@ -231,6 +234,10 @@ function renderDrawing(){
  if(g.alt?.cart){
   const d=g.alt
   el('caseName').textContent=g.id+' · 门前 '+d.front
+  if(d.source===65){
+   el('readout').textContent=d.name+'。'+({A:'打开 L 形帘，门中线至北柜 1920。',B:'南侧屏高 1800，门中线约 810，底脚处约 730。',C:'南侧单扇，门前约 810。搬桌时向北旋转，临时占用浴室入口。',D:'两扇各约 360，门前约 810。搬桌时向北叠收。'})[d.id]+(opts.fold?'床已收起。':'放床后柜前 960。')
+   return
+  }
   if(d.source===64){
    el('readout').textContent=d.name+'。浴缸、衣柜各 1300，生活柜 680 × 460。'+(d.id==='O'?'门中线到柜前 1920。':'到帘线 810，帘内 720 × 1110。')+(opts.fold?'床已收起。':'放床后柜前 960。')
    return
