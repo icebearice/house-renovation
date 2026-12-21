@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>电竞桌能推入次卧吗？ · 起居与三餐</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#175a4d;--ink:#183b34;--paper:#faf7ef;--rust:#a13c1a;--rule:#d9d6ca}
+body{margin:0 auto;width:min(95%,1150px);background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.group,.transport,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row,footer{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule);font-size:14px}
+header strong{font:700 21px "Songti SC",serif}a{color:var(--green);text-underline-offset:4px}header a,footer a{text-decoration:none}
+h1{font:700 clamp(26px,3.4vw,42px)/1.25 "Songti SC",serif;margin:14px 0 5px}
+h2{font-size:22px;margin:4px 0}p{margin:6px 0 14px}main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,1fr);gap:26px;margin:18px 0}
+figure{min-width:0;background:#fffdf7;border:1px solid var(--rule);border-radius:17px;padding:12px;margin:0}
+figure svg{width:100%;display:block}figcaption,.note,footer{font-size:14px;color:#536961}
+figure .row{padding:0 4px 7px}figure b{font-size:15px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{cursor:pointer;border:1px solid #cccdbf;background:#fffef9;border-radius:9px;padding:7px 12px;touch-action:manipulation;font-size:15px}
+button[aria-pressed=true],#play{background:var(--green);color:white;border-color:var(--green)}
+#run{flex:1;width:80px;cursor:ew-resize;min-height:32px}
+#pct{font-size:13px;min-width:38px;text-align:right}.group button{flex:auto;font-weight:600}
+#answer{border-left:4px solid var(--rust);background:#f5e9df;padding:11px 16px;border-radius:0 10px 10px 0;margin-bottom:14px}
+#answer.good{border-color:var(--green);background:#dfebdf}
+#answer p{margin:0}#answer b{color:var(--rust);font-size:19px}.good b{color:var(--green)!important}
+#transport{border-top:1px solid var(--rule);padding-top:9px;margin-top:5px}
+.kicker{font:600 13px/1.45 -apple-system,sans-serif;letter-spacing:.1em;color:var(--rust)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;margin:10px 0 16px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--rule)}td:not(:first-child),th:not(:first-child){text-align:right}td:first-child{color:#536961}
+details{border-top:1px solid var(--rule);padding-top:10px}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--rule);border-bottom:0;margin-top:18px}
+@media(max-width:800px){body{width:min(94%,580px)}main{grid-template-columns:1fr;gap:12px;margin:10px 0}header,footer{padding:8px 0}header strong{font-size:17px}header a{font-size:13px}figure{padding:7px}h1{margin:9px 0 4px;font-size:24px}body{font-size:15px}p{margin:4px 0 9px}.group{gap:5px}.group button{font-size:14px;padding:6px 5px}.row .note{font-size:12px}#answer{padding:8px 12px}#answer b{font-size:17px}#play{padding:7px 11px}.transport{gap:6px}.row b{font-size:14px}}
+</style></head>
+<body><header><strong>居所志　/　起居与三餐</strong><a href="./">返回专题 ↗</a></header>
+<h1>电竞桌能从客厅推入次卧吗？</h1>
+<p>按第 63 轮 N 案试推。先移开南餐椅，两张桌都能到洗漱台前。保持原尺寸，两张桌都转不进次卧。</p>
+<div class="group" aria-label="桌面规格"><button data-l="1200">1200 × 700</button><button data-l="1400">1400 × 800</button></div>
+<div class="group" style="margin-top:7px" aria-label="通行场景"><button data-mode="fixed">餐椅原位</button><button data-mode="move">移开餐椅</button><button data-mode="fold">整桌收窄</button></div>
+<main>
+<figure><div class="row"><b id="status"></b><span class="note">上北下南　/　mm</span></div>
+<svg viewBox="-135 -5 8140 7420" role="img" aria-label="从客厅朝次卧平推电竞桌的路径，虚线表示桌心，实色为桌面实际外廓。">
+<g id="plan"></g><g id="route"></g><g id="moving"></g></svg>
+<div id="transport" class="transport"><button id="play">重播</button><input aria-label="沿试推路线移动桌子" id="run" type="range" min="0" max="1000" value="1000"><output id="pct">100%</output></div>
+<figcaption id="caption"></figcaption></figure>
+<aside><div id="answer" aria-live="polite"><b id="headline"></b><p id="text"></p></div>
+<div class="kicker">从南往北，依次检查</div>
+<table><thead><tr><th>位置</th><th>图上尺寸</th></tr></thead><tbody>
+<tr><td>电视车到南餐椅的角距</td><td id="distance"></td></tr>
+<tr><td>L 柱到主卧入口</td><td>1103</td></tr>
+<tr><td>次卧东墙到洗漱台</td><td>1090</td></tr>
+<tr><td>生活柜背墙到次卧门前</td><td>810</td></tr>
+<tr><td>次卧门洞 · 墙厚</td><td>900 · 120</td></tr>
+</tbody></table>
+<h2>为什么直走能过，转弯却不行？</h2>
+<p>次卧门开在北墙。桌子先沿洗漱台往北走，再往左绕过门垛，最后转向南进房。长边还没摆正，另一头就碰到生活柜背墙。两张桌即使去掉门扇和门框，也无法在 810 的门前空间完成这个动作。</p>
+<details><summary>如果只改变门前的纵深</summary>
+<p class="note">把南餐椅挪开，按 63N 门洞不动、每侧门框 20、门扇厚 40、计入把手示例。仅在模型中往北让出门前空间，1200 × 700 的桌子在净深 1100 时找到路线，1400 × 800 在 1400 时找到路线。两组试算各边留约 15，不代表最小值。现有生活柜和更衣区会受到影响，这里只测通行，未改平面。</p></details>
+<details><summary>图纸依据与检验范围</summary>
+<p class="note">图示 63N，63M 的门前同为 810，原尺寸结论相同。桌面始终水平，假设万向脚轮能横移。床收起，门向内开足，沙发和琴凳收起，洗漱台前无人，电竞椅单独移开。两种常规试推的终点用于说明遇阻位置，未求最近极限距离。</p>
+<p class="note">门框每侧试扣 20，门扇厚 40，另放入把手试算。门框间约 860，门扇与把手还会局部侵入。轨迹按连续矩形和圆桌检查，不包含推桌人的站位。收窄值仅为本次通过的试算尺寸，尚未核对实物。测量时须包括脚架、底座、线缆及显示器外伸。</p>
+<p class="note">起点是客厅临时使用区，未验证沙发边常驻位。家具按占地外框计算，不考虑高低错层、拆腿或侧翻。两种桌面尺寸未定，实际复尺前不据此下单。</p></details></aside>
+</main><footer><a href="east.html?desk=1">回到客厅单桌试摆 ↗</a><a href="../../round63.html">查看次卧三案 ↗</a></footer>
+<script>
+const tracks={"1200fixed": [[5424.0, 6600.0, 0.0], [5850.0, 6600.0, 0.0], [5850.0, 4595.0, 0.0]], "1200move": [[5424.0, 6600.0, 0.0], [5478.0, 6547.0, 0.0], [5520.0, 4023.0, 7.833], [5022.0, 3954.42, 7.833], [3238.0, 3473.23, 31.0], [3230.0, 3410.54, 40.0], [3208.0, 3349.17, 47.833], [3100.0, 2280.0, 90.0]], "1200fold": [[5424.0, 6600.0, 0.0], [5506.0, 6345.76, 43.833], [5500.0, 4547.27, 45.167], [4918.0, 3961.88, 45.167], [4826.0, 3848.42, 45.167], [4666.0, 3792.44, 38.167], [4500.0, 3751.47, 31.5], [4456.0, 3741.99, 30.167], [4150.0, 3737.81, 30.167], [3182.0, 3350.1, 41.5], [3110.0, 2733.62, 55.333], [2690.0, 2051.56, 67.0], [2674.0, 1551.94, 69.833], [2446.0, 1693.4, 122.0], [2438.0, 1710.14, 123.0], [2114.0, 2205.98, 123.0], [1756.0, 2723.28, 123.0], [1200.0, 3700.0, 180.0]], "1400fixed": [[5524.0, 6600.0, 0.0], [5850.0, 6600.0, 0.0], [5850.0, 4645.0, 0.0]], "1400move": [[5524.0, 6600.0, 0.0], [5574.0, 6547.0, 0.0], [5666.0, 5297.28, 14.0], [5666.0, 4110.55, 16.833], [4746.0, 3830.35, 16.833], [4510.0, 3773.46, 15.333], [4372.0, 3755.02, 13.667], [4342.0, 3749.54, 13.5], [4278.0, 3734.18, 13.5], [3514.0, 3630.21, 13.5], [3266.0, 3325.37, 56.5], [3180.0, 3236.28, 67.667], [3100.0, 2280.0, 90.0]], "1400fold": [[5524.0, 6600.0, 0.0], [5594.0, 6344.52, 37.833], [5592.0, 4554.62, 38.333], [4830.0, 3952.1, 38.333], [4638.0, 3821.08, 36.167], [4480.0, 3776.66, 30.833], [4354.0, 3747.78, 27.667], [4306.0, 3741.5, 27.0], [3274.0, 3420.45, 33.0], [3214.0, 3279.21, 46.333], [3162.0, 2810.89, 53.333], [2970.0, 2541.05, 53.333], [2582.0, 1306.21, 79.0], [2460.0, 1609.38, 117.333], [2452.0, 1626.33, 118.333], [2062.0, 2343.32, 118.333], [1796.0, 2649.57, 118.333], [1668.0, 3428.28, 118.333], [1200.0, 3700.0, 180.0]]}
+const $=id=>document.getElementById(id)
+let L=1200,mode='move',time=1,points,dist,anim,depth,playing=false
+const coal='#304941',plaster='#fffaf0',teal='#126258',rust='#b64320',honey='#d29b64',sand='#f0dec7',muted='#4e655c'
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const circ=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const path=(d,c,w=13,dash='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
+const txt=(x,y,t,z=195,c=coal,bg=plaster,rot=0)=>'<text transform="translate('+x+' '+y+') rotate('+rot+')" dy=".35em" fill="'+c+'" stroke="'+bg+'" stroke-linejoin="round" stroke-width="33" font-size="'+z+'" text-anchor="middle" font-weight="650" paint-order="stroke">'+t+'</text>'
+function draw(){
+ const folded=mode==='fold',fixed=mode==='fixed'
+ depth=folded?(L===1200?500:450):(L===1200?700:800)
+ const showChair=mode!=='move',accent=folded?teal:rust
+ let s=rect(0,0,7870,7271,'#f4ead8')+rect(0,2500,2400,2880,'#ebdfc9')+rect(0,5500,4174,1771,'#e7ddcc')+rect(2520,4403,1654,1097,'#e7ddcc')
+ s+=rect(0,0,2190,1570,'#c8dcd5')+rect(0,1570,1450,450,'#c8dcd5')+rect(3090,0,1070,1440,'#d6dfd8')
+ s+=rect(1450,990,680,460,honey)+rect(3610,1460,550,1500,'#8db7ad',25)+rect(3660,1510,450,1400,'#d5e5df',60)
+ s+=rect(4360,0,2198,1680,'#efd7ac')+rect(4360,0,600,1580,honey)+rect(5958,0,600,1680,honey)+rect(7470,0,400,2600,honey)
+ s+=rect(4360,1680,300,1500,honey)+rect(15,2020,1300,550,honey)+rect(3574,4427,600,2844,honey)
+ s+=rect(200,4930,2150,450,'#b09677',24)+rect(0,5870,2090,1401,'#d1c1a5',64)
+ for(const r of [[-100,0,100,7271],[7870,0,100,7271],[1330,850,120,1530],[0,1900,1330,120],[1450,1450,740,120],[1330,2380,130,120],[2360,2380,160,120],[2400,2500,120,2880],[3090,1320,1070,120],[3090,0,170,1320],[4160,0,200,2980],[3760,2980,600,200],[0,5380,2520,120],[2520,4283,1654,120],[4174,4283,120,2988]])s+=rect(...r,coal)
+ s+=path('M1480 2500A860 860 0 0 0 2340 3360','#997150',12,'42 27')+rect(2320,2500,60,900,'#9f6734')+rect(2280,3220,90,110,'#9f6734')+rect(1460,2380,20,120,'#9f6734')+rect(2340,2380,20,120,'#9f6734')
+ s+=rect(6770,4450,1000,2100,'#34423e',95)+rect(6830,4580,698,868,'#57625c',80)+rect(6830,5545,698,780,'#57625c',80)
+ s+=rect(7120,2750,650,1550,'#744f38',26)+rect(7155,2880,157,1290,plaster)+rect(6970,3248,300,554,'#926142',36)
+ for(let i=0;i<32;i++)s+=rect(7155,2890+i*40,i%4?157:125,i%4?7:18,coal)
+ s+=rect(4324,4303,535,1720,'#bb9264',24)+rect(4700,4322,149,1682,coal,12)+rect(4324,6073,400,500,honey,22)+circ(4554,6823,200,'#769468')
+ s+=rect(5535,2180,450,500,'#c7a674',54)+circ(5760,3180,500,'#c48f57')+circ(5760,3180,455,'#e8ba88')
+ if(showChair)s+=rect(5535,3680,450,500,'#c7a674',48)
+ s+=rect(4294,7071,3576,200,'#e2d0a5')+path('M4294 7271H7870',teal,28)
+ s+=txt(720,805,'卫浴',267)+txt(1785,1210,'生活柜',169)+txt(3720,724,'独厕',204)+txt(3890,2190,'洗漱台',196,coal,plaster,90)+txt(5440,755,'厨房',245)+txt(6960,900,'玄关',223)+txt(666,2280,'衣柜')+txt(620,folded?3000:3450,'次卧',249)+txt(1275,5140,'墨菲床收起',178)+txt(1120,6440,'主卧',267)+txt(3000,4680,'主卧门',189)
+ s+=txt(4035,3078,'L柱',162,plaster,coal)+txt(5760,3150,'餐桌',208)+txt(7520,3530,'钢琴',194,plaster,'#744f38',90)+txt(4510,5140,'电视车',192,coal,plaster,90)+txt(7270,5490,'沙发',205,plaster,'#34423e')+txt(6060,7175,'阳台门线',163)
+ s+=path('M4315 3190H4130M4220 3190V4273M4130 4273H4315','#738878',13)+txt(4215,mode==='fixed'?3730:3430,'1103',187)
+ s+=path('M1545 1570H1735M1640 1570V2380M1545 2380H1735',rust,18)+txt(1640,1930,'810',174,rust)+txt(1910,2658,'门洞 900',157)
+ if(fixed)s+=path('M4859 4303L5535 4180',rust,40)+circ(4859,4303,42,rust)+circ(5535,4180,42,rust)+txt(5140,4055,'687',176,rust)
+ if(mode==='move')s+=path('M2190 1570H1450V2380H1460M2360 2380H2520V2650',rust,38)+path('M2605 1975H1990V2240M1900 2140L1990 2240L2080 2140',rust,21,'46 35')+txt(790,2950,'转弯受阻',188,rust)
+ $('plan').innerHTML=s
+ points=tracks[L+mode]
+ dist=[0]
+ for(let i=1;i<points.length;i++){
+  const [x,y,t]=points[i],q=points[i-1]
+  dist.push(dist[i-1]+Math.hypot(x-q[0],y-q[1])+Math.abs(t-q[2])*10)
+ }
+ const route='M'+points.map(p=>p[0]+' '+p[1]).join('L')
+ $('route').innerHTML=path(route,plaster,45)+path(route,accent,21,'62 48')
+ $('status').textContent=folded?'收窄后 · '+L+' × '+depth:fixed?'第一处 · 南餐椅与电视车':'第二处 · 次卧门外转角'
+ $('distance').textContent=showChair?'约 687':'餐椅已移开'
+ $('headline').textContent=folded?'整桌收至 '+depth+' 深，模型可通过':fixed?'餐椅在原位，桌子出不了客厅':'能到洗漱台，进不了次卧'
+ $('answer').classList.toggle('good',folded)
+ $('text').textContent=folded?'餐椅和电视车都保留。按 '+L+' × '+depth+' 的整桌外轮廓试推，可在室内重新展开。桌脚、轮架或屏幕超出这个范围，需重新核算。':fixed?'这两个角最近约 687，桌深 '+depth+'。先把南侧餐椅挪开，再试后面的弯。':'桌子能绕过 L 柱。进入次卧还得在 810 深的门前掉头，900 的门洞给不了桌子足够的转身空间。'
+ $('caption').textContent=folded?'拖动进度条看桌子如何转向。绿线记录桌心，图中已收床。':'拖动进度条看前段路线。虚线记录桌心，末帧停在障碍前。'
+ document.querySelectorAll('button[data-mode],button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode?b.dataset.mode===mode:+b.dataset.l===L))
+ render(1)
+}
+function render(p){
+ time=p
+ const q=dist[dist.length-1]*p
+ let i=1
+ while(i<dist.length-1&&q>dist[i])i++
+ const a=points[i-1],b=points[i],f=(q-dist[i-1])/(dist[i]-dist[i-1])
+ const [x,y,t]=a.map((k,j)=>k+(b[j]-k)*f)
+ const c=mode==='fold'?teal:rust
+ $('moving').innerHTML='<g transform="translate('+x+' '+y+') rotate('+t+')">'+rect(-L/2,-depth/2,L,depth,c,18)+path('M'+(-L/2+42)+' '+(-depth/2+43)+'h'+(L-84),'#fae2b3',15)+txt(0,0,L+' × '+depth,168,'white',c,t>90?-180:0)+'</g>'
+ $('run').value=Math.round(1000*p);$('pct').textContent=Math.round(100*p)+'%'
+}
+function stop(){cancelAnimationFrame(anim);playing=false;$('play').textContent=time>=1?'重播':'继续'}
+$('play').onclick=()=>{
+ if(playing){stop();return}
+ if(time>=1)render(0)
+ playing=true;$('play').textContent='暂停'
+ const duration=mode==='fixed'?3100:mode==='move'?6700:10500,t0=performance.now()-duration*time
+ const frame=t=>{render(Math.max(0,Math.min(1,(t-t0)/duration)));if(time>=1)stop();else anim=requestAnimationFrame(frame)}
+ anim=requestAnimationFrame(frame)
+}
+$('run').oninput=e=>{render(+e.target.value/1000);stop()}
+document.querySelectorAll('button[data-mode],button[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.mode)mode=b.dataset.mode;else L=+b.dataset.l;draw();stop();history.replaceState(null,'','?length='+L+'&mode='+mode)})
+const query=new URLSearchParams(location.search)
+if(query.get('length')==='1400')L=1400
+if(['fixed','move','fold'].includes(query.get('mode')))mode=query.get('mode')
+draw()
+</script></body></html>
