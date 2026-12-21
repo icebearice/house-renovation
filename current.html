@@ -29,12 +29,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 .audit summary{padding:13px 0;color:var(--green);font-size:16px;font-weight:600;cursor:pointer}
 .audit p{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
 .audit strong{color:var(--rust);margin-right:.6em}
-.cases{margin-bottom:8px;display:flex;align-items:stretch;gap:5px}
-.cases .switch{flex:1;flex-wrap:nowrap}.cases .switch button{flex:1;white-space:nowrap;padding:6px 4px}
 .cases small{font-weight:500;display:block;font-size:12px;color:inherit}
-#compareOld{font-size:13px;color:var(--green);padding:0 4px;text-decoration:underline;text-underline-offset:4px}
 #caseName{color:var(--green);font-size:14px;font-weight:650}
-@media(max-width:365px){.cases .switch button{font-size:12px;padding:5px 1px}#compareOld,#caseName{font-size:12px}}
 #doorCard{border:1px solid var(--line);border-radius:14px;background:#fffdf7;margin:0 0 14px;padding:15px}
 #doorCard .line{margin-bottom:10px}#doorCard h2{font-size:20px;margin:0}
 #doorCard .switch{background:#eee9dd;gap:2px}
@@ -46,8 +42,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
  #doorCard{padding:10px}#doorCard .line{gap:6px}#doorCard h2{font-size:17px}
  #doorCard button{font-size:13px;padding:6px 8px}
 }
-@media(max-width:500px){.newCases .switch{gap:0}.newCases .switch button{font-size:12px;padding:6px 0}.newCases .switch small{font-size:11px}}
-.cases61 .switch{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}.cases61 .switch button{padding-inline:0;font-size:12px}.cases61 .switch small{font-size:11px}@media(max-width:373px){.cases61 .switch button,.cases61 .switch small{font-size:10px}}
 #valetCard{border:1px solid var(--line);border-radius:14px;background:#fffdf7;margin:0 0 14px;padding:15px}
 #valetCard h2{font-size:21px;line-height:1.4}
 #valetCard small{color:var(--muted);font-size:13px}
@@ -70,50 +64,30 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media(max-width:356px){#valetCard button{font-size:12px;padding:6px 5px}.valetFacts div{font-size:11px}}
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
-<script src="current-data.js?v=north64"></script><script src="current-plan.js?v=north64"></script>
+<link rel="stylesheet" href="reader.css?v=1">
+<script src="current-data.js?v=reader1"></script><script src="current-plan.js?v=north64"></script>
 </head>
 <body id="top">
-<header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html#archive">历轮方案</a></nav></header>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
 <main>
-<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点平面图看各区进展。尺寸单位为 mm，施工前需复尺。</p></div>
+<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点图查看各区进展 · 尺寸为 mm，施工前需复尺</p></div>
 <div class="layout">
 <div class="figure" id="plan">
-<div class="cases newCases"><div class="switch" role="group" aria-label="第 64 轮北柜开合帘"><button data-alt="64O">64O<small>北柜开帘</small></button><button data-alt="64C">64C<small>北柜关帘</small></button></div></div>
-<div class="cases newCases"><div class="switch" role="group" aria-label="第 63 轮浴缸和次卧衣柜"><button data-alt="63D">63D<small>原 D</small></button><button data-alt="63M">63M<small>门前 810</small></button><button data-alt="63N">63N<small>双 1300</small></button></div></div>
-<div class="cases newCases"><div class="switch" role="group" aria-label="第 62 轮生活柜进更衣区"><button data-alt="62A">62A<small>车靠帘</small></button><button data-alt="62B">62B<small>车在里</small></button><button data-alt="62C">62C<small>车在柜下</small></button><button data-alt="62D">62D<small>带泡缸</small></button></div></div>
-<div class="cases newCases cases61"><div class="switch" role="group" aria-label="第 61 轮干柜与湿更衣"><button data-alt="61D2">61D2<small>柜靠帘</small></button><button data-alt="61C">61C<small>前室</small></button><button data-alt="61E1">61E1<small>宽干柜</small></button><button data-alt="61A">61A<small>柜朝南</small></button><button data-alt="61D1">61D1<small>车靠帘</small></button><button data-alt="61E2">61E2<small>宽湿格</small></button><button data-alt="61B">61B<small>柜朝东</small></button></div></div>
-
-<div class="cases newCases"><div class="switch" role="group" aria-label="第 60 轮泡缸与推车">
-<button data-alt="60A3">60A3<small>侧取</small></button>
-<button data-alt="60E">60E<small>分段</small></button>
-<button data-alt="60F">60F<small>长挂</small></button>
-<button data-alt="60B3">60B3<small>极限</small></button>
-<button data-alt="60C2">60C2<small>侧握</small></button>
-<button data-alt="60D2">60D2<small>侧握</small></button>
-</div></div>
-<div class="cases"><div class="switch" role="group" aria-label="第 59 轮推车和浅柜">
-<button data-alt="59A">59A<small>分两角</small></button>
-<button data-alt="59B">59B<small>长帘</small></button>
-<button data-alt="59C">59C<small>帘外</small></button>
-<button data-alt="59D">59D<small>北墙</small></button>
-<button data-alt="59E">59E<small>横停</small></button>
-</div></div>
-<div class="cases"><div class="switch" role="group" aria-label="第 58 轮新排法">
-<button data-alt="A">A 北面横排<small>西墙取衣</small></button>
-<button data-alt="B">B 北侧更衣<small>向南入浴</small></button>
-<button data-alt="C">C 东西互换<small>先核排污</small></button>
-</div></div>
-<div class="cases">
-<div class="switch" role="group" aria-label="卫浴试排"><button data-mode="tub" data-val="1" id="full">A0 有缸<small>保留隔墙</small></button><button data-mode="thin" id="thin">A1 有缸<small>独立封背</small></button><button data-mode="tub" data-val="0" id="dry">E1 无缸<small>留坐洗位</small></button></div>
-<button id="compareOld">上一版</button>
+<div class="quick" role="group" aria-label="卫浴与次卧试排">
+<button data-quick="64O">64 开帘</button>
+<button data-quick="64C">64 关帘</button>
+<button data-quick="A0">57 基准</button>
+<button id="pick" aria-haspopup="dialog" aria-controls="choices">历轮对照 <span aria-hidden="true">⌄</span></button>
 </div>
 <div class="options"><span id="caseName"></span>
 <div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
 <button class="outline" data-mode="route">北侧洄游</button>
 </div>
-<a id="eastCompare" href="topics/living/east.html?v=north64" style="display:block;margin:7px 0;padding:8px 10px;border-radius:7px;background:#e4eee4;color:#175446;text-align:center;font-size:14px;font-weight:650">全屋对照　玄关 2350 → 2600，琴与沙发南移 ↗</a>
 <div id="map"></div>
-<div class="line"><small>全屋试排 · 棕字标新版柜前或旧版门前</small><button id="enlarge">放大查看 ⤢</button></div>
+<div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
+<input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
+<div id="readout" aria-live="polite"></div>
+<a id="eastCompare" href="topics/living/east.html?v=north64">全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
 </div>
 <div id="side">
 <div class="tabs" aria-label="按空间查看"></div>
@@ -136,7 +110,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <a href="master-entry.png?v=k6flat" style="display:inline-block;margin-top:9px;font-size:14px;color:#235849;text-decoration:underline;text-underline-offset:4px">查看三种状态对照图 ↗</a>
 </section>
 <div id="story" aria-live="polite"></div>
-<div id="readout" aria-live="polite"></div>
 </div>
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
@@ -145,21 +118,60 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p><strong>第 63 轮浴缸和次卧衣柜</strong>切换原 D、门前 810 版和双 1300。<a href="round63.html?v=1">同尺度看两案 ↗</a></p>
 <p><strong>第 62 轮帘内生活柜</strong>切换四案。红线是帘，紫色是挂衣，柜车表示上柜下车。<a href="round62.html?v=1">连看四案和柜体立面 ↗</a></p>
 <p><strong>第 61 轮干柜与湿更衣</strong>切换七案。浅蓝为更衣区，蓝杆挂巾，白台放小物，紫色是挂衣占地。柜车表示干柜和下部车位。<a href="round61.html?v=2#D2-5">放大看浴袍与睡衣挂位 ↗</a></p>
-<p><strong>第 60 轮泡缸与车位</strong>第二排为本轮对照。A3、F 从外面侧取，E 在帘内分段停车。B3 留边过小，C2、D2 需另核长边握点。切到 59A 对照无缸。<a href="round60.html?v=pair1">看全部 14 种排法及无缸基准 ↗</a></p>
-<p><strong>第 59 轮停车与浅柜</strong>第二排五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
-<p><strong>第 58 轮换位</strong>第三排 A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
+<p><strong>第 60 轮泡缸与车位</strong>A3、F 从外面侧取，E 在帘内分段停车。B3 留边过小，C2、D2 需另核长边握点。切到 59A 对照无缸。<a href="round60.html?v=pair1">看全部 14 种排法及无缸基准 ↗</a></p>
+<p><strong>第 59 轮停车与浅柜</strong>五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
+<p><strong>第 58 轮换位</strong>A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
 <p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
 <p><strong>客餐厅</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。按圆桌定位和东墙琴位试排。桌心距入户北墙 3180，距东墙 2110。通道按柜门关闭、琴凳收拢、餐椅未拉出测算。图上的洄游线只表示路径。</p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
 <section class="changes"><h2>最近更新了什么</h2><div class="updates"></div></section>
-</main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html#archive">全部方案 ↗</a></footer>
-<dialog id="big" aria-label="放大全屋图"><div class="line"><span>平面试排 · 可滚动查看</span><button id="close">关闭 ×</button></div><div id="zoom"></div></dialog>
+</main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html?v=reader1#archive">全部方案 ↗</a></footer>
+<dialog id="choices" aria-labelledby="choiceTitle">
+<div class="line"><h2 id="choiceTitle">卫浴与次卧 · 历轮对照</h2><button id="dismiss">关闭 ×</button></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 64 轮北柜开合帘"><button data-alt="64O">64O<small>北柜开帘</small></button><button data-alt="64C">64C<small>北柜关帘</small></button></div></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 63 轮浴缸和次卧衣柜"><button data-alt="63D">63D<small>原 D</small></button><button data-alt="63M">63M<small>门前 810</small></button><button data-alt="63N">63N<small>双 1300</small></button></div></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 62 轮生活柜进更衣区"><button data-alt="62A">62A<small>车靠帘</small></button><button data-alt="62B">62B<small>车在里</small></button><button data-alt="62C">62C<small>车在柜下</small></button><button data-alt="62D">62D<small>带泡缸</small></button></div></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 61 轮干柜与湿更衣"><button data-alt="61D2">61D2<small>柜靠帘</small></button><button data-alt="61C">61C<small>前室</small></button><button data-alt="61E1">61E1<small>宽干柜</small></button><button data-alt="61A">61A<small>柜朝南</small></button><button data-alt="61D1">61D1<small>车靠帘</small></button><button data-alt="61E2">61E2<small>宽湿格</small></button><button data-alt="61B">61B<small>柜朝东</small></button></div></div>
+
+<div class="cases"><div class="switch" role="group" aria-label="第 60 轮泡缸与推车">
+<button data-alt="60A3">60A3<small>侧取</small></button>
+<button data-alt="60E">60E<small>分段</small></button>
+<button data-alt="60F">60F<small>长挂</small></button>
+<button data-alt="60B3">60B3<small>极限</small></button>
+<button data-alt="60C2">60C2<small>侧握</small></button>
+<button data-alt="60D2">60D2<small>侧握</small></button>
+</div></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 59 轮推车和浅柜">
+<button data-alt="59A">59A<small>分两角</small></button>
+<button data-alt="59B">59B<small>长帘</small></button>
+<button data-alt="59C">59C<small>帘外</small></button>
+<button data-alt="59D">59D<small>北墙</small></button>
+<button data-alt="59E">59E<small>横停</small></button>
+</div></div>
+<div class="cases"><div class="switch" role="group" aria-label="第 58 轮洗浴区换位">
+<button data-alt="A">A 北面横排<small>西墙取衣</small></button>
+<button data-alt="B">B 北侧更衣<small>向南入浴</small></button>
+<button data-alt="C">C 东西互换<small>先核排污</small></button>
+</div></div>
+<div class="cases">
+<div class="switch" role="group" aria-label="第 57 轮隔墙与坐洗位"><button data-mode="tub" data-val="1" id="full">A0 有缸<small>保留隔墙</small></button><button data-mode="thin" id="thin">A1 有缸<small>独立封背</small></button><button data-mode="tub" data-val="0" id="dry">E1 无缸<small>留坐洗位</small></button></div>
+
+</div>
+<div class="cases"><div class="switch" role="group" aria-label="第 56 轮原凹位">
+<button data-legacy="56T">有缸<small>原凹位</small></button>
+<button data-legacy="56D">无缸<small>原凹位</small></button>
+</div></div>
+</dialog>
+<dialog id="big" aria-label="放大全屋图"><div class="line"><b id="zoomLabel">全屋试排</b>
+<div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
+<button id="close">关闭 ×</button></div><div id="zoom"></div></dialog>
+<script src="reader.js?v=1"></script>
 <script>
 const {rooms,revision,changes}=window.homeStatus
 const el=id=>document.getElementById(id)
-const preset=new URLSearchParams(location.search).get('opt')
-const opts={valetSite:'near',valetOpen:false,alt:(Object.hasOwn(window.alternatives64,preset)||Object.hasOwn(window.alternatives63,preset)||Object.hasOwn(window.alternatives62,preset)||Object.hasOwn(window.alternatives61,preset)||Object.hasOwn(window.alternatives60,preset))?preset:'',room:'all',tub:true,thin:false,legacy:false,fold:false,route:false}
+const reader=planReader(window.homeStatus.preview,()=>draw())
+const opts=reader.options
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
 document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+x.name+'</a>').join('')
@@ -185,6 +197,10 @@ function showValet(isMain){
  document.querySelectorAll('.valetFacts div').forEach((q,i)=>q.classList.toggle('measured',i===(open?2:1)))
 }
 function draw(){
+ renderDrawing()
+ reader.update(list[opts.room])
+}
+function renderDrawing(){
  const isMain=opts.room==='main'
  showValet(isMain)
  el('doorCard').hidden=!isMain
@@ -201,12 +217,11 @@ function draw(){
  const eastParams=new URLSearchParams({wet:opts.alt||(!opts.tub?'E1':opts.thin?'A1':'A0')})
  if(opts.fold)eastParams.set('fold','1')
  if(opts.route)eastParams.set('route','1')
+ el('eastCompare').textContent=opts.legacy?'玄关南移对照 · 卫浴切回第 57 轮 ↗':'全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗'
  el('eastCompare').href='topics/living/east.html?v=north64&'+eastParams
- document.querySelectorAll('[data-alt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.alt===opts.alt)))
- document.querySelectorAll('[data-mode]').forEach(b=>{
-   const k=b.dataset.mode
-   const on=b.hasAttribute('data-val')?Number(opts[k])===Number(b.dataset.val)&&!(k==='tub'&&opts.thin):opts[k]
-   b.setAttribute('aria-pressed',on&&!(opts.alt&&['tub','thin'].includes(k)))
+ document.querySelectorAll('#plan [data-mode]').forEach(b=>{
+   const value=opts[b.dataset.mode]
+   b.setAttribute('aria-pressed',b.hasAttribute('data-val')?Number(value)===Number(b.dataset.val):value)
  })
  if(isMain){
   el('readout').textContent=list.main.note
@@ -253,49 +268,21 @@ function choose(scroll){
  if(r.id!=='main'){opts.entryState='open';opts.valetOpen=false}
  document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
- el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','当前试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
+ el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try','最新试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
  el('backPlan').onclick=()=>el('plan').scrollIntoView()
  draw()
  document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
  if(scroll&&key===r.id){
-   if(key==='main'||matchMedia('(max-width:780px)').matches)el('side').scrollIntoView()
+   if(key==='main'||(key!=='all'&&matchMedia('(max-width:780px)').matches))el('side').scrollIntoView()
    else if(el('plan').getBoundingClientRect().top<0)el('plan').scrollIntoView()
  }
 }
-document.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{
- if(opts.legacy)el('compareOld').click()
- opts.alt=b.dataset.alt
- draw()
-})
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#plan [data-mode]').forEach(b=>b.onclick=()=>{
  const k=b.dataset.mode
- if(k==='tub'||k==='thin'){
-   opts.alt=''
-   opts.thin=k==='thin'
-   opts.tub=opts.thin||b.dataset.val==='1'
- }else opts[k]=b.hasAttribute('data-val')?!!Number(b.dataset.val):!opts[k]
+ opts[k]=b.hasAttribute('data-val')?!!Number(b.dataset.val):!opts[k]
  draw()
 })
-el('compareOld').onclick=()=>{
- opts.alt=''
- opts.legacy=!opts.legacy
- opts.thin=false
- el('thin').hidden=opts.legacy
- el('compareOld').textContent=opts.legacy?'回第 57 轮':'上一版'
- el('full').innerHTML=opts.legacy?'有缸<small>旧凹位</small>':'A0 有缸<small>保留隔墙</small>'
- el('dry').innerHTML=opts.legacy?'无缸<small>旧凹位</small>':'E1 无缸<small>留坐洗位</small>'
- draw()
-}
 el('up').onclick=()=>window.scrollTo(0,0)
-el('enlarge').onclick=()=>{el('zoom').innerHTML=window.drawCurrentPlan(opts);el('big').showModal()
- const zoom=el('zoom'),area=zoom.querySelector('.chosen')
- zoom.scrollTo(0,0)
- if(area){
-  const a=area.getBoundingClientRect(),z=zoom.getBoundingClientRect()
-  zoom.scrollTo(a.left-z.left+(a.width-z.width)/2,a.top-z.top+(a.height-z.height)/2)
- }}
-el('close').onclick=()=>el('big').close()
-el('big').onclick=e=>{if(e.target===el('big'))el('big').close()}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  const href=a.getAttribute('href')
  if(href&&href.startsWith('#')&&Object.hasOwn(list,href.slice(1))){
@@ -304,5 +291,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  }
 })
 window.addEventListener('hashchange',()=>{if(!['#plan','#top'].includes(location.hash))choose(true)})
-choose(!!location.hash)
+window.addEventListener('popstate',()=>{reader.restore();choose(false)})
+const sharedMap=new URLSearchParams(location.search).get('view')==='plan'
+choose(!sharedMap && !!location.hash)
+if(sharedMap)el('plan').scrollIntoView()
 </script></body></html>

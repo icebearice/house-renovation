@@ -1,0 +1,75 @@
+/* Put the drawing ahead of the catalogue. */
+@media screen {
+  .title{margin:17px 0}
+  .title h1{font-size:clamp(29px,2.8vw,38px);margin:3px 0 0}
+  .title .muted{align-self:flex-end}
+  .figure{min-width:0;padding:14px}
+  #side{min-width:0}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:3px;background:#fffdf7;border-radius:10px;padding:4px}
+  .quick button{min-height:39px;padding:4px 0;border-radius:7px;font-size:14px;font-weight:600}
+  #pick{background:#e8ede5;color:var(--green)}
+  #pick.other{background:var(--green);color:#fffdf5}
+  #pick span{margin-left:4px}
+  .options{margin:9px 0;gap:6px}
+  .options .switch{margin-left:auto}
+  .options button{min-height:33px;padding:4px 12px}
+  .actions{border-top:1px solid #dad3c3;padding-top:8px}
+  #viewLabel{font-weight:600;color:var(--muted);margin-right:auto}
+  .actions button{color:var(--green);font-weight:600;padding:8px}
+  #enlarge{background:var(--green);color:#fffdf7;border-radius:7px;padding:8px 13px}
+  #readout{margin:8px 0 0;background:#fffdf7;padding:10px 13px}
+  #eastCompare{display:block;padding:11px 0 0;text-align:center;font-size:14px;font-weight:600}
+  #shareUrl{width:100%;font-size:16px;padding:8px;margin-top:6px}
+  .links a{padding:4px 0}
+  #backPlan{background:var(--green);color:#fffdf7;border-radius:6px;padding:7px 11px}
+  @media(max-width:960px){
+    .figure{padding:10px}
+    .options button{padding:5px 9px;font-size:13px}
+    .quick button{font-size:13px}
+    #eastCompare,#readout{font-size:13px}
+  }
+  @media(max-width:780px){
+    .title{margin:13px 0}
+    .title .muted{font-size:12px}
+    .options{margin:7px 0}
+    #map{margin:6px auto}
+    #caseName{font-size:13px}
+    .actions button,#enlarge{font-size:13px;padding:8px}
+    .tabs{border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:370px){
+    .quick button,#caseName,.actions button,#enlarge,#eastCompare{font-size:12px}
+    .options button,.actions button,#enlarge{padding:6px 5px}
+    .options{gap:3px}
+    #pick span{margin:0}
+    #viewLabel{font-size:11px}
+  }
+}
+body:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain;max-height:92vh;max-height:92dvh}
+dialog .line{padding:5px 0 9px;border-bottom:1px solid var(--line)}
+dialog .line button{min-width:36px;border-radius:7px;background:#e7ecdf;font-weight:600}
+#choices{width:min(700px,94vw);padding:0 16px 16px}
+#choices h2{font-size:clamp(16px,4vw,22px);margin:0}
+#choices h3{font:600 14px/1.5 system-ui;color:var(--rust);margin:13px 0 6px}
+#choices .cases{display:block;margin:0}
+#choices .switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(77px,1fr));gap:5px;padding:0;background:none}
+#choices .switch button{font-size:14px;line-height:1.45;padding:7px 0;border:1px solid var(--line);min-height:54px;scroll-margin-top:62px;white-space:normal}
+#choices .switch button:not([aria-pressed=true]){background:#fffdf7}
+#choices .switch small{font-size:12px}
+#big{padding:7px 10px 10px}
+#big .line{flex-wrap:nowrap;gap:4px}
+#big .line button{font-size:14px;padding:7px 10px}
+.magnify{display:flex;gap:4px}
+#big button:disabled{opacity:.4}
+#zoom{max-height:75vh;max-height:75dvh;overscroll-behavior:contain}
+#zoom svg{min-width:0;margin:auto;height:auto}
+@media(max-width:390px){
+  #choices{padding:0 10px 10px}
+  #choices .switch button{font-size:13px}
+  #big .line button{min-width:31px;padding:6px;font-size:13px}
+  #zoomLabel{font-size:12px}
+}
+@media print{.quick,.actions,#shareUrl,#eastCompare,dialog{display:none!important}}
+#viewLabel{color:var(--green);padding-block:6px}
+#viewLabel:hover{color:var(--rust)}

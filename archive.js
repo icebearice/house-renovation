@@ -1,0 +1,203 @@
+// Search real destinations independently from the chronological archive.
+(() => {
+  const get = id => document.getElementById(id)
+  const rows = [...get('rows').children]
+  const tabs = [...document.querySelectorAll('.filters button')]
+  const input = get('q')
+  const guide = get('guide')
+  const defaultGuide = guide.innerHTML
+  const storageKey = 'house.savedRounds.v1'
+  const kitchen = 'topics/living/kitchen.html?v=k6flat'
+  const east = 'topics/living/east.html?v=k6flat'
+  const destinations = [
+    ['厨房定稿 · 逆时针动线',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
+    ['家政翻板 · 收板和铺板',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
+    ['入户视角 · 水槽露出多少',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端'],
+    ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1154 700 空台'],
+    ['厨房三面台 · 逐段尺寸',kitchen+'#list','厨卫 橱柜 收纳 冰箱 860 800 700 1154 1500 灶具'],
+    ['整桌转入次卧 · 第 64 轮','round64.html?v=1#desk','次卧 客厅 电竞桌 书桌 电脑桌 试推 转弯 1200×800 1200 800'],
+    ['电竞桌试推 · 第 63 轮','topics/living/desk-route.html?v=1','次卧 客厅 书桌 电脑桌 路径 转弯 1200×800 1200 800'],
+    ['次卧开门 · 镜面视线','round64.html?v=1#privacy','次卧 厨卫 卫浴 镜子 双龙头 洗漱台 隐私'],
+    ['北柜和推车 · 停车与侧取','round64.html?v=1#cart','收纳 厨卫 生活柜 推车 车位 更衣 680 460'],
+    ['北缸南淋 · 挂浴袍','round64.html?v=1#bath','厨卫 卫浴 生活柜 淋浴 浴缸 泡缸 1300 更衣'],
+    ['玄关六案 · 换鞋和挂衣','topics/living/foyer.html?v=f3','客厅 收纳 入户 玄关柜 玄关加长 雨伞 伞托 鞋层 长挂 挂包 抽拉镜 随手台 换鞋凳 鞋位 拖鞋 镜子 全身镜 鞋柜'],
+    ['南移全屋图 · 玄关加长 250',east,'全屋 客厅 收纳 入户 2350 2600 钢琴 沙发 过道'],
+    ['客厅试放一张电竞桌',east+'&desk=1','客厅 书桌 电脑桌 1200×800 1200 800'],
+    ['起居与三餐 · 客厅试摆','topics/living/#room','客厅 钢琴 沙发 圆桌 餐厅 餐边柜 斗柜 电视车 选品 设计专题 客餐厨'],
+    ['移动电视 · 电视墙','topics/living/#wall','客厅 电视车 停车位 留白 75寸'],
+    ['主卧入口 · 挂衣车和柜门','current.html?v=reader1#main','主卧 收纳 飘窗 衣柜 次净衣 入口柜 门洞 开门 1054 3940'],
+    ['南阳台 · 开放、晾晒与活动','current.html?v=reader1#balcony','全屋 客厅 洗衣 晾衣 阳台'],
+    ['次卧现状 · 放床与开门','current.html?v=reader1#guest','次卧 收纳 墨菲床 侧翻床 衣柜 1500 1300 550 960 900'],
+    ['北侧洄游 · 全屋路线','current.html?v=reader1&route=1','全屋 厨卫 回游 动线 家政 过道'],
+    ['原始户型图','assets/original-floor-plan.png','全屋 原图 原户型 原始平面图'],
+    ['全屋漫游 · 视频','home-walk.mp4','全屋 效果图 3D 影像 动画'],
+    ['180° 门专项','round43.html#door','次卧 外开门 平开门 铰链 180度'],
+    ['北枕与 900 门洞','north41.html','次卧 门位 北入 N1']
+  ]
+  // Reuse the plan identifiers instead of maintaining a second list of drawings.
+  const schemes = new Map(['A0','A1','E1'].map(id => [id,{round:57, id}]))
+  for (const row of rows) {
+    const key = 'alternatives'+row.id.slice(1)
+    const values = window[key]
+    if (!values) continue
+    const round = Number(row.id.slice(1))
+    for (const id of Object.keys(values)) {
+      schemes.set(id.startsWith(String(round)) ? id : round+id, {round,id})
+    }
+  }
+  const normalize = str => str.normalize('NFKC').toLowerCase()
+    .replace(/(\d)\s*[x*×]\s*(?=\d)/g,'$1×').replace(/(\d)\s*mm/g,'$1').replace(/墨非床|壁床|翻床/g,'墨菲床')
+  function chinese(n) {
+    const digits = '一二三四五六七八九'
+    if (n < 10) return digits[n-1]
+    return (n < 20 ? '' : digits[Math.floor(n/10)-1])+'十'+(digits[n%10-1] || '')
+  }
+  const roundNumbers = new Map()
+  const keys = new Map()
+  const mark = '<svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20"><path d="M3 2h12v16l-6-4-6 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  for (const row of rows) {
+    const number = Number(row.id.slice(1))
+    roundNumbers.set(chinese(number),number)
+    keys.set(row, normalize(row.textContent+' '+row.dataset.key))
+    const button = document.createElement('button')
+    button.className = 'bookmark'
+    button.innerHTML = mark
+    button.onclick = () => {
+      if (saved.has(row.id)) saved.delete(row.id)
+      else saved.add(row.id)
+      try { localStorage.setItem(storageKey,JSON.stringify([...saved])) }
+      catch { temporary = true }
+      render()
+    }
+    row.append(button)
+  }
+  let temporary = false
+  let saved = new Set()
+  function readSaved() {
+    if (temporary) return
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey) || '[]')
+      saved = new Set(rows.filter(row => Array.isArray(value) && value.includes(row.id)).map(row => row.id))
+    } catch { temporary = true }
+  }
+
+  let topic = '全部', asc = false
+  function render() {
+    const raw = normalize(input.value.trim())
+    const match = raw.match(/^(?:第|r)?\s*([0-9]{1,2}|[一二三四五六七八九十]+)\s*轮?$/)
+    const code = raw.replace(/\s/g,'').toUpperCase()
+    const scheme = schemes.get(code)
+    const number = scheme?.round || match && (roundNumbers.get(match[1]) || Number(match[1]))
+    const terms = raw.split(/\s+/)
+    const matches = key => terms.every(term => key.includes(term))
+    let count = 0
+    for (const row of rows) {
+      const pinned = saved.has(row.id)
+      const inCategory = topic === '全部' || (topic === '已收藏' ? pinned : row.dataset.key.includes(topic))
+      row.hidden = !inCategory || !(number ? row.id === 'r'+number : matches(keys.get(row)))
+      if (!row.hidden) count++
+      const button = row.querySelector('.bookmark')
+      button.setAttribute('aria-pressed',pinned)
+      button.title = (pinned ? '取消收藏' : '收藏')+'第 '+row.id.slice(1)+' 轮'
+      button.setAttribute('aria-label',button.title)
+    }
+    for (const tab of tabs) {
+      const active = tab.textContent === topic
+      tab.classList.toggle('active',active)
+      tab.setAttribute('aria-pressed',active)
+    }
+    const links = get('matchedTopic')
+    links.replaceChildren()
+    if (scheme && ['全部','次卧','厨卫','全屋'].includes(topic)) {
+      const a = document.createElement('a')
+      a.href = 'current.html?v=reader1&opt='+encodeURIComponent(scheme.id)+'#plan'
+      a.textContent = '在全屋图中查看 '+code+' ↗'
+      links.append(a)
+    }
+    if (raw && !number && topic !== '已收藏') {
+      for (const [title,url,keywords] of destinations) {
+        if (topic !== '全部' && !keywords.includes(topic)) continue
+        if (!matches(normalize(title+' '+keywords))) continue
+        const a = document.createElement('a')
+        a.href = url
+        a.textContent = title+' ↗'
+        links.append(a)
+      }
+    }
+    const n = links.childElementCount
+    links.hidden = !n
+    get('count').textContent = (n ? n+' 个直达 · ' : '') + count+' 轮'
+    get('empty').hidden = !!count || !!n
+    get('empty').textContent = topic === '已收藏' && !saved.size
+      ? '还没有收藏。点每轮右侧的书签，就能在这里找到它。' : '没有匹配的图纸，试试其他关键词。'
+    get('reset').hidden = !raw && topic === '全部' && !asc
+    if (temporary) guide.textContent = '此浏览器暂时无法保存收藏，仅本页有效。'
+    else if (topic === '已收藏') guide.textContent = '收藏只保存在当前浏览器。'
+    else guide.innerHTML = defaultGuide
+  }
+
+  function sort() {
+    get('sort').textContent = asc ? '最早在前 ↑' : '最新在前 ↓'
+    get('rows').append(...(asc ? [...rows].reverse() : rows))
+  }
+  // Keep the search in this browser's history entry, not in a public URL.
+  function apply() {
+    render()
+    history.replaceState({...history.state, archive:{topic,asc,q:input.value}},'')
+  }
+  function reset() {
+    input.value = ''
+    topic = '全部'
+    asc = false
+    sort()
+    apply()
+  }
+  function revealAnchor() {
+    const row = rows.find(r => '#'+r.id === location.hash)
+    if (!row || !row.hidden) return
+    reset()
+    row.scrollIntoView()
+  }
+  function restore() {
+    const state = history.state?.archive
+    if (state) {
+      topic = tabs.some(b => b.textContent === state.topic) ? state.topic : '全部'
+      asc = !!state.asc
+      input.value = state.q || ''
+      sort()
+    }
+    readSaved()
+    render()
+    revealAnchor()
+  }
+  function find() {
+    get('archive').scrollIntoView()
+    input.focus({preventScroll:true})
+    input.select()
+  }
+  get('find').onclick = event => { event.preventDefault(); find() }
+  document.addEventListener('keydown',event => {
+    if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && event.target !== input) {
+      event.preventDefault()
+      find()
+    }
+  })
+  tabs.forEach(b => b.onclick = () => { topic = b.textContent; apply() })
+  input.oninput = () => {
+    if (get('archive').getBoundingClientRect().top < -60) get('archive').scrollIntoView()
+    apply()
+  }
+  input.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing) input.blur() }
+  get('sort').onclick = () => { asc = !asc; sort(); apply() }
+  get('reset').onclick = reset
+  get('back').onclick = () => get('archive').scrollIntoView()
+  function showBack() {
+    const rect = get('archive').getBoundingClientRect()
+    get('back').hidden = rect.top > -400 || rect.bottom < 100
+  }
+  window.addEventListener('scroll',showBack,{passive:true})
+  window.addEventListener('hashchange',revealAnchor)
+  window.addEventListener('storage',e => { if (!e.key || e.key === storageKey) {readSaved();render()} })
+  window.addEventListener('pageshow',e => { if (e.persisted) restore(); showBack() })
+  restore()
+})()
