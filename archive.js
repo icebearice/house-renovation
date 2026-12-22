@@ -19,6 +19,8 @@
     ['屏风与帘 · 客厅走近','round65.html?v=rack65#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
     ['屏风与帘 · 次卧开门','round65.html?v=rack65#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
+    ['厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
+    ['厨房 09 · 25 页图册','topics/living/kitchen-09.pdf?v=k09','厨房 九宫格 台面 换位 PDF'],
     ['厨房 08 N · 北槽西灶与小冰箱','topics/living/kitchen-n.html','厨房 餐边柜 小冰箱 松下 北槽西灶 家政 翻板 公共台 415 400'],
     ['厨房 08 N · 比较图册','topics/living/kitchen-n.pdf','厨房 北槽西灶 餐柜 图册 PDF'],
     ['厨房 08 · 冰箱换边与南台取舍','topics/living/kitchen-08.html','厨房 厨卫 台面 出餐 砧板 南台 备菜 翻板 冰箱换边 借角 南移 120 200 洄游 餐边柜'],
