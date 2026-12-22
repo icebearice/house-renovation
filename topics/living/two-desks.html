@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衣柜不动，两张桌怎么放？ · 起居与三餐</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1060px,93%);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f8f5ec;color:#233f37;font-variant-numeric:tabular-nums}
+header,footer,nav,.legend,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:17px 0;border-bottom:1px solid #d6d1c3}nav{gap:21px}a{color:#175647;text-underline-offset:4px}header b{font:600 21px "Songti SC",serif}
+h1,h2,p,figure{margin:0}h1{font:600 clamp(23px,3.5vw,39px)/1.35 "Songti SC",serif;margin:16px 0 5px}
+h2{font-size:23px;line-height:1.4;margin:8px 0 12px}.intro,.legend,footer,summary{font-size:14px;color:#58655c}
+.tabs{margin:18px 0 14px;gap:8px}.tabs button{flex:1;background:#fffdf7;padding:11px 2px}
+button{font:inherit;border:1px solid #c6c6b7;background:none;color:inherit;border-radius:9px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button[aria-pressed=true]{color:white;background:#185446;border-color:#185446}
+main{display:grid;grid-template-columns:minmax(300px, .93fr) 1fr;gap:clamp(18px,4vw,48px);align-items:start}
+figure{padding:12px 16px;background:#fffdf8;border:1px solid #dfd9ca;border-radius:14px}
+svg{display:block;width:100%;height:auto}svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:550}
+.legend{margin-bottom:5px;font-size:13px}.tag{color:#98411e;letter-spacing:.08em;font-size:14px;font-weight:650}
+aside{padding-top:10px}#shift{width:100%;margin-top:8px;color:#185446;background:#eef3eb}#shift[hidden]{display:none}
+dl{display:grid;grid-template-columns:1fr auto;margin:16px 0}dt,dd{padding:8px 0;border-bottom:1px solid #d9d5c9}dd{margin:0;font-weight:650}
+.note{border-left:3px solid #a94b26;background:#f2e8d9;padding:11px 14px;margin:12px 0;font-size:15px}
+details{padding:10px 0;font-size:15px}summary{cursor:pointer;font-weight:600;color:#175647}details p{margin-top:7px}
+footer{border-top:1px solid #d6d1c3;border-bottom:none;margin-top:20px}#paper{display:none}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:4px}figure{width:min(100%,390px);margin:auto;padding:8px 10px}nav{gap:12px}header{font-size:14px;padding:11px 0}header b{font-size:18px}.tabs{margin:13px 0 10px;gap:5px}.tabs button{font-size:14px;padding:7px 0}h2{font-size:20px}h1{margin:13px 0 5px}aside{padding:8px 2px}dl{margin:10px 0}}
+@media(max-width:355px){.tabs button{font-size:13px}header b{font-size:16px}nav{gap:8px}}
+@page{size:A3 landscape;margin:12mm}
+@media print{body{width:100%;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,.tabs,main,footer{display:none}h1{margin-top:0;font-size:29px}#paper{display:block}#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:14px 0}#paper svg{height:570px}#paper h2{font-size:19px;margin:0 0 8px}#paper p{font-size:16px;line-height:1.55}#paper figure{margin:0 0 10px;padding:6px}#paper .note{padding:8px 10px;margin:7px 0}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{font-weight:600} .tabs button[aria-pressed="true"]{background:#185446}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:8px 0 0}
+.controls label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}input{width:18px;height:18px;accent-color:#185446}
+.controls a{font-size:14px}
+#plan{max-width:425px;margin:auto}
+#shift{color:#15584b;background:#fffdf6}#shift[aria-pressed=true]{background:#15584b;color:#fffdf6}
+@media(max-width:525px){.tabs{grid-template-columns:repeat(2,1fr);margin-top:6px}.controls label{font-size:14px}}
+@media print{.controls,.tabs{display:none}#paper svg{height:560px}#paper p{font-size:15px}#paper .foot{padding-top:12px;border-top:1px solid #bbb}}
+</style></head>
+<body>
+<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S#guest">次卧</a><a href="two-desks.pdf" download>对照图 PDF ↓</a></nav></header>
+<h1>衣柜不动，两张桌怎么放？</h1>
+<p class="intro">客厅试排　·　两桌展开均为 1200 × 700。次卧 1300 衣柜和 1500 床垫保留，床可连续放下。沿用玄关 2600 版，沙发脚托收起。</p>
+<div class="controls"><label><input id="std" type="checkbox">对照两张固定深度桌，另试较窄钢琴</label><a href="bed-desk.html">回看次卧三案 ↗</a></div>
+<div class="tabs" role="group" aria-label="桌椅状态">
+<button data-k="P">日常停桌</button><button data-k="S">一人使用</button><button data-k="G">双人使用</button><button data-k="T">让路去阳台</button>
+</div>
+<main>
+<figure><figcaption class="legend"><span>北 ↑　客厅净宽 3576</span><span>按图试排 · mm</span></figcaption><div id="plan"></div></figure>
+<aside aria-live="polite">
+<div class="tag" id="tag"></div><h2 id="heading"></h2><p id="lead"></p>
+<dl id="measures"></dl><p class="note" id="cost"></p>
+<details open><summary>两张桌怎么挪</summary>
+<p>先把南餐椅向东移。把 1 号桌拉到客厅中央，转 90° 靠电视一侧。把 2 号桌从扶手旁向左推 1100，可收窄的款式再展开。两把椅子分别就位，北椅绕圆桌时先移琴凳。退出时顺序倒过来。</p></details>
+<details><summary>下单前，最先量什么？</summary>
+<p>量扶手到拉好窗帘的实距，核对折叠门收扇、帘布和轮脚。450 是整车收起的目标深度，包含支架、底脚、轮子、接线与主机。仅将桌板折起，底座仍深 700，就停不进去。未选到实物前，按方案条件看待。</p>
+<p>圆桌直径 1000，双椅按 700 × 700 兼作餐椅，琴凳收回。西侧按电视车 1720、斗柜 500 和绿植冠幅 400 顺排。两张固定桌对照仅验证摆位、桌子移动及通道，窄琴条件下未复核搬椅全过程。虚线按直径 600 的圆试走到帘线，未算折叠门通行、开抽屉、推桌人、线缆、膝肘与转椅旋转。</p>
+</details>
+</aside></main>
+<footer><a href="east.html?view=new">玄关与沙发南移版 ↗</a><span>讨论备选 · 原方案仍保留</span><a href="bed-desk.html">次卧留桌三案 ↗</a></footer>
+<div id="paper"><div id="sheet"></div>
+<p class="foot">另一种条件　/　如保留玄关 2600，实琴宽 1500、两端各留 50，沙发可向北移 250，扶手与帘位间余 771。两张桌可同为固定深度 700。须先核琴型、琴盖、安装与调律空间。此分支仅试排。</p>
+<p>单位 mm　·　虚线为直径 600 的平面试走，止于帘线。未验证折叠门收扇、真人推桌、线缆和支架。试排尺寸不作下单依据。</p>
+<p>居所志　 /　 起居与三餐　　　客厅双桌与次卧整柜　　　两张桌展开均为 1200 × 700</p></div>
+<script>
+const $=id=>document.getElementById(id)
+function data(k,short){
+ const gap=short?771:521,depth=short?700:450
+ const park=short?'两桌均可保持 700 深。前提是琴宽 1500、两端各 50，沙发跟着北移 250。两把电脑椅兼作餐椅。':'1 号桌留在阳台内侧。2 号桌停在沙发扶手旁，整车收至 450 深。两把电脑椅兼作餐椅。'
+ const pnote=short?'比选条件，未选钢琴。两端能否只留 50，需要结合琴盖、安装与调律确认。':'若桌脚仍深 700，会超出 179。收至 450 只是选型目标，桌板能折还不够。'
+ const table=[
+ ['扶手到预留帘位',gap],['2 号桌停放深度',depth],['扶手侧 / 帘侧余量','35 / 36'],['两桌间 / 右侧靠墙','30 / 30']]
+ const two='两桌均展开至 1200 × 700。1 号桌面向电视墙，2 号桌面向阳台。两把椅子各退 400，图上不相撞。'
+ return {P:['停桌','两桌靠南，西侧留出口',park,table,pnote],
+ S:['一人','直接用 1 号桌，2 号桌不动','把南餐椅推到 1 号桌。电视车、斗柜和绿植原位不动。从桌子左侧绕过电视车末端，走到阳台帘线。',[['桌边到斗柜',686],['桌边到绿植外缘',656],['桌边到沙发侧面',160],['2 号桌停车深度',depth]],'电视车南端和桌角斜距约 633。走线只算到帘位，折叠门最后要能从西侧开。椅背与屏幕会影响部分观影视线。'],
+ G:['两人','摆成 L 形，观影暂停',two,[['1 号桌距电视车',31],['坐下时椅背到沙发',430],['后退 400 时余量',30],['2 号桌距沙发侧面',30]],'两人同时坐着，去阳台的路会卡在 1 号椅背后。餐桌南边也无法正常坐人。适合一起玩时临时切换。'],
+ T:['通行','1 号椅往桌下推进 200','先起身，把椅子往电视方向推 200。原先离桌 50，现在有 150 要进桌底。另一张桌椅不动。',[['椅背到沙发','430 → 630'],['椅子进入桌下',150],['试走圆直径',600],['柜前到床 · 次卧不变',960]],'要核椅背、扶手、桌腿和主机。若椅子推不进桌下，就得挪开椅子。虚线只表示试走，转角很紧。']}[k]
+}
+function draw(k,short=false){
+ const dual=k==='G'||k==='T',tuck=k==='T',solo=k==='S',s=short?4200:4450
+ const ink='#243e37',wood='#d6a779',teal='#125f51',orange='#9c4521',bg='#fffaf0'
+ const btm=short?6335:6585
+ let h='<svg viewBox="4030 1650 3990 5850" role="img" aria-label="'+data(k,short)[1]+'" xmlns="http://www.w3.org/2000/svg">'
+ const r=(x,y,w,hgt,f,rad=0,c='none',sw=10)=>h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hgt+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'" rx="'+rad+'"/>'
+ const p=(d,c=ink,w=13,dash='')=>h+='<path d="'+d+'" stroke="'+c+'" fill="none" stroke-linejoin="round" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ const t=(x,y,txt,size=148,c=ink,rot=0)=>h+='<text transform="translate('+x+' '+y+')rotate('+rot+')" text-anchor="middle" dy=".35em" font-size="'+size+'" fill="'+c+'">'+txt+'</text>'
+ const dot=(x,y,rad,f,c='none')=>h+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+f+'" stroke="'+c+'" stroke-width="12"/>'
+ const chair=(x,y,ang,n)=>{
+ h+='<g transform="translate('+x+' '+y+')rotate('+ang+')">'
+ r(-350,-350,700,700,'#fffcf5',136,'#71867c',14);r(-260,-298,520,75,'#738e83',28)
+ h+='</g>';t(x,y+12,n,144)}
+ const desk=(x,y,d,num,rot=false)=>{
+ const f=num===1?'#baded5':'#f4c4a2',color=num===1?teal:orange
+ h+='<g transform="translate('+x+' '+y+')rotate('+(rot?90:0)+')">'
+ r(-600,-d/2,1200,d,f,27,color,15)
+ r(-352,d/2-89,704,45,ink,16)
+ if(d===700)r(-208,-292,416,85,bg,15,color)
+ if(d===700&&num===2&&!short)p('M-580 -100H580',color,10,'34 22')
+ t(0,2,num+' 号 · '+d,151,color)
+ h+='</g>'}
+ r(4294,1680,3576,5591,'#f4eddd')
+ r(4160,1680,200,1500,ink);r(4090,4283,204,2988,ink);r(7870,1680,115,5591,ink)
+ r(4360,1680,300,1500,wood,16);t(4510,2450,'餐边柜',145,ink,-90)
+ r(7470,1680,400,920,wood,14);r(7350,1950,520,650,wood,14)
+ t(7610,2190,'玄关',150,ink,-90)
+ dot(5760,3180,500,'#e6c398','#b07b50');t(5760,3180,'Ø 1000',157)
+ if(!dual)chair(5760,2295,0,'餐椅')
+ if(k==='P')chair(5760,4065,180,'餐椅')
+ r(7120,short?2650:2750,650,short?1500:1550,'#664630',30)
+ r(7170,short?2770:2870,145,1260,bg)
+ for(let i=0;i<36;i++)r(7245,(short?2790:2890)+34*i,70,15,ink)
+ t(7545,short?3400:3525,'钢琴 '+(short?1500:1550),150,bg,-90)
+ r(6970,short?3123:3248,300,554,'#996d50',42)
+ r(6770,s,1000,2100,'#233532',70)
+ for(let n=0;n<2;n++)r(6820,s+130+930*n,725,900,'#415550',62)
+ t(7240,s+1050,'沙发 2100',160,bg,-90)
+ r(4324,4303,535,1720,'#d9cbb2',26);r(4744,4324,105,1678,ink,16)
+ t(4535,5163,'电视车',158,ink,-90)
+ r(4324,6073,400,500,wood,21);t(4524,6323,'斗柜',142,ink,-90)
+ dot(4554,6823,200,'#588468');p('M4480 6730l160 177m-120 -99l-20 88m67 -45l63 -102',bg,12)
+ r(4294,7071,3576,200,'#e1cbab');p('M4294 7071H7870','#9c7751',13,'40 30')
+ t(6590,7170,'窗帘预留 200',137)
+ p('M4294 7271H7870',ink,18);t(6100,7390,'南阳台',151,teal)
+ if(dual){
+ desk(5240,4420,700,1,true);desk(6140,6685,700,2)
+ chair(tuck?5790:5990,4420,90,'椅 1');chair(6210,5935,0,'椅 2')
+ const left=tuck?6140:6340
+ p('M'+left+' 4610H6770m0 -42v84M'+left+' 4568v84',orange,12)
+ t(tuck?6290:(left+6770)/2,4760,tuck?'630':'430',153,orange)
+ if(tuck)t(5535,5830,'让行',143,teal)
+ else t(5850,5200,'观影暂停',154,orange)
+ }else{
+ desk(6010,6685,700,1);desk(7240,(btm+7035)/2,7035-btm,2)
+ if(solo)chair(6010,5935,0,'椅 1')
+ t(5850,4620,solo?'一人使用':'客厅留空',166)
+ t(6190,5140,short?'余 771':'余 521',150,orange)
+ p('M6600 5170H6680V'+(s+2050)+'H6950',orange,10,'30 25')
+ }
+ if(k!=='G'){
+ const line=tuck?'M6630 3060L6610 3730L6455 4190V5080L6095 5126L5420 5448L5230 5410V7071':(solo?'M5257 4780L5200 5630':'M6230 4770L5200 5630')+'L5257 5940L5070 6265L5080 6335V7071'
+ p(line,teal,23,'58 35')
+ p(tuck?'M5130 6940L5230 7071L5330 6940':'M4980 6940L5080 7071L5180 6940',teal,22)
+ }
+ return h+'</svg>'
+}
+let mode='P'
+function show(k){
+ mode=k
+ const short=$('std').checked
+ const [tag,title,lead,rows,cost]=data(k,short)
+ for(const el of document.querySelectorAll('[data-k]'))el.setAttribute('aria-pressed',el.dataset.k===k)
+ $('plan').innerHTML=draw(k,short)
+ $('tag').textContent=tag+'　/　'+(short?'固定桌 · 钢琴两端各 50':'一张可收窄 · 钢琴两端各 150')
+ $('heading').textContent=title
+ $('lead').textContent=lead
+ $('measures').innerHTML=rows.map(([n,v])=>'<dt>'+n+'</dt><dd>'+v+'</dd>').join('')
+ $('cost').textContent=cost
+}
+function load(){
+ const [k,variant]=location.hash.slice(1).split('-')
+ $('std').checked=variant==='fixed'
+ show(['P','S','G','T'].includes(k)?k:'P')
+}
+function select(k){history.replaceState(null,'','#'+k+($('std').checked?'-fixed':''));show(k)}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>select(b.dataset.k))
+$('std').onchange=()=>select(mode)
+window.addEventListener('hashchange',load)
+$('sheet').innerHTML=['P','G','T'].map(k=>{
+ const [a,b,c,,e]=data(k,false)
+ return '<section><h2>'+a+'　·　'+b+'</h2><figure>'+draw(k)+'</figure><p>'+c+'</p><p class="note">'+e+'</p></section>'
+}).join('')
+load()
+</script></body></html>

@@ -30,7 +30,7 @@ dialog{padding:12px;border:0;background:#fffef9;color:var(--ink);width:min(98%,1
 <div class="layout"><div id="maps"></div>
 <aside><section id="values" aria-live="polite"></section>
 <div>
-<section id="gaming"><h3>面向阳台 · 临时单桌</h3><a href="bed-desk.html" style="font-size:14px;color:var(--green)">另一张桌留次卧 · 放床三案 ↗</a>
+<section id="gaming"><h3>面向阳台 · 旧版临时单桌</h3><a href="two-desks.html" style="font-size:14px;color:var(--green)">新版 · 1200 × 700 双桌切换 ↗</a><br><a href="bed-desk.html" style="font-size:14px;color:var(--green)">另一张桌留次卧 · 放床三案 ↗</a>
 <div class="group"><button data-flag="desk">试放单桌</button><button data-flag="pull">座椅后退 450</button><button data-flag="roll">斗柜当边几</button></div>
 <p id="gamecopy" class="row"></p><a href="east-game.png?v=k6flat" style="color:var(--green);font-size:14px">两种斗柜位置并排看 ↗</a><p class="note">游戏时电视靠墙，电动沙发收起。切换到对中观影或沙发全躺会收起桌椅。按桌椅外廓试摆，另核主机、脚轮、线缆、阳台门扇和帘布。</p></section>
 <section><h3>电视车与西墙</h3><div class="group"><button data-tv="park">日常靠墙</button><button data-tv="align">移出对中</button></div>
@@ -224,7 +224,7 @@ function paint(){
   el.setAttribute('aria-pressed',flag?o[flag]:tv?o.tv===tv:o.view===view)
  })
  $('wet').value=o.wet
- $('hires').href=document.querySelector(o.desk?'#gaming a':o.view==='new'?'.links a:first-child':'.links a:nth-child(2)').href
+ $('hires').href=document.querySelector(o.desk?'#gaming a[href*="east-game"]':o.view==='new'?'.links a:first-child':'.links a:nth-child(2)').href
  $('values').innerHTML='<span class="over">'+(n?'南移后':'原位')+'　/　沙发到阳台门线</span><div><strong>'+g.gap+' mm</strong></div><p>'+(o.drape?'沿墙再扣 200 窗帘，沙发侧余 '+(g.gap-200)+'。':'这是沿东墙的余量。')+'电视车和沙发之间的主通道净宽约 '+(g.edge-g.tvFront)+'。</p>'
  const shift=o.view==='both'?'（原位 87，南移后 337）':String(g.mid-5163)
  if(o.desk)$('values').innerHTML='<span class="over">临时单桌　/　桌边到沙发</span><div><strong>746 mm</strong></div><p>桌子与收起的沙发之间可向南通往阳台。按图中家具外框计算，阳台门的实际净开口待核。</p>'
