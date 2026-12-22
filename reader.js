@@ -34,7 +34,7 @@ function planReader(preview, redraw) {
     change(variants.has(id) ? id : preview)
     Object.assign(options, {
       dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
-      fold:query.get('fold') === '1', route:query.get('route') === '1',
+      beams:query.get('beams')==='1', fold:query.get('fold') === '1', route:query.get('route') === '1',
       valetSite:query.get('site') === 'far' ? 'far' : 'near',
       valetOpen:query.get('leaf') === '1',
       entryState:['closed','wardrobe'].includes(query.get('entry')) ? query.get('entry') : 'open'
@@ -71,7 +71,7 @@ function planReader(preview, redraw) {
     const values = {
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
-      fold:options.fold && '1', route:options.route && '1',
+      beams:options.beams && '1', fold:options.fold && '1', route:options.route && '1',
       site:main && options.valetSite === 'far' && 'far', leaf:main && options.valetOpen && '1',
       entry:main && options.entryState !== 'open' && options.entryState
     }

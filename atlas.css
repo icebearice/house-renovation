@@ -75,3 +75,33 @@
   #big .line{padding:5px 3px}
   #zoom{max-height:68dvh}
 }
+
+/* Map layers remain independently selectable in the ordinary and zoomed views. */
+.atlasBar,.zoomTools{flex-wrap:wrap;row-gap:6px}
+.planLayers{margin-left:auto;display:flex;align-items:center;gap:6px}
+.planLayers .measureSwitch{white-space:nowrap;margin-left:0}
+.beamSwitch input{accent-color:#593d87}
+.beamSwitch:has(:checked){background:#f1eaf7;color:#533377;border-color:#c6b4d8}
+.beamInfo{padding:12px 14px;margin-top:12px;background:#f6f2f8;border:1px solid #e6ddef;border-radius:11px;font-size:14px}
+.beamHeading,.beamInfo li,.planRefs{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.beamHeading strong{font-size:16px;color:#533377}
+.beamHeading span,.beamInfo p,.beamHint{font-size:13px;color:#665c70;line-height:1.55}
+.beamInfo ul{margin:6px 0;padding:0;list-style:none}
+.beamInfo li{justify-content:flex-start;border-bottom:1px solid #e8dfea;padding:4px 0}
+.beamInfo b{margin-left:auto;color:#563579}
+.beamInfo p{margin:3px 0 0}
+.beamSwatch{width:22px;border-top:3px dashed #593d87}
+.beamSwatch.pending{border-top:3px dotted #80466e}
+.beamHint{padding:5px;max-height:12dvh;overflow:auto}
+.planRefs{margin-top:11px;gap:10px;font-size:13px}
+.planRefs a{color:#215f50;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:990px){
+ .planLayers{gap:5px}
+ .planLayers .measureSwitch{padding:7px 6px;font-size:13px;gap:4px}
+ .atlasBar,.zoomTools{column-gap:6px}
+}
+@media(max-width:380px){
+ .atlasBar .planLayers,.zoomTools .planLayers{gap:4px}
+ .planLayers .measureSwitch{font-size:12px;padding:6px 4px}
+ .beamInfo{padding:9px}
+}

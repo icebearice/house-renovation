@@ -20,6 +20,10 @@ window.alternatives65['65S'] = {
  rack:[1560,1200,2060,1500], screen:[1450,1532,2170,1570],
  feet:[[1506,1400,1554,1700],[2066,1400,2114,1700]]
 }
+// North passage dimensions use the same limits as the visible wall and curtain stack.
+window.northPassage=Object.freeze({
+  returnX:2190, curtainX:2170, stack:Object.freeze([2142,8,2198,150])
+})
 window.currentGeometry = function({tub=true,thin=false,legacy=false,alt=''}={}){
  const d=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
  if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:d}
@@ -157,11 +161,11 @@ window.drawCurrentPlan = function(options={}){
   for(const j of [375,1125])oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
   for(const z of [...alt.parts,...alt.walls,...alt.room,[4160,0,4360,2980],[3760,2980,4360,3180]])rect(z)
   if(alt.source===65){
-   path(id==='65A'?'M2170 0V1570H1450':'M2170 0V1570','#9d3c5a',13,'none','27 46')
+   path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')
    path('M4145 1460V2760','#325c81',23)
    if(id==='65A')rect(alt.stack,'#9d3c5a',6)
    else{
-    rect([2142,8,2198,150],'#9d3c5a',6)
+    rect(window.northPassage.stack,'#9d3c5a',6)
     if(id==='65B')for(const x of [1530,2090])rect([x-24,1350,x+24,1650],'#895833')
     if(alt.rack){
       for(const foot of alt.feet)rect(foot,'#895833')
@@ -290,7 +294,7 @@ window.drawCurrentPlan = function(options={}){
  s+='</g>'
  // 墙线、窗、阳台，入户门外开
  // 外墙落在完成面以外，窗、门和家具不相互覆盖。外框厚度仅作图示。
- for(const a of [[-126,-120,2316,120],[-126,0,126,3166],[-126,4630,126,3881],[2010,-1754,180,864],[2010,-203,180,203],[2190,-1754,4448,180],[6558,-1574,80,1574],[6638,-170,212,170],[7700,-170,305,170],[7870,0,135,7271],[-126,8391,1390,120],[2911,8391,1383,120]])box(...a)
+ for(const a of [[-126,-120,window.northPassage.returnX+126,120],[-126,0,126,3166],[-126,4630,126,3881],[2010,-1754,180,864],[2010,-203,180,203],[2190,-1754,4448,180],[6558,-1574,80,1574],[6638,-170,212,170],[7700,-170,305,170],[7870,0,135,7271],[-126,8391,1390,120],[2911,8391,1383,120]])box(...a)
  path('M6850 0A850 850 0 0 1 7700 -850',line,19,'none','40 36');path("M7700 0V-850",wood,46)
  path("M-62 3166V4630M4294 7271H7870M2100 -890V-203",teal,46)
  path("M-105 3166V4630M4294 7335H7870M2050 -890V-203M2150 -890V-203",teal,15)

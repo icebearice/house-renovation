@@ -10,6 +10,9 @@
   const kitchen = 'topics/living/kitchen.html?v=k6flat'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
+    ['全屋横梁与净高','current.html?v=beam01&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅'],
+    ['卫浴到家政 · 过道净宽','current.html?v=beam01&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
+    ['全屋梁位与过道图册','beam-guide.pdf?v=beam01','横梁 梁底 梁位 家政 过道 PDF'],
     ['南缸北淋 · 独立落地挂衣架','robe65.html?v=rack65#rail','第65轮补充 65S 暂定 厨卫 卫浴 生活柜 独立屏风 410 372 更衣 挂架 挂袍 浴袍 底座 450 500'],
     ['南缸北淋 · 墙装折架备选','robe65-wall.html#rail','厨卫 备选 浴袍 生活柜 翻折'],
     ['浴室门 · 开到多宽','robe65.html?v=rack65#door','门洞 开口 折叠门 浴门 净宽 平开 内折 800 880 690'],

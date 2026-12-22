@@ -65,8 +65,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=north08"></script><script src="current-plan.js?v=rack65"></script>
-<style>.figure .quick{grid-template-columns:repeat(5,minmax(0,1fr)) 1.8fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style><link rel="stylesheet" href="atlas.css?v=1"></head>
+<script src="current-data.js?v=beam01"></script><script src="current-plan.js?v=beam01"></script>
+<style>.figure .quick{grid-template-columns:repeat(5,minmax(0,1fr)) 1.8fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style><link rel="stylesheet" href="atlas.css?v=beam01"></head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
 <main>
@@ -77,7 +77,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="atlasBar">
   <h2 id="areaName">全屋</h2>
   <a href="#all" id="overview">返回全屋</a>
-  <label class="measureSwitch"><input type="checkbox" id="dimensions">显示尺寸</label>
+  <div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="dimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="beams">显示横梁</label></div>
 </div>
 <div class="quick" role="group" aria-label="卫浴与次卧试排">
 <button data-quick="65S">南缸</button>
@@ -95,6 +95,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
+<section class="beamInfo" id="beamInfo" aria-live="polite" hidden></section>
+<div class="planRefs"><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=beam01">梁位与过道图册 ↓</a></div>
 <div id="readout" aria-live="polite"></div>
 <a id="eastCompare" href="topics/living/east.html?v=rack65">全屋对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
 </div>
@@ -133,6 +135,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p><strong>第 59 轮停车与浅柜</strong>五案先试无缸。黄块为车，红边为原扶手，绿色虚框为次卧门前 900 × 900。A、B 能在帘内投衣，C、D 停在帘外。E 需确认能否从长边侧拉。<a href="round59.html">看五案与拉车演示 ↗</a></p>
 <p><strong>第 58 轮换位</strong>A、B、C 均为比选，棕字改标床边到衣柜的距离。C 调换独厕和洗浴位置，需要先核实排污路径。下排保留原来的三套图。<a href="round58.html">查看三种新排法 ↗</a></p>
 <p><strong>卫浴与次卧</strong>第 57 轮选取三案合图，均保留深 700 的生活柜和 900 次卧门洞。A0 用 120 隔墙，A1 和 E1 试用 30 封背，构造待核。次卧凹位按宽 1200。点「上一版」可看第 56 轮后续试排，当时有缸图凹位宽 1230，无缸图柜前深 1310。</p>
+<p><strong>梁位第一版</strong>梁线沿原图和次卧原分隔墙参考线标注。净高从现状地面起算。客餐厅中央梁底 2368，原顶 2753，差 385。主卧北侧梁底 2458，原顶 2758，差 300。南阳台口梁底 2376。原两房之间的梁独立标注，不与客厅中央梁连线。梁宽、梁边、纵梁分段与走廊 2255 的位置仍待复尺。</p>
 <p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
 <p><strong>客餐厅</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。按圆桌定位和东墙琴位试排。桌心距入户北墙 3180，距东墙 2110。通道按柜门关闭、琴凳收拢、餐椅未拉出测算。图上的洄游线只表示路径。</p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
@@ -177,9 +180,10 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </dialog>
 <dialog id="big" aria-label="放大全屋图"><div class="line"><b id="zoomLabel">全屋试排</b>
 <div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
-<button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label></div><div id="zoom"></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
-<script src="atlas.js?v=north08"></script>
-<script src="reader.js?v=rack65"></script>
+<button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
+<script src="beams.js?v=beam01"></script>
+<script src="atlas.js?v=beam01"></script>
+<script src="reader.js?v=beam01"></script>
 <script>
 const {revision,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -296,9 +300,10 @@ function showPlan(){
  const layout=document.querySelector('.layout')
  if(layout.getBoundingClientRect().top<0 || matchMedia('(max-width:780px)').matches)layout.scrollIntoView({block:'start'})
 }
-for(const id of ['dimensions','bigDimensions']){
+el('passageLink').onclick=()=>{opts.dims=true;draw()}
+for(const id of ['dimensions','bigDimensions','beams','bigBeams']){
  el(id).onchange=()=>{
-  opts.dims=el(id).checked
+  opts[id.toLowerCase().endsWith('beams')?'beams':'dims']=el(id).checked
   draw()
   if(el('big').open)reader.refreshZoom()
  }

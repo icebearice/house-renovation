@@ -12,9 +12,9 @@ window.planAtlas = (() => {
     title:'洗烘、清洁柜和北侧洄游',
     keep:'洗烘设备、两台迷你洗衣机和清洁工具集中排柜。保留西侧通风窗、燃气表检修空间和通往厨房的路线。',
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政口的两片翻板收起时通行，铺平时作为厨房台面。',
-    next:'复测西窗、表位、每台机器的开门和检修空间。独厕北墙有两条依据线，通道宽度还没定。',
+    next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
     note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['翻板铺平与收起','topics/living/kitchen.html?v=k6flat#check'],['厨房尺寸表','topics/living/kitchen.html?v=k6flat#list']]
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['翻板铺平与收起','topics/living/kitchen.html?v=k6flat#check'],['梁位与通道图册','beam-guide.pdf?v=beam01'],['厨房尺寸表','topics/living/kitchen.html?v=k6flat#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -78,8 +78,22 @@ window.planAtlas = (() => {
     const changing = bounds(dry,cab,...(d.cart?[d.cart]:[]),...(d.feet||[]))
     const cartInCabinet = d.dock || (d.cart && d.cart[0]<cab[2] && d.cart[2]>cab[0] && d.cart[1]<cab[3] && d.cart[3]>cab[1])
     const tallWC = h(wc)>w(wc)
+    const {returnX,curtainX,stack}=window.northPassage
+    // Some historical layouts draw the wet-area return in parts, not walls.
+    const eastEnds=[...(d.walls||[]),...(d.parts||[])].filter(r=>r[1]===0&&r[0]>returnX)
+    const rightX=eastEnds.length?Math.min(...eastEnds.map(r=>r[0])):3090
+    const mouth=rightX-returnX
+    const showCurtain=d.source===65
+    const isStack=showCurtain&&opt.alt!=='65A'
+    const passageName=rightX===3090?'独厕':'湿区'
     const groups = []
     const group = (title, ...items) => groups.push({title,items:items.filter(Boolean)})
+    function passageGroup(){
+      group('卫浴 → 家政 · 南北通道',
+        showCurtain&&['帘线至独厕侧边',rightX-curtainX],
+        ['西侧墙端至'+passageName+'侧边',mouth],
+        isStack&&['帘堆突出处 · 试余',rightX-stack[2]])
+    }
     const paper='#fffcf4', ink='#1b3e34', red='#973c1c', pine='#156351'
     let frame, clip, em, links='', lines='', words='', notes=''
     function view(area, margins, font, edge=55) {
@@ -142,6 +156,10 @@ window.planAtlas = (() => {
       zone('balcony',[4294,7271,7870,8443])
       zone('wash','M0 0H4160V2980H3610V2380H'+g.x+'V'+(g.base-120)+'H0Z')
       bathZones()
+      zone('utility',[returnX,0,rightX,550])
+      H(returnX,rightX,0,0,mouth,222)
+      if(showCurtain)H(curtainX,rightX,372,386,rightX-curtainX,205)
+      passageGroup()
       caption('utility',3170,-525);caption('kitchen',5440,400);caption('entry',7050,910)
       caption('hall',3090,3650,222);caption('living',5730,5220,300);caption('dining',5760,3170,244)
       caption('guest',1120,4210,300);caption('main',1460,6730,300)
@@ -195,18 +213,30 @@ window.planAtlas = (() => {
       notes='主图沿用第六版。N 分支比较北槽西灶、两台小冰箱与餐边柜墙长。M 保留在 08 七案中。虚线为预留开口。转角封闭方式仍待选型。东墙暂按 1574，早期量线 1454 待核。'
     }
     if(key==='utility'){
-      view([2190,-1574,4570,0],[370,400,270,340],103,48)
+      view([showCurtain?1330:1840,-1574,4570,showCurtain?1510:450],[310,400,300,260],103,48)
+      H(returnX,rightX,0,-176,'墙口 '+mouth,115)
+      if(isStack)H(stack[2],rightX,(stack[1]+stack[3])/2,79,'帘堆 '+(rightX-stack[2]),109)
+      if(showCurtain){
+        H(curtainX,rightX,372,372,'帘线 '+(rightX-curtainX),111)
+        word(2638,830,'北行 ↑',124)
+        word(1810,234,'生活柜',111)
+        word(3710,1010,'独厕',132)
+        word(1790,895,'更衣',109)
+        zone('wash',[1330,0,2170,1500])
+        zone('toilet',wc)
+      }
+      passageGroup()
       H(2190,4290,-1574,-1870)
       H(2190,2840,-1574,-1710);H(2840,3490,-1574,-1710);H(3490,4290,-1574,-1710)
-      V(-1574,-924,2190,2020);V(-924,0,2190,2020)
+      V(-1574,-924,2190,1960);V(-924,0,2190,1960)
       V(-974,0,4570,4700);V(-924,-120,3890)
       tag(2515,-1249,'洗衣列','650',103);tag(3165,-1249,'烘干列','650',103)
       tag(3890,-1249,'清洁柜','800',105)
-      word(2990,-515,'柜前通道',115);word(4370,-475,'厨房口',89,ink,-90)
-      word(2760,170,'通往过道 ↓',98)
+      word(2990,-515,'柜前通道',115);word(4490,-475,'厨房口',89,ink,-90)
+      if(!showCurtain)word(2640,226,'通往过道 ↓',108)
       zone('kitchen',[4200,-924,4570,0])
       group('家政排柜 · 西至东',['排柜合计','2100 × 650'],['洗衣机列','650 × 650'],['烘干机列','650 × 650'],['清洁收纳列','800 × 650'])
-      group('过道的两种量法',['柜前至厨房图墙线','924'],['柜前至卫浴图墙线','804'],['两条墙线相差','120'],['西窗跨度','待复尺'])
+      group('转向厨房 · 洗烘柜前两条量线',['柜前至厨房图墙线','924'],['柜前至卫浴图墙线','804'],['两条墙线相差','120'],['西窗跨度','待复尺'])
       group('翻板与洄游',['通往厨房的开口','974'],['翻板 · 每片','487 × 600'],['收板试扣','60'],['收起后试余','914'])
       notes='柜列数值是预留位。两台迷你机、扫地机、表位与西窗另核，不能据此确定设备型号。'
     }
@@ -284,7 +314,7 @@ window.planAtlas = (() => {
       H(0,2400,5380,5610)
       tag(mx(ward),my(ward),'北侧衣柜',size(ward))
       word(guestWest+410,2740,'内开',104)
-      tag(880,(ward[3]+bedY)/2,'柜前',gap,111)
+      tag(880,opt.beams&&!opt.fold&&ward[3]<2830?bedY-265:(ward[3]+bedY)/2,'柜前',gap,111)
       tag(1240,opt.fold?5155:4320,opt.fold?'收床':'侧翻床',opt.fold?'2150 × 450':'2150 × 1850',143)
       if(!opt.fold)word(1160,4770,'床垫'+(dims?'  2000 × 1500':''),113)
       group('房间与门',['主体宽 × 深','2400 × 2880'],['门洞',guestEast-guestWest],['门尖至床体',bedY-3400],['柜前至床体',gap])
@@ -312,6 +342,10 @@ window.planAtlas = (() => {
     if(key==='wash'){
       view([0,0,4160,2980],[405,375,410,390],158,55)
       H(0,4160,0,-211);V(0,2980,4160,4390)
+      H(returnX,rightX,0,0,mouth,151)
+      if(showCurtain)H(curtainX,rightX,372,372,rightX-curtainX,143)
+      zone('utility',[returnX,0,rightX,480])
+      passageGroup()
       H(guestWest,guestEast,2380,3150)
       block(wet,'淋浴');if(tub)block(tub,'缸位',size(tub),h(tub)>w(tub))
       block(cab,'生活柜',null,h(cab)>w(cab))
@@ -410,7 +444,10 @@ window.planAtlas = (() => {
       item([2190,-1574,2840,-924],'洗衣列')
       item([2840,-1574,3490,-924],'烘干列')
       item([3490,-1574,4290,-924],'清洁柜')
-      item([2190,-924,4140,0],'柜前两条量线','924 / 804')
+      item([2190,-924,4140,-305],'柜前两条量线','924 / 804')
+      item([returnX,-305,rightX,0],'墙端开口',mouth)
+      if(isStack)item([stack[2],0,rightX,200],'帘堆处试余',rightX-stack[2])
+      if(showCurtain)item([curtainX,200,rightX,520],'帘线至独厕',rightX-curtainX)
     }
     if(key==='entry'){
       item([6850,-850,7700,0],'入户门洞暂估','850')
@@ -469,11 +506,12 @@ window.planAtlas = (() => {
     const clipId='trim'+suffix
     const base=window.drawCurrentPlan({...opt,route:key==='all'&&opt.route,atlas:true,tileId:'pattern'+suffix})
     const geom=base.slice(base.indexOf('>')+1,base.lastIndexOf('</svg>')).replace(/<title>[^<]*<\/title>/g,'')
-    const svg='<svg viewBox="'+coords(frame)+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+byId[key].name+'平面'+(dims?'，标注单位毫米':'，隐藏尺寸')+'">'+
+    const beam=opt.beams?window.planBeams.layer(key,clip,em,dims):null
+    const svg='<svg viewBox="'+coords(frame)+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+byId[key].name+'平面'+(beam?'，显示横梁':'')+(dims?'，标注单位毫米':'，隐藏尺寸')+'">'+
       '<defs><clipPath id="'+clipId+'"><path d="'+rect(clip)+'"/></clipPath></defs>'+
-      '<g clip-path="url(#'+clipId+')">'+geom+links+'</g>'+
-      '<g class="rulers" pointer-events="none">'+lines+'</g><g pointer-events="none">'+words+'</g></svg>'
-    return {svg,groups,notes,gap}
+      '<g clip-path="url(#'+clipId+')">'+geom+(beam?.lines||'')+links+'</g>'+
+      '<g class="rulers" pointer-events="none">'+lines+'</g><g pointer-events="none">'+words+'</g>'+(beam?.labels||'')+'</svg>'
+    return {svg,groups,notes,gap,beam}
   }
   const id=x=>document.getElementById(x)
   for(const [host,tip] of [['map','feature'],['zoom','bigFeature']]){
@@ -501,6 +539,13 @@ window.planAtlas = (() => {
     id('overview').hidden=all
     id('dimensions').checked=on
     id('bigDimensions').checked=on
+    id('beams').checked=id('bigBeams').checked=!!opt.beams
+    id('beamInfo').hidden=id('bigBeamInfo').hidden=!opt.beams
+    id('beamInfo').innerHTML=data.beam?window.planBeams.summary(data.beam.list,room.id):''
+    id('bigBeamInfo').textContent=data.beam?(data.beam.list.length?
+      '梁底 mm　'+data.beam.list.map(b=>b.label+' '+(b.height||'待量')).join('　·　')+'。虚线仅示走向。':'本区暂无已标注的梁线。'):''
+    id('passageLink').href=opt.room==='utility'?'#wash':'#utility'
+    id('passageLink').textContent=opt.room==='utility'?'回看卫浴过道 ↗':'卫浴到家政 · 看净宽 ↗'
     id('map').innerHTML=data.svg
     id('feature').hidden=id('bigFeature').hidden=true
     id('plan').querySelector('.mm').hidden=!on
@@ -534,6 +579,11 @@ window.planAtlas = (() => {
     }
     if(room.id==='guest'){
       id('caseName').textContent=id('caseName').textContent.split(' · ')[0]+' · 柜前 '+data.gap
+    }
+    if(on&&['all','utility','wash'].includes(room.id)&&opt.alt==='65S'){
+      const tip='北行先经过帘边和收帘处，再过墙口。向东转后，洗烘柜前按两条墙线分别为 924 / 804，待复尺。'
+      if(room.id==='utility')id('readout').textContent='按当前试排，帘堆到独厕侧边约 892。'+tip
+      else id('readout').append(' '+tip)
     }
     if(!on){
       id('caseName').textContent=id('caseName').textContent.split(' · ')[0]+' · '+(opt.alt?.startsWith('65')?window.currentGeometry(opt).alt.name:'平面试排')
