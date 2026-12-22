@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放下床，次卧还能留一张桌吗？ · 起居与三餐</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1060px,93%);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f8f5ec;color:#233f37;font-variant-numeric:tabular-nums}
+header,footer,nav,.legend,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:17px 0;border-bottom:1px solid #d6d1c3}nav{gap:21px}a{color:#175647;text-underline-offset:4px}header b{font:600 21px "Songti SC",serif}
+h1,h2,p,figure{margin:0}h1{font:600 clamp(23px,3.5vw,39px)/1.35 "Songti SC",serif;margin:16px 0 5px}
+h2{font-size:23px;line-height:1.4;margin:8px 0 12px}.intro,.legend,footer,summary{font-size:14px;color:#58655c}
+.tabs{margin:18px 0 14px;gap:8px}.tabs button{flex:1;background:#fffdf7;padding:11px 2px}
+button{font:inherit;border:1px solid #c6c6b7;background:none;color:inherit;border-radius:9px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button[aria-pressed=true]{color:white;background:#185446;border-color:#185446}
+main{display:grid;grid-template-columns:minmax(300px, .93fr) 1fr;gap:clamp(18px,4vw,48px);align-items:start}
+figure{padding:12px 16px;background:#fffdf8;border:1px solid #dfd9ca;border-radius:14px}
+svg{display:block;width:100%;height:auto}svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:550}
+.legend{margin-bottom:5px;font-size:13px}.tag{color:#98411e;letter-spacing:.08em;font-size:14px;font-weight:650}
+aside{padding-top:10px}#shift{width:100%;margin-top:8px;color:#185446;background:#eef3eb}#shift[hidden]{display:none}
+dl{display:grid;grid-template-columns:1fr auto;margin:16px 0}dt,dd{padding:8px 0;border-bottom:1px solid #d9d5c9}dd{margin:0;font-weight:650}
+.note{border-left:3px solid #a94b26;background:#f2e8d9;padding:11px 14px;margin:12px 0;font-size:15px}
+details{padding:10px 0;font-size:15px}summary{cursor:pointer;font-weight:600;color:#175647}details p{margin-top:7px}
+footer{border-top:1px solid #d6d1c3;border-bottom:none;margin-top:20px}#paper{display:none}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:4px}figure{width:min(100%,390px);margin:auto;padding:8px 10px}nav{gap:12px}header{font-size:14px;padding:11px 0}header b{font-size:18px}.tabs{margin:13px 0 10px;gap:5px}.tabs button{font-size:14px;padding:7px 0}h2{font-size:20px}h1{margin:13px 0 5px}aside{padding:8px 2px}dl{margin:10px 0}}
+@media(max-width:355px){.tabs button{font-size:13px}header b{font-size:16px}nav{gap:8px}}
+@page{size:A3 landscape;margin:12mm}
+@media print{body{width:100%;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,.tabs,main,footer{display:none}h1{margin-top:0;font-size:29px}#paper{display:block}#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:14px 0}#paper svg{height:570px}#paper h2{font-size:19px;margin:0 0 8px}#paper p{font-size:16px;line-height:1.55}#paper figure{margin:0 0 10px;padding:6px}#paper .note{padding:8px 10px;margin:7px 0}}
+</style></head>
+<body>
+<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S&dims=1#guest">全屋</a><a href="bed-desk.pdf" download>对照图 PDF ↓</a></nav></header>
+<h1>放下床，次卧还能留一张桌吗？</h1>
+<p class="intro">65S 试排　·　另一张桌留在客厅。次卧保持 900 门洞，对照图均为侧翻床展开状态。</p>
+<div class="tabs" role="group" aria-label="选择北侧布局">
+<button data-k="A">A　原柜前停桌</button><button data-k="B">B　桌子转向</button><button data-k="C">C　上柜下桌</button>
+</div>
+<main>
+<figure><figcaption class="legend"><span>北 ↑　次卧净宽 2400</span><span>单位 mm</span></figcaption>
+<div id="plan"></div></figure>
+<aside aria-live="polite">
+<div class="tag" id="tag"></div><h2 id="heading"></h2>
+<p id="lead"></p>
+<button type="button" id="shift" hidden></button>
+<dl id="measures"></dl><p class="note" id="cost"></p>
+<details open><summary>两张桌怎么安排</summary><p>一张留客厅，朝阳台，用时收起沙发脚托。另一张在次卧先收床、移椅、调整桌向，桌子到位后再放床。原东墙桌位会和展开的床重叠。</p></details>
+<details><summary>搬入条件与尺寸边界</summary><p>从客厅进房时，移开独立屏风和挂架、收帘、打开次卧门。按电视南移 450、南餐椅收进 250 的路径单桌验算。原 63N 过门试算属于早期布局。</p><p>桌子外廓 1200 × 700，含脚轮、主机架和支架外伸。平面只校核单桌轨迹与家具位置。需现场核对推桌人、窗帘、拉手、床的翻转轨迹及线缆。900 是门洞，装门后净宽另量。</p></details>
+</aside></main>
+<footer><a href="east.html?v=rack65">客厅与阳台位置 ↗</a><span>比较方案，未变更全屋暂定衣柜</span><a href="desk-route.html?v=bd65">旧版 63N 试推 ↗</a></footer>
+<div id="paper"><div id="sheet"></div><p>上北下南，单位 mm。次卧净宽 2400，柜前到床 960。三案均用 1200 × 700 的桌子，床垫 2000 × 1500。先收床移桌，再放床。桌椅尺寸均按最大外廓。实物另核床翻转、窗帘、支架、把手和线缆。</p><p>居所志　 /　 起居与三餐　　　65S · 次卧留桌对照　　　设计试算，未定案</p></div></div>
+<script>
+const plans={
+ A:{tag:'原柜不改 · 短时停放',title:'桌能放下，四扇柜门都被挡住',lead:'桌子横放在北柜前。人可以从右边进门，在床头一侧上下床。桌边只剩一条窄缝，电竞椅放不下。',dims:[['保留衣柜','1300 × 550'],['柜面到桌背','30'],['桌沿到床边','230']],cost:'柜门每扇宽 325，桌背只让出 30。要取衣服得先移桌。连续住几个月，不建议每天这样用。'},
+ B:{tag:'西墙纵放 · 保留部分挂衣',title:'面向西墙坐，右手边留一列衣柜',lead:'把桌子转 90°，北端伸进原衣柜凹位。靠里的 390 可放小主机或杂物，键鼠和显示器往床边移，对准外侧 810 的坐席。',dims:[['通高衣柜 · 两扇各 250','500 × 550'],['椅子外廓','600 × 600'],['椅背到全开门把手','860'],['桌子南端到床','150']],cost:'通高柜缩短 800。取衣要关房门、挪椅子。桌子距西墙 70，覆盖窗边约 214，须核窗帘。换 700 方椅，按同样的离桌距离会挡房门。'},
+ T:{tag:'西墙纵放 · 取衣状态',title:'先关房门，向右挪椅再开柜',lead:'椅子向东移 730，两扇柜门才能完全打开。柜前方框模拟一个 500 × 500 的站位。',dims:[['开柜后到床','710'],['椅子向东移','730'],['椅子与东墙','250']],cost:'椅子临时占用进门区域。拿完衣服先关柜、把椅子推回桌前，再开房门。不能把椅子停在这里。'},
+ C:{tag:'面向北墙 · 下方留空',title:'桌子推到北墙，桌前留 760',lead:'整段下柜让给桌子，只考虑在显示器上方做吊柜。背后留 50 走线。人从右侧落座，椅子也从侧面移出。',dims:[['原柜位到床的总深','1510'],['椅子外廓','600 × 600'],['桌沿到床','760'],['椅背到床','110']],cost:'原来的通高挂衣区取消。若换成 700 深的椅子，按离桌 50 算，椅后只剩 10。上柜底高要避开显示器支架。'}
+}
+const get=id=>document.getElementById(id)
+function drawing(k){
+ const side=k==='B'||k==='T',take=k==='T',a=k==='A'
+ const ink='#27483f',clay='#a5421e',green='#116659',light='#fffdf7',wood='#e6bd91',blue='#c2e5dd'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 1880 2690 3630" role="img" aria-label="'+plans[k].title+'">'
+ const box=(x,y,w,h,c,r=0,stroke='none',z=9)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'" stroke="'+stroke+'" stroke-width="'+z+'"/>'
+ const line=(d,c=ink,w=10,dash='')=>s+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none"/>'
+ const label=(x,y,t,size=112,c=ink,rot=0)=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" fill="'+c+'" font-size="'+size+'" text-anchor="middle" dy=".35em">'+t+'</text>'
+ const dim=(x1,x2,y,t)=>{line('M'+x1+' '+y+'H'+x2+'m0 -36v72M'+x1+' '+(y-36)+'v72',clay,9);label((x1+x2)/2,y-86,t,110,clay)}
+ box(0,2500,2400,2880,'#f3ecd9');box(0,2020,1330,480,'#f3ecd9')
+ for(const r of [[-120,1900,1570,120],[1330,2020,120,360],[1330,2380,130,120],[2360,2380,160,120],[2400,2500,120,2880],[-120,5380,2640,110],[-120,2020,120,1146],[-120,4630,120,750]])box(...r,ink)
+ line('M-91 3166V4630M-35 3166V4630',green,13)
+ label(85,4120,'西窗',107,green,-90)
+ dim(1460,2360,2315,'门洞 900')
+ line('M1460 2500A900 900 0 0 0 2360 3400','#978773',10,'32 28')
+ if(take){box(1460,2480,900,40,wood,4,ink);box(1530,2520,110,60,ink)}
+ else{box(2340,2500,40,900,wood,4,ink);box(2280,3220,60,110,ink)}
+ box(200,3530,2150,1850,'#b58c6e',27)
+ box(275,3650,2000,1500,light,45)
+ box(293,3668,1360,1464,'#cdd9c2',38)
+ box(1420,3668,210,1464,'#b1c3a9',12)
+ for(const y of [3690,4445])box(1825,y,425,630,'#ecdeca',60,'#c7b79e')
+ label(855,4210,'侧翻床已放下',140)
+ label(855,4420,'床垫 2000 × 1500',120)
+ label(855,4630,'外廓 2150 × 1850',113)
+ label(1275,5260,'南墙',106,light)
+ if(a||side){
+  const x=a?15:815,w=a?1300:500
+  box(x,2020,w,550,wood,10,'#986b44')
+  for(let i=1;i<(a?4:2);i++)line('M'+(x+i*(a?325:250))+' 2460v110','#976a47',10)
+  label(x+w/2,2220,a?'北侧衣柜':'衣柜',118)
+  label(x+w/2,2390,a?'1300 × 550':'500',114)
+  if(take){
+   line('M815 2570v250M1315 2570v250','#9c562e',23)
+   line('M815 2820a250 250 0 0 0 250 -250a250 250 0 0 0 250 250',clay,9,'22 18')
+   box(815,2880,500,500,'#fbf8ec',45,ink);label(1065,3130,'站位',107)
+  }
+ }
+ const chair=(x,y,west)=>{
+  box(x,y,600,600,'#fffdf7',135,'#506d64',12)
+  if(west)box(x+490,y+76,74,448,'#748c81',36)
+  else box(x+76,y+490,448,74,'#748c81',36)
+  label(x+(west?270:300),y+(west?300:265),'椅 600',106)
+ }
+ if(side){
+  box(70,2180,700,1200,blue,26,green,12)
+  box(187,2240,465,210,'#86b4aa',18,green)
+  line('M70 2570H770',green,8,'28 20')
+  box(143,2670,44,610,ink,15);box(599,2740,105,425,light,12,green)
+  label(408,2975,'1200 × 700',114,ink,-90)
+  chair(take?1550:820,2675,true)
+  if(!take){dim(1420,2280,3325,'860');label(1845,2930,'进出',112,green)}
+  label(420,3455,'余 150',103,clay)
+ }else{
+  const y=a?2600:2070
+  box(65,y,1200,700,blue,24,green,12)
+  box(350,y+66,630,44,ink,13);box(430,y+510,470,115,light,15,green)
+  label(665,y+(a?391:306),'1200 × 700',137)
+  if(a){box(65,2600,1200,295,'#b24b2124');label(665,2816,'柜门受阻',105,clay);label(700,3415,'桌边余 230',119,clay)}
+  else {chair(365,2820,false);line('M1120 2770V3530m-40 0h80M1080 2770h80',clay);label(1240,3150,'760',118,clay,-90)}
+  label(1870,2910,'从这边',123,green);label(1870,3085,'上下床',123,green)
+  line('M1870 3195V3430m-68 -73l68 73 68 -73',green,14)
+ }
+ return s+'</svg>'
+}
+function show(k){
+ if(!Object.hasOwn(plans,k))k='B'
+ const info=plans[k],mode=k==='T'?'B':k
+ for(const btn of document.querySelectorAll('[data-k]'))btn.setAttribute('aria-pressed',btn.dataset.k===mode)
+ get('plan').innerHTML=drawing(k)
+ for(const key of ['lead','tag','cost'])get(key).textContent=info[key]
+ get('heading').textContent=info.title
+ get('measures').innerHTML=info.dims.map(([name,value])=>'<dt>'+name+'</dt><dd>'+value+'</dd>').join('')
+ get('shift').hidden=mode!=='B'
+ get('shift').textContent=k==='T'?'回到坐下状态':'关房门，挪椅子取衣 →'
+ get('shift').onclick=()=>select(k==='T'?'B':'T')
+}
+function select(k){history.replaceState(null,'','#'+k);show(k)}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>select(b.dataset.k))
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)))
+get('sheet').innerHTML=['A','B','C'].map(k=>'<section><h2>'+k+'　'+plans[k].title+'</h2><figure>'+drawing(k)+'</figure><p>'+plans[k].lead+'</p><p class="note">'+plans[k].cost+'</p></section>').join('')
+show(location.hash.slice(1))
+</script></body></html>
