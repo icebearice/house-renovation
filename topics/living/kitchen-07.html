@@ -14,11 +14,11 @@ dialog{padding:0;border:0;width:min(99vw,1100px);height:96dvh;max-height:98dvh;m
 @page{size:A4;margin:0}
 @media print{body{background:white;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#paper){display:none!important}#paper{display:block}.page{background:#fffef9;width:210mm;height:296mm;padding:10mm 11mm;break-after:page;position:relative}.page:last-child{break-after:auto}.page h1{font-size:23pt}.page h2{font-size:17pt}.page h3{font-size:12pt}.page .duo{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}.sheetFig{padding:2mm;border-radius:2mm}.sheetFig .art{height:135mm}.sheetFig b{display:block;text-align:center}.page p,.page .summary,.page .muted,.page th,.page td,.page .notes p{font-size:9.5pt;line-height:1.5;margin:4px 0}.page td,.page th{padding:6px}.page .notes{gap:7px;grid-template-columns:1fr 1fr}.page .notes>div{padding:9px}.page .sectional{max-height:30mm}.page .sectionBottom{position:absolute;bottom:8mm;left:11mm;right:11mm;border-top:1px solid #b9c7bc;padding-top:2mm}.page .tag{font-size:9pt}.page .issue{margin-top:6px}.page tr td:last-child{min-width:0}.page .summary{padding:7px}.page .noteRow{padding:5px 0;border-bottom:1px solid var(--rule)}}
 #legs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#legs[hidden]{display:none}#legs button{font-size:13px;min-height:29px;padding:4px 10px}.stage{font-size:13px;font-weight:650;color:#8b3418;padding:5px 10px;background:#faf0df}.steps{font-size:13px;color:#355348}@media(max-width:660px){#legs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}#legs button{padding:2px 0;font-size:11px}}@media(max-height:625px){.ctrl{position:static}}</style></head><body>
-<header id="top"><a href="../../index.html?v=k07">居所志</a><a href="../../current.html?v=k07#kitchen">全屋现状 ↗</a><a href="kitchen.html?v=06">厨房 06</a><a href="kitchen-07.pdf">七案图册 ↓</a></header>
+<header id="top"><a href="../../index.html?v=k07">居所志</a><a href="../../current.html?v=cold07#kitchen">全屋现状 ↗</a><a href="kitchen.html?v=06">厨房 06</a><a href="kitchen-07.pdf?v=cold07">七案图册 ↓</a></header>
 <main>
 <div class="intro"><div class="tag">厨房 07　／　同尺度平面对照　·　方案讨论中</div>
 <div class="row"><h1>把备菜台转向餐厅</h1><div class="jump"><a href="#matrix">七案总表 ↓</a><a href="#joint">窗关在哪里 ↓</a><a href="#measure">量线与复尺 ↓</a></div></div>
-<p>先看 B 和 G。北椅挪开后，两案都能隔着约 1.48 米的台面协作。区别在厨房里面，也在冰箱门打开之后。</p></div>
+<p>冰箱留在厨房。先看 <a href="?p=B&amp;q=D&amp;s=cold&amp;pair=1#controls">B 与 D 的开门对比 ↗</a>。西排扣除 850 宽机身后分别余 230 和 80。C、G 只保留作对照。</p></div>
 <div class="ctrl" id="controls">
 <div class="row"><div id="keys" class="tabs" role="group" aria-label="选主方案"></div><div class="switch"><label><input type="checkbox" id="pair">双图对比</label><label><input type="checkbox" id="dims" checked>显示尺寸</label><label><input type="checkbox" id="crop">只看厨房</label></div></div>
 <div class="row"><div id="modes" class="tabs" role="group" aria-label="使用场景"></div><div class="switch"><label><input type="checkbox" id="flap">铺平翻板</label><label><input type="checkbox" id="chair">挪开北椅</label><button id="share">复制此图链接</button></div></div>
@@ -32,7 +32,7 @@ dialog{padding:0;border:0;width:min(99vw,1100px);height:96dvh;max-height:98dvh;m
 <div class="notes" id="sections"></div>
 </article>
 <article id="measure"><div class="tag">03　/　对照基准</div><h2>哪些尺寸还不能直接下单</h2><div id="checks" class="notes"></div></article>
-</main><footer><a href="../../index.html?v=k07">居所志首页</a><a href="index.html#kitchen">起居与三餐 ↗</a><a href="kitchen-07.pdf">下载图册 ↓</a><a href="#top">顶部 ↑</a></footer>
+</main><footer><a href="../../index.html?v=k07">居所志首页</a><a href="index.html#kitchen">起居与三餐 ↗</a><a href="kitchen-07.pdf?v=cold07">下载图册 ↓</a><a href="#top">顶部 ↑</a></footer>
 <dialog id="zoom" aria-label="放大平面图"><div class="row"><strong id="zoomLabel"></strong><div class="tabs" style="display:flex;width:auto"><button id="less">−</button><button id="fit">适合</button><button id="more">＋</button><button id="close">关闭 ×</button></div></div><div id="viewport"><div id="large"></div></div></dialog>
 <div id="paper"></div>
 <script>
@@ -40,12 +40,12 @@ dialog{padding:0;border:0;width:min(99vw,1100px);height:96dvh;max-height:98dvh;m
 const $=id=>document.getElementById(id)
 const plans={
  A:['原布局','纵向 U 形','沿原台面连续洗切炒，隔着玄关传菜。','冰箱仍在西南角。东台从北往南为切配 700、槽柜 800、万能台 1154。南口直接通餐厅。','水槽伸到入户线南侧 526。两台机器分处东西两排，一起打开会重叠。'],
- B:['围合','横向围合','先看这版。把互动转向餐桌，保留 1500 餐边柜。','冰箱沿西侧北移 730，东边槽柜收到墙内。进厨房左手就能放袋子，切完要端菜到对面。','原 730 固定出餐台取消。东槽北边仅余 174，家政翻板收起时，要在南台留出落盘位置。'],
- C:['双排','横向双排','厨房侧多 600 操作面，代价在餐厅。','撤掉西侧固定柜，冰箱移到餐边柜北端，朝东开。西边留给人转身，南台可以从西端连续使用。','冰箱背靠台边，挡住餐厅侧 600。关窗后取食材要再走东口，餐边柜只余 650。'],
+ B:['围合','横向围合','先看这版。把互动转向餐桌，保留 1500 餐边柜。','对比 A，冰箱沿西墙向北移 730，位于家政翻板以南，背靠独厕侧墙。进厨房正前方取菜，左手放到南台，右手是水槽。','原 730 固定出餐台取消。东槽北边仅余 174，家政翻板收起时，要在南台留出落盘位置。'],
+ C:['旧双排','横向双排 · 已排除','厨房侧多 600 操作面，代价在餐厅。','撤掉西侧固定柜，冰箱移到餐边柜北端，朝东开。西边留给人转身，南台可以从西端连续使用。','冰箱背靠台边，挡住餐厅侧 600。关窗后取食材要再走东口，餐边柜只余 650。'],
  D:['加深','局部加深','保留原外框，给揉面或大砧板多 150 进深。','西段 1250 向厨房加深至 750。扣掉西柜挡住的 600，厨房侧真正能站在加深段前的是 650。东段仍深 600。','西侧冰箱南端至加深台只余 80。要核冰箱散热、抽屉与开门。新增正面工作面积约 0.10 ㎡。'],
  E:['接桌','可分离餐桌','餐桌接上南台，传菜方便，面对面站位减少。','用 1000 × 1000 方桌试接，餐桌高度独立。两把椅子转到东西侧。现有直径 1000 圆桌只会点接触。','接桌时东椅至玄关柜最窄 710，西椅距餐边柜仅 100。要开柜、多人备餐或延伸到 1800，先移桌。'],
- F:['外置','公共台外置','沿 B 的内沿落窗。关窗后，外面仍能用台。','南侧柜体位置同 B。备餐时两边共享，关窗前先把配菜移到里面，南侧台下电器仍从厨房开。','厨房一侧失去整块南台。落热盘要另留位置，尤其要核家政翻板能否与隔断同时工作。'],
- G:['组合','C＋D＋F','西侧撤柜，局部加深，沿内侧直线落窗。','冰箱在餐厅。厨房侧可正对 2078，全深段 1250。窗沿距南台外边 600，落在加深段中间，关窗后内侧只余 150。','需验证无凸轨的跨台收口、支撑与清洁。150 不够摆砧板。冰箱仍挡住餐厅端 600，增加的是厨房侧台面。']
+ F:['窗内移','公共台外置','沿 B 的内沿落窗。关窗后，外面仍能用台。','南侧柜体位置同 B。备餐时两边共享，关窗前先把配菜移到里面，南侧台下电器仍从厨房开。','厨房一侧失去整块南台。落热盘要另留位置，尤其要核家政翻板能否与隔断同时工作。'],
+ G:['旧组合','C＋D＋F · 已排除','西侧撤柜，局部加深，沿内侧直线落窗。','冰箱在餐厅。厨房侧可正对 2078，全深段 1250。窗沿距南台外边 600，落在加深段中间，关窗后内侧只余 150。','需验证无凸轨的跨台收口、支撑与清洁。150 不够摆砧板。冰箱仍挡住餐厅端 600，增加的是厨房侧台面。']
 }
 const scenes={base:'布局',route:'动线',team:'双人',cold:'冰箱',device:'台下',seal:'封闭'}
 const ids=Object.keys(plans)
@@ -72,10 +72,10 @@ function sealText(k){
 function sceneText(k,v){
  const {a,outside,join,outer,deep,steps}=facts(k)
  if(v.mode==='route')return steps.map((x,i)=>(i+1)+' '+x).join(' → ')+(outside?'。开窗时从餐厅放菜，绕东端进入再取。':'。')+(a?'东侧连续完成洗切。':'备菜到北灶需横跨厨房。')
- if(v.mode==='cold')return outside?'冰箱外角至桌边约 531，门尖至桌边约 250。北椅不挪时，距门尖仅 150。两扇各 425，另核抽屉。':a?'双门各开 90° 后，门尖到东台约 573。柜深按 600，突出把手、门厚未扣。':'按 850 宽对开冰箱，两门各 425。'+(deep?'冰箱南端到加深段只剩 80。':'冰箱南端到南台还有 230。')+'开门会占进厨房后的转身位。'
+ if(v.mode==='cold')return outside?'冰箱外角至桌边约 531，门尖至桌边约 250。北椅不挪时，距门尖仅 150。两扇各 425，另核抽屉。':a?'双门各开 90° 后，门尖到东台约 573。柜深按 600，突出把手、门厚未扣。':'西排，背西朝东。'+(deep?'西排 930，扣冰箱 850，余 80。':'西排 1080，扣冰箱 850，余 230。')+'按双门各 425 试开。北侧靠翻板，先核铰链、散热、抽屉和收口。'
  if(v.mode==='team')return a?'一人洗切、一人炒菜。两人共享 998 过道，玄关外侧不安排长期站人。':join&&!v.moved?'餐桌贴台，外侧改成坐着帮忙。切换「挪开北椅」可查看圆桌退回、两人站立的状态。':v.moved?'北椅暂靠桌西，台边至圆桌 1000，可错位站。西椅距餐边柜仅 100，开柜先挪椅。':'北椅背到台面仅 500，站位偏紧。勾选「挪开北椅」比较。人物只示意站位。'
  if(v.mode==='device')return a?'两门各拉出 600，投影重叠 202 × 109，应错开。单开时对面余 398。':outside?'两机靠西并排，东侧至门线留 963。'+(deep?'本案两机齐加深段前沿。':'')+'开机时西侧不能同时站人。':'右侧洗碗机门伸到入口，机门北侧局部只余 480。左侧消毒柜与打开的冰箱争位，错时开。'
- if(v.mode==='seal')return sealText(k)+' 西侧家政口另设隔断。'
+ if(v.mode==='seal')return sealText(k)+' 两个入口均设隔断，红线沿用试排，具体落位待核。'
  return plans[k][2]
 }
 function sceneNotes(k,v){
@@ -83,6 +83,7 @@ function sceneNotes(k,v){
  const pos=p.a?'西侧 65–665，东侧 556–1156。':p.outside?'南台自西起 20–620 和 635–1235。':'南台自西起 630–1230 和 1410–2010。'
  return '<dl>'+[
   ['冰箱 · 宽 × 深',(p.outside?'餐厅西侧':'厨房西侧')+'　850 × 600'],
+  ...(!p.a&&!p.outside?[['西排 · 翻板到南台',p.top],['扣除机宽后 · 待分配',(p.top-850)+'，含安装余量']]:[]),
   ['槽柜 / 单槽','800 × 600 / 680 × 440'],
   ['灶具 / 灶柜宽','860 × 460 / 900'],
   [p.a?'玄关侧万能台':'南台分段 · 含端部',p.range],
@@ -118,9 +119,12 @@ function draw(k,v){
  rect(-475,-1574,2673,1574,'#f0ecdf');rect(0,0,3510,4430,floor);rect(0,0,2198,1680,'#f0ecdf')
  rect(-470,-1680,2750,106,wall);rect(2198,-1640,80,1640,wall);rect(2278,-100,212,100,wall);rect(3340,-100,290,100,wall);rect(3510,-100,110,4530,wall)
  rect(-105,0,105,3180,wall);rect(-470,2980,470,200,wall);rect(-470,-1574,400,650,sand)
- word(-218,-1245,'家政',117);word(-288,-1810,'北 ↑',125);dim(0,-1810,2198,false,'2198')
+ word(-218,-1245,'家政',117);word(clip?-189:-288,-1810,'北 ↑',clip?113:125);dim(0,-1810,2198,false,'2198')
  if(!sz)word(1099,-1810,'北墙',115,slim)
- dim(-215,0,1680,true);word(-280,3076,'L 柱',110,bg)
+ if(cold&&!a&&!outside){
+   word(-213,448,'独厕侧墙',110,slim,-90)
+   if(sz){line(-175,850,-175,top,clay,7);line(-210,850,-65,850,clay,7);line(-210,top,-65,top,clay,7);word(-279,(top+850)/2,top-850,106,clay,-90,bg)}
+ }else dim(-215,0,1680,true);word(-280,3076,'L 柱',110,bg)
  path('M2490 0 A850 850 0 0 1 3340 -850','#a3937c',10,'30 25');line(3340,0,3340,-850,wood,45)
  if(!clip)title(2930,-308,'入户 ↓','850 暂估',128)
  path('M3340 0V140L3110 390V2350H3510V0Z',slim,8,'',sand)
@@ -180,7 +184,7 @@ function draw(k,v){
    if(!seal&&!cooking&&!cold&&!device&&!team)word(1128,1420,'↑ 进厨房',114,green)
    if(seal&&!clip)word(2560,710,'上折窗',110,clay)
  }else{
-   if(!outside){rect(0,850,600,top-850,sand,slim);if(sz&&!deep)word(300,961,'余 230',102)}
+   if(!outside){rect(0,850,600,top-850,cold?'#f7e9c5':sand,slim);if(sz&&!deep&&!cold)word(300,961,'余 230',102)}
    rect(0,1080,2198,600,hi,slim)
    if(deep){rect(0,930,1250,750,'#efa961',slim);line(0,1080,1250,1080,'#a76538',7,'25 20')}
    if(!outside){rect(0,top,600,1680-top,'#e6c192',slim);word(300,(top+1680)/2,'转角',107)}
@@ -224,7 +228,13 @@ function draw(k,v){
       if(sz){line(1088,2640,1640,2742,clay,8);word(1890,2760,'约 250',110,clay,0,bg)}
       if(clip)word(1400,504,'冰箱在餐厅 ↓',119,clay)
     }else if(a)dim(1025,944,573)
-    else if(sz)word(1514,364,'单扇 425',113,clay)
+    else {
+      word(1510,295,'门朝东 →',137,green)
+      if(sz){
+       word(1510,502,'单扇 425',109,clay)
+       word(1510,705,deep?'西排余 80':'西排余 230',111,clay)
+      }
+    }
    }
  }
  if(device){
@@ -266,9 +276,9 @@ function draw(k,v){
  return s+'</svg>'
 }
 const notes=[
- ['同一把尺看七张图','北向上，宽 2198，北墙至入户线 1574，线南 1680。玄关柜满深 400，台端到柜面 912。厨房用基准图坐标，门洞 850 为暂估。现状仍采用 A，B 至 G 均未选定。'],
+ ['同一把尺看七张图','北向上，宽 2198，北墙至入户线 1574，线南 1680。玄关柜满深 400，台端到柜面 912。厨房用基准图坐标，门洞 850 为暂估。全屋沿用 A。冰箱必须放厨房，C、G 外移方案仅存档。'],
  ['量线不能拼接','东墙早期量线 1454 若与合图同端，北侧短台从 174 减到 54。北侧总长 4368 与早期 4261 差 107，若差值全在厨房，铺板后灶前从 998 减到 891，低于 900 目标。'],
- ['冰箱和机门按外廓试排','冰箱宽 850、深 600，暂借两扇各 425 的门看 90° 投影。台下两机各伸 600，净水留槽下。散热、抽屉拉出、台面承托、下水走向和燃气排烟仍需核实。'],
+ ['冰箱和机门按外廓试排','冰箱宽 850、深 600，按各 425 的门看 90° 投影。图中北端对齐只作量线，余量需分到两端。台下两机各伸 600，净水留槽下。散热、抽屉拉出、台面承托、下水走向和燃气排烟仍需核实。'],
  ['餐边柜与餐桌','餐边柜选成品，不做通顶柜。尺寸为试摆，高度随款式定。圆桌直径 1000，桌心距入户线 3180。北椅占深 500，挪到西边会挡餐边柜。人物只示站位。E 接桌用方桌代测，切换圆桌可检验分离使用，未据此承诺 1800 展开后座位数。']
 ]
 function section(k,title,desc){
@@ -283,11 +293,11 @@ function joins(){
  return section('B','B、C、D、E　窗在南台外沿','关闭后，公共台留给厨房。D 的内侧台边局部加深，靠餐厅的边始终齐平。开窗后才能面对面交接。')+
  section('F','F　窗在南台内沿','关闭后，600 深的整条台面留在餐厅。厨房不能继续用它切配，先把食材移入。上折方向、台前净高及吊装点待核。')+
  section('G','G　从加深段中间落窗','沿常规段内沿直落，经过加深段时内侧还有 150。切配时要一块平整的台面，必须复核无凸轨下口、密封及清洁。')+
- '<div><h3>侧封、转角与家政口</h3><p>东边入口毛宽 1080，若留净通行 900，门框、把手和残余门扇合计最多占 180。试两扇向南叠收，半洞已有 540，台端长 600 仅余 60 做搭接和收口。</p><p>东端暂预留 120 宽的固定侧封和收扇带，让南窗与东门各有收边。仍有侧封，完全无柱、无侧板的转角未证实。A 的东南角也待选型。</p><p>西侧 974 家政口另设可关隔断。翻板两片各 487 × 600，铺平暂停洄游，收起暂扣 60 余 914。C、G 取消西柜，须另做翻板支撑。三者需联合试装。</p></div>'
+ '<div><h3>侧封、转角与家政口</h3><p>东边入口毛宽 1080，若留净通行 900，门框、把手和残余门扇合计最多占 180。试两扇向南叠收，半洞已有 540，台端长 600 仅余 60 做搭接和收口。</p><p>东端暂预留 120 宽的固定侧封和收扇带，让南窗与东门各有收边。仍有侧封，完全无柱、无侧板的转角未证实。A 的东南角也待选型。</p><p>两道入口隔断保留，家政侧位置与西窗连通方式待定。翻板两片各 487 × 600，铺平暂停洄游，收起暂扣 60 余 914。C、G 取消西柜，须另做翻板支撑。三者需联合试装。</p></div>'
 }
 function matrix(print=false){
  return '<table><thead><tr><th>方案</th><th>厨房侧正面</th><th>两边可站</th><th>冰箱</th><th>关窗后</th><th>取舍</th></tr></thead><tbody>'+ids.map(k=>{
-  const f=facts(k),label=k+' '+(k==='G'?'C＋D＋F':plans[k][0])
+  const f=facts(k),label=k+' '+(k==='G'?'组合已排除':k==='C'?'双排已排除':plans[k][0])
   const decision={A:'洗切连贯，交接面在玄关。',B:'保留餐边柜，两人错位操作。',C:'厨房侧增 600，餐边柜减 850。',D:'多 150 深，正对深段仅 650。',E:'要接桌先换方桌，拉椅占通道。',F:'外面仍能用，里面缺切配。',G:'整段加深，关窗后内余 150。'}[k]
   return '<tr><td>'+(print?label:'<button data-go="'+k+'">'+label+'</button>')+'</td><td>'+f.front+'</td><td>'+(f.a?'玄关侧':f.join?'300 ＋ 178 分段':'1478')+'</td><td>'+(f.outside?'餐厅':'厨房')+'</td><td>'+(f.a?'东台在内':f.outer?'餐厅侧':'厨房侧')+'</td><td>'+decision+'</td></tr>'
  }).join('')+'</tbody></table>'
@@ -295,8 +305,8 @@ function matrix(print=false){
 const noteHTML=notes.map(([title,text])=>'<div><h3>'+title+'</h3><p>'+text+'</p></div>').join('')
 const common={leg:0,mode:'base',moved:false,flap:false,dims:true,crop:false}
 const params=new URLSearchParams(location.search)
-let left=ids.includes(params.get('p'))?params.get('p'):'B',right=ids.includes(params.get('q'))?params.get('q'):'G'
-if(left===right)right=left==='G'?'B':'G'
+let left=ids.includes(params.get('p'))?params.get('p'):'B',right=ids.includes(params.get('q'))?params.get('q'):'D'
+if(left===right)right=left==='B'?'D':'B'
 let leg=[1,2,3,4,5].includes(+params.get('leg'))?+params.get('leg'):0
 let mode=Object.keys(scenes).includes(params.get('s'))?params.get('s'):'base'
 for(const [name,defaultVal] of Object.entries({pair:innerWidth>760,dims:true,crop:false,flap:false,chair:false})){
@@ -313,12 +323,13 @@ function panel(k,col){
  const p=facts(k),v=state(),list=ids.map(x=>'<option value="'+x+'" '+(x===k?'selected':'')+'>'+x+'　'+plans[x][1]+'</option>').join('')
  const joint=p.join&&!v.moved?'接桌时，桌面两侧剩余台段不连续。勾选「挪开北椅」可切换到分离圆桌。':''
  return '<div class="panel"><div class="pHead row"><select aria-label="'+(col?'对比方案':'主方案')+'" data-col="'+col+'">'+list+'</select><button data-zoom="'+k+'">放大 ↗</button></div>'+
+ (p.outside?'<div class="stage">历史对照 · 冰箱外移已排除</div>':mode==='cold'&&!p.a?'<div class="stage">从北往南　家政翻板 → 冰箱 → 南台</div>':'')+
  (mode==='route'?'<div class="stage">'+(leg?p.steps.slice(leg-1,leg+1).join(' → '):p.steps.map((n,i)=>(i+1)+' '+n).join('　'))+'</div>':'')+
  '<div class="body"><div class="draw"  data-zoom="'+k+'">'+draw(k,v)+'</div><div class="reading">'+
  '<div class="tag">'+scenes[mode]+'　/　'+plans[k][1]+'</div><p class="call">'+sceneText(k,v)+'</p>'+
  '<p>'+plans[k][3]+'</p><div class="summary"><b>需要留意　</b>'+plans[k][4]+joint+'</div>'+
  (v.dims?sceneNotes(k,v):'')+
- '<details '+(mode==='seal'?'open':'')+'><summary>做饭路线与关门位置</summary><p>'+sceneText(k,{...v,mode:'route'})+'</p><p>'+sealText(k)+' 家政口另设隔断，翻板独立开合。</p></details></div></div></div>'
+ '<details '+(mode==='seal'?'open':'')+'><summary>做饭路线与关门位置</summary><p>'+sceneText(k,{...v,mode:'route'})+'</p><p>'+sealText(k)+' 两道入口隔断的红线为试排，翻板独立开合。</p></details></div></div></div>'
 }
 function refresh(save=true){
  const pair=$('pair').checked
@@ -376,21 +387,21 @@ refresh(false)
 const verdicts=[
  ['优先深化 B','厨房入口转到东侧，南台留给两人，餐边柜不减。先拿 500 × 350 的砧板、两个菜盘和日常购物袋试排。'],
  ['想要揉面位，再选 D','加深段只多出 650 × 150 的正面操作面。实物确认冰箱侧边和拉篮后再决定，门口不跟着加深。'],
- ['G 更适合一人在外继续用台','撤掉西柜，台内侧多 600；但外置冰箱挡住对应的餐厅侧。大火关窗时应先把待炒的菜端到里侧。'],
+ ['排除 C 和 G','冰箱固定在厨房内。外移会挤占餐边柜，北椅不挪时门尖到椅边仅 150。两案只保留作历史对照。'],
  ['要连贯洗炒，保留 A','复核翻板和东南角收口后再比较。朝南的新方案都要在台间端菜，玄关窄段仍是 912。']
 ]
 $('verdicts').innerHTML=verdicts.map(([t,v])=>'<div><h3>'+t+'</h3><p>'+v+'</p></div>').join('')
 function makeBook(){
  let no=0
  function page(content){no++;return '<section class="page"><div class="tag">居所志　 /　 厨房 07　　同尺度平面试排　·　单位 mm</div>'+content+'<div class="row sectionBottom"><span>厨房与餐厅　/　北向上　·　设计预留，施工前复尺</span><b>'+String(no).padStart(2,'0')+'　/　09</b></div></section>'}
- let html=page('<h1>把备菜台转向餐厅</h1><p>先看 B 与 G。打开南窗，两边都能正对的上限都是 1478。G 多出的 600 只在厨房一侧。</p>'+matrix(true)+'<h3 style="margin:14px 0 6px">选台面时先看使用动作</h3><div class="notes">'+$('verdicts').innerHTML+'</div><h3 style="margin:13px 0 7px">对照尺寸与前提</h3><div class="notes">'+noteHTML+'</div><p class="issue">阅读方法　A 沿用第六版，B 到 G 尚未定案。每案左图看开窗路线，右图看封闭和设备开启投影。设备门和冰箱门叠画只用来找冲突，不建议同时打开。绿色虚线为常开口，褐红实线为拟封闭线。</p>')
+ let html=page('<h1>把备菜台转向餐厅</h1><p>冰箱必须放厨房。先看 B 和 D，冰箱同在西排，门朝东。扣除 850 宽机身，B 余 230，D 余 80。</p>'+matrix(true)+'<h3 style="margin:14px 0 6px">选台面时先看使用动作</h3><div class="notes">'+$('verdicts').innerHTML+'</div><h3 style="margin:13px 0 7px">对照尺寸与前提</h3><div class="notes">'+noteHTML+'</div><p class="issue">阅读方法　A 沿用第六版，B 到 G 尚未定案。每案左图看开窗路线，右图看封闭和设备开启投影。设备门和冰箱门叠画只用来找冲突，不建议同时打开。绿色虚线为常开口，褐红实线为拟封闭线。</p>')
  for(let k of ids){
  const f=facts(k)
  const fig=(name,options,overlay=false)=>'<div class="sheetFig"><b>'+name+'</b>'+draw(k,{...common,...options,overlay})+'</div>'
  html+=page('<h1>'+k+'　'+plans[k][1]+'</h1><p>'+plans[k][2]+'</p><div class="duo">'+fig('开窗 · 做饭动线',{mode:'route',moved:!f.join})+fig('关窗 · 叠看机门',{mode:'device',flap:true},true)+'</div>'+
  '<p><b>做饭顺序　</b>'+sceneText(k,{mode:'route'})+'</p><p>'+plans[k][3]+'</p>'+
  '<p class="noteRow"><b>台面　</b>'+f.range+'。正面可用 '+f.front+'。成品餐边柜试摆 '+f.board+' × 300，不通顶。入口预留 '+f.door+'。</p>'+
- '<p><b>冰箱　</b>'+sceneText(k,{mode:'cold'})+'</p><p><b>台下　</b>'+sceneText(k,{mode:'device'})+'</p><p><b>闭合　</b>'+sealText(k)+' 家政口另设隔断。</p><p class="noteRow"><b>图上分段　</b>北面 669 ＋ 860 ＋ 669，东面 '+(f.a?'700 ＋ 800 ＋ 1154，西面 730 ＋ 850 ＋ 100。':'174 ＋ 800，东口 1080。南台正面 '+f.front+'，东端留 120。')+'</p><p><b>两人站位　</b>'+sceneText(k,{mode:'team',moved:!f.join})+'</p><div class="summary"><b>取舍　</b>'+plans[k][4]+'</div>')
+ '<p><b>冰箱　</b>'+sceneText(k,{mode:'cold'})+'</p><p><b>台下　</b>'+sceneText(k,{mode:'device'})+'</p><p><b>闭合　</b>'+sealText(k)+' 门位待核。</p><p class="noteRow"><b>图上分段　</b>北面 669 ＋ 860 ＋ 669，东面 '+(f.a?'700 ＋ 800 ＋ 1154，西面 730 ＋ 850 ＋ 100。':'174 ＋ 800，东口 1080。南台正面 '+f.front+'，东端留 120。')+'</p><p><b>两人站位　</b>'+sceneText(k,{mode:'team',moved:!f.join})+'</p><div class="summary"><b>取舍　</b>'+plans[k][4]+'</div>')
  }
  html+=page('<h1>留给谁用，由落窗位置决定</h1><p>下图为南北方向的局部剖面，表示封闭线和台面分配。高度仅作示意。</p><div class="notes">'+joins()+'</div><h3 style="margin-top:13px">台下设备放在哪里</h3><p>消毒柜、洗碗机各按 600 × 600 试排，槽下留净水。A 东西两排相对，B、D、E、F 在南台从西起 630–1230 与 1410–2010。C、G 改为 20–620 与 635–1235，需定制核对侧板和开孔。</p><p class="issue">南台两人站立需挪走北椅。北椅挪到圆桌西侧时距餐边柜约 100，拉开柜门前要移椅。入户外墙、门扇净宽、气密收口、支撑及各设备的安装条件都应以现场和选型为准。</p><h3 style="margin:16px 0 7px">先在地上放样，再决定门窗</h3><p>① 先放 2198 × 3254 厨房外框，沿东侧留 1080 入口。把 850 × 600 冰箱纸样分别放在厨房和餐边柜，用 425 画开门弧。</p><p>② 在 1000 圆桌北边标出 450 × 500 餐椅，先不挪，再搬到西边。比较对站操作、侧身让人和开餐边柜三个动作。</p><p>③ 请门窗厂家同图画东门、南窗和家政口。标注收扇厚度、关闭面、开口净宽、最下沿高度、两扇搭接和边框宽度。先确认是否接受侧封。</p>')
  $('paper').innerHTML=html
