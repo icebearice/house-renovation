@@ -28,7 +28,7 @@ window.planAtlas = (() => {
     keep:'日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
     trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。餐边柜深 300，沿墙接到 L 柱南边。',
     next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['客厅','#living'],['餐桌试摆','topics/living/#meal'],['钢琴和沙发南移','topics/living/east.html?v=k6flat']]
+    links:[['客厅','#living'],['餐桌试摆','topics/living/#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
@@ -43,7 +43,7 @@ window.planAtlas = (() => {
   ]
   for (const [id,name,title,keep,next] of washAreas) {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
-      links:[['卫浴总览','#wash'],['第 65 轮屏风与帘','round65.html?v=1'],['浴袍与南缸试排','robe65.html?v=1']]})
+      links:[['卫浴总览','#wash'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -75,7 +75,7 @@ window.planAtlas = (() => {
     const m = window.mainEntry, u = window.positionValet(opt.valetSite,opt.valetOpen)
     const gap = bedY-ward[3], front = d.front ?? (g.alt ? null : g.pass)
     const shower = tub ? bounds(wet,tub) : wet
-    const changing = bounds(dry,cab,...(d.cart?[d.cart]:[]))
+    const changing = bounds(dry,cab,...(d.cart?[d.cart]:[]),...(d.feet||[]))
     const cartInCabinet = d.dock || (d.cart && d.cart[0]<cab[2] && d.cart[2]>cab[0] && d.cart[1]<cab[3] && d.cart[3]>cab[1])
     const tallWC = h(wc)>w(wc)
     const groups = []
@@ -315,7 +315,7 @@ window.planAtlas = (() => {
       H(guestWest,guestEast,2380,3150)
       block(wet,'淋浴');if(tub)block(tub,'缸位',size(tub),h(tub)>w(tub))
       block(cab,'生活柜',null,h(cab)>w(cab))
-      block(dry,'更衣',null)
+      block(d.rack?[1450,460,2170,1160]:dry,'更衣',null)
       block(wc,'独厕',size(wc),tallWC)
       block(sink,'洗漱台',size(sink),h(sink)>w(sink))
       if(front!=null)tag(2680,1810,'门前',front,148)
@@ -365,10 +365,16 @@ window.planAtlas = (() => {
       V(dry[1],dry[3],r,r+f*2)
       V(cab[1],cab[3],l,l-f*2)
       block(cab,cartInCabinet?'柜下停车':'生活柜',size(cab),h(cab)>w(cab))
-      block(dry,'更衣区',size(dry))
+      if(d.rack){
+        block([1450,460,2170,1160],'更衣区',null)
+        block(d.rack,'底座试放',size(d.rack))
+        V(1160,1532,l,l-f*2)
+        group('落地挂架 · 软装再选',['预留范围',size(d.reserve)],['试放底座',size(d.rack)],['另试底座','450 × 300'],['屏风两脚内距',d.feet[1][0]-d.feet[0][2]],['居中每边余量','6 或 31'])
+      }else block(dry,'更衣区',size(dry))
       if(d.cart&&!cartInCabinet)block(d.cart,'推车',null)
       group('更衣与收纳',['更衣范围 · 东西 × 南北',size(dry)],['柜体 · 东西 × 南北',size(cab)],d.cart&&['推车平面',size(d.cart)],d.cart&&['推车高度','910'],['洗浴门洞',length(d.door)],front!=null&&['次卧门前试排',front])
-      if(d.source===65)group('南侧遮挡',['形式',d.name],d.id==='B'&&['支脚处暂余','约 730'])
+      if(d.rack)group('独立屏风与东帘',['屏风厚度试排',h(d.screen)],['柜面至屏风内侧',h(d.dry)],['浴门南端至屏风外缘',d.screen[3]-d.door[3]],['屏风支脚至次卧门',2380-d.feet[0][3]])
+      else if(d.source===65)group('南侧遮挡',['形式',d.name],d.id==='B'&&['支脚处暂余','约 730'])
       notes='柜体和车位按选中版本标注。更衣范围含挂衣或帘堆等试排，不能全部算作站立净空。'
     }
     if(key==='shower'){
@@ -380,7 +386,7 @@ window.planAtlas = (() => {
       if(tub&&(tub[1]>=wet[3]||tub[3]<=wet[1]))V(tub[1],tub[3],r,r+f*2)
       block(wet,'双淋浴',size(wet));if(tub)block(tub,'缸位',size(tub),h(tub)>w(tub))
       group('洗浴 · 东西 × 南北',['图示淋浴区',size(wet)],tub&&['预留缸位',size(tub)],['洗浴门洞',length(d.door)])
-      notes=tub?'缸位按外廓预留，实际内腔、水位和安装缝待定。':'本试排没有浴缸，图上按湿区轮廓量。'
+      notes=d.rack?'南侧预留 1300 × 700 泡缸，北侧双淋浴。浴门按 800 门洞试排，门型及全开净宽未定。':tub?'缸位按外廓预留，实际内腔、水位和安装缝待定。':'本试排没有浴缸，图上按湿区轮廓量。'
     }
     // Each marked item is also reachable by keyboard. Dimensions use the room's
     // coordinates so bed, cart and wet-area variants don't reuse stale figures.
@@ -453,6 +459,7 @@ window.planAtlas = (() => {
     if(key==='change'){
       item(cab,cartInCabinet?'生活柜 · 柜下停车':'生活柜')
       item(dry,'更衣范围')
+      if(d.rack)item(d.rack,'独立落地挂架 · 底座试放')
       if(d.cart&&!cartInCabinet)item(d.cart,'推车')
     }
     if(key==='toilet')item(bowl,'马桶外廓','450 × 700')
@@ -520,7 +527,7 @@ window.planAtlas = (() => {
     else if(!all) {
       const localNote = (room.wet && !['wash','change'].includes(room.id)) || room.id==='guest'
       if(localNote)id('readout').textContent=data.notes
-      if(!String(opt.alt).startsWith('65') && !id('readout').textContent.includes('历史对照'))id('readout').append(' 本图为历史对照。')
+      if(opt.alt!==window.homeStatus.preview && !id('readout').textContent.includes('历史对照'))id('readout').append(' 本图为历史对照。')
     }
     for(const node of document.querySelectorAll('#valetSketch text,#entryPlan text')){
       if(/[0-9]/.test(node.textContent))node.style.display=on?'':'none'

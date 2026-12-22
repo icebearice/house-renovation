@@ -11,6 +11,15 @@ window.alternatives65 = Object.fromEntries(['纯帘','独立落地','单扇旋�
  const id='ABCD'[i]
  return ['65'+id,{...window.alternatives64['64O'],source:65,id,name,front:i?810:1920}]
 }))
+// 65S 为当前暂定。65B 保留独立屏风初版，便于旧链接回看。
+window.alternatives65['65S'] = {
+ ...window.alternatives65['65B'], id:'S', name:'南缸与落地挂架',
+ wet:[0,0,1330,1200], tub:[15,1200,1315,1900],
+ door:[1330,360,1450,1160], parts:[[1330,0,1450,360],[1330,1160,1450,1900],[0,1900,1450,2020]],
+ dry:[1450,460,2170,1532], reserve:[1450,1160,2170,1532],
+ rack:[1560,1200,2060,1500], screen:[1450,1532,2170,1570],
+ feet:[[1506,1400,1554,1700],[2066,1400,2114,1700]]
+}
 window.currentGeometry = function({tub=true,thin=false,legacy=false,alt=''}={}){
  const d=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
  if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:d}
@@ -154,9 +163,18 @@ window.drawCurrentPlan = function(options={}){
    else{
     rect([2142,8,2198,150],'#9d3c5a',6)
     if(id==='65B')for(const x of [1530,2090])rect([x-24,1350,x+24,1650],'#895833')
-    rect([1455,1532,2165,1568],'#6b3518')
+    if(alt.rack){
+      for(const foot of alt.feet)rect(foot,'#895833')
+      rect(alt.screen,'#6b3518')
+      rect(alt.rack,'#fae2bd',12)
+      for(const [y,c] of [[1290,'#af5833'],[1410,'#396881']]){
+        box(1580,y-48,460,96,c,24)
+        path('M1595 '+y+'l215 -20 215 20','#fff6e6',10)
+      }
+      path('M1810 1230V1470','#60482c',15)
+    }else rect([1455,1532,2165,1568],'#6b3518')
     if(id==='65D')oval(1810,1550,30,'#e2a264',ink,8)
-    if(id!=='65B')oval(1460,1550,30,'#e2a264',ink,8)
+    if(id!=='65B'&&!alt.rack)oval(1460,1550,30,'#e2a264',ink,8)
    }
   }else if(alt.source===64){
    path('M2170 0V1570H1450','#9d3c5a',id==='64O'?13:36,'none',id==='64O'?'27 46':'')
@@ -168,7 +186,7 @@ window.drawCurrentPlan = function(options={}){
    path(z[2]-z[0]>z[3]-z[1]?'M'+z[0]+' '+b+'H'+z[2]:'M'+a+' '+z[1]+'V'+z[3],z===rail?'#994565':teal,23,'none','45 27')
   }
   mid(water,'双淋浴',192);if(pool)mid(pool,alt.source>=63?'缸 '+(pool[2]-pool[0]):'缸',alt.source>=63?174:210)
-  if(id!=='64O'&&id!=='65A')mid(dry,'更衣');if(alt.source===62||alt.source>=63)mid(cab,alt.dock?'柜车':'柜',149);else if(alt.source===61)mid(cab,alt.dock?'柜车':'干柜',143);else if(!alt.flat&&!alt.hand)mid(cab,alt.cart&&alt.dir==='E'?'柜':'生活柜',162);mid(sink,'盆',190)
+  if(id!=='64O'&&id!=='65A')mid(alt.rack?[1450,460,2170,1160]:dry,'更衣');if(alt.source===62||alt.source>=63)mid(cab,alt.dock?'柜车':'柜',149);else if(alt.source===61)mid(cab,alt.dock?'柜车':'干柜',143);else if(!alt.flat&&!alt.hand)mid(cab,alt.cart&&alt.dir==='E'?'柜':'生活柜',162);mid(sink,'盆',190)
   if(alt.cart&&!alt.dock){
    const [x1,y1,x2,y2]=alt.cart
    if(alt.hand||alt.source===62)rect(alt.bay,'#f7cf81',12)

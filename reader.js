@@ -112,6 +112,10 @@ function planReader(preview, redraw) {
     byId('caseName').textContent = byId('caseName').textContent.replace(/^[^·]+·/, name+' ·')
     byId('viewLabel').textContent = '第 '+round+' 轮详图 ↗'
     byId('viewLabel').href = 'round'+round+'.html'
+    if (id==='65S') {
+      byId('viewLabel').textContent='南缸与挂架详图 ↗'
+      byId('viewLabel').href='robe65.html?v=rack65'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
+    }
     byId('zoomLabel').textContent = room.name
     byId('zoomTitle').textContent = name+' · 北 ↑'
     byId('fit').textContent = '适应'

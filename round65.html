@@ -19,10 +19,10 @@ dialog{color:#1c3933;background:#faf7ef;border:0;border-radius:14px;width:min(96
 @media print{.sheet:nth-child(6) .grid svg{max-width:158px;height:168px;margin:auto}.sheet:nth-child(6) .two svg{max-width:146px;height:159px;margin:auto}.sheet:nth-child(6) .note,.sheet:nth-child(6) .essay p{margin-top:6px;font-size:13px}.sheet:nth-child(6) .duo{margin-top:6px;gap:12px}.sheet:nth-child(6) .tag,.sheet:nth-child(6) .detail{padding:2px 7px}.sheet:nth-child(6) h2{font-size:23px}.sheet:nth-child(6) h3{font-size:19px}.sheet:nth-child(6) .note{padding:5px 9px}.sheet:nth-child(6) section{padding:8px 0}.sheet .long svg{max-width:425px;margin:auto}}
 #canvas{display:flex;flex-direction:column}#picture{margin:auto;flex:none}#tools{padding-bottom:max(9px,env(safe-area-inset-bottom))}
 </style></head><body id="top"><div id="site">
-<header><a class="logo" href="index.html#r65"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><span>第 65 轮</span><a href="round64.html?v=1">上一轮</a><a href="current.html?v=screen65&amp;opt=65A#plan">全屋</a><a href="round65.pdf?v=1">图册 ↓</a></header>
+<header><a class="logo" href="index.html#r65"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><span>第 65 轮</span><a href="round64.html?v=1">上一轮</a><a href="current.html?v=rack65&amp;opt=65A#plan">全屋</a><a href="round65.pdf?v=1">图册 ↓</a></header>
 <main>
 <div class="intro"><h1>这一面，<em>用屏风还是帘？</em></h1>
-<p>浴缸和衣柜均保留 1300，只换更衣区南侧的遮挡。四案同机位、同光线，视点高 1550 mm。</p><p><a href="robe65.html?v=1"><b>65B 补充 · 浴缸移南，浴门和挂袍怎么放？ ↗</b></a></p></div>
+<p>浴缸和衣柜均保留 1300，只换更衣区南侧的遮挡。四案同机位、同光线，视点高 1550 mm。</p><p><a href="robe65.html?v=rack65"><b>65S 暂定 · 南缸北淋，独立屏风后放落地挂架 ↗</b></a></p></div>
 <nav><a href="#hall">客厅转入</a><a href="#room">次卧开门</a><a href="#step">再走近</a><a href="#closed">关帘</a><a href="#plan">平面</a><a href="#move">搬桌</a></nav>
 <div id="photos"></div>
 <section id="angles"><div class="duo"><div id="cones"></div><div class="essay">
@@ -218,7 +218,7 @@ $('cones').innerHTML=figure(plan(1,'rays'),'三个视点与柜前视线','① �
 $('daily').innerHTML=arr.map(i=>figure(plan(i),list[i],['日常收帘，至柜前 1920','门中线 810，底脚处 730','屏宽按 720，南侧无底脚','两扇合宽按 720'][i],letters[i])).join('')
 $('store').innerHTML=arr.map(i=>figure(plan(i,'store'),list[i],['帘子收在西南端','整件移到搬运路线以外','北转约 90°，按突出 80','向北折叠，按突出 100'][i],letters[i])).join('')
 $('footpair').innerHTML=figure(plan(1,'feet'),'偏置 · 靠北 50','底脚朝过道伸 100')+figure(plan(1,'test'),'居中 · 调回 50','底脚朝过道伸 150')
-$('options').innerHTML=arr.map(i=>'<a href="current.html?v=screen65&amp;opt=65'+letters[i]+'#plan">'+letters[i]+' '+list[i]+'全屋 ↗</a>').join('')
+$('options').innerHTML=arr.map(i=>'<a href="current.html?v=rack65&amp;opt=65'+letters[i]+'#plan">'+letters[i]+' '+list[i]+'全屋 ↗</a>').join('')
 const pop=$('show'),holder=$('picture'),area=$('canvas')
 let cur=0,large=false
 function fit(){
