@@ -1,17 +1,23 @@
-// Position references from the original traced plan, plus the separate room divider
-// recorded in rounds 49–51. All coordinates and underside clearances are mm.
+// Original plan, former room divider and supplementary hallway sketch.
+// Coordinates and underside clearances in mm. The east-west run is traced
+// continuously, but the dining-room height only applies to its east section.
 // A polyline is a trace, not a surveyed centre, designed width or structural extent.
 window.planBeams=(()=>{
+  const guestEnd=[2400,2962], crossing=[2460,2962], centreStart=[3710,3060]
   const refs=[
     {key:'centre',label:'客餐厅中央',short:'中央',height:2368,ceiling:2753,
-      points:[[3710,3060],[7870,3060]],mark:[6650,3060],note:'从 L 柱附近往东，未向西接到次卧。'},
+      points:[centreStart,[7870,3060]],mark:[6650,3060],note:'梁底记录对应 L 柱附近往东的客餐厅段。'},
     {key:'main',label:'主卧北侧',short:'主卧',height:2458,ceiling:2758,
       points:[[0,5510],[4500,5510]],mark:[2200,5510],note:'从次卧方向来，经过原主卧北边。'},
     {key:'balcony',label:'南阳台门口',short:'阳台口',height:2376,
       points:[[4230,7330],[7870,7330]],mark:[5650,7330],note:'门口梁底，与客餐厅中央梁分开记录。'},
     {key:'guest',label:'次卧原两房分界',short:'次卧',height:null,
-      points:[[0,2962],[2400,2962]],mark:[856,2962],note:'梁已确认存在。沿用原墙参考线，东端未量。'},
-    {key:'spine',label:'厨卫至主卧东侧纵梁',short:'纵梁',height:null,
+      points:[[0,2962],guestEnd],mark:[856,2962],note:'沿原两房分界，经门边接过道段。'},
+    {key:'crossHall',label:'次卧门边至 L 柱横梁',short:'过道',height:null,
+      points:[guestEnd,crossing,centreStart],mark:[3090,2590],leaderTo:3012,note:'按补图连通两侧的梁线，交接处、梁底与梁边待复尺。'},
+    {key:'west',label:'家政至主卧北侧纵梁',short:'西纵梁',height:null,
+      points:[[2300,-1574],[2300,1300],[2460,2380],crossing,[2460,4283],[2630,5510]],mark:[2370,1570,-90],note:'经家政入口和次卧东墙一带，止于主卧北侧梁。'},
+    {key:'spine',label:'厨卫至主卧东侧纵梁',short:'东纵梁',height:null,
       points:[[4390,-1574],[4300,2900],[4180,5500],[4230,8391]],mark:[4248,4000,-90],note:'沿手绘走向连线，分段和转折位置待复尺。'}
   ]
   function hits(points,[x,y,X,Y]){
@@ -41,6 +47,7 @@ window.planBeams=(()=>{
       // Keep the local drawings free of labels over door arcs and dimension chains.
       if(key!=='all')continue
       const [x,y,angle=0]=b.mark
+      if(b.leaderTo)tags+='<path d="M'+x+' '+y+'V'+b.leaderTo+'" stroke="'+color+'" stroke-width="18" fill="none"/>'
       const height=dims?(b.height?' '+b.height:' 待量'):''
       const width=unit*(b.short.length+(height?3.15:.75))
       tags+='<g transform="translate('+x+' '+y+')rotate('+angle+')"><rect x="'+(-width/2)+'" y="'+(-unit*.71)+'" width="'+width+'" height="'+(unit*1.42)+'" rx="'+(unit*.3)+'" fill="'+color+'" stroke="#fffaf1" stroke-width="12"/><text text-anchor="middle" dy=".34em" font-weight="660" font-size="'+unit+'" fill="#fff">'+b.short+height+'</text></g>'
@@ -53,7 +60,9 @@ window.planBeams=(()=>{
     const changes=list.filter(b=>b.ceiling).map(b=>b.label+'净高 '+b.ceiling+'，梁底低 '+(b.ceiling-b.height))
     return '<div class="beamHeading"><strong>梁底净高</strong><span>现状地面起算 · mm</span></div><ul>'+items+'</ul>'+
       (changes.length?'<p>'+changes.join('。')+'。</p>':'')+
-      '<p>虚线仅示走向，线宽不代表梁宽。'+(['all','guest','hall'].includes(key)?'次卧梁与客餐厅中央梁分开标。':'')+'</p>'+
+      (list.some(b=>b.key==='west')?'<p>西纵梁从家政区经次卧门边，到主卧北侧横梁为止。</p>':'')+
+      (list.some(b=>b.key==='crossHall'||b.key==='guest')?'<p>次卧、过道、客餐厅的横梁按走向连画。2368 仅对应客餐厅段。</p>':'')+
+      '<p>虚线仅示走向，线宽不代表梁宽。梁边及交接位置待复尺。</p>'+
       (['all','hall'].includes(key)?'<p>走廊另记 2255，位置未确认，暂不落图。</p>':'')
   }
   return {refs,layer,summary}

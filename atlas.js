@@ -14,7 +14,7 @@ window.planAtlas = (() => {
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政口的两片翻板收起时通行，铺平时作为厨房台面。',
     next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
     note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['卫浴','#wash'],['翻板铺平与收起','topics/living/kitchen.html?v=k6flat#check'],['梁位与通道图册','beam-guide.pdf?v=beam01'],['厨房尺寸表','topics/living/kitchen.html?v=k6flat#list']]
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['翻板铺平与收起','topics/living/kitchen.html?v=k6flat#check'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=k6flat#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -296,7 +296,7 @@ window.planAtlas = (() => {
       H(guestWest,guestEast,2380,2060)
       H(m.hinge,m.hinge+m.span,m.north,4770)
       V(3180,m.north,4060)
-      H(2520,3760,3050)
+      H(2520,3760,opt.beams?3270:3050)
       word(3085,3530,'过道',152);word(4010,3080,'L 柱',108)
       word(1850,2800,'次卧',119);word(3040,4200,'主卧',115)
       word(4500,2680,'餐边柜',104,ink,-90)

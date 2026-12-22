@@ -5,6 +5,7 @@ window.homeStatus = {
   focus: "wash",
   preview: "65S",
   changes: [
+    ["hall", "过道上方的两道梁", "从次卧到客餐厅的横梁，在次卧门边与家政往南的纵梁交会。点开看走向，梁底高度待量。","?v=beam02&view=plan&beams=1&dims=1#hall"],
     ["utility", "卫浴到家政，一路多宽？", "进家政的墙口 900，收帘处暂余 892。全屋与各区都可勾选横梁，查看已记录的梁底高度。"],
     ["kitchen", "厨房 08 N · 北槽西灶", "全屋图沿用 A。另试缩短餐边柜和小冰箱，比较开门、出餐及餐桌距离。"],
     ["wash", "屏风和挂衣架分开放", "更衣区留 720 × 372 给挂衣架。门前 810，底脚处约 680。搬桌时先移开两件家具。"],
@@ -17,7 +18,7 @@ window.homeStatus = {
      keep:"东侧是客餐厅，西侧是两间卧室。向北从家政区穿过厨房，绕回餐厅。更衣和洗浴在帘内。主卧门设在入口衣柜北端，两段衣柜均在主卧内。穿过的外套在玄关或客厅顺手挂。",
      trial:"保留原图 2988 长的电视墙，保留一辆中古挂衣车，先试床尾靠门端。客厅电视车停在沙发对面。客餐厅按圆桌和东墙钢琴试摆，卫浴暂按南缸北淋、北柜、独立屏风与落地挂架。第 57 轮 A0 保留作对照，布局还在比选。",
      next:"勾选横梁可看梁底净高。梁宽、走廊梁位、家政入口、厨房总长和南阳台进深都要复尺。独厕北墙两条线相差 120，已用橙色标出。",
-     links:[["梁位与通道图册","beam-guide.pdf?v=beam01"],["N · 北槽西灶与小冰箱","topics/living/kitchen-n.html"],["N · 三页图册","topics/living/kitchen-n.pdf"],["厨房 08 · 冰箱换边","topics/living/kitchen-08.html"],["厨房 07 · 南台七案","topics/living/kitchen-07.html"],["暂定 · 南缸与落地挂架","robe65.html?v=rack65"],["第 65 轮屏风与帘","round65.html?v=rack65"],["第 64 轮开合帘与推桌","round64.html?v=1"],["厨房阶段定稿","topics/living/kitchen.html?v=k6flat"],["南移 250 · 全屋对照","topics/living/east.html?v=rack65"],["第 61 轮干柜与湿更衣","round61.html?v=2"],["第 60 轮泡缸与推车","round60.html?v=pair1"],["客餐厨专题","topics/living/"],["历轮方案","index.html#archive"]]},
+     links:[["梁位与通道图册","beam-guide.pdf?v=beam02"],["N · 北槽西灶与小冰箱","topics/living/kitchen-n.html"],["N · 三页图册","topics/living/kitchen-n.pdf"],["厨房 08 · 冰箱换边","topics/living/kitchen-08.html"],["厨房 07 · 南台七案","topics/living/kitchen-07.html"],["暂定 · 南缸与落地挂架","robe65.html?v=rack65"],["第 65 轮屏风与帘","round65.html?v=rack65"],["第 64 轮开合帘与推桌","round64.html?v=1"],["厨房阶段定稿","topics/living/kitchen.html?v=k6flat"],["南移 250 · 全屋对照","topics/living/east.html?v=rack65"],["第 61 轮干柜与湿更衣","round61.html?v=2"],["第 60 轮泡缸与推车","round60.html?v=pair1"],["客餐厨专题","topics/living/"],["历轮方案","index.html#archive"]]},
     {id:"entry",name:"玄关",title:"随手台收短，鞋柜留宽",
      keep:"进门左手浅段挂伞接水，挂包和短衣共用一块背板，下面放无腿折凳。全身镜侧抽，鞋只放低处，顶柜只收轻物。",
      trial:"合图暂看 A。门边 750 含镜槽 90，后接 900 随手台、200 挂袋格和 500 长挂。鞋柜向挂袋格下方延伸至 1100。台面净宽 864，台高 950、1000、1050 可比。",
