@@ -192,7 +192,7 @@ window.planAtlas = (() => {
       group('东面 · 洗切备餐',['台面深度','600'],['切配段','700'],['槽柜','800 × 600'],['大单槽','680 × 440'],['万能台','1154 × 600'],['槽沿离玄关侧','90'],['槽体越过入户线','466'],['槽柜越过入户线','526'])
       group('西面 · 出餐与家政',['出餐台','730 × 600'],['冰箱预留','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','974'],['两片翻板 · 每片','487 × 600'],['收板后暂余','914'])
       group('台下设备 · 试排',['消毒柜位','600 × 600'],['洗碗机位','600 × 600'],['两门全开投影重叠','202 × 109'],['单台拉出后暂余','398'])
-      notes='主图沿用第六版。冰箱留在厨房，南台 B 与 D 的开门位置可在专题中比较。虚线为预留开口。转角封闭方式仍待选型。东墙暂按 1574，早期量线 1454 待核。'
+      notes='主图沿用第六版。厨房 08 另试冰箱换边。H 不动餐厅，M、J 分别外移 120 和 200。虚线为预留开口。转角封闭方式仍待选型。东墙暂按 1574，早期量线 1454 待核。'
     }
     if(key==='utility'){
       view([2190,-1574,4570,0],[370,400,270,340],103,48)
@@ -514,7 +514,7 @@ window.planAtlas = (() => {
     if (!showCases) {
       const [name,href]=room.links.find(([,url])=>!url.startsWith('#'))||['主卧门位','master-entry.png?v=k6flat']
       routeLink.href=href
-      routeLink.textContent=({entry:'玄关专题',utility:'翻板详图',kitchen:'厨房七案',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
+      routeLink.textContent=({entry:'玄关专题',utility:'翻板详图',kitchen:'厨房 08',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
       if(room.id==='entry')routeLink.href='topics/living/foyer.html?v=f3'
       if(room.id==='living')routeLink.href='topics/living/#room'
     }
