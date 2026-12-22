@@ -7,7 +7,7 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=k6flat'
+  const kitchen = 'topics/living/kitchen.html?v=a06r'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
@@ -19,15 +19,16 @@
     ['屏风与帘 · 客厅走近','round65.html?v=rack65#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
     ['屏风与帘 · 次卧开门','round65.html?v=rack65#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
-    ['厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
-    ['厨房 09 · 25 页图册','topics/living/kitchen-09.pdf?v=k09','厨房 九宫格 台面 换位 PDF'],
-    ['厨房 08 N · 北槽西灶与小冰箱','topics/living/kitchen-n.html','厨房 餐边柜 小冰箱 松下 北槽西灶 家政 翻板 公共台 415 400'],
-    ['厨房 08 N · 比较图册','topics/living/kitchen-n.pdf','厨房 北槽西灶 餐柜 图册 PDF'],
-    ['厨房 08 · 冰箱换边与南台取舍','topics/living/kitchen-08.html','厨房 厨卫 台面 出餐 砧板 南台 备菜 翻板 冰箱换边 借角 南移 120 200 洄游 餐边柜'],
-    ['厨房 08 · 十页图册','topics/living/kitchen-08.pdf','厨房 冰箱换边 南台 图册 PDF'],
-    ['厨房 07 · 七案平面对比','topics/living/kitchen-07.html','厨卫 台面 公共台 台面方案 厨房七案 冰箱 关窗 封闭 爆炒 分区 双排 C+D+F G 南台 动线 餐桌 局部加深 两人 家政'],
-    ['厨房 07 · 比较图册','topics/living/kitchen-07.pdf','厨卫 厨房七案 图册 PDF 南台'],
-    ['厨房定稿 · 逆时针动线',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
+    ['厨房 06 A · 保留方案',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
+    ['冰箱尺寸与通道',kitchen+'#fridge','厨房 冰箱 宽度 850 600 998 698 散热 安装'],
+    ['历史 · 厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
+    ['历史 · 厨房 09 · 25 页图册','topics/living/kitchen-09.pdf?v=k09','厨房 九宫格 台面 换位 PDF'],
+    ['历史 · 厨房 08 N · 北槽西灶与小冰箱','topics/living/kitchen-n.html','厨房 餐边柜 小冰箱 松下 北槽西灶 家政 翻板 公共台 415 400'],
+    ['历史 · 厨房 08 N · 比较图册','topics/living/kitchen-n.pdf','厨房 北槽西灶 餐柜 图册 PDF'],
+    ['历史 · 厨房 08 · 冰箱换边与南台取舍','topics/living/kitchen-08.html','厨房 厨卫 台面 出餐 砧板 南台 备菜 翻板 冰箱换边 借角 南移 120 200 洄游 餐边柜'],
+    ['历史 · 厨房 08 · 十页图册','topics/living/kitchen-08.pdf','厨房 冰箱换边 南台 图册 PDF'],
+    ['历史 · 厨房 07 · 七案平面对比','topics/living/kitchen-07.html','厨卫 台面 公共台 台面方案 厨房七案 冰箱 关窗 封闭 爆炒 分区 双排 C+D+F G 南台 动线 餐桌 局部加深 两人 家政'],
+    ['历史 · 厨房 07 · 比较图册','topics/living/kitchen-07.pdf','厨卫 厨房七案 图册 PDF 南台'],
     ['家政翻板 · 收板和铺板',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
     ['入户视角 · 水槽露出多少',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端'],
     ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1154 700 空台'],
