@@ -7,7 +7,7 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=a06r'
+  const kitchen = 'topics/living/kitchen.html?v=a06b'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
@@ -20,6 +20,7 @@
     ['屏风与帘 · 次卧开门','round65.html?v=rack65#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
     ['厨房 06 A · 保留方案',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
+    ['厨房 · 面积分布与长台朝向',kitchen+'#balance','厨房 06 A 空间分配 玄关 家政 餐厅 840 1680 1154'],
     ['冰箱尺寸与通道',kitchen+'#fridge','厨房 冰箱 宽度 850 600 998 698 散热 安装'],
     ['历史 · 厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
     ['历史 · 厨房 09 · 25 页图册','topics/living/kitchen-09.pdf?v=k09','厨房 九宫格 台面 换位 PDF'],

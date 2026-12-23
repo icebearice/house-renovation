@@ -33,13 +33,17 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 @media print{.sheet .pair{gap:9px}.sheet .pair+.pair{margin-top:12px}.sheet .pair .pic svg{max-height:107mm}.sheet .solo .pic svg{max-height:163mm}.sheet h2{font-size:20pt}.sheet .note{line-height:1.7}.sheet .table td,.sheet .table th{padding:7px 9px}.sheet p{font-size:10.5pt}.sheet .pair article{text-align:left}}
 @media print{.sheet:nth-child(3) .pic svg{max-height:88mm}.sheet:nth-child(3) .pair~.pair .pic svg{max-height:40mm}.sheet:nth-child(3) article p{font-size:9pt}.sheet:nth-child(5) .pic svg{max-height:81mm}.sheet:nth-child(5) .table td{padding:5px 8px}}
 #trial .pair+.pair{margin-top:12px}
+#balance{padding:22px 0;border-block:1px solid var(--rule)}.balanceGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:4%}
+#balancePlot article{margin-top:12px}#balancePlot svg{max-height:495px}#balanceText p{margin-bottom:15px}#balanceText h3{font-size:17px}
+@media(max-width:760px){.balanceGrid{display:block}#balanceText{margin-top:18px}#balance h2{font-size:21px}#balancePlot article p{font-size:13px}}
+@media print{.sheet .balancePrint .pic svg{height:82mm}.balancePrint article p{font-size:9pt}.balancePrint h3{font-size:10pt}.balancePrint{margin:0 0 4mm}.sheet small{font-size:9pt}}
 </style></head>
 <body>
-<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=a06r">图册 PDF ↓</a></header>
+<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=a06b">图册 PDF ↓</a></header>
 <main>
 <div class="intro"><h1>直角 U 形厨房，逆时针做饭</h1>
 <p id="lead">从冰箱转身放菜，向左洗菜、切配，转到北墙炒菜，最后在西侧出餐。进门右手的台面保持通长，随时换用途。</p>
-<nav class="links"><a href="#view">平面图</a><a href="#fridge">冰箱尺寸</a><a href="#window">玄关看水槽</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=a06r&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
+<nav class="links"><a href="#view">平面图</a><a href="#balance">空间分配</a><a href="#fridge">冰箱尺寸</a><a href="#window">玄关看水槽</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=a06b&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
 <div class="tools" id="tools"><div id="modes" class="choices"></div><label><input type="checkbox" id="flat" checked>铺平家政翻板</label></div>
 <div id="view"><div id="plans"></div>
 <aside><div class="tag">阶段定稿　/　单位 mm</div>
@@ -51,6 +55,24 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <div id="center"><p><b>灶具对准北墙和操作口的共同中线。</b> 两片翻板均深 600，铺平后与西侧出餐台齐平。灶前净宽 998，灶具面板宽 860，左右各余 69。</p><p>灶具中线距两端各 1099。69 是面板边缘到两侧台面内沿的水平投影。安装间距按型号复核，并试一下大锅和锅柄的活动范围。</p></div>
 <small>图纸上北下南。厨房暂按开间 2198 和东墙 1574 推演，现场复尺后再出加工尺寸。</small>
 </aside></div>
+<section id="balance">
+<div class="tag">06 A　/　空间分配</div>
+<h2>厨房向餐厅延伸，长台却朝向玄关</h2>
+<div class="balanceGrid">
+<div><div class="choices" aria-label="查看空间分配"><button data-balance="0">面积分布</button><button data-balance="1">台面朝向</button></div>
+<div id="balancePlot" aria-live="polite"></div></div>
+<div id="balanceText">
+<h3>北侧的宽度怎么分了？</h3>
+<p>原厨房宽 3038。合图北边共 4368，家政侧分到 2170，厨房余 2198，比原来少 840。家政柜本身长 2100，柜前兼作洄游。缩短排柜只会先腾出北边一段，南边仍是独厕和洗漱区。</p>
+<h3>往南伸了 1680，换来了什么？</h3>
+<p>以入户墙端为界，北段深 1574，南段深 1680。南段西侧放出餐台和冰箱，东侧接水槽和长台。取菜转身就能放。玄关柜满深处横向共 3510，扣掉柜深 400 和通道 900，厨房最多分到 2210，比现图只多 12。</p>
+<h3>坐在餐桌边能接触到哪一段？</h3>
+<p>面向餐厅的 2198，由移门收纳段 680、预留入口 918 和台面端头 600 组成。能隔台协作的 1154 长边在玄关侧。餐厅这边方便进出，端菜从西侧经过冰箱前方再出厨房。</p>
+<div class="note"><b>分开看两种用途。</b> 取、洗、切、炒、盛能顺着做。要面对餐厅一起备菜，平面上缺的却是一段朝南的长边。缩短餐边柜能腾出南北长度，无法直接加宽这一面。</div>
+<small>按 06 A 平面试算，未改布局。北边合图 4368 与旧量 4261、北段 1574 与原厨房净深 1454 的测量端点待核。840 是两版厨房宽度之差。</small>
+</div>
+</div>
+</section>
 <section id="window"><div class="tag">01　/　进门右手</div><h2>水槽向南移，入户墙到此为止</h2>
 <div id="entryPlot"></div>
 <div id="entryText"><p>从原墙端向餐厅量，槽柜伸出 526，槽体伸出 466，龙头中心在墙端以南 126。进门时可以斜看到部分水槽，具体可见范围随站位变化。</p>
@@ -81,7 +103,7 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <p><b>东墙长度影响长台。</b> 按 1574 设计。若现场只有 1454，保留 700 切配、800 槽柜与门线，则槽柜伸出 646、万能台余 1034。先核起止点是否一致。</p>
 <p><b>定制前核对。</b> 灶具、排烟、燃气、开孔与锅柄空间，翻板支撑、折窗与移门收口，冰箱开门、进排水和净水器检修都待现场确认。钻石角只作后备。</p></div></section>
 </main>
-<div class="foot"><a href="index.html?v=a06r#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=a06r&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
+<div class="foot"><a href="index.html?v=a06b#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=a06b&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
 <dialog><div class="bar"><b id="focusTitle"></b><div class="choices"><button id="bigger">放大 ＋</button><button id="fit">适应</button><button id="close">关闭</button></div></div><div id="large"></div></dialog>
 <div id="print"></div>
 <script>
@@ -209,6 +231,82 @@ function plan(mode,flat=true){
  }
  return g.out()
 }
+// 保留 06 A 的坐标，入户墙端为 y=0。色块量到门线，含设备、柜体和通行空间。
+function balanceMap(edge){
+ const g=canvas('-2420 -2060 6280 5560',edge?'从餐桌和玄关看厨房台边':'入户线两边的厨房面积')
+ const {r,t,l,p,c,h,v}=g
+ const stroke='#44564c', north='#c8e4da', south='#f7ddae',muted='#ecebe3'
+ r(-2170,-1574,2170,1574,'#e8efe8')
+ r(-2170,-1574,2100,650,'#cad5c8',stroke,10)
+ for(const x of [-1520,-870])l(x,-1574,x,-924,stroke,8)
+ for(const [x,label,w] of [[-1845,'洗衣',650],[-1195,'烘干',650],[-470,'清洁',800]]){t(x,-1360,label,166);t(x,-1120,w,165)}
+ t(-1050,-493,'柜前兼洄游',194,gr)
+ h(-2170,0,-1790,'家政侧 2170',180)
+ h(0,2198,-1790,'厨房 2198',180)
+ r(0,-1574,2198,1574,edge?paper:north)
+ r(0,0,2198,1680,edge?paper:south)
+ r(2198,0,1312,1680,muted)
+ r(-200,0,200,2980,wall);r(-600,2980,600,200,wall)
+ r(-2170,-1644,4438,70,wall);r(2198,-1574,70,1574,wall)
+ r(-1270,0,1270,100,wall)
+ r(2268,-90,222,90,wall);r(3340,-90,170,90,wall)
+ r(3510,0,75,3420,wall)
+ p('M3340 0H3510V2350H3110V390L3340 140Z',wood,stroke,9)
+ t(3308,1376,'玄关柜',181,ink,-90)
+ t(2850,-645,'入户',204);t(2850,-300,'↓',265,gr)
+ t(2720,1179,'玄关',193)
+ r(0,1680,300,1500,'#dbb892',stroke,8);t(150,2410,'餐边柜',175,ink,-90)
+ r(1175,2180,450,500,'#e9dac4',och,8,86)
+ c(1400,3180,500,'#f1dfc7',och,10);t(1400,3100,'餐桌',211,och)
+ r(2760,2500,650,1550,'#586963',stroke,6,22);t(3085,3000,'钢琴',184,cream)
+ l(0,-1574,0,0,gr,13,'52 31')
+ l(-585,0,3110,0,red,14,'47 28')
+ t(-1190,414,'入户线',193,red)
+ p('M-781 386L-480 38', 'none',red,12)
+ if(!edge){
+  const area=d=>(2198*d/1e6).toFixed(2)+' m²'
+  t(1099,-981,'北段',205,gr);t(1099,-567,area(1574),342,ink)
+  t(1099,539,'南段',205,och);t(1099,984,area(1680),342,ink)
+  v(-1574,0,232,'1574',174,gr,north)
+  v(0,1680,232,'1680',174,och,south)
+  l(0,1680,2198,1680,stroke,12,'51 32')
+  t(1100,1906,'厨房门线',176,ink)
+ }else{
+  r(0,-1574,2198,600,pale,stroke,9)
+  r(669,-1504,860,460,ink);t(1099,-1274,'灶',195,cream)
+  r(0,-974,600,974,north,gr,10);l(0,-487,600,-487,gr,8,'32 16')
+  t(300,-725,'翻板',170,gr);t(300,-240,'974',171,gr)
+  r(0,0,600,730,'#e0b889',stroke,9);t(300,238,'出餐',165);t(300,493,'730',165)
+  r(0,730,600,850,'#b4c8ca',stroke,9);t(300,1160,'冰箱',181)
+  r(1598,-974,600,700,pale,stroke,9);t(1898,-770,'切配',171);t(1898,-504,'700',171)
+  r(1598,-274,600,800,'#bcdad9',stroke,9);t(1898,143,'单槽',179)
+  r(1598,526,600,1154,south,stroke,9)
+  t(1898,1103,'长台 1154',171,och,-90)
+  l(2198,526,2198,1680,red,44)
+  p('M2200 785H2850 M2720 677L2850 785L2720 893','none',red,25)
+  r(0,1580,680,100,stroke);l(680,1680,1598,1680,gr,24,'46 18')
+  l(1598,1680,2198,1680,red,44)
+  t(1140,1906,'口 918',158,gr);t(1898,1906,'600',163,red)
+  p('M1898 2080V2420 M1795 2300L1898 2420L2001 2300','none',red,23)
+  t(504,1906,'680',160)
+  t(1100,526,'厨房',190)
+  t(-1190,1290,'西侧',178,ink);t(-1190,1570,'盛盘',178,ink)
+  p('M-917 1290L-443 1290L125 615','none',red,15)
+ }
+ return g.out()
+}
+const balanceItems=[
+ ['面积分布','厨房约 7.15 ㎡，其中 3.69 ㎡在入户线以南','按厨房外框计算，含设备、柜体与通道。'],
+ ['台面朝向','长边给了玄关，短边对着餐厅','红线标出台面边缘。图示翻板铺平，洄游暂停。']
+]
+function balanceFig(i){
+ const [,name,caption]=balanceItems[i]
+ return fig(name,balanceMap(i===1),caption)
+}
+function setBalance(i){
+ $('#balancePlot').innerHTML=balanceFig(i)
+ document.querySelectorAll('[data-balance]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.balance===i)))
+}
 function entry(){
  const g=canvas('1200 -720 2360 2480','入户端与水槽外露位置'),{r,p,l,c,h,v,t}=g
  r(1598,-720,600,446,pale,ink);t(1898,-496,'切配',91)
@@ -278,7 +376,7 @@ function render(save=false){
  $('#plans').innerHTML=fig(modes[mode]+'　·　'+(f?'翻板铺平':'翻板收起'),plan(mode,f),f?'家政口暂不通行':'家政口暂余 914')
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
  $('#modeNote').textContent=notes[mode]+(f?'':' 当前收板，灶具位置不变。')
- if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=a06r&mode='+mode+'&flat='+Number(f)+'#tools')
+ if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=a06b&mode='+mode+'&flat='+Number(f)+'#tools')
 }
 function printPages(){
  const pages=[],get=id=>$('#'+id).innerHTML
@@ -291,12 +389,15 @@ function printPages(){
  add('收板通行，铺板出餐',pair(fig('收起翻板',plan('all',false)),fig('铺平翻板',plan('all',true)))+'<p>'+notes.all+'</p><p>家政口的上翻板总跨 974，两片均为 487 × 600。铺平后，西侧从灶旁一直连接到固定出餐台。收起后暂按叠厚 60，开口余 914，仍需核对铰链和支撑方式。</p>'+get('verify'))
  add('三面台的分段尺寸',get('dims')+'<div class="note">复尺时先标出入户墙端，再量北墙完成面。总开间优先核对 2198，东侧墙长核对 1574。冰箱、翻板、门窗和设备按实际完成尺寸深化。</div>')
  add('台下设备与开门检查','<div class="solo">'+fig('消毒柜与洗碗机开门投影',plan('base'))+'</div>'+get('devices')+'<p>净水器放在槽柜下。上下水、抽拉软管、滤芯拆换和插座位置按实机校核。两台下柜设备的开门范围按 600 试画。</p>')
+ add('厨房向餐厅延伸，长台却朝向玄关',pair(balanceFig(0),balanceFig(1),'balancePrint')+get('balanceText'))
  $('#print').innerHTML=pages.join('')
 }
 function init(){
  $('#flat').checked=q.get('flat')!=='0'
  $('#modes').innerHTML=Object.entries(modes).map(([id,label])=>'<button data-mode="'+id+'">'+label+'</button>').join('')
  for(const bt of document.querySelectorAll('[data-mode]'))bt.onclick=()=>{mode=bt.dataset.mode;render(true)}
+ setBalance(1)
+ for(const button of document.querySelectorAll('[data-balance]'))button.onclick=()=>setBalance(+button.dataset.balance)
  $('#flat').onchange=()=>render(true)
  $('#entryPlot').innerHTML=detailHTML;$('#trial').innerHTML=benchHTML;$('#around').innerHTML=nearHTML
  render()

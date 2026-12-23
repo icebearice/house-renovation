@@ -14,7 +14,7 @@ window.planAtlas = (() => {
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政口的两片翻板收起时通行，铺平时作为厨房台面。',
     next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
     note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['卫浴','#wash'],['翻板铺平与收起','topics/living/kitchen.html?v=a06r#check'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=a06r#list']]
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['翻板铺平与收起','topics/living/kitchen.html?v=a06b#check'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=a06b#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -28,7 +28,7 @@ window.planAtlas = (() => {
     keep:'餐边柜选成品，不做通顶柜。日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
     trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。餐边柜暂按 1500 × 300 摆到 L 柱南边，尺寸和高度随选款复核。',
     next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen.html?v=a06r#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen.html?v=a06b#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
@@ -206,6 +206,7 @@ window.planAtlas = (() => {
       word(5440,1420,'餐厅入口',112)
       zone('utility',[4360,-974,4960,0])
       group('厨房边界与走道',['图上宽 × 深','2198 × 3254'],['北墙至入户线','1574'],['入户线至台端','1680'],['两排柜间','998'],['移门口预留','918'],['台外至玄关柜','912'])
+      group('厨房空间分配',['入户线以北 · 深 1574','约 3.46 ㎡'],['入户线以南 · 深 1680','约 3.69 ㎡'],['长台朝玄关的一边','1154'],['朝餐厅的台端','600'])
       group('北面 · 烹饪',['北台','2198 × 600'],['灶下柜宽','900'],['灶具面板','860 × 460'],['灶中心距西边','1099'],['灶面两侧至操作口','各 69'],['灶面两侧至墙','各 669'])
       group('东面 · 洗切备餐',['台面深度','600'],['切配段','700'],['槽柜','800 × 600'],['大单槽','680 × 440'],['万能台','1154 × 600'],['槽沿离玄关侧','90'],['槽体越过入户线','466'],['槽柜越过入户线','526'])
       group('西面 · 出餐与家政',['出餐台','730 × 600'],['冰箱试摆','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','974'],['两片翻板 · 每片','487 × 600'],['收板后暂余','914'])
