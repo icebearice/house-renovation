@@ -37,13 +37,21 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 #balancePlot article{margin-top:12px}#balancePlot svg{max-height:495px}#balanceText p{margin-bottom:15px}#balanceText h3{font-size:17px}
 @media(max-width:760px){.balanceGrid{display:block}#balanceText{margin-top:18px}#balance h2{font-size:21px}#balancePlot article p{font-size:13px}}
 @media print{.sheet .balancePrint .pic svg{height:82mm}.balancePrint article p{font-size:9pt}.balancePrint h3{font-size:10pt}.balancePrint{margin:0 0 4mm}.sheet small{font-size:9pt}}
+#levels{border-top:1px solid var(--rule);padding-top:26px}
+#levels .choices{margin:12px 0 16px}
+.lvGrid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px;margin-bottom:12px}
+#lvPlan svg{max-height:566px}#lvSection svg{max-height:244px}
+#lvReason b{color:var(--green)}#lvReason .warn b{color:var(--red)}
+#lvReason{font-size:15px}#lvReason p{margin:12px 0}
+@media(max-width:760px){.lvGrid{display:block}#lvSection{margin-top:10px}#levels article p{font-size:14px}#levels button[data-level]{padding:5px 9px;font-size:14px}}
+@media print{.sheet .lvPrint .pic svg{max-height:95mm}.lvPrint article p{font-size:9.5pt}.lvPrint{margin-bottom:4mm}}
 </style></head>
 <body>
-<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=s800">图册 PDF ↓</a></header>
+<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=lv06">图册 PDF ↓</a></header>
 <main>
 <div class="intro"><h1>直角 U 形厨房，逆时针做饭</h1>
 <p id="lead">从冰箱转身放菜，向左洗菜、切配，转到北墙炒菜，最后在西侧出餐。进门右手的台面保持通长，随时换用途。</p>
-<nav class="links"><a href="#view">平面图</a><a href="#window">大单槽</a><a href="#balance">空间分配</a><a href="#fridge">冰箱尺寸</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=s800&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
+<nav class="links"><a href="#view">平面图</a><a href="#levels">高低台</a><a href="#window">大单槽</a><a href="#balance">空间分配</a><a href="#fridge">冰箱尺寸</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=lv06&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
 <div class="tools" id="tools"><div id="modes" class="choices"></div><label><input type="checkbox" id="flat" checked>铺平家政翻板</label></div>
 <div id="view"><div id="plans"></div>
 <aside><div class="tag">阶段定稿　/　单位 mm</div>
@@ -56,6 +64,23 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <div id="center"><p><b>灶具对准北墙和操作口的共同中线。</b> 两片翻板均深 600，铺平后与西侧出餐台齐平。灶前净宽 998，灶具面板宽 860，左右各余 69。</p><p>灶具中线距两端各 1099。69 是面板边缘到两侧台面内沿的水平投影。安装间距按型号复核，并试一下大锅和锅柄的活动范围。</p></div>
 <small>图纸上北下南。厨房暂按开间 2198 和东墙 1574 推演，现场复尺后再出加工尺寸。</small>
 </aside></div>
+<section id="levels">
+<div class="tag">06 A　/　台面高度试排 · 单位 mm</div>
+<h2>洗切台 860，灶台 800</h2>
+<p>从完成地面量到台面上表面。整圈只变一次高度，红线标出交界。</p>
+<div class="choices" aria-label="选择高低交界"><button data-level="0">首选 · 盘子平推</button><button data-level="1">备选 · 端起放盘</button></div>
+<div class="lvGrid">
+<div id="lvPlan" aria-live="polite"></div>
+<div><div id="lvSection"></div>
+<div id="lvReason">
+<p><b>东侧台面高 860。</b> 水槽、切配和万能台齐平。若砧板厚 20，刀下工作面就是 880。槽深会影响手洗姿势。</p>
+<p><b>灶台与西侧台面高 800。</b> 锅架和锅沿会把操作位置抬高。西北转角、铺平的家政翻板和固定出餐台跟灶台齐平，盛盘途中没有第二道坎。</p>
+<div class="note warn"><b>下单前先核灶右侧。</b> 北墙宽 2198，居中灶面宽 860，右侧余 669。扣去转角深 600，只剩 69。按选定灶具的安装图复核侧向要求，试大锅和锅柄，再定交界。两种位置均需核验。</div>
+<p><b>现场试高。</b> 穿常用室内鞋，试切菜、伸手洗锅、握铲翻炒。用冷锅模拟实际锅架高度。另核洗碗机、消毒柜净安装高度、窗轨与翻板五金。</p>
+</div></div>
+</div>
+<small>试排参考　<a href="https://cleanup.jp/select/point/article-079/">Cleanup 台面选高</a>　<a href="https://www.nobilia.de/en/products/interior-fittings/ergonomics/">nobilia 操作高度</a>　图示高差为设计建议，待实物试用。</small>
+</section>
 <section id="balance">
 <div class="tag">06 A　/　空间分配</div>
 <h2>厨房向餐厅延伸，长台却朝向玄关</h2>
@@ -104,7 +129,7 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <p><b>东墙长度影响长台。</b> 按 1574 设计。若现场只有 1454，保留 700 切配、800 槽柜与门线，则水槽和槽柜均伸出 646、万能台余 1034。先核起止点是否一致。</p>
 <p><b>定制前核对。</b> 灶具、排烟、燃气、开孔与锅柄空间，翻板支撑、折窗与移门收口，冰箱开门、进排水和净水器检修都待现场确认。钻石角只作后备。</p></div></section>
 </main>
-<div class="foot"><a href="index.html?v=s800#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=s800&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
+<div class="foot"><a href="index.html?v=lv06#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=lv06&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
 <dialog><div class="bar"><b id="focusTitle"></b><div class="choices"><button id="bigger">放大 ＋</button><button id="fit">适应</button><button id="close">关闭</button></div></div><div id="large"></div></dialog>
 <div id="print"></div>
 <script>
@@ -308,6 +333,90 @@ function setBalance(i){
  $('#balancePlot').innerHTML=balanceFig(i)
  document.querySelectorAll('[data-balance]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.balance===i)))
 }
+// 厨房 06 A 的局部坐标，北墙 y=-1574，入户线 y=0。高度均从完成地面量。
+const worktops={high:860,low:800,turnX:1598,turnY:-974,hobX:669,hobWidth:860}
+function levelPlan(fallback){
+ const g=canvas('-110 -1930 2680 3820','高低台试排，北在上。红线是高低交界，箭头为送盘方向。')
+ const {r,p,t,l,c,h,v}=g
+ const {high,low,turnX:x,turnY:y,hobX,hobWidth}=worktops
+ const light='#c9e7da',warm='#f6d5a5'
+ r(0,-1574,2198,3254,paper)
+ r(0,-1574,2198,600,warm,ink,8)
+ r(0,y,600,974,warm,ink,8);l(0,-487,600,-487,och,7,'26 18')
+ r(0,0,600,730,warm,ink,8)
+ r(0,730,600,850,'#dfe2dc',grey,7);t(300,1155,'冰箱',107,grey)
+ r(0,1580,680,100,wall)
+ l(680,1680,x,1680,gr,9,'32 20')
+ r(x,fallback?y:-1574,600,fallback?2654:3254,light,ink,8)
+ r(1648,-274,480,800,'#edf8f6',gr,7,40)
+ c(2156,126,22,gr,gr);l(2156,126,2024,126,gr,18)
+ r(hobX,-1504,hobWidth,460,wall,ink,8,32)
+ for(const mid of [830,1368])c(mid,-1274,106,'none','#e3dfbf',8)
+ t(1099,-1357,'灶',105,cream);t(1099,-1195,low,103,cream)
+ t(300,-1264,'灶旁',104,och)
+ t(300,-727,'翻板',111,och);t(300,-255,low,122,och)
+ t(300,262,'出餐',111,och);t(300,462,low,122,och)
+ const corner=fallback?och:gr
+ t(1898,-1370,'转角',107,corner);t(1898,-1190,fallback?low:high,120,corner)
+ t(1980,-690,'切配',100,gr);t(1980,-510,high,112,gr)
+ t(1870,24,'单槽',100,gr);t(1870,222,high,111,gr)
+ t(1898,1002,'万能台',107,gr);t(1898,1200,high,119,gr)
+ l(x,-274,2198,-274,gr,5);l(x,526,2198,526,gr,5)
+ if(fallback) l(x,y,2198,y,red,32)
+ else l(x,-1574,x,y,red,32)
+ const stop=fallback?-872:-1150
+ l(1730,-493,1730,stop,gr,16)
+ p('M1683 '+(stop+63)+'L1730 '+stop+'L1777 '+(stop+63),'none',gr,15)
+ h(0,2198,-1782,'北墙 2198',107)
+ v(-1574,y,2346,'600',104,corner);v(y,-274,2346,'700',104,gr)
+ v(-274,526,2346,'800',104,gr);v(526,1680,2346,'1154',104,gr)
+ t(1098,-460,'落差 60',122,red)
+ t(1098,-250,fallback?'转角南边':'转角西边',100,red)
+ p('M1100 -602V-801L1598 -974','none',red,10)
+ c(x,y,32,red,red,5)
+ t(1098,260,'切配到暂放',106,ink);t(1098,420,'同高长度',99,grey);t(1098,626,fallback?'700':'1300',163,gr)
+ t(1098,1462,'餐厅 ↓',108,grey)
+ return g.out()
+}
+// 沿着高低交界的垂直方向投影，位置与高度同一比例。
+function levelSection(fallback){
+ const {high,low,turnX,hobX,hobWidth}=worktops
+ const joint=fallback?600:turnX,start=fallback?0:470,end=fallback?1600:2070
+ const g=canvas((start-200)+' -1200 2000 1400',fallback?'东排局部，北侧转角低、切配高':'从餐厅看北排，灶台低、右侧转角高')
+ const {r,t,l,p,v}=g
+ const left=(start+joint)/2,right=(end+joint)/2
+ r(start,-low,joint-start,low,'#f9e9d3',och,6)
+ r(joint,-high,end-joint,high,'#e1f3ea',gr,6)
+ r(start,-low,joint-start,42,'#d9ab70',och,5)
+ r(joint,-high,end-joint,42,'#92c8b5',gr,5)
+ l(joint,-low,joint,-high,red,18)
+ l(start-86,0,end+86,0,ink,9)
+ v(-low,0,start-116,'800',73,och);v(-high,0,end+116,'860',73,gr)
+ t(left,-470,fallback?'转角':'灶台',88,och);t(right,-470,fallback?'切配':'转角',88,gr)
+ t((start+end)/2,112,'完成地面  ±0',71,grey)
+ t(joint,-1090,'高差 60',82,red);l(joint,-1010,joint,-888,red,6)
+ if(!fallback){
+  const rim=hobX+hobWidth
+  l(hobX,-low-12,rim,-low-12,ink,23)
+  for(const x of [830,1368])l(x-91,-low-48,x+91,-low-48,ink,14)
+  p('M'+rim+' -775V-708H'+joint,'none',red,7)
+  p('M'+(rim+31)+' -708L'+(rim-110)+' -610H'+(rim-205),'none',red,6)
+  t(rim-322,-605,'69',79,red)
+ }
+ return g.out()
+}
+const levels=[
+ ['首选 · 转角与切配台同高','灶右侧升高 60，长 700 的切配台与 600 转角连成 1300。盘子能往北推，转角深处只作暂放。','从餐厅看北排 · 右侧升高'],
+ ['备选 · 转角与灶台同高','整排北台做低，转角南边升高 60。切配与洗菜仍同高，送进转角的盘子需要端起。','看东排侧面 · 从转角到切配台']
+]
+function levelFigure(i){
+ return fig(levels[i][0],levelPlan(i===1),levels[i][1])
+}
+function setLevel(i){
+ $('#lvPlan').innerHTML=levelFigure(i)
+ $('#lvSection').innerHTML=fig(levels[i][2],levelSection(i===1),i?'低台向前延伸到北台前沿。':'图中 69 是灶面到高台的水平距离，60 是台面高差。')
+ document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===i)))
+}
 function entry(){
  const g=canvas('1200 -720 2360 2480','入户端与水槽外露位置'),{r,p,l,c,h,v,t}=g
  r(1598,-720,600,446,pale,ink);t(1898,-601,'切配',91)
@@ -377,7 +486,7 @@ function render(save=false){
  $('#plans').innerHTML=fig(modes[mode]+'　·　'+(f?'翻板铺平':'翻板收起'),plan(mode,f),f?'家政口暂不通行':'家政口暂余 914')
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
  $('#modeNote').textContent=notes[mode]+(f?'':' 当前收板，灶具位置不变。')
- if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=s800&mode='+mode+'&flat='+Number(f)+'#tools')
+ if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=lv06&mode='+mode+'&flat='+Number(f)+'#tools')
 }
 function printPages(){
  const pages=[],get=id=>$('#'+id).innerHTML
@@ -391,12 +500,15 @@ function printPages(){
  add('三面台的分段尺寸',get('dims')+'<div class="note">复尺时先标出入户墙端，再量北墙完成面。总开间优先核对 2198，东侧墙长核对 1574。冰箱、翻板、门窗和设备按实际完成尺寸深化。</div>')
  add('台下设备与开门检查','<div class="solo">'+fig('消毒柜与洗碗机开门投影',plan('base'))+'</div>'+get('devices')+'<p>净水器放在槽柜下。上下水、抽拉软管、滤芯拆换和插座位置按实机校核。两台下柜设备的开门范围按 600 试画。</p>')
  add('厨房向餐厅延伸，长台却朝向玄关',pair(balanceFig(0),balanceFig(1),'balancePrint')+get('balanceText'))
+ add('高低台试排 · 同一平面，两种交界','<p>从完成地面量到台面。红线标交界，绿箭头表示推盘方向。首选沿东北转角西边变高，备选沿南边变高。</p>'+pair(levelFigure(0),levelFigure(1),'lvPrint')+get('lvReason')+'<small>参考 Cleanup 与 nobilia 的台面选高方法。高度及交界待试用与器具安装复核。</small>')
  $('#print').innerHTML=pages.join('')
 }
 function init(){
  $('#flat').checked=q.get('flat')!=='0'
  $('#modes').innerHTML=Object.entries(modes).map(([id,label])=>'<button data-mode="'+id+'">'+label+'</button>').join('')
  for(const bt of document.querySelectorAll('[data-mode]'))bt.onclick=()=>{mode=bt.dataset.mode;render(true)}
+ setLevel(0)
+ for(const button of document.querySelectorAll('[data-level]'))button.onclick=()=>setLevel(+button.dataset.level)
  setBalance(1)
  for(const button of document.querySelectorAll('[data-balance]'))button.onclick=()=>setBalance(+button.dataset.balance)
  $('#flat').onchange=()=>render(true)
