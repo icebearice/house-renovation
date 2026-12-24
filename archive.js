@@ -7,7 +7,7 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=lv06'
+  const kitchen = 'topics/living/kitchen.html?v=serve6'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
@@ -30,7 +30,7 @@
     ['历史 · 厨房 08 · 十页图册','topics/living/kitchen-08.pdf','厨房 冰箱换边 南台 图册 PDF'],
     ['历史 · 厨房 07 · 七案平面对比','topics/living/kitchen-07.html','厨卫 台面 公共台 台面方案 厨房七案 冰箱 关窗 封闭 爆炒 分区 双排 C+D+F G 南台 动线 餐桌 局部加深 两人 家政'],
     ['历史 · 厨房 07 · 比较图册','topics/living/kitchen-07.pdf','厨卫 厨房七案 图册 PDF 南台'],
-    ['家政翻板 · 收板和铺板',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
+    ['灶左出餐与家政翻板 · 三种状态',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
     ['高低台 · 交界与转角',kitchen+'#levels','厨房 高差 台高 860 800 60 转角 备菜 高低台 预留 69'],
     ['大单槽 800 × 480 · 入户视角',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端 外框 800 480 600 槽柜'],
     ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1154 700 空台'],
