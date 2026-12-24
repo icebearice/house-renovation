@@ -104,7 +104,7 @@ window.drawCurrentPlan = function(options={}){
  box(5029,-1504,860,460,W,26)
  for(const cx of [5190,5728])oval(cx,-1274,112,'#52635d',paper,13)
  box(5958,-974,600,700,'#edc387',0,line,9)
- box(5958,-274,600,800,teal,8);box(6028,-214,440,680,aqua,38)
+ box(5958,-274,600,800,teal,8);box(6008,-274,480,800,aqua,38)
  path('M6516 126H6400',W,21)
  box(5958,526,600,1154,'#f8ddab',0,line,9)
  box(4360,-60,600,60,wood)

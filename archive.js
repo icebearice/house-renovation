@@ -7,7 +7,7 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=a06b'
+  const kitchen = 'topics/living/kitchen.html?v=s800'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
@@ -31,7 +31,7 @@
     ['历史 · 厨房 07 · 七案平面对比','topics/living/kitchen-07.html','厨卫 台面 公共台 台面方案 厨房七案 冰箱 关窗 封闭 爆炒 分区 双排 C+D+F G 南台 动线 餐桌 局部加深 两人 家政'],
     ['历史 · 厨房 07 · 比较图册','topics/living/kitchen-07.pdf','厨卫 厨房七案 图册 PDF 南台'],
     ['家政翻板 · 收板和铺板',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
-    ['入户视角 · 水槽露出多少',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端'],
+    ['大单槽 800 × 480 · 入户视角',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端 外框 800 480 600 槽柜'],
     ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1154 700 空台'],
     ['厨房三面台 · 逐段尺寸',kitchen+'#list','厨卫 橱柜 收纳 冰箱 860 800 700 1154 1500 灶具'],
     ['整桌转入次卧 · 第 64 轮','round64.html?v=1#desk','次卧 客厅 电竞桌 书桌 电脑桌 试推 转弯 1200×800 1200 800'],
