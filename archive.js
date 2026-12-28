@@ -7,12 +7,14 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=in06'
+  const kitchen = 'topics/living/kitchen.html?v=cafe1'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=in06#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
-    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=in06&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
-    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=in06','厨房 10 餐柜 PDF'],
+    ['餐厅 · 咖啡柜试排与尺寸试算','topics/living/coffee.html?v=cafe1','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
+    ['咖啡柜 · 两页图册','topics/living/coffee.pdf?v=cafe1','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
+    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=cafe1#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
+    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=cafe1&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
+    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=cafe1','厨房 10 餐柜 PDF'],
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
     ['卫浴到家政 · 过道净宽','current.html?v=beam02&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
     ['全屋梁位与过道图册','beam-guide.pdf?v=beam02','横梁 梁底 梁位 家政 过道 PDF'],

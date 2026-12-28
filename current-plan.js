@@ -1,3 +1,14 @@
+// Only the inside-fridge plan has these two comparison states. The table stays at (5760,3180).
+window.drinkStation = (cold,variant) => {
+  const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
+  const short=key==='short', clear=key==='clear'
+  const depth=short?450:clear?0:300, length=short?900:clear?0:cold.side
+  const top=cold.sideTop, bottom=top+length, edge=4360+depth
+  const dx=5760-edge,dy=clear?0:3180-bottom,r=Math.hypot(dx,dy)
+  return {key,short,clear,top,bottom,edge,length,depth,chair:5535-edge,gap:Math.round(r-500),
+    ex:5760-dx*500/r,ey:3180-dy*500/r, label:clear?'留空对照':short?'咖啡柜':'餐边柜',
+    size:clear?'留空':length+' × '+depth}
+}
 // 数值沿用厨房 06 A 北移版。原点为入户墙端，向南为正。
 window.coldLine = value => {
   const outside = value !== 'inside'
@@ -68,6 +79,7 @@ window.drawCurrentPlan = function(options={}){
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
  const study=options.eastStudy
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
+ const bar=window.drinkStation(cold,study?'long':options.bar)
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
  const rust='#b34824', tile=options.tileId||(detail?'entry-tile':valetView?'valet-tile':'tile')
  const scene=study?study.scene:valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
@@ -277,7 +289,12 @@ window.drawCurrentPlan = function(options={}){
  if(study)s+=study.furniture
  else{
  // 餐桌定位，琴和沙发沿东墙，电视在西墙
- box(4360,cold.sideTop,300,cold.side,wood,9)
+ if(!bar.clear)box(4360,bar.top,bar.depth,bar.length,wood,9)
+ if(bar.short){
+  box(4390,1705,400,350,'#42524a',18)
+  box(4700,1730,60,300,'#81918a',10)
+  box(4390,2305,350,250,'#f1e6cc',18,line)
+ }
  for(const y of [2180,3680])box(5535,y,450,500,pale,85,line)
  for(const y of [2192,4110])box(5535,y,450,55,line,15)
  oval(5760,3180,500,wood);oval(5760,3180,459,'#ddb58a')
@@ -449,7 +466,7 @@ window.drawCurrentPlan = function(options={}){
   }
   text(3110,route?-726:-525,'家政',235);text(5488,route?-131:584,'厨房',235);text(7050,1110,'玄关',244)
   text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
-  text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)
+  if(bar.short){text(4585,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
   text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
   text(7513,3140,'钢',202);text(7513,3390,'琴',202);text(7300,5260,'沙发',232)
  }
