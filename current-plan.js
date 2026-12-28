@@ -18,28 +18,24 @@ window.bathGain=(d,wall)=>{
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
  const shift=[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
- const decor=['floor','top','none'].includes(opt.decor)?opt.decor:(shift>=262?'floor':'none')
  // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
  const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
  const wall=4283,door=7271,start=4303-shift,end=start+1720
  const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w*2
- const left=4324,right=left+d,plant=[left+d/2,bottom-(decor==='top'?400:w/2)]
+ const left=4324,right=left+d,plant=[left+d/2,bottom-w/2]
  const line=door-curtain,spare=line-bottom
- const buffer=20,floorWidth=100,need=2*buffer+floorWidth
- const floorRoom=spare-need
- const high=decor==='top'?[left+110,bottom-235,left+290,bottom-55]:
-   decor==='floor'?[left+70,bottom+buffer,left+330,bottom+buffer+floorWidth]:null
+ // South to north, as viewed from the sofa.
+ const stacks=[1,2]
  const turn=[[3160,3580],[4810,3580],[5060,3640],[5210,3880],[5260,4120],[5320,4400],[5510,4670]]
  const chair=window.diningTable.seats[1]
  const corner=Math.round(Math.hypot(chair[0]-4859,Math.max(0,start-chair[3])))
- const fits=decor==='floor'?floorRoom>=0:spare>=0
- return {turn,corner,shift,wall,door,curtain,decor,line,fits,high,buffer,need,floorWidth,floorRoom,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
+ return {turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
    over:wall-start,neck:start-3180,tail:door-bottom,spare,
    unit:[w,d,h].join(' × '),size:[w*2,d,h*2].join(' × ')}
 }
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
- const width=[2100,2600].includes(Number(opt.sofawidth))?Number(opt.sofawidth):2400,depth=1000
+ const width=2400,depth=1000
  const back=7870-gap,front=back-depth,top=4200,bottom=top+width
  const center=(top+bottom)/2,carCenter=window.westFit(opt).center
  return {gap,width,depth,top,bottom,center,back,front,seats:2,
@@ -448,31 +444,20 @@ window.drawCurrentPlan = function(options={}){
   s+='<g data-key="curtain-strip"><title>窗帘试留 200</title>'
   box(4294,q.line,3576,q.curtain,'#d8c0a980')
   path('M4294 '+q.line+'H7870','#967b5a',11,'none','50 24')
-  s+='</g><g data-key="chest"><title>斗柜两列，每列叠两只。组合 '+q.size+'</title>'
-  for(const y of [q.top,q.top+q.w]){
+  s+='</g><g data-key="chest"><title>电视侧两只叠放，阳台侧一只放盆栽。组合最大外廓 '+q.size+'</title>'
+  for(const [i,count] of q.stacks.entries()){
+    const y=q.bottom-(i+1)*q.w
+    s+='<g data-stack="'+count+'"><title>'+(i?'电视侧两只':'阳台侧一只')+' · 高 '+(count*q.h)+'</title>'
     box(q.left,y,q.d,q.w,'#72432c',7)
-    box(q.left+12,y+12,q.d-49,q.w-24,'#ba865e',5)
+    box(q.left+12,y+12,q.d-49,q.w-24,i?'#ad704c':'#d39c6e',5)
     path('M'+(q.right-18)+' '+(y+26)+'v508','#d0a77d',10)
+    s+='</g>'
   }
   if(q.spare<0)box(q.left,q.line,q.d,-q.spare,'#cb4927aa')
   s+='</g>'
  }
- if(!study&&westPack.high){
-  const q=westPack,[x1,y1,x2,y2]=q.high
-  s+='<g data-key="decor-'+q.decor+'">'
-  if(q.decor==='top'){
-   oval((x1+x2)/2,(y1+y2)/2,90,'#ba4c2a','#793321',7)
-   oval((x1+x2)/2,(y1+y2)/2,43,'#782b15','#eb9966',12)
-  }else if(q.fits){
-   box(x1,y1,x2-x1,y2-y1,'#7d3522',12)
-   box(x1+16,y1+14,x2-x1-32,y2-y1-28,'#b04b28',12)
-  }else if(q.spare>=0){
-   s+='<rect x="'+x1+'" y="'+y1+'" width="260" height="100" stroke="#ac341c" stroke-width="11" stroke-dasharray="25 12" fill="#e8926755"/>'
-  }
-  s+='</g>'
- }
  const pot=study?'translate(4554 6823)':'translate('+westPack.plant.join(' ')+') scale(.65)'
- s+='<g data-key="plant" transform="'+pot+'"><title>'+(study?'原绿植冠幅 400':'南列柜顶绿植，试放冠幅 260')+'</title>'
+ s+='<g data-key="plant" transform="'+pot+'"><title>'+(study?'原绿植冠幅 400':'阳台侧低柜盆栽，试放冠幅 260')+'</title>'
  oval(0,0,200,'#dae3c6','#90a47e',6)
  oval(0,0,130,'#cc8155','#a35f39',8);oval(0,0,114,'#684634')
  for(let i=0;i<8;i++){
@@ -637,7 +622,7 @@ window.drawCurrentPlan = function(options={}){
   if(study){
     text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
     text(study.desk?4554:5025,6823,'绿植',138)
-  }else text(5100,westPack.top+560,'斗柜 ×4',170)
+  }else text(5200,westPack.top+560,'斗柜 ×3',170)
   if(!(alt?.source>=63))text(580,base+275,'衣柜',228)
   if(!route)text(3029,4000,'主卧门',185,rust)
   for(const y of [4890,6960]){

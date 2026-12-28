@@ -32,11 +32,10 @@ function planReader(preview, redraw) {
     const query = new URLSearchParams(location.search)
     const id = query.get('opt')
     change(variants.has(id) ? id : preview)
-    const parking=window.westFit({tvshift:query.get('tvshift')??280,decor:query.get('decor'),drape:query.get('drape')})
+    const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
       wall:['200','dining'].includes(query.get('wall'))?query.get('wall'):'bath',
-      tvshift:parking.shift,decor:parking.decor,drape:parking.curtain,
-      sofawidth:window.sofaFit({sofawidth:query.get('sofawidth')}).width,
+      tvshift:parking.shift,drape:parking.curtain,
       sofa:query.get('sofa')==='100'?100:0,
       piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):0,
       seat:['park','play','rise'].includes(query.get('seat'))?query.get('seat'):'south',
@@ -80,9 +79,9 @@ function planReader(preview, redraw) {
     const values = {
       wall:options.wall==='bath'?'':options.wall,sofa:options.sofa||'',
       tvshift:options.tvshift===280?'':String(options.tvshift),
-      decor:options.decor===(options.tvshift>=262?'floor':'none')?'':options.decor,
+      decor:'',
       drape:options.drape===200?'':String(options.drape),
-      sofawidth:options.sofawidth===2400?'':String(options.sofawidth),
+      sofawidth:'',
       piano:options.piano!==0?String(options.piano):'',seat:options.seat!=='south'?options.seat:'',
       cold:options.cold,bar:options.bar!=='long' && options.bar,
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
