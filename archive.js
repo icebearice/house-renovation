@@ -15,6 +15,8 @@
 
     ['电视左边 · 一列两层斗柜','current.html?v=sf65&view=plan&dims=1#living','客厅 窗帘 地毯 圆边几 电视墙 电视车 斗柜 叠放 560 1100 1100'],
     ['电视墙 · 沙发视角','topics/living/index.html?v=sf65#wall','柜顶 立面 车位 过道 843 973'],
+    ['厨房 13 · 冰箱与餐柜互换或转向北','topics/living/kitchen-13.html','1500 448 横台 冰箱 互换 厨房 开门'],
+    ['厨房 13 · 图册','topics/living/kitchen-13.pdf','厨房 冰箱 PDF'],
     ['厨房 12 · 餐桌北移与客厅','topics/living/kitchen-12.html','厨房 北移 西移 切配 600 800 1298 横台 通道 钢琴'],
     ['厨房 12 · 三页图册','topics/living/kitchen-12.pdf','厨房 PDF 横台 餐桌'],
     ['洗漱台嵌柜与北排联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess','双龙头 清洁柜 独厕 450 洗地机'],
