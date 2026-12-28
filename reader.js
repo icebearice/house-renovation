@@ -37,7 +37,7 @@ function planReader(preview, redraw) {
       sofawidth:query.get('sofawidth')==='2100'?2100:2600,
       sofa:query.get('sofa')==='100'?100:0,
       piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):0,
-      seat:['play','rise'].includes(query.get('seat'))?query.get('seat'):'park',
+      seat:['park','play','rise'].includes(query.get('seat'))?query.get('seat'):'south',
       bar:'long',
       cold:window.coldLine?.(query.get('cold') || 'inside').key,
       dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
@@ -78,7 +78,7 @@ function planReader(preview, redraw) {
     const values = {
       wall:options.wall==='bath'?'':options.wall,sofa:options.sofa||'',
       sofawidth:options.sofawidth===2100?'2100':'',
-      piano:options.piano!==0?String(options.piano):'',seat:options.seat!=='park'?options.seat:'',
+      piano:options.piano!==0?String(options.piano):'',seat:options.seat!=='south'?options.seat:'',
       cold:options.cold,bar:options.bar!=='long' && options.bar,
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),

@@ -14,8 +14,8 @@ aside{border-left:4px solid #bd7c52;margin:20px 0 15px;padding:4px 0 4px 15px}as
 @page{size:A4;margin:12mm}
 @media print{body{background:white;font-size:13px}main{padding:0;max-width:none}nav,.switch{display:none}header{margin:0 0 12px}.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}article,article:first-child{padding:8px}h1{font-size:29px}h2{font-size:16px}article p,.tip,footer{font-size:12px}th,td{font-size:13px;padding:6px 2px}aside{margin:15px 0}}
 </style></head><body><main>
-<nav><a href="../../index.html">← 居所志</a><a href="../../current.html?v=span1&amp;view=plan&amp;dims=1#dining">回餐厅平面 ↗</a><a href="tables.pdf?v=span1" download>一页对照 ↓</a></nav>
-<header><div><div class="k">餐厅　 /　桌形比较　·　试摆</div><h1>两人日常，先选圆桌</h1>
+<nav><a href="../../index.html">← 居所志</a><a href="../../current.html?v=meal12&amp;view=plan&amp;dims=1#dining">回餐厅平面 ↗</a><a href="tables.pdf?v=meal12" download>一页对照 ↓</a></nav>
+<header><div><div class="k">餐厅　 /　历史试摆　·　<a href="../../current.html?v=meal12&amp;view=plan&amp;dims=1#dining">看当前 1200 圆桌 ↗</a></div><h1>原桌形对比 · 1000 圆桌与长桌</h1>
 <p>同一个桌心，同样南北对坐。看去厨房、取杯子和经过钢琴时，哪里要让步。</p></div>
 </header>
 <p class="tip" id="context"></p>
@@ -26,9 +26,9 @@ aside{border-left:4px solid #bd7c52;margin:20px 0 15px;padding:4px 0 4px 15px}as
 <aside><h2>聚餐时，沿南北方向拉长</h2><p>可试拉成 1600～1800 的椭圆桌。若原地拉到 1800，北椅背距厨房门槽仅剩 224，聚餐要把桌子往客厅挪，移开琴凳。先用实物试坐 6 人，8 人还受端部弧度和桌腿影响。</p></aside>
 <footer>桌心距东墙 2110，距入户线 3180。椅子按 450 × 500、北椅贴桌沿计算。钢琴深 650，背距暂取 0，收凳露出 150。长桌按直角计算，柜深含安装占位。以上为平面试排，拉椅、开柜和人体活动另计。</footer>
 </main>
-<script src="../../current-plan.js?v=span1"></script>
+<script src="../../current-plan.js?v=meal12"></script>
 <script>
-const cx=5760,cy=3180, kitchen=coldLine('inside'),wall=diningWall({alt:'65S'}),piano=pianoFit(),sofa=sofaFit()
+const cx=5760,cy=3180, kitchen=coldLine('inside'),wall=diningWall({alt:'65S'}),piano=pianoFit({seat:'park'}),sofa=sofaFit()
 const choices=[
  ['01　圆桌','直径 1000',1000,1000,'桌沿到餐边柜 600。往厨房或餐边柜转身时，弧形桌沿让出了四角。'],
  ['02　长桌横放','1200 × 800',1200,800,'北椅离厨房更远，两人隔桌坐得近。桌子向柜子和钢琴各伸出 100。'],

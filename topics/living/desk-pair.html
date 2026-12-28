@@ -35,7 +35,7 @@ h2{font-size:21px}
 @media print{.tabs,.choices{display:none}#paper svg{height:555px}#paper p{font-size:15px}#paper .foot{padding-top:12px;border-top:1px solid #bbb}}
 </style></head>
 <body>
-<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S#guest">次卧</a><a href="desk-pair.pdf?v=sofa2p6" download>两页 PDF ↓</a></nav></header>
+<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S#guest">次卧</a><a href="desk-pair.pdf?v=meal12" download>两页 PDF ↓</a></nav></header>
 <h1>一室一桌，次卧电脑留在房里</h1>
 <p class="intro">一张留在客厅，另一张常驻次卧西窗边。柜宽保留 1300，分格、桌长和椅子均为试排。未定案。</p>
 <div class="tabs" role="group" aria-label="位置和使用场景">
@@ -161,16 +161,21 @@ function living(current){
  r(4360,1680,300,1500,wood,16);t(4510,2450,'餐边柜',145,ink,-90)
  r(7470,1680,400,current?670:920,wood,14);if(!current)r(7350,1950,520,650,wood,14)
  t(7610,2190,'玄关',150,ink,-90)
- dot(5760,3180,500,'#e6c398','#b07b50');t(5760,3180,'Ø 1000',157)
- if(!current)chair(5760,2295,0,'餐椅')
- if(current){for(const y of [2180,3680])r(5535,y,450,500,'#ecd4b8',70)}
+ if(current){
+  dot(5860,2880,600,'#e6c398','#b07b50');t(5860,2880,'Ø 1200',157)
+  r(4760,2655,500,450,'#ecd4b8',70);r(5635,3480,450,500,'#ecd4b8',70)
+  for(const [x,y] of [[5018,2880],[5860,3722]])dot(x,y,107,'#395b52',bg)
+ }else{
+  dot(5760,3180,500,'#e6c398','#b07b50');t(5760,3180,'Ø 1000',157)
+  chair(5760,2295,0,'餐椅')
+ }
  const px=current?7220:7120,py=current?2500:2750
  const sx=current?6870:6770,width=current?2600:2100
  r(px,py,650,1550,'#664630',30)
  r(px+50,py+120,145,1260,bg)
  for(let i=0;i<36;i++)r(px+125,py+140+34*i,70,15,ink)
  t(px+425,py+775,'钢琴 1550',150,bg,-90)
- r(px-150,py+498,150,554,'#996d50',42)
+ r(px-150,py+(current?898:498),150,554,'#996d50',42)
  r(sx,s,1000,width,'#233532',70)
  const pitch=(width-220)/2
  for(let n=0;n<2;n++)r(sx+50,s+123+pitch*n,725,pitch-26,'#415550',62)

@@ -24,13 +24,13 @@ window.planAtlas = (() => {
     links:[['次卧','#guest'],['主卧','#main'],['整桌转弯','round64.html?v=1#desk']]
   })
   add('dining','餐厅',{
-    title:'圆桌、餐边柜与钢琴',
-    keep:'保留咖啡机、台式饮水机、咖啡豆和少量酒。餐边柜选成品，不做通顶柜。日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
-    trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。钢琴默认贴墙，可切换背距。沿用 1500 × 300 成品餐边柜。柜前沿到玄关柜 2810，到贴墙琴身 2560。',
-    next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['圆桌还是长桌 · 同桌心试摆','topics/living/tables.html?v=span1'],['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=span1'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    title:'直径 1200 圆桌，两人入座后怎么走',
+    keep:'成品餐边柜 1500 × 300，留给咖啡机、台式饮水机、咖啡豆和酒。柜前 600 给一人坐，身后不通行。只看圆桌展开的状态。',
+    trial:'另一人坐南侧。桌心距东墙 2010、距入户线 2880。琴身贴墙时东侧留 760。收好的琴凳往南放 400，桌沿距凳角约 716。居中收凳约 616。',
+    next:'西座从侧面进出，用餐时先关柜门。实摆检查餐椅坐深、琴背留缝、踏板和琴腿，确认凳子能否向南收进 150。',
+    links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=meal12'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=meal12'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
-  add('living','客厅',{links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=span1'],['餐厅与钢琴','#dining'],...source.living.links]})
+  add('living','客厅',{links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=meal12'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
   add('main','主卧')
   add('guest','次卧')
@@ -43,7 +43,7 @@ window.planAtlas = (() => {
   ]
   for (const [id,name,title,keep,next] of washAreas) {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
-      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=span1'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
+      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=meal12'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -70,7 +70,7 @@ window.planAtlas = (() => {
     const k=window.coldLine(opt.cold || 'inside')
     const dw=window.diningWall(opt,k)
     const bar=window.drinkStation(k,opt.bar,dw), piano=window.pianoFit(opt), couch=window.sofaFit(opt)
-    const spans=window.diningSpans(bar,piano)
+    const spans=window.diningSpans(bar,piano),meal=window.diningTable
     const g = window.currentGeometry(opt)
     const d = wetGeometry(g,opt)
     const {wet,tub,cab,dry,wc,bowl,sink,ward} = d
@@ -111,6 +111,24 @@ window.planAtlas = (() => {
       }
       measure(entry,'到玄关柜')
       measure(keys,'到钢琴')
+    }
+    function tableMeasures(full){
+      if(!dims)return
+      const {west,east,y}=meal
+      if(!bar.short)H(bar.edge,west,y,full?3270:3260,bar.gap,full?181:134)
+      H(east,piano.front,y,y,full?piano.toBody:'琴身 '+piano.toBody,full?192:107)
+      const {from:[ax,ay],to:[bx,by],mm}=piano.diagonal
+      if(mm>0){
+        lines+='<path d="M'+ax+' '+ay+'L'+bx+' '+by+'" fill="none" stroke="#973c1c" stroke-width="12"/>'
+        for(const [x,v] of [[ax,ay],[bx,by]])lines+='<circle cx="'+x+'" cy="'+v+'" r="16" fill="#973c1c"/>'
+      }
+      const label=mm<0?'叠 '+(-mm):mm
+      if(full)word(6710,3300,label,166,red)
+      else{
+        const x=(ax+bx)/2,ty=mm<250?3710:Math.max(3290,(ay+by)/2+120)
+        lines+='<path d="M'+x+' '+(ay+by)/2+'V'+ty+'" stroke="#973c1c" stroke-width="8"/>'
+        word(x,ty,mm<0?'重叠 '+(-mm):'凳角 '+mm,109,red)
+      }
     }
     function passageGroup(){
       group('卫浴 → 家政 · 南北通道',
@@ -186,7 +204,7 @@ window.planAtlas = (() => {
       if(showCurtain)H(curtainX,rightX,372,386,rightX-curtainX,205)
       passageGroup()
       caption('utility',3170,-525);caption('kitchen',5440,400);caption('entry',7050,910)
-      caption('hall',3090,3650,222);caption('living',5730,5220,300);caption('dining',5760,3170,244)
+      caption('hall',3090,3650,222);caption('living',5730,5220,300);tag(meal.x,meal.y+80,'餐厅','Ø 1200',200)
       caption('guest',1120,4210,300);caption('main',1460,6730,300)
       caption('balcony',6082,7810,275)
       caption('toilet',mx(wc),my(wc),215);caption('basin',mx(sink),my(sink),203)
@@ -203,8 +221,7 @@ window.planAtlas = (() => {
       V(2500,5380,-126,-375);V(5500,8391,-126,-375)
       H(0,4174,8930,9160);H(4294,7870,8600,9160)
       H(4859,couch.front,5660,5660,couch.clear,231)
-      H(6260,piano.front,3180,2735,piano.toBody,204)
-      if(piano.toBench>500)H(6260,piano.left,3290,3290,piano.toBench,195)
+      tableMeasures(true)
       if(dw.enabled)H(wc[0],wc[2],1080,1080,w(wc),194)
       if(dims){
         word(5440,820,'948',222,red);word(7040,1300,'912',222,red)
@@ -213,8 +230,8 @@ window.planAtlas = (() => {
       furnitureSpans()
       group('全屋主要量线',['北侧厨房与家政','4368'],['入户门洞 · 暂估','850'],['客餐厅开间','3576'],['客餐厅纵深','7271'],['主卧东西向','4174'],['次卧主体','2400 × 2880'])
       wallGroup()
-      group('通行',['冰箱位置',k.outside?'门外试排':'门内优先'],['万能台',k.bench+' × 650'],['餐厅 · '+bar.label,bar.size],['琴背离墙',String(piano.gap)],['桌边至琴身',piano.toBody],['桌边至琴凳 · '+piano.name,piano.toBench],['沙发 · 宽 × 深',couch.size],['沙发南端至阳台线',couch.balcony],['电视车到沙发',couch.clear],['独厕宽度',w(wc)],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
-      notes=(dims&&!bar.clear?'两条绿线从柜前沿量到玄关柜和钢琴，含餐椅占位。':'')+(dims?'餐桌右侧上方量到琴身，'+(piano.toBench>500?'下方量到琴凳。':'')+'客厅量到收起的沙发前沿。':'点图中区域查看细节。')+'北侧 4368 与早期量线 4261 的端点待复核。'
+      group('通行',['冰箱位置',k.outside?'门外试排':'门内优先'],['万能台',k.bench+' × 650'],['餐厅 · '+bar.label,bar.size],['圆桌直径',meal.r*2],['西座 · 柜前留深',bar.gap],['琴背离墙',String(piano.gap)],['桌边至琴身',piano.toBody],['桌边至琴凳 · '+piano.name,piano.clearance],['沙发 · 宽 × 深',couch.size],['沙发南端至阳台线',couch.balcony],['电视车到沙发',couch.clear],['独厕宽度',w(wc)],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
+      notes=(dims?'绿线量家具前沿。圆桌西侧留给一人坐，第二人坐南侧。':'点图中区域查看细节。')+(!piano.lane&&opt.route?'当前琴凳占道，洄游线画到厨房口为止。':'')+'北侧 4368 与早期量线 4261 的端点待复核。'
     }
     if(key==='kitchen'){
       view([4360,-1574,6558,k.outside?k.sideTop:k.door],[460,465,510,395],116,40)
@@ -244,7 +261,7 @@ window.planAtlas = (() => {
       group('厨房空间分配',['入户线以北 · 深 1574','约 3.46 ㎡'],['入户线以南 · 至门槽外沿','约 '+(2198*k.door/1e6).toFixed(2)+' ㎡'],['厨房至门槽外沿','约 '+(2198*(1574+k.door)/1e6).toFixed(2)+' ㎡'],['万能台朝玄关的一边',k.bench],['朝餐厅的台端','650'])
       group('北面 · 烹饪',['北台','2198 × 650'],['灶下柜宽','900'],['灶具面板','860 × 460'],['灶中心距西边','1049'],['灶面左侧 / 右侧','619 / 719'])
       group('东面 · 洗切备餐',['台面深度','650'],['切配段','600'],['同高转角与切配直段','1250'],['槽柜试排','850 × 650'],['大单槽成品 · 含边框','750 × 480'],['万能台',k.bench+' × 650'],['厨房侧暂留','75'],['玄关侧暂留','95'],['槽外框 / 柜体过墙端','426 / 526'])
-      group('西面 · 出餐与家政',['灶左出餐 · 计入北台','619 × 650'],['电器高柜','730 × 600'],['冰箱试摆','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','800'],['冰箱位置',k.outside?'移门外':'移门内'],k.outside&&['高柜南侧过渡段',k.west],k.outside&&['门槽外沿至冰箱 · 暂留',k.reserve],['门线到北椅',k.back])
+      group('西面 · 出餐与家政',['灶左出餐 · 计入北台','619 × 650'],['电器高柜','730 × 600'],['冰箱试摆','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','800'],['冰箱位置',k.outside?'移门外':'移门内'],k.outside&&['高柜南侧过渡段',k.west],k.outside&&['门槽外沿至冰箱 · 暂留',k.reserve],['门槽外沿至圆桌北沿',k.back])
       group('电器柜 · 暂定高度分区',['通顶柜宽 × 深','730 × 600'],['设备列宽','600'],['下层消毒柜','100 – 750'],['中层微烤一体机','800 – 1300'],['柜顶净高','待复尺'])
       group('开门试排 · 各伸出 600',['高柜下层消毒柜位','600 × 600'],['切配台下洗碗机净宽','600'],['万能台下可分柜',k.storage],['两门投影南北错开','265'],['高柜拉出后局部余','348'])
       notes=k.outside?'试排冰箱在门外。家政口仍留 800，切配台下洗碗机不动。门槽 100，至冰箱另试留 54。先复核冰箱转轴、移门联动和上折窗收口。':'家政排柜和墙不动。厨房北台与洗烘柜前沿对齐，高柜、冰箱、门槽北移 124。万能台止于冰箱南端，门槽在外侧再占 100。家政口 800 待核隔断净宽，仍保留两处隔断。灶面暂左移 50，右侧至高低交界余 69。冰箱位宽 850，要留 900 走道，含门把与背隙总深最多 648。洗碗机在切配台下，转角须核净开口与拉手，开门占炒菜位。东墙暂按 1574，旧量 1454 待核。'
@@ -295,44 +312,47 @@ window.planAtlas = (() => {
       notes='保留合图的 A 柜。图中从门内 390 起已到满深。前 700 完全让空是另一种搬运假设，尚未改入合图。'
     }
     if(key==='dining'){
-      view([dw.enabled?3740:4360,k.end,7870,4200],[275,330,340,330],140,48)
-      H(dw.x,7870,dw.enabled?1650:k.end,k.end-190,dw.enabled?'墙到墙 '+dw.across:'3510')
+      view([dw.enabled?3740:4360,0,7870,4800],[275,275,340,130],140,48)
+      H(dw.x,7870,0,-128,dw.enabled?'墙到墙 '+dw.across:'3510')
+      H(6558,7470,870,870,'入口 912',122)
+      word(7005,300,'入户 ↓',121)
+      word(4670,k.fridge+425,'冰箱',119)
+      if(!k.outside)word(4650,260,'电器柜',109)
+      word(6220,426+k.bench/2,'万能台',109,ink,-90)
+      word(couch.front+500,4510,'沙发',128)
+      word(4560,4540,'电视车',112,ink,-90)
+      const corner=meal.distance(7470,2350)
+      if(dims){
+        const [x,y]=corner.from
+        lines+='<path d="M'+x+' '+y+'L7470 2350" stroke="#973c1c" stroke-width="9" fill="none"/>'
+        word(6870,2270,'柜角 '+corner.mm,108,red)
+        lines+='<path d="M6880 2340V2544" stroke="#973c1c" stroke-width="8"/>'
+      }
       if(dw.enabled){
         word(4010,3080,'L 柱',101,ink)
         if(dims)word(3960,2140,'墙厚 '+dw.thickness,107,red,-90)
         wallGroup()
       }
       if(!bar.clear)V(bar.top,bar.bottom,bar.back,dw.enabled?3570:4160);V(2500,4050,7870,8080)
-      if(bar.short){
-        H(bar.edge,5535,2350)
-        if(dims){
-          lines+='<path d="M'+bar.edge+' '+bar.bottom+'L'+bar.ex+' '+bar.ey+'" fill="none" stroke="#973c1c" stroke-width="10"/>'
-          word((bar.edge+bar.ex)/2,(bar.bottom+bar.ey)/2,'≈'+bar.gap,107,red)
-        }
-      }else H(bar.edge,5260,3180)
-      H(6260,piano.front,3180,2790,'琴身 '+piano.toBody,105)
-      if(piano.toBench>=230)H(6260,piano.left,3180,3180,piano.toBench>440?'凳边 '+piano.toBench:piano.toBench,112)
-      H(piano.front,piano.rear,2500,2270,piano.depth,112)
-      if(piano.state!=='park')word(piano.left+150,3290,'琴凳',107,ink,-90)
-      if(dims&&piano.toBench<230){
-        const x=piano.left+Math.min(piano.bench,piano.reach)/2
-        lines+='<path d="M'+x+' 3520V3730H6795" fill="none" stroke="#785343" stroke-width="9"/>'
-        word(6670,3730,piano.name+'余 '+piano.toBench,110,red)
-      }
-      V(k.door,2180,5400)
-      tag(5760,3180,'圆桌','Φ 1000',148)
+      tableMeasures(false)
+      H(piano.front,piano.rear,2500,2350,piano.depth,105)
+      if(!piano.parked)word(piano.left+214,3290,'琴凳',103,ink,-90)
+      V(k.door,meal.north,meal.x,5320,k.back,116)
+      tag(meal.x,meal.y+48,'圆桌','Ø 1200',151)
+      word(4970,3600,'西座',119)
+      word(5860,4130,'南座',119)
+      if(piano.lane)word(5780,4480,dims?'试走 600':'往客厅 ↓',125,pine)
+      else word(6550,4100,'通道受限',112,red)
       if(bar.short)word(bar.back+225,2130,'咖啡柜',103,ink)
       else if(!bar.clear)word(4510,bar.top+bar.length/2,'成品餐边柜',118,ink,-90)
-      if(k.outside)block([4360,k.fridge,4960,k.sideTop],'冰箱','850 × 600',true)
+      if(k.outside&&dims)word(4650,k.fridge+609,'850 × 600',88,red)
       word(piano.front+420,3250,'立式钢琴',132,ink,-90)
-      word(7670,1880,'玄关柜',116,ink,-90)
-      word(5830,k.door+190,'厨房口',115)
+      word(7670,1420,'玄关柜',116,ink,-90)
+      word(5815,k.door+190,'厨房口',115)
       furnitureSpans()
-      group('餐桌与座椅',['厨房西边线至东墙','3510'],['圆桌直径','1000'],['椅子 · 每把','450 × 500'],['桌心距入户线','3180'],['桌心距东墙','2110'],['北椅至门槽外沿',k.back],['北椅至冰箱南端 · 南北差',2180-k.fridge-850])
-      group('相邻家具',[bar.label+' · 试摆',bar.size],!bar.clear&&['柜高','不通顶，选款时定'],bar.short&&['柜前至北椅侧面',bar.chair],bar.short&&['柜尾至柱南沿 · 沿墙',3180-bar.bottom],[bar.short?'桌沿至柜角 · 斜距约':bar.clear?'桌沿至墙线':'桌沿至餐边柜',bar.gap])
-      group('钢琴 · 东墙定位',['琴身 · 沿墙长 × 深',piano.body],['琴背离墙',String(piano.gap)],['琴凳 · 宽 × 深',piano.stool],['桌沿至琴身',piano.toBody],['桌沿至琴凳 · '+piano.name,piano.toBench],['入户线到琴北端',piano.top],['琴北端至玄关柜',piano.top-2350],['琴南端至沙发',4200-piano.bottom])
-      notes=bar.short?'短柜从门槽外往南 124 开始，柜尾退到圆桌北沿之前 100。图中 '+bar.chair+' 供一人站在柜前，斜线量柜角到圆桌。咖啡机靠北，台式饮水机靠南，宽深待选型。':bar.clear?'仅用于看餐桌位置。柜子撤掉，桌边至墙线 900。咖啡和饮水仍需要位置。':'长柜按成品总深 300 试摆，需核对两台机器的实际占深。圆桌到柜前沿 600。'
-      if(!bar.clear)notes='绿色量线从'+bar.label+'前沿起算，含餐椅占位。'+notes
+      group('两人已坐 · 只看展开',['圆桌直径',meal.r*2],['座位 · 宽 × 占深','450 × 500'],['西座 · 柜面至桌沿',bar.gap],['西座椅背至柜面 · 不通行',meal.seats[0][0]-bar.edge],['南座右侧至琴身 · 横向',piano.front-meal.seats[1][2]],['南座至沙发角 · 斜距约',Math.round(Math.hypot(couch.front-meal.seats[1][2],couch.top-meal.seats[1][3]))],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌北沿至门槽外沿',k.back],[bar.label+' · 成品',bar.size])
+      group('东侧通行 · 入户到客厅',['桌沿至琴身',piano.toBody],['桌沿至凳角 · '+piano.name,piano.clearance],['600 宽通行带',piano.lane?'可通过':'受限'],['琴身 · 沿墙长 × 深',piano.body],['琴背离墙',String(piano.gap)],['琴凳 · 宽 × 深',piano.stool],['琴凳中心南移',piano.state==='south'?'400':'0'],['入户线到琴北端',piano.top],['琴北端至玄关柜',piano.top-2350],['琴南端至沙发',4200-piano.bottom])
+      notes=(piano.lane?'浅绿带按 600 宽试走，柜门关闭，两把餐椅均已坐人。':'琴凳占道，当前无法通过 600 宽的试走带。')+(dims?'绿虚线量家具前沿，红斜线量桌沿到柜角和凳角。':'')+'西座从侧面进出。'
     }
     if(key==='living'){
       view([4294,4050,7870,7271],[380,375,410,340],150,65)
@@ -542,9 +562,9 @@ window.planAtlas = (() => {
     if(key==='dining'){
       if(dw.enabled)item([dw.west,1556,dw.x,2580],'餐边柜后墙厚',dw.thickness)
       if(!bar.clear)item([bar.back,bar.top,bar.edge,bar.bottom],bar.label+' · 不通顶',bar.size)
-      item([5260,2680,6260,3680],'桌径 1000 · 桌心距东墙','2110')
-      item([5535,2180,5985,2680],'北椅')
-      item([5535,3680,5985,4180],'南椅')
+      item([meal.west,meal.north,meal.east,meal.south],'圆桌直径',meal.r*2)
+      item(meal.seats[0],'西座 · 专用进深',bar.gap)
+      item(meal.seats[1],'南座 · 已入座','450 × 500')
       item([piano.front,piano.top,piano.rear,piano.bottom],'东墙钢琴',piano.body)
       item([piano.left,piano.north,Math.min(piano.front,piano.left+piano.bench),piano.north+piano.span],piano.name+' · 琴凳整件',piano.stool)
     }

@@ -24,27 +24,48 @@ window.sofaFit=(opt={})=>{
  return {gap,width,depth,top,bottom,center,back,front,seats:2,
    size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
-// Distance to the east wall is measured from the most easterly point on the fixed dining table.
+// Current dining geometry in mm. The long cabinet ends at x4660.
+// Both dining seats are occupied, with a 450 wide × 500 deep footprint from the rim.
+window.diningTable=(()=>{
+ const x=5860,y=2880,r=600,w=450,d=500
+ const west=x-r,east=x+r,north=y-r,south=y+r
+ const seats=[[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
+ const distance=(a,b)=>{
+  const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
+  return {mm:Math.round(len-r),from:[x+r*dx/len,y+r*dy/len],to:[a,b]}
+ }
+ return {x,y,r,west,east,north,south,seats,distance}
+})()
 window.pianoFit = (opt={}) => {
  const gap=['0','100','150'].includes(String(opt.piano))?Number(opt.piano):0
- const state=['play','rise'].includes(opt.seat)?opt.seat:'park'
- const length=1550,depth=650,bench=300,span=554,wall=7870,table=6260
+ const state=['park','play','rise'].includes(opt.seat)?opt.seat:'south'
+ const length=1550,depth=650,bench=300,span=554,wall=7870,table=window.diningTable
  const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
- const reach={park:150,play:350+bench,rise:350+bench+150}[state]
- const left=front-reach, north=(top+bottom-span)/2
+ const reach={south:150,park:150,play:350+bench,rise:350+bench+150}[state]
+ const left=front-reach, north=(top+bottom-span)/2+(state==='south'?400:0)
+ // Nearest point is the north-west corner of the bench in all four positions.
+ const diagonal=table.distance(left,north),toBench=diagonal.mm
+ const toBody=front-table.east,parked=state==='south'||state==='park'
+ const pinch=Math.min(toBody,toBench)
+ // A 600-wide test strip, only drawn where it clears every object including seated diners.
+ const lane=parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
+    ...(state==='park'?[[6765,2730],[6765,3200],[6650,3580]]:
+      [[6840-gap/2,2880],[6818-gap/2,3100],[6715-gap,3398]]),
+    [6480,3900],[6420,4250],[6140,4670],[5510,4670]]:null
  return {gap,state,depth,length,top,bottom,front,rear,reach,bench,span,left,north,
-   name:{park:'收凳',play:'弹奏',rise:'起身'}[state],
-   toBody:front-table,toBench:left-table,body:length+' × '+depth,stool:span+' × '+bench}
+   name:{south:'南移收凳',park:'居中收凳',play:'弹奏',rise:'起身'}[state],
+   toBody,toBench,diagonal,parked,pinch,lane,clearance:toBench<0?'重叠 '+(-toBench):'余 '+toBench,
+   body:length+' × '+depth,stool:span+' × '+bench}
 }
-// Only the inside-fridge plan has these two comparison states. The table stays at (5760,3180).
+// Only the inside-fridge plan has these two comparison states.
 window.drinkStation = (cold,variant,wall) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
   const depth=short?450:clear?0:300, length=short?900:clear?0:cold.side
   const top=cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
-  const dx=5760-edge,dy=clear?0:3180-bottom,r=Math.hypot(dx,dy)
-  return {key,short,clear,top,bottom,edge,back,length,depth,chair:5535-edge,gap:Math.round(r-500),
-    ex:5760-dx*500/r,ey:3180-dy*500/r, label:clear?'留空对照':short?'咖啡柜':'餐边柜',
+  const t=window.diningTable,near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
+  return {key,short,clear,top,bottom,edge,back,length,depth,chair:t.seats[0][0]-edge,gap:near.mm,
+    ex:near.from[0],ey:near.from[1], label:clear?'留空对照':short?'咖啡柜':'餐边柜',
     size:clear?'留空':length+' × '+depth}
 }
 // Both spans measure projected furniture faces, before accounting for dining chairs.
@@ -59,7 +80,7 @@ window.diningSpans=(bar,piano)=>{
  return {
    entry:cut(entryX,390,entryEnd,Math.max(2040,bar.top+75)),
    keys:cut(piano.front,piano.top,piano.bottom,piano.top+40),
-   tableEntry:Math.round(Math.hypot(entryX-5760,3180-entryEnd)-500)
+   tableEntry:window.diningTable.distance(entryX,entryEnd).mm
  }
 }
 // 数值沿用厨房 06 A 北移版。原点为入户墙端，向南为正。
@@ -72,7 +93,7 @@ window.coldLine = value => {
   const door = outside ? fridge-reserve : 1556
   const end = door-100
   return {outside,side,sideTop,reserve,fridge,door,end,bench:end-426,west:outside?end-606:0,
-    back:2180-door,storage:end-526,key:outside?String(side):'inside'}
+    back:window.diningTable.north-door,storage:end-526,key:outside?String(side):'inside'}
 }
 // 单位 mm。总图以北侧餐厅墙为 y=0，西墙为 x=0。卫浴切换时保留次卧门线。
 // 北侧卫浴与卧室凹位采用同一组选项，图和尺寸卡共用这些量线。
@@ -351,10 +372,28 @@ window.drawCurrentPlan = function(options={}){
   box(bar.back+340,1730,60,300,'#81918a',10)
   box(bar.back+30,2305,350,250,'#f1e6cc',18,line)
  }
- for(const y of [2180,3680])box(5535,y,450,500,pale,85,line)
- for(const y of [2192,4110])box(5535,y,450,55,line,15)
- oval(5760,3180,500,wood);oval(5760,3180,459,'#ddb58a')
- const piano=window.pianoFit(options)
+ const meal=window.diningTable,piano=window.pianoFit(options)
+ if(options.room==='dining'&&piano.lane){
+  const d='M'+piano.lane.map(a=>a.join(' ')).join('L')
+  s+='<g data-key="walk-strip" fill="none" stroke-linejoin="round" stroke="#328479"><path d="'+d+'" stroke-width="600" opacity=".16"/><path d="'+d+'" stroke-width="13" stroke-dasharray="45 26"/></g>'
+  const [x,y]=piano.lane.at(-4)
+  path('M'+(x-59)+' '+(y-132)+'l59 132 99 -100',teal,30)
+ }
+ s+='<g data-key="dinner">'
+ oval(meal.x,meal.y,meal.r,wood);oval(meal.x,meal.y,meal.r-38,'#e6bb8c')
+ // Each chair is drawn in use with the same human footprint in both views.
+ for(const [x,y,a,c] of [[meal.west,meal.y,90,'#376c67'],[meal.x,meal.south,0,'#96523b']]){
+  s+='<g transform="translate('+x+' '+y+') rotate('+a+')">'
+  box(-220,5,440,490,pale,70,line)
+  box(-208,421,416,66,'#8f593c',30)
+  oval(0,-167,99,paper,line,8);oval(0,-167,70,'#f2e7d1')
+  path('M-142 265Q-213 195 -162 36M142 265Q213 195 162 36',c,63)
+  for(const dx of [-161,161])oval(dx,23,31,'#eab78a')
+  box(-175,126,350,260,c,117)
+  oval(0,242,114,'#ffefd9');oval(0,242,99,'#34423c')
+  s+='</g>'
+ }
+ s+='</g>'
  box(piano.left,piano.north,piano.bench,piano.span,'#835c44',35)
  box(piano.front,piano.top,piano.depth,piano.length,'#654335',27)
  const ivory=piano.front+30
@@ -514,7 +553,11 @@ window.drawCurrentPlan = function(options={}){
   }
   if(alt)areas.wash='M0 0H'+dw.west+'V2580H4160V2980H2520V2380H'+(alt.source>=63?bay:1200)+'V'+base+'H0Z'
   if(route){
-   const trace=alt?'M4960 3180V3680H2870V2150H2600V-380H5280V1770H5120V2140H4960Z':'M4960 3180V3480Q4960 3680 4670 3680H3330Q2870 3680 2870 3290V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1680Q5500 1840 5290 1840H5120Q4960 1840 4960 2070Z'
+   // The west diner occupies the entire cabinet-side recess. Return via the piano side.
+   const stool=window.pianoFit(options)
+   const via=stool.lane?.slice(3).map(a=>a.join(' ')).join('L')
+   const back=via?'L'+via+'L5300 4330L4900 3720H2870':''
+   const trace=(alt?'M2870 3680V2150H2600V-380H5280V1850':'M2870 3680V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1850')+'H6350'+back
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
    if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
   }
