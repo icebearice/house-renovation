@@ -1,4 +1,4 @@
-// All coordinates follow the current 65S plan. Rectangular folded envelopes are conservative.
+// All coordinates follow the current 65S plan. Two equal 150 mm side leaves fold off a 1200 mm circle.
 function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
  const round=shape==='open',w=shape==='long'?900:1200,h=shape==='wide'?900:1200
  const edge=4360+depth,x=anchor==='center'?5860:edge+600+w/2,y=2880
@@ -8,23 +8,49 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
  const L=[[5908,-924,6558,1556],[4360,1680,edge,3180],[4324,4023,4859,5743],
    [west-chair,y-225,west,y+225],[x-225,south,x+225,south+chair]]
  const R=[[7470,390,7870,2350],[7220,2500,7870,4050],[b,top,b+300,top+554],[6870,4200,7870,6600]]
- const d=Math.hypot(b-x,top-y)
- const from=round?[x+(b-x)*600/d,y+(top-y)*600/d]:[east,Math.min(top,south)]
- const stool=Math.round(round?d-600:top<=south?b-east:Math.hypot(b-east,top-south))
+ const r=600,cut=450,q=Math.sqrt(r*r-cut*cut)
+ // Exact projection on the circular arc, straight chord or its endpoint.
+ function nearest(px,py){
+   const u=Math.abs(px-x),v=Math.abs(py-y),d=Math.hypot(u,v)||1
+   let dx=u*r/d,dy=v*r/d
+   if(shape==='long' && dx>cut){dx=cut;dy=Math.min(v,q)}
+   if(shape==='wide' && dy>cut){dx=Math.min(u,q);dy=cut}
+   return [x+(px<x?-dx:dx),y+(py<y?-dy:dy)]
+ }
+ function distance(px,py){
+   const [m,n]=nearest(px,py)
+   if(Math.hypot(px-x,py-y)<r&&px>west&&px<east&&py>north&&py<south)
+     return Math.max(Math.hypot(px-x,py-y)-r,west-px,px-east,north-py,py-south)
+   return Math.hypot(px-m,py-n)
+ }
+ const from=nearest(b,top),stool=Math.round(distance(b,top))
+ // Exact eastern edge of the table expanded by the walking radius.
+ function boundary(v,rad){
+   if(v>h/2+rad)return -Infinity
+   const cap=(dy)=>Math.sqrt(Math.max(0,rad**2-dy**2))
+   if(shape==='long'){
+     if(v<=q)return x+cut+rad
+     if(v<=q*(1+rad/r))return x+cut+cap(v-q)
+   }
+   if(shape==='wide'&&v>cut*(1+rad/r))return x+q+cap(v-cut)
+   return x+Math.sqrt(Math.max(0,(r+rad)**2-v**2))
+ }
+ const arc=round?'M -600 0 A600 600 0 1 1 600 0 A600 600 0 1 1 -600 0 Z':
+   'M -450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V '+q+' A600 600 0 0 1 -450 '+q+' Z'
  const gap=west-edge,body=7220-east
  // Test the complete curved route with circular footprints. Sample at 5 mm in Y.
  // Only a verified polyline is returned. Distance to obstacles is 1-Lipschitz.
- const dist=(a,c)=>Math.min(round?Math.hypot(a-x,c-y)-600:Infinity,...[...L,...R,...(round?[]:[[west,north,east,south]])].map(([l,u,r,v])=>Math.hypot(Math.max(0,l-a,a-r),Math.max(0,u-c,c-v))))
+ const dist=(a,c)=>Math.min(distance(a,c),...[...L,...R].map(([l,u,r,v])=>Math.hypot(Math.max(0,l-a,a-r),Math.max(0,u-c,c-v))))
  function route(size){
    const points=[],rad=size/2+5
    const extra=dy=>Math.sqrt(rad*rad-dy*dy)
    for(let yy=1200;yy<=4600;yy+=5){
      let lo=4360+rad,hi=7870-rad
-     for(let [l,u,r,v] of L.concat(round?[]:[[west,north,east,south]])){
+     for(let [l,u,r,v] of L){
        const dy=Math.max(u-yy,0,yy-v)
        if(dy<=rad)lo=Math.max(lo,r+extra(dy))
      }
-     if(round && Math.abs(yy-y)<=600+rad)lo=Math.max(lo,x+Math.sqrt((600+rad)**2-(yy-y)**2))
+     lo=Math.max(lo,boundary(Math.abs(yy-y),rad))
      for(let [l,u,r,v] of R){
        const dy=Math.max(u-yy,0,yy-v)
        if(dy<=rad)hi=Math.min(hi,l-extra(dy))
@@ -41,6 +67,6 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
  }
  let lane=0,path=null
  for(const size of [800,700,600]){if(size<=Math.min(body,stool)&&(path=route(size))){lane=size;break}}
- return {x,y,w,h,west,east,north,south,gap,body,stool,edge,b,top,from,round,L,R,lane,path}
+ return {arc,q,x,y,w,h,west,east,north,south,gap,body,stool,edge,b,top,from,round,L,R,lane,path}
 }
 if(typeof module!=='undefined')module.exports=layout

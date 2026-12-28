@@ -15,9 +15,9 @@ svg{display:block;width:100%;height:auto;max-height:560px}figcaption{font-size:1
 @page{size:A4;margin:13mm}
 svg text{paint-order:stroke;stroke-width:0}svg text[fill="#963c1e"]{stroke:#fff8ec;stroke-width:27px}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:14px;padding:0}nav,.grid,#pdf{display:none}h1{font-size:29px;margin:0 0 10px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}section,figure{padding:10px}svg{max-height:285px}td,th{font-size:13px;padding:3px}h2{font-size:20px}p{margin:5px 0 9px}small,.note{font-size:13px}}
 </style>
-<nav><a href="../../index.html">居所志　/　首页</a><a href="../../current.html?v=fd1&view=plan&dims=1#dining">全屋 · 餐厅现状</a><a href="fold.pdf?v=fd1">下载对照图 ↓</a></nav>
+<nav><a href="../../index.html">居所志　/　首页</a><a href="../../current.html?v=fd2&view=plan&dims=1#dining">全屋 · 餐厅现状</a><a href="fold.pdf?v=fd2">下载对照图 ↓</a></nav>
 <h1>餐边柜加深，餐桌怎么摆？</h1>
-<p>把桌子的 <strong>900 短边放在餐边柜和钢琴之间</strong>。柜深 400 时，两人坐西侧和南侧，琴凳收好，东侧可留 810。圆桌展开后再把琴凳往沙发方向收。尺寸单位为毫米。</p>
+<p>把<strong>两条直边分别朝向餐边柜和钢琴</strong>，两边相距 900。柜深 400 时，两人坐西侧和南侧，琴凳收好，东侧可留 810。圆桌展开后再把琴凳往沙发方向收。尺寸单位为毫米。</p>
 <div class="grid">
 <section><div class="bar"><h2>餐厅试摆</h2><small>暂选 · 成品柜长 1500</small></div>
 <div id="choices"></div>
@@ -30,11 +30,11 @@ svg text{paint-order:stroke;stroke-width:0}svg text[fill="#963c1e"]{stroke:#fff8
 <h2>同样留出柜前 600，比较东侧通道</h2>
 <p class="note">每种摆法都把西侧桌沿留在距柜门 600 的位置。桌面从纵放折叠变为全圆，需把桌心往钢琴移 150。琴身贴墙，收凳按伸入琴下 150 计算。</p>
 <table><thead><tr><th>柜深</th><th>桌面</th><th>到琴身</th><th>居中收凳</th><th>南移收凳</th></tr></thead><tbody id="rows"></tbody></table>
-<p>折叠时按完整矩形外框保守计算，纵放指 1200 长边沿南北。展开时按圆弧到凳角的最近距离量，南移 400 才能用上圆弧让出的空间。琴凳若整张露在琴外，400 深柜配纵放桌仍余 660。</p>
+<p>按直径 1200 的圆桌两侧各折下 150 试算。两条直边各长约 794，另外两边保留圆弧。纵放时直边朝餐边柜和钢琴，横放时圆弧朝钢琴。琴凳南移后，最近点可能是折边端点或圆弧。琴凳若整张露在琴外，400 深柜配纵放桌仍余 660。</p>
 <p><b>日常用柜</b>　西座有人时不从椅背后过，也不在这里拉抽屉。若常取水、做咖啡，建议先收西椅。柜深按台面、门板和把手最突出的位置算。购买前量机器、插头、水箱和开盖空间。</p>
-<p class="note">试摆分支，现状图保留 300 深柜与直径 1200 圆桌。西座与南座各计 450 × 500，收椅假定外露 300。图中试走带仅验玄关中段至客厅，未计端盘、拉椅、弹奏者和多人交错。琴腿、踏板、桌脚及折边均待实物复核。</p>
+<p class="note">试摆分支，现状图保留 300 深柜与直径 1200 圆桌。西座与南座各计 450 × 500，收椅假定外露 300。图中试走带仅验玄关中段至客厅，未计端盘、拉椅、弹奏者和多人交错。琴腿、踏板、桌脚、折边和收合结构待实物复核。</p>
 </section>
-<script src="fold.js?v=fd1"></script>
+<script src="fold.js?v=fd2"></script>
 <script>
 const get=id=>document.getElementById(id)
 const groups=[
@@ -55,7 +55,7 @@ function diagram(a){
  box([5908,920,6558,1556],'#d6e3db','厨房')+box([7470,920,7870,2350],'#d6b590','玄关柜',true)+box(L[1],'#b68159','餐边柜 '+(edge-4360),true,20,'white')+
  box([4324,4023,4859,4820],'#c6c7ac','电视车',true)+box(R[1],'#364740','贴墙钢琴',true,18,'white')+
  box([6870,4200,7870,4820],'#48544f','沙发',false,95,'white')+box(L[3],'#d9a877','西',false,82)+box(L[4],'#d9a877','南',false,82)+
- box([west,north,east,south],'#f2c99f','',false,round?600:20)+label(x,y-90,round?'圆桌':'折叠',149)+label(x,y+107,round?'Ø 1200':'1200 × 900',135)+
+ '<path data-table="arc" transform="translate('+x+' '+y+') rotate('+(w>h?90:0)+')" d="'+a.arc+'" stroke="#855e3b" fill="#f2c99f" stroke-width="12"/>'+label(x,y-90,round?'圆桌':'折叠',149)+label(x,y+107,round?'Ø 1200':'1200 × 900',135)+
  box(R[2],'#867258','凳',true,30,'white')+label(4990,1190,'北 ↑  ·  mm',146)+label(7010,1240,'入户 ↓',147)+
  line(edge,2150,west,2150)+label((edge+west)/2,2018,gap,146,'#963c1e')+
  line(from[0],from[1],b,top)+label((from[0]+b)/2,Math.min(from[1],top)-155,stool,151,'#963c1e')+
@@ -67,7 +67,7 @@ function update(){
  get('results').innerHTML=[['柜前',a.gap],['桌到琴身',a.body],['桌到琴凳',a.stool<0?'叠 '+(-a.stool):a.stool]].map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')
  get('plan').innerHTML=diagram(a)
  get('caption').textContent=a.lane?'绿色为宽 '+a.lane+' 的连续试走带。红线标柜前留深和桌沿到凳角的近距。':'此状态未能画出宽 600 的连续试走带。负数表示琴凳与桌面投影重叠。'
- get('details').innerHTML=(a.gap<600?'<strong>柜前不足 600，西座要让位。</strong> ':'')+(a.lane?'东侧可通过 '+a.lane+' 宽的试走带。':'东侧未通过 600 试走。')+(state[2]==='play'||state[2]==='rise'?'弹琴时不建议借道。先收桌，再试坐起身。':a.round?'展开后若东侧再坐人，通道会被占用。':'桌子按外接矩形试放。')+'<div class="note">桌心距东墙 '+(7870-a.x)+'，距入户线 2880。'+(state[3]==='eat'?'座椅按人入座后的占地画。':'收椅预估向外露出 300。')+'</div>'
+ get('details').innerHTML=(a.gap<600?'<strong>柜前不足 600，西座要让位。</strong> ':'')+(a.lane?'东侧可通过 '+a.lane+' 宽的试走带。':'东侧未通过 600 试走。')+(state[2]==='play'||state[2]==='rise'?'弹琴时不建议借道。先收桌，再试坐起身。':a.round?'展开后若东侧再坐人，通道会被占用。':'两侧各折 150，保留原桌的两段圆弧。')+'<div class="note">桌心距东墙 '+(7870-a.x)+'，距入户线 2880。'+(state[3]==='eat'?'座椅按人入座后的占地画。':'收椅预估向外露出 300。')+'</div>'
 }
 get('choices').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const {i,j}=e.target.dataset;state[i]=groups[i][1][j];update();get('choices').querySelector('[data-i="'+i+'"][data-j="'+j+'"]').focus({preventScroll:true})}
 for(let d of [300,350,400])for(let s of d===400?['long','wide','open']:['long','open']){
