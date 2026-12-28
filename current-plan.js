@@ -1,11 +1,31 @@
+// 65S only. Keep the basin face, kitchen track and both 600 × 200 arms of the existing column.
+window.diningWall=(opt={},cold=window.coldLine(opt.cold||'inside'))=>{
+ const enabled=opt.alt==='65S' && !opt.eastStudy && !cold.outside
+ const thickness=enabled && String(opt.wall)!=='200'?120:200
+ const x=4160+thickness, start=1556, end=2580
+ return {enabled,thickness,x,start,end,span:end-start,across:7870-x,step:4360-x,
+  parts:[[4160,0,4360,start],[4160,start,x,end],[4160,end,4360,2980],[3760,2980,4360,3180]]}
+}
+// Distance to the east wall is measured from the most easterly point on the fixed dining table.
+window.pianoFit = (opt={}) => {
+ const gap=['0','100','150'].includes(String(opt.piano))?Number(opt.piano):100
+ const state=['play','rise'].includes(opt.seat)?opt.seat:'park'
+ const length=1550,depth=650,bench=300,span=554,wall=7870,table=6260
+ const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
+ const reach={park:150,play:350+bench,rise:350+bench+150}[state]
+ const left=front-reach, north=(top+bottom-span)/2
+ return {gap,state,depth,length,top,bottom,front,rear,reach,bench,span,left,north,
+   name:{park:'收凳',play:'弹奏',rise:'起身'}[state],
+   toBody:front-table,toBench:left-table,body:length+' × '+depth,stool:span+' × '+bench}
+}
 // Only the inside-fridge plan has these two comparison states. The table stays at (5760,3180).
-window.drinkStation = (cold,variant) => {
+window.drinkStation = (cold,variant,wall) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
   const depth=short?450:clear?0:300, length=short?900:clear?0:cold.side
-  const top=cold.sideTop, bottom=top+length, edge=4360+depth
+  const top=cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
   const dx=5760-edge,dy=clear?0:3180-bottom,r=Math.hypot(dx,dy)
-  return {key,short,clear,top,bottom,edge,length,depth,chair:5535-edge,gap:Math.round(r-500),
+  return {key,short,clear,top,bottom,edge,back,length,depth,chair:5535-edge,gap:Math.round(r-500),
     ex:5760-dx*500/r,ey:3180-dy*500/r, label:clear?'留空对照':short?'咖啡柜':'餐边柜',
     size:clear?'留空':length+' × '+depth}
 }
@@ -79,7 +99,8 @@ window.drawCurrentPlan = function(options={}){
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
  const study=options.eastStudy
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
- const bar=window.drinkStation(cold,study?'long':options.bar)
+ const dw=window.diningWall(options,cold)
+ const bar=window.drinkStation(cold,study?'long':options.bar,dw)
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
  const rust='#b34824', tile=options.tileId||(detail?'entry-tile':valetView?'valet-tile':'tile')
  const scene=study?study.scene:valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
@@ -184,7 +205,7 @@ window.drawCurrentPlan = function(options={}){
   rect(sink,teal,18)
   box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
   for(const j of [375,1125])oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
-  for(const z of [...alt.parts,...alt.walls,...alt.room,[4160,0,4360,2980],[3760,2980,4360,3180]])rect(z)
+  for(const z of [...alt.parts,...alt.walls,...alt.room,...dw.parts])rect(z)
   if(alt.source===65){
    path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')
    path('M4145 1460V2760','#325c81',23)
@@ -289,18 +310,21 @@ window.drawCurrentPlan = function(options={}){
  if(study)s+=study.furniture
  else{
  // 餐桌定位，琴和沙发沿东墙，电视在西墙
- if(!bar.clear)box(4360,bar.top,bar.depth,bar.length,wood,9)
+ if(!bar.clear)box(bar.back,bar.top,bar.depth,bar.length,wood,9)
  if(bar.short){
-  box(4390,1705,400,350,'#42524a',18)
-  box(4700,1730,60,300,'#81918a',10)
-  box(4390,2305,350,250,'#f1e6cc',18,line)
+  box(bar.back+30,1705,400,350,'#42524a',18)
+  box(bar.back+340,1730,60,300,'#81918a',10)
+  box(bar.back+30,2305,350,250,'#f1e6cc',18,line)
  }
  for(const y of [2180,3680])box(5535,y,450,500,pale,85,line)
  for(const y of [2192,4110])box(5535,y,450,55,line,15)
  oval(5760,3180,500,wood);oval(5760,3180,459,'#ddb58a')
- box(6970,2998,300,554,'#835c44',35)
- box(7120,2500,650,1550,'#654335',27);box(7150,2630,185,1290,paper,12)
- for(let i=0;i<42;i++){box(7150,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(7230,2633+i*30,105,14,W)}
+ const piano=window.pianoFit(options)
+ box(piano.left,piano.north,piano.bench,piano.span,'#835c44',35)
+ box(piano.front,piano.top,piano.depth,piano.length,'#654335',27)
+ const ivory=piano.front+30
+ box(ivory,2630,185,1290,paper,12)
+ for(let i=0;i<42;i++){box(ivory,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(ivory+80,2633+i*30,105,14,W)}
  box(6770,4200,1000,2100,"#343b36",119)
  for(let i=0;i<2;i++)box(6810,4330+i*940,734,914,'#555b52',97)
  box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
@@ -466,7 +490,7 @@ window.drawCurrentPlan = function(options={}){
   }
   text(3110,route?-726:-525,'家政',235);text(5488,route?-131:584,'厨房',235);text(7050,1110,'玄关',244)
   text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
-  if(bar.short){text(4585,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
+  if(bar.short){text(bar.back+225,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
   text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
   text(7513,3140,'钢',202);text(7513,3390,'琴',202);text(7300,5260,'沙发',232)
  }
