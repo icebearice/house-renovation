@@ -47,7 +47,7 @@ window.planAtlas = (() => {
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl1#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl2#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'

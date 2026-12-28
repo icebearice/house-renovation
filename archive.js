@@ -15,10 +15,10 @@
 
     ['电视左边 · 一列两层斗柜','current.html?v=sf65&view=plan&dims=1#living','客厅 窗帘 地毯 圆边几 电视墙 电视车 斗柜 叠放 560 1100 1100'],
     ['电视墙 · 沙发视角','topics/living/index.html?v=sf65#wall','柜顶 立面 车位 过道 843 973'],
-    ['洗漱台嵌柜与北排联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl1#recess','双龙头 清洁柜 独厕 450 洗地机'],
+    ['洗漱台嵌柜与北排联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl2#recess','双龙头 清洁柜 独厕 450 洗地机'],
     ['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?view=north&hob=1','一字型 北灶 东台 灶具 切配 1148 860'],
     ['厨房 11 · 横台与客厅转角','topics/living/kitchen-11.html','厨房 家政 直线玻璃门 餐边柜 冰箱 万能台 523 843'],
-    ['厨房 11 · 五页图册','topics/living/kitchen-11.pdf?v=cl1','厨房 PDF'],
+    ['厨房 11 · 五页图册','topics/living/kitchen-11.pdf?v=cl2','厨房 PDF'],
     ['折叠圆桌 · 餐边柜深 400 试摆','topics/living/fold.html?v=fd2','餐厅 1200 900 810 咖啡柜 琴凳 通行'],
     ['圆桌 1200 · 两人坐下后的通道','current.html?v=sf65&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
     ['餐边柜到玄关柜和钢琴','current.html?v=sf65&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
