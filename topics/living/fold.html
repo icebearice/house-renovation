@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折叠圆桌与餐边柜 · 居所志</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1110px;padding:0 24px 32px;background:#f6f3ec;color:#233d36;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+nav,.bar,.options,.results{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{border-bottom:1px solid #cecbbf;padding:18px 0;font-size:14px;flex-wrap:wrap}
+a{color:#185747;text-underline-offset:4px}h1,h2{font-family:Songti SC,serif;line-height:1.25}h1{font-size:clamp(26px,4vw,42px);margin:24px 0 7px}h2{font-size:23px;margin:0 0 12px}
+p{margin:6px 0 14px}small,.note{font-size:14px;color:#53655f}strong{color:#95452b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0}section,figure{margin:0;background:#fffef9;border:1px solid #dedacc;border-radius:18px;padding:22px;min-width:0}
+figure{padding:14px;display:flex;flex-direction:column;justify-content:center}.options{justify-content:flex-start;flex-wrap:wrap;gap:6px}button{font:inherit;font-size:15px;border:1px solid #cbcfc7;background:#faf8f2;color:#27443a;padding:8px 13px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#20554b;color:white;border-color:#20554b}label{font-size:14px;font-weight:700;display:block;margin:12px 0 5px}
+.results{padding:10px 0;border-block:1px solid #ddd9ce;margin-top:18px;gap:2px}.results div{flex:1;text-align:center;font-size:14px}.results b{display:block;font-size:25px;color:#98472a;line-height:1.35}
+svg{display:block;width:100%;height:auto;max-height:560px}figcaption{font-size:14px;padding:8px 2px 0}table{border-collapse:collapse;width:100%;text-align:center;font-size:15px}td,th{border-bottom:1px solid #e0dbd2;padding:9px 1px}th{background:#ebf0eb}tbody tr.hi{background:#f7e8d6}#details{margin-top:10px}#sheet{display:none}
+@media(max-width:810px){body{max-width:620px;padding:0 12px 18px}.grid{display:flex;flex-direction:column;gap:12px;margin:14px 0}section,figure{padding:13px}figure{padding:8px}nav{padding:12px 0}button{padding:7px 10px;font-size:14px}table,td,th,.results div{font-size:13px}h2{font-size:20px}.results b{font-size:21px}#details{font-size:15px}label{margin-top:9px}}
+@page{size:A4;margin:13mm}
+svg text{paint-order:stroke;stroke-width:0}svg text[fill="#963c1e"]{stroke:#fff8ec;stroke-width:27px}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:14px;padding:0}nav,.grid,#pdf{display:none}h1{font-size:29px;margin:0 0 10px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}section,figure{padding:10px}svg{max-height:285px}td,th{font-size:13px;padding:3px}h2{font-size:20px}p{margin:5px 0 9px}small,.note{font-size:13px}}
+</style>
+<nav><a href="../../index.html">居所志　/　首页</a><a href="../../current.html?v=fd1&view=plan&dims=1#dining">全屋 · 餐厅现状</a><a href="fold.pdf?v=fd1">下载对照图 ↓</a></nav>
+<h1>餐边柜加深，餐桌怎么摆？</h1>
+<p>把桌子的 <strong>900 短边放在餐边柜和钢琴之间</strong>。柜深 400 时，两人坐西侧和南侧，琴凳收好，东侧可留 810。圆桌展开后再把琴凳往沙发方向收。尺寸单位为毫米。</p>
+<div class="grid">
+<section><div class="bar"><h2>餐厅试摆</h2><small>暂选 · 成品柜长 1500</small></div>
+<div id="choices"></div>
+<div aria-live="polite"><div class="results" id="results"></div><div id="details"></div></div>
+</section>
+<figure><div id="plan"></div><figcaption id="caption"></figcaption></figure>
+</div>
+<div id="sheet"></div>
+<section>
+<h2>同样留出柜前 600，比较东侧通道</h2>
+<p class="note">每种摆法都把西侧桌沿留在距柜门 600 的位置。桌面从纵放折叠变为全圆，需把桌心往钢琴移 150。琴身贴墙，收凳按伸入琴下 150 计算。</p>
+<table><thead><tr><th>柜深</th><th>桌面</th><th>到琴身</th><th>居中收凳</th><th>南移收凳</th></tr></thead><tbody id="rows"></tbody></table>
+<p>折叠时按完整矩形外框保守计算，纵放指 1200 长边沿南北。展开时按圆弧到凳角的最近距离量，南移 400 才能用上圆弧让出的空间。琴凳若整张露在琴外，400 深柜配纵放桌仍余 660。</p>
+<p><b>日常用柜</b>　西座有人时不从椅背后过，也不在这里拉抽屉。若常取水、做咖啡，建议先收西椅。柜深按台面、门板和把手最突出的位置算。购买前量机器、插头、水箱和开盖空间。</p>
+<p class="note">试摆分支，现状图保留 300 深柜与直径 1200 圆桌。西座与南座各计 450 × 500，收椅假定外露 300。图中试走带仅验玄关中段至客厅，未计端盘、拉椅、弹奏者和多人交错。琴腿、踏板、桌脚及折边均待实物复核。</p>
+</section>
+<script src="fold.js?v=fd1"></script>
+<script>
+const get=id=>document.getElementById(id)
+const groups=[
+ ['柜体总深',[300,350,400],['300','350','400']],
+ ['桌面',['long','wide','open'],['纵放 1200','横放 1200','展开圆桌']],
+ ['琴凳',['park','down','out','play','rise'],['居中收','往南收','全露出','弹奏','起身']],
+ ['用餐状态',['eat','store'],['西、南两人坐','两椅收起']],
+ ['定位',['rim','center'],['柜前留 600','沿用原桌心']]
+]
+const state=[400,'long','park','eat','rim']
+function diagram(a){
+ const {x,y,w,h,west,east,north,south,gap,body,stool,edge,b,top,from,round,L,R,path,lane}=a
+ function label(x,y,s,size=144,color='#25433e',rot=0){return '<text text-anchor="middle" dominant-baseline="central" transform="translate('+x+' '+y+') rotate('+rot+')" font-size="'+size+'" font-weight="600" fill="'+color+'">'+s+'</text>'}
+ function box([l,u,r,v],color,s='',turn=false,rad=16,ink='#274039'){return '<rect x="'+l+'" y="'+u+'" width="'+(r-l)+'" height="'+(v-u)+'" rx="'+rad+'" fill="'+color+'" stroke="#655346" stroke-width="9"/>'+label((l+r)/2,(u+v)/2,s,144,ink,turn?-90:0)}
+ function line(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#9d4222" stroke-width="16"/>'+[[x1,y1],[x2,y2]].map(([m,n])=>'<circle cx="'+m+'" cy="'+n+'" r="27" fill="#9d4222"/>').join('')}
+ return '<svg viewBox="4200 910 3830 3920" role="img" aria-label="北向上，西柜、餐桌、东侧琴凳和钢琴，南接沙发"><rect x="4360" y="920" width="3510" height="3900" fill="#f7eddf"/><path stroke="#35463f" stroke-width="80" d="M4320 920v2260M7910 920v3910"/>'+
+ (path?'<polyline fill="none" stroke="#a6d9c8" stroke-linejoin="round" stroke-width="'+lane+'" points="'+path.map(p=>p.join(',')).join(' ')+'"/><polyline fill="none" stroke="#2b6e5d" stroke-width="16" stroke-dasharray="53 35" points="'+path.map(p=>p.join(',')).join(' ')+'"/>':'')+
+ box([5908,920,6558,1556],'#d6e3db','厨房')+box([7470,920,7870,2350],'#d6b590','玄关柜',true)+box(L[1],'#b68159','餐边柜 '+(edge-4360),true,20,'white')+
+ box([4324,4023,4859,4820],'#c6c7ac','电视车',true)+box(R[1],'#364740','贴墙钢琴',true,18,'white')+
+ box([6870,4200,7870,4820],'#48544f','沙发',false,95,'white')+box(L[3],'#d9a877','西',false,82)+box(L[4],'#d9a877','南',false,82)+
+ box([west,north,east,south],'#f2c99f','',false,round?600:20)+label(x,y-90,round?'圆桌':'折叠',149)+label(x,y+107,round?'Ø 1200':'1200 × 900',135)+
+ box(R[2],'#867258','凳',true,30,'white')+label(4990,1190,'北 ↑  ·  mm',146)+label(7010,1240,'入户 ↓',147)+
+ line(edge,2150,west,2150)+label((edge+west)/2,2018,gap,146,'#963c1e')+
+ line(from[0],from[1],b,top)+label((from[0]+b)/2,Math.min(from[1],top)-155,stool,151,'#963c1e')+
+ (lane?label(5930,4450,'试走 '+lane,156):label(5890,4450,'东侧受限',145,'#963c1e'))+'</svg>'
+}
+function update(){
+ const a=layout(...state)
+ get('choices').innerHTML=groups.map(([name,vals,labels],i)=>'<div role="group" aria-label="'+name+'"><label>'+name+'</label><div class="options">'+vals.map((v,j)=>'<button data-i="'+i+'" data-j="'+j+'" aria-pressed="'+(v===state[i])+'">'+labels[j]+'</button>').join('')+'</div></div>').join('')
+ get('results').innerHTML=[['柜前',a.gap],['桌到琴身',a.body],['桌到琴凳',a.stool<0?'叠 '+(-a.stool):a.stool]].map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')
+ get('plan').innerHTML=diagram(a)
+ get('caption').textContent=a.lane?'绿色为宽 '+a.lane+' 的连续试走带。红线标柜前留深和桌沿到凳角的近距。':'此状态未能画出宽 600 的连续试走带。负数表示琴凳与桌面投影重叠。'
+ get('details').innerHTML=(a.gap<600?'<strong>柜前不足 600，西座要让位。</strong> ':'')+(a.lane?'东侧可通过 '+a.lane+' 宽的试走带。':'东侧未通过 600 试走。')+(state[2]==='play'||state[2]==='rise'?'弹琴时不建议借道。先收桌，再试坐起身。':a.round?'展开后若东侧再坐人，通道会被占用。':'桌子按外接矩形试放。')+'<div class="note">桌心距东墙 '+(7870-a.x)+'，距入户线 2880。'+(state[3]==='eat'?'座椅按人入座后的占地画。':'收椅预估向外露出 300。')+'</div>'
+}
+get('choices').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const {i,j}=e.target.dataset;state[i]=groups[i][1][j];update();get('choices').querySelector('[data-i="'+i+'"][data-j="'+j+'"]').focus({preventScroll:true})}
+for(let d of [300,350,400])for(let s of d===400?['long','wide','open']:['long','open']){
+ const a=layout(d,s),v=layout(d,s,'down')
+ get('rows').innerHTML+='<tr class="'+(d===400&&s==='long'?'hi':'')+'">'+[d,({long:'纵放',wide:'横放',open:'展开'})[s],a.body,a.stool,v.stool].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+}
+for(const [s,b,t] of [['long','park','日常纵放 · 居中收凳'],['open','down','展开圆桌 · 琴凳南移 400']])get('sheet').innerHTML+='<figure>'+diagram(layout(400,s,b))+'<figcaption>'+t+'，柜深 400</figcaption></figure>'
+update()
+</script>
+</html>
