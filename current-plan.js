@@ -1,3 +1,15 @@
+// 数值沿用厨房 06 A 北移版。原点为入户墙端，向南为正。
+window.coldLine = value => {
+  const outside = value !== 'inside'
+  const side = outside && Number(value)>=1000 && Number(value)<=1500 ? Math.round(Number(value)) : outside ? 1200 : 1500
+  const sideTop = 3180-side
+  const reserve = outside ? 54 : 124
+  const fridge = outside ? sideTop-850 : 606
+  const door = outside ? fridge-reserve : 1556
+  const end = door-100
+  return {outside,side,sideTop,reserve,fridge,door,end,bench:end-426,west:outside?end-606:0,
+    back:2180-door,storage:end-526,key:outside?String(side):'inside'}
+}
 // 单位 mm。总图以北侧餐厅墙为 y=0，西墙为 x=0。卫浴切换时保留次卧门线。
 // 北侧卫浴与卧室凹位采用同一组选项，图和尺寸卡共用这些量线。
 window.alternatives58 = {"A":{"id":"A","wet":[700,0,2070,1230],"cab":[0,1350,700,2150],"dry":[700,1350,1550,2150],"bowl":[3485,120,3935,820],"sink":[3610,1460,4160,2960],"wc":[3260,120,4160,1320],"tub":[0,0,700,1230],"rail":[1532,1350,1568,2150],"door":[750,1230,1500,1350],"wcDoor":[3090,520,3260,1320],"parts":[[2070,0,2190,1350],[0,1230,750,1350],[1500,1230,2070,1350],[0,2150,1550,2270]],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"room":[[1200,2270,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2270,1130,2820],"gap":710,"top":2270,"cw":800},"B":{"id":"B","wet":[0,940,1490,2140],"cab":[0,0,700,820],"dry":[700,0,1540,820],"bowl":[3485,120,3935,820],"sink":[3610,1460,4160,2960],"wc":[3260,120,4160,1320],"tub":null,"rail":[1522,0,1558,820],"door":[735,820,1455,940],"wcDoor":[3090,520,3260,1320],"parts":[[0,820,735,940],[1455,820,1610,940],[1490,940,1610,2140],[0,2140,1610,2260]],"walls":[[3090,0,4160,120],[3090,1320,4160,1440],[3090,120,3260,520]],"room":[[1200,2260,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2260,1130,2810],"gap":720,"top":2260,"cw":820},"C":{"id":"C","wet":[3060,120,4160,1340],"cab":[3260,2280,4160,2980],"dry":[3260,1460,4160,2280],"bowl":[0,225,700,675],"sink":[0,1020,1500,1570],"wc":[0,0,1200,900],"tub":null,"rail":[3242,1460,3278,2280],"door":[3320,1340,4070,1460],"wcDoor":[1200,50,1370,850],"parts":[[2940,0,4160,120],[2940,120,3060,1340],[2940,1340,3320,1460],[4070,1340,4160,1460],[3240,2280,3260,2980],[3240,2980,3760,3100],[0,2190,1320,2310]],"walls":[[0,900,1500,1020],[1200,0,1370,50],[1200,850,1370,900]],"room":[[1200,2310,1320,2380],[1200,2380,1420,2500],[2320,2380,2520,2500],[2400,2500,2520,5380]],"ward":[30,2310,1130,2860],"gap":670,"top":2310,"cw":900}}
@@ -55,6 +67,7 @@ window.drawCurrentPlan = function(options={}){
  const {mini=false,room="all",tub=true,fold=false,route=false,detail=false,entryState='open',valetSite='near',valetView=false,valetOpen=false}=options
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
  const study=options.eastStudy
+ const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
  const rust='#b34824', tile=options.tileId||(detail?'entry-tile':valetView?'valet-tile':'tile')
  const scene=study?study.scene:valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
@@ -90,7 +103,7 @@ window.drawCurrentPlan = function(options={}){
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,"#f6eddb")
  box(0,2500,2400,2880,sand);box(0,5500,4174,2891,sand)
  box(m.west,m.south,4174-m.west,m.oldSouth-m.south,sand)
- box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,1556,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
+ box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,cold.door,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
  box(0,0,4160,2380,"#e9ebe0");box(0,base,bay,2500-base,sand)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,'url(#'+tile+')' )
  // 北侧洗烘、厨房和入户
@@ -106,10 +119,11 @@ window.drawCurrentPlan = function(options={}){
  box(5908,-924,650,600,'#edc387',0,line,9)
  box(5908,-324,650,750,teal,8);box(5983,-324,480,750,aqua,38)
  path('M6516 51H6400',W,21)
- box(5908,426,650,1030,'#f8ddab',0,line,9)
- box(4360,-124,600,730,'#b78055');box(4360,606,600,850,'#96aaa4',18)
- box(4360,1456,680,100,teal,6)
- path('M4360 -924V-124M5040 1556H5908V1456M6558 0V1456',teal,23,'none','57 39')
+ box(5908,426,650,cold.bench,'#f8ddab',0,line,9)
+ box(4360,-124,600,730,'#b78055');if(cold.west)box(4360,606,600,cold.west,pale,0,line,8)
+ box(4360,cold.fridge,600,850,'#96aaa4',18)
+ box(4360,cold.end,680,100,teal,6)
+ path('M4360 -924V-124M5040 '+cold.door+'H5908V'+cold.end+'H6558V0',teal,23,'none','57 39')
  }
  // 厨房专题与卫浴底图在独厕北侧的墙面相差 120。保留两条线，不默认为通行余量。
  box(3090,-120,1270,120,'#b96d434f')
@@ -263,7 +277,7 @@ window.drawCurrentPlan = function(options={}){
  if(study)s+=study.furniture
  else{
  // 餐桌定位，琴和沙发沿东墙，电视在西墙
- box(4360,1680,300,1500,wood,9)
+ box(4360,cold.sideTop,300,cold.side,wood,9)
  for(const y of [2180,3680])box(5535,y,450,500,pale,85,line)
  for(const y of [2192,4110])box(5535,y,450,55,line,15)
  oval(5760,3180,500,wood);oval(5760,3180,459,'#ddb58a')
@@ -413,8 +427,8 @@ window.drawCurrentPlan = function(options={}){
  if(!mini){
   const areas={
    entry:'M6650 0H7870V2380H6650Z',
-   kitchen:'M2190 -1574H6638V0H6558V1556H4360V0H2190Z',
-   living:'M4360 1556H6620V2380H7870V7271H4294V3180H4360Z',
+   kitchen:'M2190 -1574H6638V0H6558V'+cold.door+'H4360V0H2190Z',
+   living:'M4360 '+cold.door+'H6620V2380H7870V7271H4294V3180H4360Z',
    wash:'M0 0H4160V2980H3540V1550H'+x+'V'+bottom+'H0Z',
    guest:'M0 '+base+'H'+bay+'V2500H2400V5380H0Z',
    main:'M0 5500H2520V4403H4174V8391H0Z',
@@ -434,8 +448,8 @@ window.drawCurrentPlan = function(options={}){
    s+='<a href="#'+r.id+'" class="zone'+(active?' chosen':'')+'" aria-label="查看'+r.name+'"><path d="'+areas[r.id]+'"/></a>'
   }
   text(3110,route?-726:-525,'家政',235);text(5488,route?-131:584,'厨房',235);text(7050,1110,'玄关',244)
-  text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,941,'万能台',160);text(4660,1031,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
-  text(4510,2350,'餐',195);text(4510,2580,'边',195);text(4510,2810,'柜',195)
+  text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
+  text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)
   text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
   text(7513,3140,'钢',202);text(7513,3390,'琴',202);text(7300,5260,'沙发',232)
  }

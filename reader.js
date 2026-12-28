@@ -33,6 +33,7 @@ function planReader(preview, redraw) {
     const id = query.get('opt')
     change(variants.has(id) ? id : preview)
     Object.assign(options, {
+      cold:window.coldLine?.(query.get('cold')).key,
       dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
       beams:query.get('beams')==='1', fold:query.get('fold') === '1', route:query.get('route') === '1',
       valetSite:query.get('site') === 'far' ? 'far' : 'near',
@@ -69,6 +70,7 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
+      cold:options.cold,
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
       beams:options.beams && '1', fold:options.fold && '1', route:options.route && '1',
