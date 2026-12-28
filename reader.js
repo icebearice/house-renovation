@@ -38,7 +38,7 @@ function planReader(preview, redraw) {
       sofa:query.get('sofa')==='100'?100:0,
       piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):0,
       seat:['play','rise'].includes(query.get('seat'))?query.get('seat'):'park',
-      bar:['short','clear'].includes(query.get('bar'))&&(!query.get('cold')||query.get('cold')==='inside')?query.get('bar'):'long',
+      bar:'long',
       cold:window.coldLine?.(query.get('cold') || 'inside').key,
       dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
       beams:query.get('beams')==='1', fold:query.get('fold') === '1', route:query.get('route') === '1',

@@ -65,7 +65,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=sofa2p6"></script><script src="current-plan.js?v=sofa2p6"></script>
+<script src="current-data.js?v=span1"></script><script src="current-plan.js?v=span1"></script>
 <style>.figure .quick{grid-template-columns:repeat(5,minmax(0,1fr)) 1.8fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style><link rel="stylesheet" href="atlas.css?v=beam02"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style></head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
@@ -93,8 +93,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <div id="fridgeCases" class="coldOptions" role="group" aria-label="厨房冰箱与成品餐柜对照">
 <div id="coldSummary"></div><div><button data-cold="inside">门内优先</button><button data-cold="1500">门外 1500</button><button data-cold="1200">门外 1200</button><button data-cold="1000">门外 1000</button></div></div>
-<div class="coldOptions" id="barCases" hidden role="group" aria-label="餐边柜对照">
-<div>固定圆桌 · 比较西侧柜子</div><div><button data-bar="long">原柜 1500</button><button data-bar="short">咖啡柜 900</button><button data-bar="clear">留空对照</button></div></div>
 <div class="coldOptions" id="pianoCases" hidden role="group" aria-label="东墙立式钢琴">
 <div>钢琴 1550 × 650　·　琴背离墙</div>
 <div><button data-piano="0">贴墙试尺</button><button data-piano="100">原留 100</button><button data-piano="150">留 150</button></div>
@@ -103,7 +101,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="coldOptions" id="sofaCases" hidden><div id="sofaTitle" aria-live="polite"></div>
 <div role="group" aria-label="沙发沿墙宽度"><button data-sofawidth="2600">当前 2600</button><button data-sofawidth="2100">原案 2100</button></div>
 <div><button data-sofa="0">贴墙试尺</button><button data-sofa="100">原留 100</button></div></div>
-<div id="map"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
+<div id="map"></div><div hidden id="frontSpans" aria-live="polite" style="margin:9px 0 6px;font-size:14px;color:#155549;line-height:1.65"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
 <div class="coldOptions" id="wallCompare" hidden>
 <div id="wallSpan" aria-live="polite"></div><div><button data-dining-wall="bath">让给卫浴</button><button data-dining-wall="200">原墙 200</button><button data-dining-wall="dining">旧案给餐厅</button></div>
 <p id="wallDetail" style="font-size:13px;margin:5px 0"></p></div>
@@ -112,7 +110,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <details style="margin-top:6px"><summary style="cursor:pointer">琴凳怎么算？为什么要留缝？</summary>
 <p>琴凳宽 554、深 300。收起露 150，弹奏时近边距琴前 350，起身再后撤 150。余量只量到琴凳外沿，未计人体、踏板和拉椅。实际要看琴凳能收进多深。</p>
 <p><a href="https://member.jp.yamaha.com/topics/myujin/2015/wm-6063">雅马哈</a>与<a href="https://www.kawai.jp/column/20241031/">卡瓦依</a>的摆放建议均为琴背留 100～150。选定实琴后按说明书、踢脚线和脚轮复核。</p></details>
-<a href="topics/living/tables.html?v=tbl1">圆桌还是长桌 ↗</a>　<a href="topics/living/piano.pdf?v=sofa2p6">卫浴、钢琴与沙发 · 图册 ↓</a></div>
+<a href="topics/living/tables.html?v=span1">圆桌还是长桌 ↗</a>　<a href="topics/living/piano.pdf?v=span1">卫浴、钢琴与沙发 · 图册 ↓</a></div>
 <div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
@@ -203,8 +201,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=beam02"></script>
-<script src="atlas.js?v=tbl1"></script>
-<script src="reader.js?v=sofa2p6"></script>
+<script src="atlas.js?v=span1"></script>
+<script src="reader.js?v=span1"></script>
 <script>
 const {revision,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -218,7 +216,6 @@ for(const key of ['piano','seat','sofa','sofawidth']){
    draw()
  })
 }
-document.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{opts.bar=b.dataset.bar;draw()})
 document.querySelectorAll('[data-cold]').forEach(b=>b.onclick=()=>{opts.cold=b.dataset.cold;if(opts.cold!=='inside')opts.bar='long';draw()})
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 el('revision').textContent='更新至'+revision
@@ -265,18 +262,20 @@ function draw(){
  el('wallCompare').querySelector('[data-dining-wall=dining]').hidden=cold.outside
  el('wallSpan').textContent=opts.room==='dining'?'餐边柜后墙 → 入户左墙　'+dw.across+' mm':'东侧隔墙 '+dw.thickness+' · 独厕宽 '+(dw.west-3260)+' mm'
  el('wallDetail').textContent=dw.bath?(opts.room==='dining'?'墙面与 L 柱齐平，80 留给卫浴。墙距不随钢琴变化。':'独厕增加 80。洗漱台北段深 630，靠柱一段深 550。'):(dw.step?'旧案只在餐侧退 80，柱子不动。':'原墙 200，独厕宽 900，盆台深 550。')
- el('barCases').hidden=cold.outside||opts.room!=='dining'
- document.querySelectorAll('[data-bar]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bar===bar.key))
  el('coldSummary').textContent=(cold.outside?'门外试排':'门内优先')+'　'+bar.label+(bar.clear?'':' '+bar.length)+' · 万能台 '+cold.bench+' × 650'
  document.querySelectorAll('[data-cold]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cold===cold.key))
  renderDrawing()
  reader.update(list[opts.room])
  window.planAtlas.display(opts)
+ const spans=window.diningSpans(bar,p)
+ const showSpan=el('dimensions').checked && ['all','dining'].includes(opts.room) && spans.entry && spans.keys
+ el('frontSpans').hidden=!showSpan
+ el('frontSpans').textContent=showSpan?'从'+bar.label+'前沿量，到玄关柜 '+spans.entry.mm+' mm，到钢琴 '+spans.keys.mm+' mm。间距未扣餐椅。':''
  if(!el('fridgeCases').hidden){
   const topic=el('viewLabel')
   topic.href=cold.outside?'topics/living/kitchen-10.html?v=sofa2p6&cold='+cold.key+'#try':'topics/living/kitchen.html?v=sofa2p6#view'
   topic.textContent=cold.outside?'冰箱开门与动线 ↗':'厨房平面与动线 ↗'
-  if(opts.room==='dining'&&!cold.outside){topic.href='topics/living/coffee.html?v=sofa2p6&bar='+bar.key;topic.textContent='咖啡柜详图 ↗'}
+  if(opts.room==='dining'&&!cold.outside){topic.href='topics/living/tables.html?v=span1';topic.textContent='餐桌形状对比 ↗'}
  }
 }
 function renderDrawing(){

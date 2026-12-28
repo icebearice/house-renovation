@@ -14,23 +14,23 @@ aside{border-left:4px solid #bd7c52;margin:20px 0 15px;padding:4px 0 4px 15px}as
 @page{size:A4;margin:12mm}
 @media print{body{background:white;font-size:13px}main{padding:0;max-width:none}nav,.switch{display:none}header{margin:0 0 12px}.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}article,article:first-child{padding:8px}h1{font-size:29px}h2{font-size:16px}article p,.tip,footer{font-size:12px}th,td{font-size:13px;padding:6px 2px}aside{margin:15px 0}}
 </style></head><body><main>
-<nav><a href="../../index.html">← 居所志</a><a href="../../current.html?v=tbl1&amp;view=plan&amp;dims=1#dining">回餐厅平面 ↗</a><a href="tables.pdf?v=tbl1" download>一页对照 ↓</a></nav>
+<nav><a href="../../index.html">← 居所志</a><a href="../../current.html?v=span1&amp;view=plan&amp;dims=1#dining">回餐厅平面 ↗</a><a href="tables.pdf?v=span1" download>一页对照 ↓</a></nav>
 <header><div><div class="k">餐厅　 /　桌形比较　·　试摆</div><h1>两人日常，先选圆桌</h1>
-<p>同一个桌心，同样南北对坐。看去厨房、取咖啡和经过钢琴时，哪里要让步。</p></div>
-<div class="switch" role="group" aria-label="切换柜型"><button data-bar="long" aria-pressed="true">餐边柜 1500 × 300</button><button data-bar="short" aria-pressed="false">咖啡柜 900 × 450</button></div></header>
+<p>同一个桌心，同样南北对坐。看去厨房、取杯子和经过钢琴时，哪里要让步。</p></div>
+</header>
 <p class="tip" id="context"></p>
 <div class="plans" id="plans"></div>
 <table aria-label="日常餐桌尺寸与四周余量"><thead><tr><th>图上距离 · mm</th><th>圆桌</th><th>横长桌</th><th>竖长桌</th></tr></thead><tbody id="facts"></tbody></table>
 <p class="tip" id="why" aria-live="polite"></p>
-<p class="tip"><b>把长桌缩到同宽呢？</b> 试 1000 × 800，桌面面积和圆桌接近。长柜前同样余 600，北椅背到门槽多 100，但短柜角至桌沿仅约 492，比圆桌少约 132。</p>
+<p class="tip"><b>把长桌缩到同宽呢？</b> 试 1000 × 800，桌面面积和圆桌接近。长柜前同样余 600，北椅背到门槽多 100，两侧最窄处与圆桌相同。长桌的直角会伸进转弯的位置。</p>
 <aside><h2>聚餐时，沿南北方向拉长</h2><p>可试拉成 1600～1800 的椭圆桌。若原地拉到 1800，北椅背距厨房门槽仅剩 224，聚餐要把桌子往客厅挪，移开琴凳。先用实物试坐 6 人，8 人还受端部弧度和桌腿影响。</p></aside>
-<footer>桌心距东墙 2110，距入户线 3180。椅子按 450 × 500、北椅贴桌沿计算。钢琴深 650，背距暂取 0，收凳露出 150。柜角量最近直线，长桌按直角计算。以上为平面试排，拉椅、开柜和人体活动另计。</footer>
+<footer>桌心距东墙 2110，距入户线 3180。椅子按 450 × 500、北椅贴桌沿计算。钢琴深 650，背距暂取 0，收凳露出 150。长桌按直角计算，柜深含安装占位。以上为平面试排，拉椅、开柜和人体活动另计。</footer>
 </main>
-<script src="../../current-plan.js?v=sofa2p6"></script>
+<script src="../../current-plan.js?v=span1"></script>
 <script>
 const cx=5760,cy=3180, kitchen=coldLine('inside'),wall=diningWall({alt:'65S'}),piano=pianoFit(),sofa=sofaFit()
 const choices=[
- ['01　圆桌','直径 1000',1000,1000,'从厨房出来绕向咖啡柜，圆弧把最容易碰到的桌角让了出来。'],
+ ['01　圆桌','直径 1000',1000,1000,'桌沿到餐边柜 600。往厨房或餐边柜转身时，弧形桌沿让出了四角。'],
  ['02　长桌横放','1200 × 800',1200,800,'北椅离厨房更远，两人隔桌坐得近。桌子向柜子和钢琴各伸出 100。'],
  ['03　长桌竖放','800 × 1200',800,1200,'两侧更宽，但坐在两端相隔 1200，北椅离厨房更近。若换到长边坐，椅子会占两侧。']
 ]
@@ -57,7 +57,7 @@ function draw(m,i,b){
  rect(4360,1456,680,100,'#58746c');line(5040,1556,6558,1556,'#718e7e')
  label(5480,1410,'厨房口');label(7090,1750,'玄关');label(4120,3080,'L 柱',110,'white')
  rect(b.back,b.top,b.depth,b.length,'#bb8054',22)
- label(b.back+b.depth/2,b.top+b.length/2,b.short?'咖啡柜':'餐边柜',140,'#fff',-90)
+ label(b.back+b.depth/2,b.top+b.length/2,'餐边柜',140,'#fff',-90)
  rect(piano.left,piano.north,200,piano.span,'#926549',24)
  rect(piano.front,piano.top,piano.depth,piano.length,'#634437',29)
  rect(piano.front+32,2630,170,1290,'#fff9ec')
@@ -69,20 +69,19 @@ function draw(m,i,b){
  rect(m.left,m.n,m.w,m.h,'#c28857',i?0:500)
  rect(m.left+32,m.n+32,m.w-64,m.h-64,'#f0cba6',i?0:468)
  label(cx,cy,i?m.w+'×'+m.h:'Ø1000',i===2?123:146)
- dim(b.edge,b.bottom,m.x,m.y,m.cab,b.short?-60:0,b.short?140:0)
+ dim(b.edge,b.bottom,m.x,m.y,m.cab)
  dim(m.r,3180,piano.left,3180,m.bench)
  dim(cx,1556,cx,m.n-500,m.door)
  return '<article><div class="pair"><h2>'+m.name+'</h2><small>'+m.size+'</small></div>'+s+'</svg><p>'+m.reason+'</p></article>'
 }
-function show(key){
- const short=key==='short',b=drinkStation(kitchen,key,wall),rows=choices.map((_,i)=>measure(i,b))
- document.querySelectorAll('[data-bar]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.bar===key))
- document.getElementById('context').textContent='北 ↑　单位 mm　·　'+(short?'咖啡柜 900 × 450':'餐边柜 1500 × 300')+'　·　图中三条线分别量到柜子、收起的琴凳和厨房门槽。'
+function show(){
+ const b=drinkStation(kitchen,'long',wall),rows=choices.map((_,i)=>measure(i,b))
+ const spans=diningSpans(b,piano)
+ document.getElementById('context').textContent='北 ↑　单位 mm　·　餐边柜 1500 × 300。柜前沿到玄关柜 '+spans.entry.mm+'，到贴墙钢琴 '+spans.keys.mm+'。三张图家具位置固定。'
  document.getElementById('plans').innerHTML=rows.map((m,i)=>draw(m,i,b)).join('')
  const row=(title,values)=>'<tr><td>'+title+'</td>'+values.map(n=>'<td>'+n+'</td>').join('')+'</tr>'
- document.getElementById('facts').innerHTML=[['long','餐边柜 → 桌沿'],['short','咖啡柜角 → 桌沿']].map(([id,title])=>row(title,choices.map((_,i)=>measure(i,drinkStation(kitchen,id,wall)).cab))).join('')+row('琴凳 → 桌沿',rows.map(m=>m.bench))+row('北椅背 → 门槽',rows.map(m=>m.door))
- document.getElementById('why').innerHTML=short?'横摆长桌的西北角距短柜角仅 <b>403</b>。圆桌的最近点在弧线上，约 <b>624</b>。这两条都量柜角到桌沿，厨房门口另算。':'长柜旁，圆桌比横放长桌多留 <b>100</b>。换成深 450 的短柜，圆桌的弧边优势更明显，最近距离多出约 <b>221</b>。'
+ document.getElementById('facts').innerHTML=row('餐边柜 → 桌沿',rows.map(m=>m.cab))+row('琴身 → 桌沿',rows.map(m=>piano.front-m.r))+row('琴凳 → 桌沿',rows.map(m=>m.bench))+row('北椅背 → 门槽',rows.map(m=>m.door))
+ document.getElementById('why').innerHTML='以圆桌为例，餐边柜到琴身的 <b>2560</b> 分成三段。柜到桌沿 600，圆桌直径 1000，桌沿到琴身 960。收好的琴凳占 150，琴凳前余 810。'
 }
-document.querySelectorAll('[data-bar]').forEach(e=>e.onclick=()=>show(e.dataset.bar))
-show('long')
+show()
 </script></body></html>

@@ -47,6 +47,21 @@ window.drinkStation = (cold,variant,wall) => {
     ex:5760-dx*500/r,ey:3180-dy*500/r, label:clear?'留空对照':short?'咖啡柜':'餐边柜',
     size:clear?'留空':length+' × '+depth}
 }
+// Both spans measure projected furniture faces, before accounting for dining chairs.
+// Endpoints must fall on both faces, including with the alternate fridge or the short cabinet.
+window.diningSpans=(bar,piano)=>{
+ const entryX=7470,entryEnd=2350
+ const cut=(x,start,end,y)=>{
+   const lo=Math.max(start,bar.top),hi=Math.min(end,bar.bottom)
+   if(bar.clear||lo>hi)return null
+   return {from:bar.edge,to:x,y:Math.max(lo,Math.min(y,hi)),mm:x-bar.edge,overlap:hi-lo}
+ }
+ return {
+   entry:cut(entryX,390,entryEnd,Math.max(2040,bar.top+75)),
+   keys:cut(piano.front,piano.top,piano.bottom,piano.top+40),
+   tableEntry:Math.round(Math.hypot(entryX-5760,3180-entryEnd)-500)
+ }
+}
 // 数值沿用厨房 06 A 北移版。原点为入户墙端，向南为正。
 window.coldLine = value => {
   const outside = value !== 'inside'
