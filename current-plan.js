@@ -15,9 +15,14 @@ window.bathGain=(d,wall)=>{
   walls:d.walls.map(w=>w[2]===4160?[w[0],w[1],4240,w[3]]:w),
   ledge:[4160,1460,4240,2580]}
 }
+// East wall. Keep the 150 gap south of the piano. The TV cart stays in its parking space.
 window.sofaFit=(opt={})=>{
- const gap=Number(opt.sofa)===100?100:0,back=7870-gap,front=back-1000
- return {gap,back,front,clear:front-4859}
+ const gap=Number(opt.sofa)===100?100:0
+ const width=Number(opt.sofawidth)===2100?2100:2600,depth=1000
+ const back=7870-gap,front=back-depth,top=4200,bottom=top+width
+ const center=(top+bottom)/2,carCenter=(4303+6023)/2
+ return {gap,width,depth,top,bottom,center,back,front,seats:width===2600?3:2,
+   size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
 // Distance to the east wall is measured from the most easterly point on the fixed dining table.
 window.pianoFit = (opt={}) => {
@@ -341,8 +346,9 @@ window.drawCurrentPlan = function(options={}){
  box(ivory,2630,185,1290,paper,12)
  for(let i=0;i<42;i++){box(ivory,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(ivory+80,2633+i*30,105,14,W)}
  const couch=window.sofaFit(options)
- box(couch.front,4200,1000,2100,"#343b36",119)
- for(let i=0;i<2;i++)box(couch.front+40,4330+i*940,734,914,'#555b52',97)
+ box(couch.front,couch.top,couch.depth,couch.width,"#343b36",119)
+ const pitch=(couch.width-220)/couch.seats
+ for(let i=0;i<couch.seats;i++)box(couch.front+40,couch.top+123+i*pitch,734,pitch-26,'#555b52',97)
  box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
  for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
  }
@@ -508,7 +514,7 @@ window.drawCurrentPlan = function(options={}){
   text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
   if(bar.short){text(bar.back+225,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
   text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
-  text(window.pianoFit(options).front+410,3140,'钢',196);text(window.pianoFit(options).front+410,3390,'琴',196);text(window.sofaFit(options).front+510,5260,'沙发',232)
+  text(window.pianoFit(options).front+410,3140,'钢',196);text(window.pianoFit(options).front+410,3390,'琴',196);text(window.sofaFit(options).front+510,window.sofaFit(options).center,'沙发',232)
  }
   text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
   if(study&&study.desk)text(4554,6823,'绿植',138)

@@ -7,18 +7,18 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=fit80'
+  const kitchen = 'topics/living/kitchen.html?v=sofa26'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['钢琴贴墙 · 餐桌与琴凳','current.html?v=fit80&view=plan&piano=0&dims=1#dining','钢琴 1550 650 贴墙 100 150'],
-    ['卫浴 · 80 让给独厕和洗漱台','current.html?v=fit80&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
-    ['沙发贴墙 · 电视车间距','current.html?v=fit80&view=plan&dims=1#living','沙发 2011 东墙'],
-    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=fit80','钢琴 餐厅 十二墙 L柱 PDF'],
-    ['餐厅 · 咖啡柜试排与尺寸试算','topics/living/coffee.html?v=fit80','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
-    ['咖啡柜 · 两页图册','topics/living/coffee.pdf?v=fit80','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
-    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=fit80#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
-    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=fit80&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
-    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=fit80','厨房 10 餐柜 PDF'],
+    ['钢琴贴墙 · 餐桌与琴凳','current.html?v=sofa26&view=plan&piano=0&dims=1#dining','钢琴 1550 650 贴墙 100 150'],
+    ['卫浴 · 80 让给独厕和洗漱台','current.html?v=sofa26&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
+    ['沙发 2600 · 阳台与电视车','current.html?v=sofa26&view=plan&dims=1#living','沙发 2600 2100 471 2011 东墙 阳台'],
+    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=sofa26','钢琴 餐厅 十二墙 L柱 PDF'],
+    ['餐厅 · 咖啡柜试排与尺寸试算','topics/living/coffee.html?v=sofa26','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
+    ['咖啡柜 · 两页图册','topics/living/coffee.pdf?v=sofa26','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
+    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=sofa26#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
+    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=sofa26&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
+    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=sofa26','厨房 10 餐柜 PDF'],
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
     ['卫浴到家政 · 过道净宽','current.html?v=beam02&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
     ['全屋梁位与过道图册','beam-guide.pdf?v=beam02','横梁 梁底 梁位 家政 过道 PDF'],
