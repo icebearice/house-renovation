@@ -14,7 +14,7 @@ window.planAtlas = (() => {
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政柜不动。厨房侧开口 800，暂不装翻板，保留隔断。',
     next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
     note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=out10#check'],['通顶电器柜','topics/living/kitchen.html?v=out10#tower'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=out10#list']]
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=in06#check'],['通顶电器柜','topics/living/kitchen.html?v=in06#tower'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=in06#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -26,9 +26,9 @@ window.planAtlas = (() => {
   add('dining','餐厅',{
     title:'餐桌、餐边柜与钢琴',
     keep:'餐边柜选成品，不做通顶柜。日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
-    trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。成品餐边柜深 300，南端与 L 柱南端对齐。门外试排先看 1200，另比 1000、1500 和门内原案。',
+    trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。成品餐边柜深 300，南端与 L 柱南端对齐。目前按门内 1500 试摆，门外三案另作对照。',
     next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=out10#try'],['门内尺寸表','topics/living/kitchen.html?v=out10#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=in06#try'],['门内尺寸表','topics/living/kitchen.html?v=in06#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
@@ -67,7 +67,7 @@ window.planAtlas = (() => {
   }
   function build(opt, big = false) {
     const key = opt.room, dims = dimsOn(opt)
-    const k=window.coldLine(opt.cold)
+    const k=window.coldLine(opt.cold || 'inside')
     const g = window.currentGeometry(opt)
     const d = wetGeometry(g,opt)
     const {wet,tub,cab,dry,wc,bowl,sink,ward} = d
@@ -182,7 +182,7 @@ window.planAtlas = (() => {
         word(1180,4620,'2400',230,red);word(1440,7150,'床宽 1800',230,red)
       }
       group('全屋主要量线',['北侧厨房与家政','4368'],['入户门洞 · 暂估','850'],['客餐厅开间','3576'],['客餐厅纵深','7271'],['主卧东西向','4174'],['次卧主体','2400 × 2880'])
-      group('通行',['冰箱位置',k.outside?'门外试排':'门内原案'],['万能台',k.bench+' × 650'],['餐边柜',k.side+' × 300'],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
+      group('通行',['冰箱位置',k.outside?'门外试排':'门内优先'],['万能台',k.bench+' × 650'],['餐边柜',k.side+' × 300'],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
       notes='点图中区域或分区按钮查看细节。北侧合图 4368 与早期量线 4261 的端点待复核。'
     }
     if(key==='kitchen'){

@@ -7,12 +7,12 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=out10'
+  const kitchen = 'topics/living/kitchen.html?v=in06'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=out10#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
-    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=out10&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
-    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=out10','厨房 10 餐柜 PDF'],
+    ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=in06#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
+    ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=in06&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
+    ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=in06','厨房 10 餐柜 PDF'],
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
     ['卫浴到家政 · 过道净宽','current.html?v=beam02&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
     ['全屋梁位与过道图册','beam-guide.pdf?v=beam02','横梁 梁底 梁位 家政 过道 PDF'],
@@ -24,7 +24,7 @@
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
     ['厨房北移 · 家政区不动',kitchen+'#align','家政口 门槽 万能台 冰箱 齐平 电器柜 124 650 800 1030'],
     ['切配台下的洗碗机',kitchen+'&mode=base#tools','厨房 洗碗机 开门 净宽 600 消毒柜 265'],
-    ['厨房 06 A · 门内基准',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
+    ['厨房 06 A · 暂留门内',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
     ['厨房 · 面积分布与长台朝向',kitchen+'#balance','厨房 06 A 空间分配 玄关 家政 餐厅 840 1456 1556 1030'],
     ['冰箱尺寸与通道',kitchen+'#fridge','厨房 冰箱 宽度 850 600 948 648 散热 安装'],
     ['历史 · 厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
