@@ -39,7 +39,7 @@ window.westFit=(opt={})=>{
 }
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
- const width=Number(opt.sofawidth)===2100?2100:2600,depth=1000
+ const width=[2100,2600].includes(Number(opt.sofawidth))?Number(opt.sofawidth):2400,depth=1000
  const back=7870-gap,front=back-depth,top=4200,bottom=top+width
  const center=(top+bottom)/2,carCenter=window.westFit(opt).center
  return {gap,width,depth,top,bottom,center,back,front,seats:2,
