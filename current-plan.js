@@ -178,6 +178,8 @@ window.drawCurrentPlan = function(options={}){
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
  const westPack=window.westFit(options)
  const study=options.eastStudy
+ // 厨房 11 仅在无标注的对照底图替换北排、厨房与餐边柜。
+ const north=options.atlas && options.northTrial
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
  const dw=window.diningWall(options,cold)
  const bar=window.drinkStation(cold,study?'long':options.bar,dw,options)
@@ -216,10 +218,12 @@ window.drawCurrentPlan = function(options={}){
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,"#f6eddb")
  box(0,2500,2400,2880,sand);box(0,5500,4174,2891,sand)
  box(m.west,m.south,4174-m.west,m.oldSouth-m.south,sand)
- box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,cold.door,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
+ box(2190,-1574,4448,1574,"#ece7d6");if(!north)box(4360,0,2198,cold.door,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
  box(0,0,dw.west,2380,"#e9ebe0");box(0,base,bay,2500-base,sand)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,'url(#'+tile+')' )
  // 北侧洗烘、厨房和入户
+ if(north)s+=north
+ else{
  for(const [l,w] of [[2190,650],[2840,650],[3490,800]])box(l,-1574,w,650,pale,9,line,9)
  for(const l of [2515,3165]){oval(l,-1250,218,paper,line);oval(l,-1250,153,'#a0bfb6')}
  if(study&&study.kitchen)s+=study.kitchen
@@ -237,6 +241,7 @@ window.drawCurrentPlan = function(options={}){
  box(4360,cold.fridge,600,850,'#96aaa4',18)
  box(4360,cold.end,680,100,teal,6)
  path('M4360 -924V-124M5040 '+cold.door+'H5908V'+cold.end+'H6558V0',teal,23,'none','57 39')
+ }
  }
  // 厨房专题与卫浴底图在独厕北侧的墙面相差 120。保留两条线，不默认为通行余量。
  box(3090,-120,1270,120,'#b96d434f')
@@ -391,7 +396,7 @@ window.drawCurrentPlan = function(options={}){
  if(study)s+=study.furniture
  else{
  // 餐桌定位，琴和沙发沿东墙，电视在西墙
- if(!bar.clear)box(bar.back,bar.top,bar.depth,bar.length,wood,9)
+ if(!north&&!bar.clear)box(bar.back,bar.top,bar.depth,bar.length,wood,9)
  if(bar.short){
   box(bar.back+30,1705,400,350,'#42524a',18)
   box(bar.back+340,1730,60,300,'#81918a',10)

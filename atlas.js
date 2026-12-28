@@ -45,6 +45,10 @@ window.planAtlas = (() => {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
       links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=sf65'],['南缸和落地挂架','robe65.html?v=sf65']]})
   }
+  for(const room of rooms){
+    const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
+    if(view && room.id!=='kitchen')room.links=[['厨房 11 · 横台与客厅试排','topics/living/kitchen-11.html?view='+view],...(room.links||[])]
+  }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
   const w = r => r[2]-r[0], h = r => r[3]-r[1]
