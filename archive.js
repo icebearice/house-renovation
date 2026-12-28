@@ -7,7 +7,7 @@
   const guide = get('guide')
   const defaultGuide = guide.innerHTML
   const storageKey = 'house.savedRounds.v1'
-  const kitchen = 'topics/living/kitchen.html?v=tw06'
+  const kitchen = 'topics/living/kitchen.html?v=north124'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
     ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
@@ -19,9 +19,11 @@
     ['屏风与帘 · 客厅走近','round65.html?v=rack65#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
     ['屏风与帘 · 次卧开门','round65.html?v=rack65#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
+    ['厨房北移 · 家政区不动',kitchen+'#align','家政口 门槽 万能台 冰箱 齐平 电器柜 124 650 800 1030'],
+    ['切配台下的洗碗机',kitchen+'&mode=base#tools','厨房 洗碗机 开门 净宽 600 消毒柜 265'],
     ['厨房 06 A · 保留方案',kitchen,'厨卫 直角 U形 餐厨 厨房动线 大单槽 冰箱 860 灶具 灶台 钻石角 钻石转角 出餐 落物台 北槽 西槽 东槽 门位 门线 烟机 洗碗机 消毒柜'],
-    ['厨房 · 面积分布与长台朝向',kitchen+'#balance','厨房 06 A 空间分配 玄关 家政 餐厅 840 1680 1154'],
-    ['冰箱尺寸与通道',kitchen+'#fridge','厨房 冰箱 宽度 850 600 998 698 散热 安装'],
+    ['厨房 · 面积分布与长台朝向',kitchen+'#balance','厨房 06 A 空间分配 玄关 家政 餐厅 840 1456 1556 1030'],
+    ['冰箱尺寸与通道',kitchen+'#fridge','厨房 冰箱 宽度 850 600 948 648 散热 安装'],
     ['历史 · 厨房 09 · 换入口，重排洗切炒','topics/living/kitchen-09.html?v=k09','厨房 九宫格 东进 南进 冰箱 翻板 洄游 台面 水槽 南槽 20 张 双人 隔断'],
     ['历史 · 厨房 09 · 25 页图册','topics/living/kitchen-09.pdf?v=k09','厨房 九宫格 台面 换位 PDF'],
     ['历史 · 厨房 08 N · 北槽西灶与小冰箱','topics/living/kitchen-n.html','厨房 餐边柜 小冰箱 松下 北槽西灶 家政 翻板 公共台 415 400'],
@@ -31,11 +33,11 @@
     ['历史 · 厨房 07 · 七案平面对比','topics/living/kitchen-07.html','厨卫 台面 公共台 台面方案 厨房七案 冰箱 关窗 封闭 爆炒 分区 双排 C+D+F G 南台 动线 餐桌 局部加深 两人 家政'],
     ['历史 · 厨房 07 · 比较图册','topics/living/kitchen-07.pdf','厨卫 厨房七案 图册 PDF 南台'],
     ['通顶电器柜 · 三种分配',kitchen+'#tower','厨房 高柜 顶天立地柜 暂放台 消毒柜 洗碗机 空气炸锅 烤箱 微波炉 蒸烤一体机 开门 730'],
-    ['灶左出餐与家政翻板 · 三种状态',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
+    ['灶左出餐与家政翻板 · 新旧对照',kitchen+'#check','厨卫 厨房 487 600 998 上翻台面 上翻板 翻折台面 折叠台面 盖板 洄游 回游 洗烘'],
     ['高低台 · 交界与转角',kitchen+'#levels','厨房 高差 台高 860 800 60 转角 备菜 高低台 预留 69'],
-    ['大单槽 800 × 480 · 入户视角',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端 外框 800 480 600 槽柜'],
-    ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1154 700 空台'],
-    ['厨房三面台 · 逐段尺寸',kitchen+'#list','厨卫 橱柜 收纳 冰箱 860 800 700 1154 1500 灶具'],
+    ['大单槽 750 × 480 · 入户视角',kitchen+'#window','厨卫 厨房 客厅 玄关 洗手 大单槽 上折窗 墙端 外框 750 480 650 槽柜'],
+    ['双人下厨 · 切配和万能台',kitchen+'#bench','厨卫 厨房 台面 长台 操作台 备菜 1030 600 空台'],
+    ['厨房三面台 · 逐段尺寸',kitchen+'#list','厨卫 橱柜 收纳 冰箱 860 750 600 1030 1500 灶具'],
     ['整桌转入次卧 · 第 64 轮','round64.html?v=1#desk','次卧 客厅 电竞桌 书桌 电脑桌 试推 转弯 1200×800 1200 800'],
     ['电竞桌试推 · 第 63 轮','topics/living/desk-route.html?v=1','次卧 客厅 书桌 电脑桌 路径 转弯 1200×800 1200 800'],
     ['次卧开门 · 镜面视线','round64.html?v=1#privacy','次卧 厨卫 卫浴 镜子 双龙头 洗漱台 隐私'],
