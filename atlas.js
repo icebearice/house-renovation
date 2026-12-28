@@ -14,7 +14,7 @@ window.planAtlas = (() => {
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政柜不动。厨房侧开口 800，暂不装翻板，保留隔断。',
     next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
     note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=sofa26#check'],['通顶电器柜','topics/living/kitchen.html?v=sofa26#tower'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=sofa26#list']]
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=sofa2p6#check'],['通顶电器柜','topics/living/kitchen.html?v=sofa2p6#tower'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=sofa2p6#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -28,9 +28,9 @@ window.planAtlas = (() => {
     keep:'保留咖啡机、台式饮水机、咖啡豆和少量酒。餐边柜选成品，不做通顶柜。日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
     trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。钢琴默认贴墙，可切换背距。冰箱留在厨房时，对比 1500 × 300 长柜和 900 × 450 咖啡柜。留空只用于看桌位。柜子尚未定型。',
     next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa26'],['咖啡柜 · 台面与收纳','topics/living/coffee.html?v=sofa26'],['两页对照图册','topics/living/coffee.pdf?v=sofa26'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa26#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa26#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa2p6'],['咖啡柜 · 台面与收纳','topics/living/coffee.html?v=sofa2p6'],['两页对照图册','topics/living/coffee.pdf?v=sofa2p6'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
-  add('living','客厅',{links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa26'],['餐厅与钢琴','#dining'],...source.living.links]})
+  add('living','客厅',{links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa2p6'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
   add('main','主卧')
   add('guest','次卧')
@@ -43,7 +43,7 @@ window.planAtlas = (() => {
   ]
   for (const [id,name,title,keep,next] of washAreas) {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
-      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=sofa26'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
+      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=sofa2p6'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -324,7 +324,7 @@ window.planAtlas = (() => {
       word(6180,6990,'南阳台 ↓',134)
       group('观看与通行',['图上开间','3576'],['电视墙长度','2988'],['电视车图示','1720 × 535'],['车至沙发前沿',couch.clear],['电视车中心偏北 · 停放时',couch.offset],['沙发背距',String(couch.gap)],['斗柜','500 × 400'],['绿植冠幅','400'])
       group('东墙 · 北至南',['玄关','2350'],['玄关至钢琴','150'],['钢琴',piano.body],['琴背离墙',String(piano.gap)],['琴至沙发',couch.top-piano.bottom],['沙发 · 沿墙宽 × 收起深',couch.size],['沙发南端至阳台线',couch.balcony])
-      notes='沙发南端到阳台线 '+couch.balcony+'，去阳台从沙发前走。电视车停好后，中心比沙发偏北 '+couch.offset+'。车至沙发量外沿，实际观影距离取眼睛到屏幕。电动靠背和脚托展开另核。'
+      notes='沙发南端到阳台线 '+couch.balcony+'，去阳台从沙发前走。电视车停好后，中心比沙发偏北 '+couch.offset+'。车至沙发量外沿，实际观影距离取眼睛到屏幕。主图移开桌椅量距，电动靠背和脚托展开另核。'
     }
     if(key==='balcony'){
       view([4294,5980,7870,8443],[350,255,425,385],156,85)
@@ -335,7 +335,7 @@ window.planAtlas = (() => {
       group('东墙 · 沙发南端',['沙发 · 沿墙宽 × 收起深',couch.size],['南端至阳台线',couch.balcony],['沙发背距',String(couch.gap)])
       word(6080,7820,'开放阳台',188);word(6080,7260,'客厅门线',130)
       group('平面与高度',['合图宽 × 深','3576 × 1172'],['现场记录宽度','3570'],['另一进深记录','1326'],['栏杆长度记录','3416'],['门口梁底记录','2376'])
-      notes='东侧 '+couch.balcony+' 量到阳台门线。实际通行看中间可开启的门洞，东侧要复核窗帘收拢和扶手。1172 与 1326 的端点待复测。'
+      notes='东侧 '+couch.balcony+' 量到阳台门线。实际通行要看折叠门开向、帘堆和桌位。1172 与 1326 的端点待复测。'
     }
     if(key==='hall'){
       view([1370,2130,4660,4600],[310,310,340,310],124,50)

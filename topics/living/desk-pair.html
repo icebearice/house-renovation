@@ -35,11 +35,11 @@ h2{font-size:21px}
 @media print{.tabs,.choices{display:none}#paper svg{height:555px}#paper p{font-size:15px}#paper .foot{padding-top:12px;border-top:1px solid #bbb}}
 </style></head>
 <body>
-<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S#guest">次卧</a><a href="desk-pair.pdf" download>两页 PDF ↓</a></nav></header>
+<header><b>居所志　/　起居与三餐</b><nav><a href="./">专题</a><a href="../../current.html?opt=65S#guest">次卧</a><a href="desk-pair.pdf?v=sofa2p6" download>两页 PDF ↓</a></nav></header>
 <h1>一室一桌，次卧电脑留在房里</h1>
 <p class="intro">一张留在客厅，另一张常驻次卧西窗边。柜宽保留 1300，分格、桌长和椅子均为试排。未定案。</p>
 <div class="tabs" role="group" aria-label="位置和使用场景">
-<button data-k="B">次卧 · 放床</button><button data-k="F">收床接长</button><button data-k="R">取右柜</button><button data-k="L">取左柜</button><button data-k="H">客厅桌位</button>
+<button data-k="B">次卧 · 放床</button><button data-k="F">收床接长</button><button data-k="R">取右柜</button><button data-k="L">取左柜</button><button data-k="H">客厅 · 2600 沙发</button><button data-k="J">旧案 · 2100 沙发</button>
 </div>
 <main>
 <figure><figcaption class="legend"><span id="orientation"></span><span>北 ↑　单位 mm</span></figcaption>
@@ -62,11 +62,12 @@ const plans={
  F:{tag:'02　次卧 · 电脑留在主桌',title:'收床后，在南端接长 350',lead:'让加长板向收起的床柜方向伸出。主桌和电脑不挪。椅子稍向南调，获得 1200 × 700 工作面。',dims:[['固定使用段','850 × 700'],['可收起的延长段','350 × 700'],['桌端到收起的床柜','1105']],cost:'接板只是建议尺寸。放床前须收好接板，桌脚、显示器和线材也要避开翻床轨迹。'},
  R:{tag:'02　次卧 · 日常取衣',title:'右侧留给常穿衣物',lead:'柜体保持 1300 × 550，试分为左 800、右 500。关房门后把椅子向东移 790，右侧两扇 250 柜门可以打开，电脑桌留在西墙。',dims:[['桌边到右柜开口','45'],['开柜后到床','710'],['图上试站','550 × 550']],cost:'椅子临时占了门口，先复位再开门。每天方便拿到的是右边 500，不能把全部 1300 都算成随手可取。'},
  L:{tag:'02　次卧 · 整柜取衣',title:'左侧 800，按低频使用核算',lead:'需要打开左侧时，先收床，把带轮主桌和椅子沿西墙向南移 850。电脑仍在次卧。两扇 400 的柜门可开。',dims:[['柜前到移开的桌子','905'],['左柜打开后余','505'],['接长后到床柜','255']],cost:'放床时，即使往东挪桌，两端也各只有 55，人无法从地面绕到左侧。连续放床期间，左柜不能作为日常衣柜。'},
- H:{tag:'01　客厅 · 仅一张桌',title:'面向阳台，桌位不占沙发扶手旁',lead:'客厅一张 1200 × 700 的常规桌。玄关 2600、钢琴 1550、沙发 2100，钢琴两端各 150。电视车、斗柜和绿植均留在西侧。',dims:[['西侧到绿植外缘','656'],['到电视车末端斜距','约 633'],['桌后到帘位','36']],cost:'电动脚托收起。椅子会影响部分观影视线。走线止于帘位，折叠门需能从西侧开，扇堆、帘布和线缆均待实测。'}
+ H:{tag:'01　客厅 · 沙发加长后',title:'桌子面向阳台，留在沙发前方',lead:'玄关 2350，钢琴 1550，双人沙发 2600。桌子原位不动，桌子与沙发前沿相隔 260，扶手到阳台线余 471。',dims:[['桌边至沙发前沿','260'],['桌西侧至绿植外缘','656'],['桌后到帘位','36']],cost:'仅按沙发收起试摆。桌椅会挡部分观影视线和脚托。西侧需有可开的门扇，折叠门、窗帘和通行待核。'},
+ J:{tag:'早期试摆　客厅 · 仅一张桌',title:'面向阳台，桌位不占沙发扶手旁',lead:'客厅一张 1200 × 700 的常规桌。玄关 2600、钢琴 1550、沙发 2100，钢琴两端各 150。电视车、斗柜和绿植均留在西侧。',dims:[['西侧到绿植外缘','656'],['到电视车末端斜距','约 633'],['桌后到帘位','36']],cost:'电动脚托收起。椅子会影响部分观影视线。走线止于帘位，折叠门需能从西侧开，扇堆、帘布和线缆均待实测。'}
 }
 const get=id=>document.getElementById(id)
 function drawing(k){
- if(k==='H')return living()
+ if(k==='H'||k==='J')return living(k==='H')
  const take=k==='R',left=k==='L',fold=left||k==='F'
  const ink='#27483f',clay='#a5421e',green='#116659',light='#fffdf7',wood='#e6bd91',blue='#c2e5dd'
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 1880 2690 3630" role="img" aria-label="'+plans[k].title+'">'
@@ -134,12 +135,10 @@ function drawing(k){
  if(fold)label(1660,4580,'桌子留在次卧',123,green)
  return s+'</svg>'
 }
-function living(){
- const k='S',short=false
- const dual=k==='G'||k==='T',tuck=k==='T',solo=k==='S',s=short?4200:4450
+function living(current){
+ const s=current?4200:4450
  const ink='#243e37',wood='#d6a779',teal='#125f51',orange='#9c4521',bg='#fffaf0'
- const btm=short?6335:6585
- let h='<svg viewBox="4030 1650 3990 5850" role="img" aria-label="'+plans.H.title+'" xmlns="http://www.w3.org/2000/svg">'
+ let h='<svg viewBox="4030 1650 3990 5850" role="img" aria-label="'+plans[current?'H':'J'].title+'" xmlns="http://www.w3.org/2000/svg">'
  const r=(x,y,w,hgt,f,rad=0,c='none',sw=10)=>h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hgt+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'" rx="'+rad+'"/>'
  const p=(d,c=ink,w=13,dash='')=>h+='<path d="'+d+'" stroke="'+c+'" fill="none" stroke-linejoin="round" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
  const t=(x,y,txt,size=148,c=ink,rot=0)=>h+='<text transform="translate('+x+' '+y+')rotate('+rot+')" text-anchor="middle" dy=".35em" font-size="'+size+'" fill="'+c+'">'+txt+'</text>'
@@ -154,25 +153,29 @@ function living(){
  r(-600,-d/2,1200,d,f,27,color,15)
  r(-352,d/2-89,704,45,ink,16)
  if(d===700)r(-208,-292,416,85,bg,15,color)
- if(d===700&&num===2&&!short)p('M-580 -100H580',color,10,'34 22')
+ if(d===700&&num===2)p('M-580 -100H580',color,10,'34 22')
  t(0,2,'1200 × 700',145,color)
  h+='</g>'}
  r(4294,1680,3576,5591,'#f4eddd')
- r(4160,1680,200,1500,ink);r(4090,4283,204,2988,ink);r(7870,1680,115,5591,ink)
+ if(current){r(4240,1680,120,900,ink);r(4160,2580,200,600,ink)}else r(4160,1680,200,1500,ink);r(4090,4283,204,2988,ink);r(7870,1680,115,5591,ink)
  r(4360,1680,300,1500,wood,16);t(4510,2450,'餐边柜',145,ink,-90)
- r(7470,1680,400,920,wood,14);r(7350,1950,520,650,wood,14)
+ r(7470,1680,400,current?670:920,wood,14);if(!current)r(7350,1950,520,650,wood,14)
  t(7610,2190,'玄关',150,ink,-90)
  dot(5760,3180,500,'#e6c398','#b07b50');t(5760,3180,'Ø 1000',157)
- if(!dual)chair(5760,2295,0,'餐椅')
- if(k==='P')chair(5760,4065,180,'餐椅')
- r(7120,short?2650:2750,650,short?1500:1550,'#664630',30)
- r(7170,short?2770:2870,145,1260,bg)
- for(let i=0;i<36;i++)r(7245,(short?2790:2890)+34*i,70,15,ink)
- t(7545,short?3400:3525,'钢琴 '+(short?1500:1550),150,bg,-90)
- r(6970,short?3123:3248,300,554,'#996d50',42)
- r(6770,s,1000,2100,'#233532',70)
- for(let n=0;n<2;n++)r(6820,s+130+930*n,725,900,'#415550',62)
- t(7240,s+1050,'沙发 2100',160,bg,-90)
+ if(!current)chair(5760,2295,0,'餐椅')
+ if(current){for(const y of [2180,3680])r(5535,y,450,500,'#ecd4b8',70)}
+ const px=current?7220:7120,py=current?2500:2750
+ const sx=current?6870:6770,width=current?2600:2100
+ r(px,py,650,1550,'#664630',30)
+ r(px+50,py+120,145,1260,bg)
+ for(let i=0;i<36;i++)r(px+125,py+140+34*i,70,15,ink)
+ t(px+425,py+775,'钢琴 1550',150,bg,-90)
+ r(px-150,py+498,150,554,'#996d50',42)
+ r(sx,s,1000,width,'#233532',70)
+ const pitch=(width-220)/2
+ for(let n=0;n<2;n++)r(sx+50,s+123+pitch*n,725,pitch-26,'#415550',62)
+ t(sx+470,s+width/2,'双人沙发 '+width,160,bg,-90)
+ if(current)t(7380,6930,'余 471',134,orange)
  r(4324,4303,535,1720,'#d9cbb2',26);r(4744,4324,105,1678,ink,16)
  t(4535,5163,'电视车',158,ink,-90)
  r(4324,6073,400,500,wood,21);t(4524,6323,'斗柜',142,ink,-90)
@@ -190,7 +193,7 @@ function show(k){
  if(!Object.hasOwn(plans,k))k='B'
  const info=plans[k]
  for(const btn of document.querySelectorAll('[data-k]'))btn.setAttribute('aria-pressed',btn.dataset.k===k)
- get('orientation').textContent=k==='H'?'客厅 · 开间 3576':'次卧 · 净宽 2400'
+ get('orientation').textContent=(k==='H'||k==='J')?'客厅 · 开间 3576':'次卧 · 净宽 2400'
  get('plan').innerHTML=drawing(k)
  for(const key of ['lead','tag','cost'])get(key).textContent=info[key]
  get('heading').textContent=info.title

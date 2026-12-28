@@ -21,7 +21,7 @@ window.sofaFit=(opt={})=>{
  const width=Number(opt.sofawidth)===2100?2100:2600,depth=1000
  const back=7870-gap,front=back-depth,top=4200,bottom=top+width
  const center=(top+bottom)/2,carCenter=(4303+6023)/2
- return {gap,width,depth,top,bottom,center,back,front,seats:width===2600?3:2,
+ return {gap,width,depth,top,bottom,center,back,front,seats:2,
    size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
 // Distance to the east wall is measured from the most easterly point on the fixed dining table.
