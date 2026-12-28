@@ -1,14 +1,27 @@
-// 65S only. Keep the basin face, kitchen track and both 600 × 200 arms of the existing column.
+// Only 65S uses the revised partition. The east face stays at x4360 and both 600 × 200 column arms stay in place.
 window.diningWall=(opt={},cold=window.coldLine(opt.cold||'inside'))=>{
- const enabled=opt.alt==='65S' && !opt.eastStudy && !cold.outside
- const thickness=enabled && String(opt.wall)!=='200'?120:200
- const x=4160+thickness, start=1556, end=2580
- return {enabled,thickness,x,start,end,span:end-start,across:7870-x,step:4360-x,
-  parts:[[4160,0,4360,start],[4160,start,x,end],[4160,end,4360,2980],[3760,2980,4360,3180]]}
+ const enabled=opt.alt==='65S'
+ const mode=!enabled||String(opt.wall)==='200'?'200':opt.wall==='dining'&&!cold.outside?'dining':'bath'
+ const bath=mode==='bath',step=mode==='dining'?80:0
+ const start=step?1556:0,end=2580,west=bath?4240:4160,x=4360-step
+ const parts=[[west,start,x,end],[4160,end,4360,2980],[3760,2980,4360,3180]]
+ if(start)parts.unshift([4160,0,4360,start])
+ return {mode,enabled,bath,west,thickness:x-west,x,start,end,span:end-start,across:7870-x,step,parts}
+}
+window.bathGain=(d,wall)=>{
+ if(!wall.bath)return d
+ // The WC door, plumbing, faucet centres and the main rectangular sink stay fixed.
+ return {...d,wc:[3260,120,4240,1320],
+  walls:d.walls.map(w=>w[2]===4160?[w[0],w[1],4240,w[3]]:w),
+  ledge:[4160,1460,4240,2580]}
+}
+window.sofaFit=(opt={})=>{
+ const gap=Number(opt.sofa)===100?100:0,back=7870-gap,front=back-1000
+ return {gap,back,front,clear:front-4859}
 }
 // Distance to the east wall is measured from the most easterly point on the fixed dining table.
 window.pianoFit = (opt={}) => {
- const gap=['0','100','150'].includes(String(opt.piano))?Number(opt.piano):100
+ const gap=['0','100','150'].includes(String(opt.piano))?Number(opt.piano):0
  const state=['play','rise'].includes(opt.seat)?opt.seat:'park'
  const length=1550,depth=650,bench=300,span=554,wall=7870,table=6260
  const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
@@ -67,9 +80,10 @@ window.alternatives65['65S'] = {
 window.northPassage=Object.freeze({
   returnX:2190, curtainX:2170, stack:Object.freeze([2142,8,2198,150])
 })
-window.currentGeometry = function({tub=true,thin=false,legacy=false,alt=''}={}){
+window.currentGeometry = function(options={}){
+ const {tub=true,thin=false,legacy=false,alt=''}=options
  const d=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
- if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:d}
+ if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:window.bathGain(d,window.diningWall(options))}
  const id=legacy?'第 56 轮后':!tub?'E1':thin?'A1':'A0'
  const wet=tub?1230:1150, bottom=tub?1900:legacy?1550:1830
  const bay=legacy&&tub?1230:1200, back=legacy||id==='A0'?120:30
@@ -137,7 +151,7 @@ window.drawCurrentPlan = function(options={}){
  box(0,2500,2400,2880,sand);box(0,5500,4174,2891,sand)
  box(m.west,m.south,4174-m.west,m.oldSouth-m.south,sand)
  box(2190,-1574,4448,1574,"#ece7d6");box(4360,0,2198,cold.door,"#ece7d6");box(4294,7271,3576,1172,"#dbe4ce")
- box(0,0,4160,2380,"#e9ebe0");box(0,base,bay,2500-base,sand)
+ box(0,0,dw.west,2380,"#e9ebe0");box(0,base,bay,2500-base,sand)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,'url(#'+tile+')' )
  // 北侧洗烘、厨房和入户
  for(const [l,w] of [[2190,650],[2840,650],[3490,800]])box(l,-1574,w,650,pale,9,line,9)
@@ -202,6 +216,7 @@ window.drawCurrentPlan = function(options={}){
   }else for(const p of [.23,.77])oval(water[0]+(water[2]-water[0])*p,(id==='B'||(alt.cart&&id!=='59D'))?water[3]-150:water[1]+150,73,paper,teal,18)
   rect(bowl,'#486f69',180)
   box(bowl[0]+55,bowl[1]+55,bowl[2]-bowl[0]-110,bowl[3]-bowl[1]-110,aqua,125)
+  if(alt.ledge)rect(alt.ledge,'#cc9650')
   rect(sink,teal,18)
   box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
   for(const j of [375,1125])oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
@@ -325,8 +340,9 @@ window.drawCurrentPlan = function(options={}){
  const ivory=piano.front+30
  box(ivory,2630,185,1290,paper,12)
  for(let i=0;i<42;i++){box(ivory,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(ivory+80,2633+i*30,105,14,W)}
- box(6770,4200,1000,2100,"#343b36",119)
- for(let i=0;i<2;i++)box(6810,4330+i*940,734,914,'#555b52',97)
+ const couch=window.sofaFit(options)
+ box(couch.front,4200,1000,2100,"#343b36",119)
+ for(let i=0;i<2;i++)box(couch.front+40,4330+i*940,734,914,'#555b52',97)
  box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
  for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
  }
@@ -475,7 +491,7 @@ window.drawCurrentPlan = function(options={}){
    main:'M0 5500H2520V4403H4174V8391H0Z',
    balcony:'M4294 7271H7870V8443H4294Z'
   }
-  if(alt)areas.wash='M0 0H4160V2980H2520V2380H'+(alt.source>=63?bay:1200)+'V'+base+'H0Z'
+  if(alt)areas.wash='M0 0H'+dw.west+'V2580H4160V2980H2520V2380H'+(alt.source>=63?bay:1200)+'V'+base+'H0Z'
   if(route){
    const trace=alt?'M4960 3180V3680H2870V2150H2600V-380H5280V1770H5120V2140H4960Z':'M4960 3180V3480Q4960 3680 4670 3680H3330Q2870 3680 2870 3290V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1680Q5500 1840 5290 1840H5120Q4960 1840 4960 2070Z'
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
@@ -492,7 +508,7 @@ window.drawCurrentPlan = function(options={}){
   text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
   if(bar.short){text(bar.back+225,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
   text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
-  text(7513,3140,'钢',202);text(7513,3390,'琴',202);text(7300,5260,'沙发',232)
+  text(window.pianoFit(options).front+410,3140,'钢',196);text(window.pianoFit(options).front+410,3390,'琴',196);text(window.sofaFit(options).front+510,5260,'沙发',232)
  }
   text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
   if(study&&study.desk)text(4554,6823,'绿植',138)

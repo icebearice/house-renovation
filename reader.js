@@ -33,8 +33,9 @@ function planReader(preview, redraw) {
     const id = query.get('opt')
     change(variants.has(id) ? id : preview)
     Object.assign(options, {
-      wall:query.get('wall')==='200'?200:120,
-      piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):100,
+      wall:['200','dining'].includes(query.get('wall'))?query.get('wall'):'bath',
+      sofa:query.get('sofa')==='100'?100:0,
+      piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):0,
       seat:['play','rise'].includes(query.get('seat'))?query.get('seat'):'park',
       bar:['short','clear'].includes(query.get('bar'))&&(!query.get('cold')||query.get('cold')==='inside')?query.get('bar'):'long',
       cold:window.coldLine?.(query.get('cold') || 'inside').key,
@@ -74,8 +75,8 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
-      wall:options.wall===200?200:'',
-      piano:options.piano!==100?String(options.piano):'',seat:options.seat!=='park'?options.seat:'',
+      wall:options.wall==='bath'?'':options.wall,sofa:options.sofa||'',
+      piano:options.piano!==0?String(options.piano):'',seat:options.seat!=='park'?options.seat:'',
       cold:options.cold,bar:options.bar!=='long' && options.bar,
       opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
