@@ -10,10 +10,10 @@ window.diningWall=(opt={},cold=window.coldLine(opt.cold||'inside'))=>{
 }
 window.bathGain=(d,wall)=>{
  if(!wall.bath)return d
- // The WC door, plumbing, faucet centres and the main rectangular sink stay fixed.
- return {...d,wc:[3260,120,4240,1320],
-  walls:d.walls.map(w=>w[2]===4160?[w[0],w[1],4240,w[3]]:w),
-  ledge:[4160,1460,4240,2580]}
+ // 65S 四面 120。保留走廊边线、马桶和龙头中心，南墙及 800 门洞北移 50。
+ return {...d,wc:[3210,120,4240,1270],wcDoor:[3090,470,3210,1270],
+  walls:[[3090,0,4240,120],[3090,1270,4240,1390],[3090,120,3210,470]],
+  sink:[3610,1410,4160,2960],ledge:[4160,1410,4240,2580]}
 }
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
@@ -290,7 +290,7 @@ window.drawCurrentPlan = function(options={}){
   if(alt.ledge)rect(alt.ledge,'#cc9650')
   rect(sink,teal,18)
   box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
-  for(const j of [375,1125])oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
+  for(const j of (dw.bath?[425,1175]:[375,1125]))oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
   for(const z of [...alt.parts,...alt.walls,...alt.room,...dw.parts])rect(z)
   if(alt.source===65){
    path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')

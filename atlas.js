@@ -43,11 +43,11 @@ window.planAtlas = (() => {
   ]
   for (const [id,name,title,keep,next] of washAreas) {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
-      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=sf65'],['南缸和落地挂架','robe65.html?v=sf65']]})
+      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=sf65'],['南缸和落地挂架','robe65.html?v=cl1']]})
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl1#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -493,9 +493,9 @@ window.planAtlas = (() => {
       zone('guest',[guestWest,2380,guestEast,2980])
       bathZones()
       wallGroup()
-      group('四区图示 · 东西 × 南北',['洗漱台主体',size(sink)],dw.bath&&['后沿加深段 · 长 × 深','1120 × 80'],['独厕',size(wc)],['更衣范围',size(dry)],['生活柜',size(cab)],['淋浴范围',size(wet)],tub&&['缸位',size(tub)])
+      group('四区图示 · 东西 × 南北',['洗漱台主体',size(sink)],dw.bath&&['后沿加深段 · 长 × 深','1170 × 80'],['独厕',size(wc)],['更衣范围',size(dry)],['生活柜',size(cab)],['淋浴范围',size(wet)],tub&&['缸位',size(tub)])
       group('开口与动线',['洗浴门洞',length(d.door)],['独厕门洞',length(d.wcDoor)],['次卧门洞',guestEast-guestWest],front!=null&&['次卧门前试排',front])
-      notes=dw.bath?'东侧隔墙改 120，餐厅侧齐柱。独厕净宽加到 980，洗漱台橙色后沿多 80，L 柱处仍深 550。':'点图中各区看局部。尺寸随选择的试排变化。'
+      notes=dw.bath?'东侧隔墙改 120，餐厅侧齐柱。独厕四面 120，净宽 1030、深 1150，洗漱台橙色后沿多 80，L 柱处仍深 550。':'点图中各区看局部。尺寸随选择的试排变化。'
     }
     if(key==='toilet'){
       view(wc,[260,220,300,220],64,dw.enabled?122:105)
@@ -512,7 +512,7 @@ window.planAtlas = (() => {
       }
       tag(mx(bowl),my(bowl),'马桶','450 × 700',64,tallWC?-90:0)
       group('独厕',['室内宽 × 深',size(wc)],['马桶宽 × 安装深','450 × 700'],['马桶正前方',ahead],['图左 / 图右余量',side1+' / '+side2],['门洞宽',length(d.wcDoor)])
-      notes=dw.bath?'保留原排污和马桶中心。图左 225，图右由 225 增至 305，正前方仍留 500。墙面饰层及包管另核。':'正前方从马桶最前端量到对面墙。两侧按马桶最大外宽算。'
+      notes=dw.bath?'保留原排污和马桶中心。四面隔墙按 120，图左 275、图右 305，前方试留 450。门洞随南墙北移 50，起身和关门需实测。墙面饰层及包管另核。':'正前方从马桶最前端量到对面墙。两侧按马桶最大外宽算。'
     }
     if(key==='basin'){
       const tall=h(sink)>w(sink)
@@ -525,17 +525,18 @@ window.planAtlas = (() => {
       }
       H(sink[0],sink[2],sink[3],area[3]+145);V(sink[1],sink[3],sink[2],sink[2]+(dw.enabled?405:157))
       if(dw.bath){
-        H(3610,4240,1460,1300,'加深后 630',68)
-        V(1460,2580,4360,4430,1120,64)
+        H(3610,4240,1410,1250,'加深后 630',68)
+        V(1410,2580,4360,4430,1170,64)
         V(2580,2960,4360,4430,380,64)
         if(dims)word(4200,2080,'＋80',56,ink,-90)
       }
       if(tall){
-        V(sink[1]+375,sink[1]+1125,sink[0]-210)
-        V(sink[1],sink[1]+375,sink[0]-210);V(sink[1]+1125,sink[3],sink[0]-210)
+        const tap=sink[1]+(dw.bath?425:375)
+        V(tap,tap+750,sink[0]-210)
+        V(sink[1],tap,sink[0]-210);V(tap+750,sink[3],sink[0]-210)
       }else H(sink[0]+375,sink[0]+1125,sink[3]+140)
       word(mx(sink),my(sink),'双龙头盆',85,ink,tall?-90:0)
-      group('台面与使用位',dw.bath&&['加深段 · 长 × 总深','1120 × 630'],dw.bath&&['柱旁段 · 长 × 总深','380 × 550'],['盆台主体长 × 深',length(sink)+' × '+Math.min(w(sink),h(sink))],['两龙头中心距','750'],['中心至各端','375'],d.source>=64&&['图示镜面长度','1300'])
+      group('台面与使用位',dw.bath&&['加深段 · 长 × 总深','1170 × 630'],dw.bath&&['柱旁段 · 长 × 总深','380 × 550'],['盆台主体长 × 深',length(sink)+' × '+Math.min(w(sink),h(sink))],['两龙头中心距','750'],['中心至各端',dw.bath?'北 425 / 南 375':'375'],d.source>=64&&['图示镜面长度','1300'])
       notes=dw.bath?'橙色为新增的 80 后沿，靠柱的 380 保持原深。前沿和两龙头不动，整面镜子保持平直。':'图上两个出水点均分台长，实际中心距需结合盆型和龙头安装孔复核。'
     }
     if(key==='change'){
@@ -657,7 +658,7 @@ window.planAtlas = (() => {
       if(d.cart&&!cartInCabinet)item(d.cart,'推车')
     }
     if(key==='toilet')item(bowl,'马桶外廓','450 × 700')
-    if(key==='basin'){item(sink,'双龙头盆主体','1500 × 550');if(d.ledge)item(d.ledge,'台面后沿增加','1120 × 80')}
+    if(key==='basin'){item(sink,'双龙头盆主体',dw.bath?'1550 × 550':'1500 × 550');if(d.ledge)item(d.ledge,'台面后沿增加','1170 × 80')}
     if(key==='balcony'){
       item([4294,7271,7870,8443],'阳台墙间试排')
       item([couch.front,couch.bottom,couch.back,7271],'沙发南端至阳台线',String(couch.balcony))
