@@ -5,7 +5,8 @@ window.homeStatus = {
   focus: "living",
   preview: "65S",
   changes: [
-    ["dining", "折叠桌配多深的柜子？", "试摆 1200 × 900。长边沿南北，柜深 400、柜前 600，收凳后可留 810。现状图仍按 300 深柜和展开圆桌。","topics/living/fold.html?v=fd2"],
+    ["dining", "钢琴与琴凳转向试摆", "整架横放会堵住转角。只把凳子停在琴北端，桌旁可从 810 增至 960，沙发需南移 150。全屋仍保留原位。","topics/living/fold.html?v=rot3#turn"],
+    ["dining", "折叠桌配多深的柜子？", "试摆 1200 × 900。长边沿南北，柜深 400、柜前 600，收凳后可留 810。现状图仍按 300 深柜和展开圆桌。","topics/living/fold.html?v=rot3"],
     ["dining", "钢琴固定贴东墙", "琴身 1550 × 650，桌沿到琴身 760。琴身保持固定，可看琴凳在收起、弹奏和起身时的距离。","current.html?v=pf24&view=plan&dims=1#dining"],
     ["living", "三只斗柜，靠阳台低、靠电视高", "两列总宽 1120，深 400。单柜放盆栽，双柜挨着电视，低柜侧边保持空净。","topics/living/index.html?v=pf24#wall"],
     ["living", "双人沙发固定 2400", "收起深度暂按 1000。北端与钢琴相隔 150，南端至门线 671。","current.html?v=pf24&view=plan&dims=1#living"],

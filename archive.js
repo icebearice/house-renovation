@@ -15,7 +15,8 @@
 
     ['电视左边 · 三只斗柜','current.html?v=pf24&view=plan&dims=1#living','客厅 窗帘 绿植 电视墙 电视车 斗柜 叠放 560 1120 1100'],
     ['电视墙 · 沙发视角','topics/living/index.html?v=pf24#wall','柜顶 盆栽 车位 过道 843 973'],
-    ['折叠圆桌 · 餐边柜深 400 试摆','topics/living/fold.html?v=fd2','餐厅 1200 900 810 咖啡柜 琴凳 通行'],
+    ['钢琴转向三图','topics/living/fold.html?v=rot3#turn','琴凳 东墙 转角 过道 沙发 810 960'],
+    ['折叠圆桌 · 餐边柜深 400 试摆','topics/living/fold.html?v=rot3','餐厅 1200 900 810 咖啡柜 琴凳 通行'],
     ['圆桌 1200 · 两人坐下后的通道','current.html?v=pf24&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
     ['餐边柜到玄关柜和钢琴','current.html?v=pf24&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
     ['历史 · 圆桌还是长桌','topics/living/tables.html?v=pf24','圆桌 1000 长桌 1200 800 餐边柜 椭圆桌 聚餐'],

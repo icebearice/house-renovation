@@ -28,7 +28,7 @@ window.planAtlas = (() => {
     keep:'成品餐边柜 1500 × 300，留给咖啡机、台式饮水机、咖啡豆和酒。柜前 600 给一人坐，身后不通行。本图保留展开状态。另试 1200 × 900 纵放配 400 深柜，居中收凳后余 810。',
     trial:'另一人坐南侧。桌心距东墙 2010、距入户线 2880。琴身贴东墙，东侧留 760。收好的琴凳往南放 400，桌沿距凳角约 716。居中收凳约 616。',
     next:'西座从侧面进出，用餐时先关柜门。实摆检查餐椅坐深、踏板和琴腿，确认凳子能否向南收进 150。',
-    links:[['折叠桌与 400 深柜试摆','topics/living/fold.html?v=fd2'],['两种餐桌状态 · 图册','topics/living/fold.pdf?v=fd2'],['卫浴、客餐厅与电视墙 · 六页图册','topics/living/piano.pdf?v=pf24'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=pf24'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['钢琴转向三图','topics/living/fold.html?v=rot3#turn'],['折叠桌与 400 深柜试摆','topics/living/fold.html?v=rot3'],['餐桌与钢琴转向 · 两页图册','topics/living/fold.pdf?v=rot3'],['卫浴、客餐厅与电视墙 · 六页图册','topics/living/piano.pdf?v=pf24'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=pf24'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['双人沙发 2400 与阳台 · 第 3 页','topics/living/piano.pdf?v=pf24#page=3'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')

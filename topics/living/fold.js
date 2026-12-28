@@ -1,5 +1,5 @@
 // All coordinates follow the current 65S plan. Two equal 150 mm side leaves fold off a 1200 mm circle.
-function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
+function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim',orientation='wall'){
  const round=shape==='open',w=shape==='long'?900:1200,h=shape==='wide'?900:1200
  const edge=4360+depth,x=anchor==='center'?5860:edge+600+w/2,y=2880
  const west=x-w/2,east=x+w/2,north=y-h/2,south=y+h/2
@@ -8,6 +8,15 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
  const L=[[5908,-924,6558,1556],[4360,1680,edge,3180],[4324,4023,4859,5743],
    [west-chair,y-225,west,y+225],[x-225,south,x+225,south+chair]]
  const R=[[7470,390,7870,2350],[7220,2500,7870,4050],[b,top,b+300,top+554],[6870,4200,7870,6600]]
+ // Orientation tests in the fixed folded-table scene, distinct from bench-use controls.
+ if(orientation==='cross'){
+   R[1]=[6320,3400,7870,4050]
+   R[2]=[6818,3250,7372,3550]
+ }else if(orientation==='end'){
+   R[1]=[7220,2750,7870,4300]
+   R[2]=[7268,2400,7822,2700]
+   R[3]=[6870,4350,7870,6750]
+ }
  const r=600,cut=450,q=Math.sqrt(r*r-cut*cut)
  // Exact projection on the circular arc, straight chord or its endpoint.
  function nearest(px,py){
@@ -23,7 +32,8 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
      return Math.max(Math.hypot(px-x,py-y)-r,west-px,px-east,north-py,py-south)
    return Math.hypot(px-m,py-n)
  }
- const from=nearest(b,top),stool=Math.round(distance(b,top))
+ const bx=R[2][0],by=Math.max(y,R[2][1])
+ const from=nearest(bx,Math.min(by,R[2][3])),stool=Math.round(distance(bx,Math.min(by,R[2][3])))
  // Exact eastern edge of the table expanded by the walking radius.
  function boundary(v,rad){
    if(v>h/2+rad)return -Infinity
@@ -37,7 +47,8 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
  }
  const arc=round?'M -600 0 A600 600 0 1 1 600 0 A600 600 0 1 1 -600 0 Z':
    'M -450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V '+q+' A600 600 0 0 1 -450 '+q+' Z'
- const gap=west-edge,body=7220-east
+ const gap=west-edge,body=Math.round(distance(R[1][0],Math.max(y,R[1][1])))
+ const mark=orientation==='cross'?[L[4][2],3700,R[1][0],3700]:orientation==='end'?[east,y,R[1][0],y]:[...from,b,top]
  // Test the complete curved route with circular footprints. Sample at 5 mm in Y.
  // Only a verified polyline is returned. Distance to obstacles is 1-Lipschitz.
  const dist=(a,c)=>Math.min(distance(a,c),...[...L,...R].map(([l,u,r,v])=>Math.hypot(Math.max(0,l-a,a-r),Math.max(0,u-c,c-v))))
@@ -66,7 +77,7 @@ function layout(depth=400,shape='long',bench='park',seat='eat',anchor='rim'){
    return points
  }
  let lane=0,path=null
- for(const size of [800,700,600]){if(size<=Math.min(body,stool)&&(path=route(size))){lane=size;break}}
- return {arc,q,x,y,w,h,west,east,north,south,gap,body,stool,edge,b,top,from,round,L,R,lane,path}
+ for(const size of (orientation==="end"?[900,850,800,700,600]:[800,700,600])){if(size<=Math.min(body,stool)&&(path=route(size))){lane=size;break}}
+ return {orientation,mark,arc,q,x,y,w,h,west,east,north,south,gap,body,stool,edge,b,top,from,round,L,R,lane,path}
 }
 if(typeof module!=='undefined')module.exports=layout
