@@ -28,7 +28,7 @@ window.planAtlas = (() => {
     keep:'保留咖啡机、台式饮水机、咖啡豆和少量酒。餐边柜选成品，不做通顶柜。日常按两人对坐，保留伸展餐桌。立式钢琴放在沙发北侧。',
     trial:'圆桌直径 1000，按桌心距东墙 2110、距入户线 3180 试摆。钢琴默认贴墙，可切换背距。冰箱留在厨房时，对比 1500 × 300 长柜和 900 × 450 咖啡柜。留空只用于看桌位。柜子尚未定型。',
     next:'用实际餐椅、琴凳和伸展后桌面复核。弹琴和拉椅时需再看通道。',
-    links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa2p6'],['咖啡柜 · 台面与收纳','topics/living/coffee.html?v=sofa2p6'],['两页对照图册','topics/living/coffee.pdf?v=sofa2p6'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['圆桌还是长桌 · 同桌心试摆','topics/living/tables.html?v=tbl1'],['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa2p6'],['咖啡柜 · 台面与收纳','topics/living/coffee.html?v=sofa2p6'],['两页对照图册','topics/living/coffee.pdf?v=sofa2p6'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['卫浴、钢琴与沙发 · 三页图册','topics/living/piano.pdf?v=sofa2p6'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')

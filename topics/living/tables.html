@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圆桌还是长桌 · 居所志</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213d35;background:#f8f5ec;font:16px/1.65 -apple-system,"PingFang SC",sans-serif}
+main{max-width:1160px;margin:auto;padding:0 4% 32px}nav,header,.switch,.pair{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #c7c9bb;font-size:14px}a{color:#205d50;text-decoration:none;font-weight:600}
+header{margin:29px 0 14px;align-items:end}h1,h2,p{margin:0}h1{font:600 clamp(29px,4.3vw,46px)/1.22 "Songti SC",serif;margin:5px 0 8px}h2{font-size:19px}small,.k{font-size:13px;color:#8c462c;letter-spacing:.06em}button{cursor:pointer;font:inherit;font-size:14px;padding:8px 13px;border:0;background:transparent;color:inherit;border-radius:8px}button[aria-pressed=true]{background:#214e42;color:white}
+.switch{background:#e7e8db;padding:4px;border-radius:12px;gap:1px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+article{background:#fffdf7;border:1px solid #d7d3c5;border-radius:15px;padding:14px 13px}article:first-child{border:2px solid #50776c;padding:13px 12px}
+svg{width:100%;height:auto;display:block;margin:8px auto}article p,.tip{font-size:14px;color:#475e55}.tip{margin:9px 0}b{color:#9f4823}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;font-size:15px}th,td{padding:8px 4px;border-bottom:1px solid #d5d5c9}th:first-child,td:first-child{text-align:left}th:nth-child(2),td:nth-child(2){background:#e1eadd}
+aside{border-left:4px solid #bd7c52;margin:20px 0 15px;padding:4px 0 4px 15px}aside h2{margin-bottom:4px}footer{font-size:13px;color:#58675f}
+@media(max-width:820px){.plans{grid-template-columns:1fr}article{max-width:470px;margin:auto}header{margin:19px 0 15px}table{font-size:13px}.switch{margin:4px 0}button{font-size:13px}header p{font-size:15px}}
+@page{size:A4;margin:12mm}
+@media print{body{background:white;font-size:13px}main{padding:0;max-width:none}nav,.switch{display:none}header{margin:0 0 12px}.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}article,article:first-child{padding:8px}h1{font-size:29px}h2{font-size:16px}article p,.tip,footer{font-size:12px}th,td{font-size:13px;padding:6px 2px}aside{margin:15px 0}}
+</style></head><body><main>
+<nav><a href="../../index.html">← 居所志</a><a href="../../current.html?v=tbl1&amp;view=plan&amp;dims=1#dining">回餐厅平面 ↗</a><a href="tables.pdf?v=tbl1" download>一页对照 ↓</a></nav>
+<header><div><div class="k">餐厅　 /　桌形比较　·　试摆</div><h1>两人日常，先选圆桌</h1>
+<p>同一个桌心，同样南北对坐。看去厨房、取咖啡和经过钢琴时，哪里要让步。</p></div>
+<div class="switch" role="group" aria-label="切换柜型"><button data-bar="long" aria-pressed="true">餐边柜 1500 × 300</button><button data-bar="short" aria-pressed="false">咖啡柜 900 × 450</button></div></header>
+<p class="tip" id="context"></p>
+<div class="plans" id="plans"></div>
+<table aria-label="日常餐桌尺寸与四周余量"><thead><tr><th>图上距离 · mm</th><th>圆桌</th><th>横长桌</th><th>竖长桌</th></tr></thead><tbody id="facts"></tbody></table>
+<p class="tip" id="why" aria-live="polite"></p>
+<p class="tip"><b>把长桌缩到同宽呢？</b> 试 1000 × 800，桌面面积和圆桌接近。长柜前同样余 600，北椅背到门槽多 100，但短柜角至桌沿仅约 492，比圆桌少约 132。</p>
+<aside><h2>聚餐时，沿南北方向拉长</h2><p>可试拉成 1600～1800 的椭圆桌。若原地拉到 1800，北椅背距厨房门槽仅剩 224，聚餐要把桌子往客厅挪，移开琴凳。先用实物试坐 6 人，8 人还受端部弧度和桌腿影响。</p></aside>
+<footer>桌心距东墙 2110，距入户线 3180。椅子按 450 × 500、北椅贴桌沿计算。钢琴深 650，背距暂取 0，收凳露出 150。柜角量最近直线，长桌按直角计算。以上为平面试排，拉椅、开柜和人体活动另计。</footer>
+</main>
+<script src="../../current-plan.js?v=sofa2p6"></script>
+<script>
+const cx=5760,cy=3180, kitchen=coldLine('inside'),wall=diningWall({alt:'65S'}),piano=pianoFit(),sofa=sofaFit()
+const choices=[
+ ['01　圆桌','直径 1000',1000,1000,'从厨房出来绕向咖啡柜，圆弧把最容易碰到的桌角让了出来。'],
+ ['02　长桌横放','1200 × 800',1200,800,'北椅离厨房更远，两人隔桌坐得近。桌子向柜子和钢琴各伸出 100。'],
+ ['03　长桌竖放','800 × 1200',800,1200,'两侧更宽，但坐在两端相隔 1200，北椅离厨房更近。若换到长边坐，椅子会占两侧。']
+]
+function measure(i,bar){
+ const [name,size,w,h,reason]=choices[i],left=cx-w/2,n=cy-h/2,r=cx+w/2
+ const dx=cx-bar.edge,dy=cy-bar.bottom,d=Math.hypot(dx,dy)
+ const x=i===0?cx-dx*500/d:left,y=i===0?cy-dy*500/d:Math.max(n,bar.bottom)
+ return {name,size,w,h,reason,left,n,r,x,y,cab:Math.round(Math.hypot(x-bar.edge,y-bar.bottom)),bench:piano.left-r,door:n-500-kitchen.door}
+}
+function draw(m,i,b){
+ let s='<svg viewBox="3840 1270 4200 3390" role="img" aria-label="'+m.name+'，从柜子到桌边 '+m.cab+'，北椅到厨房 '+m.door+'">'
+ const rect=(x,y,w,h,c,rx=0)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+c+'"/>'
+ const label=(x,y,t,size=136,c='#213d35',rot=0,stroke='none')=>s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" dy=".34em" font-size="'+size+'" font-weight="600" fill="'+c+'" stroke="'+stroke+'" stroke-width="28" paint-order="stroke">'+t+'</text>'
+ const line=(x,y,a,h,color='#ae5938')=>s+='<path d="M'+x+' '+y+'L'+a+' '+h+'" stroke="'+color+'" stroke-width="13"/>'
+ const dim=(x,y,a,h,v,ox=0,oy=0)=>{
+  line(x,y,a,h)
+  for(const [u,l] of [[x,y],[a,h]])s+='<circle cx="'+u+'" cy="'+l+'" r="23" fill="#ae5938"/>'
+  label((x+a)/2+ox,(y+h)/2+oy,v,141,'#9d401d',0,'#fffaf0')
+ }
+ rect(4360,1456,3510,3164,'#f8eedc')
+ rect(3930,1556,310,1024,'#d0e3dd')
+ rect(4240,1456,120,1124,'#33473e');rect(4160,2580,200,600,'#33473e');rect(3930,2980,430,200,'#33473e')
+ rect(7870,1456,99,3164,'#33473e');rect(7470,1456,400,894,'#d1a986')
+ rect(4360,1456,680,100,'#58746c');line(5040,1556,6558,1556,'#718e7e')
+ label(5480,1410,'厨房口');label(7090,1750,'玄关');label(4120,3080,'L 柱',110,'white')
+ rect(b.back,b.top,b.depth,b.length,'#bb8054',22)
+ label(b.back+b.depth/2,b.top+b.length/2,b.short?'咖啡柜':'餐边柜',140,'#fff',-90)
+ rect(piano.left,piano.north,200,piano.span,'#926549',24)
+ rect(piano.front,piano.top,piano.depth,piano.length,'#634437',29)
+ rect(piano.front+32,2630,170,1290,'#fff9ec')
+ for(let j=0;j<36;j++)line(7252,2640+j*36,7422,2640+j*36,'#876957')
+ label(7640,3250,'钢琴',165,'white',-90)
+ rect(sofa.front,sofa.top,sofa.depth,sofa.width,'#34433e',100);label(7370,4410,'双人沙发',138,'white')
+ label(4825,4020,'去客厅 ↓',141)
+ for(let y of [m.n-500,m.n+m.h])rect(cx-225,y,450,500,'#dcb68d',72)
+ rect(m.left,m.n,m.w,m.h,'#c28857',i?0:500)
+ rect(m.left+32,m.n+32,m.w-64,m.h-64,'#f0cba6',i?0:468)
+ label(cx,cy,i?m.w+'×'+m.h:'Ø1000',i===2?123:146)
+ dim(b.edge,b.bottom,m.x,m.y,m.cab,b.short?-60:0,b.short?140:0)
+ dim(m.r,3180,piano.left,3180,m.bench)
+ dim(cx,1556,cx,m.n-500,m.door)
+ return '<article><div class="pair"><h2>'+m.name+'</h2><small>'+m.size+'</small></div>'+s+'</svg><p>'+m.reason+'</p></article>'
+}
+function show(key){
+ const short=key==='short',b=drinkStation(kitchen,key,wall),rows=choices.map((_,i)=>measure(i,b))
+ document.querySelectorAll('[data-bar]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.bar===key))
+ document.getElementById('context').textContent='北 ↑　单位 mm　·　'+(short?'咖啡柜 900 × 450':'餐边柜 1500 × 300')+'　·　图中三条线分别量到柜子、收起的琴凳和厨房门槽。'
+ document.getElementById('plans').innerHTML=rows.map((m,i)=>draw(m,i,b)).join('')
+ const row=(title,values)=>'<tr><td>'+title+'</td>'+values.map(n=>'<td>'+n+'</td>').join('')+'</tr>'
+ document.getElementById('facts').innerHTML=[['long','餐边柜 → 桌沿'],['short','咖啡柜角 → 桌沿']].map(([id,title])=>row(title,choices.map((_,i)=>measure(i,drinkStation(kitchen,id,wall)).cab))).join('')+row('琴凳 → 桌沿',rows.map(m=>m.bench))+row('北椅背 → 门槽',rows.map(m=>m.door))
+ document.getElementById('why').innerHTML=short?'横摆长桌的西北角距短柜角仅 <b>403</b>。圆桌的最近点在弧线上，约 <b>624</b>。这两条都量柜角到桌沿，厨房门口另算。':'长柜旁，圆桌比横放长桌多留 <b>100</b>。换成深 450 的短柜，圆桌的弧边优势更明显，最近距离多出约 <b>221</b>。'
+}
+document.querySelectorAll('[data-bar]').forEach(e=>e.onclick=()=>show(e.dataset.bar))
+show('long')
+</script></body></html>

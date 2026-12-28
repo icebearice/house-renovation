@@ -10,6 +10,7 @@
   const kitchen = 'topics/living/kitchen.html?v=sofa2p6'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
+    ['餐厅 · 圆桌还是长桌','topics/living/tables.html?v=tbl1','圆桌 1000 长桌 1200 800 咖啡柜 椭圆桌 聚餐'],
     ['钢琴贴墙 · 餐桌与琴凳','current.html?v=sofa2p6&view=plan&piano=0&dims=1#dining','钢琴 1550 650 贴墙 100 150'],
     ['卫浴 · 80 让给独厕和洗漱台','current.html?v=sofa2p6&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
     ['双人沙发 2600 · 阳台与电视车','current.html?v=sofa2p6&view=plan&dims=1#living','沙发 2600 2100 471 2011 东墙 阳台'],
