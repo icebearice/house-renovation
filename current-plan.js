@@ -54,7 +54,7 @@ window.diningTable=(()=>{
  return {x,y,r,west,east,north,south,seats,distance}
 })()
 window.pianoFit = (opt={}) => {
- const gap=['0','100','150'].includes(String(opt.piano))?Number(opt.piano):0
+ const gap=0 // Piano back fixed to the east wall in the plan.
  const state=['park','play','rise'].includes(opt.seat)?opt.seat:'south'
  const length=1550,depth=650,bench=300,span=554,wall=7870,table=window.diningTable
  const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
@@ -67,7 +67,7 @@ window.pianoFit = (opt={}) => {
  // A 600-wide test strip, only drawn where it clears every object including seated diners.
  const lane=parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
     ...(state==='park'?[[6765,2730],[6765,3200],[6650,3580]]:
-      [[6840-gap/2,2880],[6818-gap/2,3100],[6715-gap,3398]]),
+      [[6840,2880],[6818,3100],[6715,3398]]),
     [6480,3900],[6420,4250],[6140,4670],[5510,4670]]:null
  return {gap,state,depth,length,top,bottom,front,rear,reach,bench,span,left,north,
    name:{south:'南移收凳',park:'居中收凳',play:'弹奏',rise:'起身'}[state],
