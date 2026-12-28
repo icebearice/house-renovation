@@ -10,15 +10,17 @@
   const kitchen = 'topics/living/kitchen.html?v=sofa2p6'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['圆桌 1200 · 两人坐下后的通道','current.html?v=meal12&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
-    ['餐边柜到玄关柜和钢琴','current.html?v=meal12&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
-    ['历史 · 圆桌还是长桌','topics/living/tables.html?v=meal12','圆桌 1000 长桌 1200 800 餐边柜 椭圆桌 聚餐'],
+    ['电视左边 · 四只斗柜','current.html?v=west4&view=plan&dims=1#living','客厅 窗帘 绿植 电视墙 电视车 斗柜 叠放 560 1120 1100'],
+    ['电视墙 · 沙发视角','topics/living/index.html?v=west4#wall','柜顶 盆栽 车位 过道 973'],
+    ['圆桌 1200 · 两人坐下后的通道','current.html?v=west4&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
+    ['餐边柜到玄关柜和钢琴','current.html?v=west4&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
+    ['历史 · 圆桌还是长桌','topics/living/tables.html?v=west4','圆桌 1000 长桌 1200 800 餐边柜 椭圆桌 聚餐'],
     ['钢琴贴墙 · 餐桌与琴凳','current.html?v=sofa2p6&view=plan&piano=0&dims=1#dining','钢琴 1550 650 贴墙 100 150'],
     ['卫浴 · 80 让给独厕和洗漱台','current.html?v=sofa2p6&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
     ['双人沙发 2600 · 阳台与电视车','current.html?v=sofa2p6&view=plan&dims=1#living','沙发 2600 2100 471 2011 东墙 阳台'],
-    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=meal12','钢琴 餐厅 十二墙 L柱 PDF'],
-    ['历史 · 咖啡柜试排','topics/living/coffee.html?v=meal12','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
-    ['历史 · 咖啡柜图册','topics/living/coffee.pdf?v=meal12','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
+    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=west4','钢琴 餐厅 十二墙 L柱 PDF'],
+    ['历史 · 咖啡柜试排','topics/living/coffee.html?v=west4','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
+    ['历史 · 咖啡柜图册','topics/living/coffee.pdf?v=west4','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
     ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=sofa2p6#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
     ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=sofa2p6&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
     ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=sofa2p6','厨房 10 餐柜 PDF'],

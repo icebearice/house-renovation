@@ -15,12 +15,21 @@ window.bathGain=(d,wall)=>{
   walls:d.walls.map(w=>w[2]===4160?[w[0],w[1],4240,w[3]]:w),
   ledge:[4160,1460,4240,2580]}
 }
-// East wall. Keep the 150 gap south of the piano. The TV cart stays in its parking space.
+// Original bedroom wall stays fixed. Positive shift moves the parked cart north.
+window.westFit=(opt={})=>{
+ const shift=String(opt.tvshift)==='0'?0:150
+ const wall=4283,door=7271,curtain=200,start=4303-shift,end=start+1720
+ const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w*2
+ const left=4324,right=left+d,plant=[left+d/2,bottom-w/2]
+ return {shift,wall,door,curtain,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
+   over:wall-start,neck:start-3180,tail:door-bottom,spare:door-bottom-curtain,
+   unit:[w,d,h].join(' × '),size:[w*2,d,h*2].join(' × ')}
+}
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
  const width=Number(opt.sofawidth)===2100?2100:2600,depth=1000
  const back=7870-gap,front=back-depth,top=4200,bottom=top+width
- const center=(top+bottom)/2,carCenter=(4303+6023)/2
+ const center=(top+bottom)/2,carCenter=window.westFit(opt).center
  return {gap,width,depth,top,bottom,center,back,front,seats:2,
    size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
@@ -152,6 +161,7 @@ window.positionValet=(site='near',opened=false)=>{
 window.drawCurrentPlan = function(options={}){
  const {mini=false,room="all",tub=true,fold=false,route=false,detail=false,entryState='open',valetSite='near',valetView=false,valetOpen=false}=options
  // 全屋同尺对照可换入另一套客餐厨图层。其余房间继续共用本图坐标。
+ const westPack=window.westFit(options)
  const study=options.eastStudy
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
  const dw=window.diningWall(options,cold)
@@ -403,16 +413,35 @@ window.drawCurrentPlan = function(options={}){
  box(couch.front,couch.top,couch.depth,couch.width,"#343b36",119)
  const pitch=(couch.width-220)/couch.seats
  for(let i=0;i<couch.seats;i++)box(couch.front+40,couch.top+123+i*pitch,734,pitch-26,'#555b52',97)
+ const q=westPack
+ s+='<g data-key="tv-cart" transform="translate(0 '+(-q.shift)+')">'
  box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
  for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
+ s+='</g>'
  }
- // 沿原墙 2988，车与斗柜、斗柜与绿植各隔 50，帘位前另留 48。
  const rolled=study&&study.rolled
- s+='<g data-key="chest" transform="'+(rolled?'translate(7240 7000) rotate(-90)':'translate(4324 6073)')+'"><title>短斗柜 500 × 400</title>'
- box(0,0,400,500,'#c28857',14,'#875a39',9)
- box(20,20,338,460,'#dca571',10)
- path('M362 14V486M381 166V334','#7c5234',12)
- s+='</g><g data-key="plant" transform="translate(4554 6823)"><title>绿植冠幅 400，盆径 260</title>'
+ if(study){
+  s+='<g data-key="chest" transform="'+(rolled?'translate(7240 7000) rotate(-90)':'translate(4324 6073)')+'"><title>早期短斗柜 500 × 400</title>'
+  box(0,0,400,500,'#c28857',14,'#875a39',9)
+  box(20,20,338,460,'#dca571',10)
+  path('M362 14V486M381 166V334','#7c5234',12)
+  s+='</g>'
+ }else{
+  const q=westPack
+  s+='<g data-key="curtain-strip"><title>窗帘试留 200</title>'
+  box(4294,7071,3576,200,'#d8c0a980')
+  path('M4294 7071H7870','#967b5a',11,'none','50 24')
+  s+='</g><g data-key="chest"><title>斗柜两列，每列叠两只。组合 '+q.size+'</title>'
+  for(const y of [q.top,q.top+q.w]){
+    box(q.left,y,q.d,q.w,'#72432c',7)
+    box(q.left+12,y+12,q.d-49,q.w-24,'#ba865e',5)
+    path('M'+(q.right-18)+' '+(y+26)+'v508','#d0a77d',10)
+  }
+  if(q.spare<0)box(q.left,7071,q.d,-q.spare,'#cb4927aa')
+  s+='</g>'
+ }
+ const pot=study?'translate(4554 6823)':'translate('+westPack.plant.join(' ')+') scale(.65)'
+ s+='<g data-key="plant" transform="'+pot+'"><title>'+(study?'原绿植冠幅 400':'南列柜顶绿植，试放冠幅 260')+'</title>'
  oval(0,0,200,'#dae3c6','#90a47e',6)
  oval(0,0,130,'#cc8155','#a35f39',8);oval(0,0,114,'#684634')
  for(let i=0;i<8;i++){
@@ -571,12 +600,13 @@ window.drawCurrentPlan = function(options={}){
   text(3110,route?-726:-525,'家政',235);text(5488,route?-131:584,'厨房',235);text(7050,1110,'玄关',244)
   text(4675,-1274,'出餐',164);text(4660,241,'电器柜',152);text(6233,-624,'切配',168);text(6233,426+cold.bench/2,'万能台',151);text(4660,cold.fridge+425,'冰箱',194);text(6219,51,'单槽',160);text(5409,-1274,'灶',196,paper,W)
   if(bar.short){text(bar.back+225,2130,'饮',161)}else if(!bar.clear){text(4510,cold.sideTop+cold.side/2-220,'餐',185);text(4510,cold.sideTop+cold.side/2,'边',185);text(4510,cold.sideTop+cold.side/2+220,'柜',185)}
-  text(4070,3080,'L 柱',173);text(4518,4923,'电',207);text(4518,5163,'视',207);text(4495,5403,'车',207)
+  text(4070,3080,'L 柱',173);text(4518,westPack.center,'电视车',165)
   text(window.pianoFit(options).front+410,3140,'钢',196);text(window.pianoFit(options).front+410,3390,'琴',196);text(window.sofaFit(options).front+510,window.sofaFit(options).center,'沙发',232)
  }
-  text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
-  if(study&&study.desk)text(4554,6823,'绿植',138)
-  else text(5025,6823,'绿植',174)
+  if(study){
+    text(rolled?7490:4509,rolled?6800:6323,'斗柜',156)
+    text(study.desk?4554:5025,6823,'绿植',138)
+  }else text(5100,westPack.top+560,'斗柜 ×4',170)
   if(!(alt?.source>=63))text(580,base+275,'衣柜',228)
   if(!route)text(3029,4000,'主卧门',185,rust)
   for(const y of [4890,6960]){
@@ -594,7 +624,7 @@ window.drawCurrentPlan = function(options={}){
   text(3700,990,'独厕',251);text(3860,2180,'洗漱',213)
   }
   text(1070,fold?3750:4280,'次卧',275);if(fold)text(1200,5150,'床已收起',207);text(1710,6715,'主卧',290)
-  if(!study){text(5730,3170,'餐厅',266);text(5780,5330,'客厅',291);text(6080,7830,'南阳台',270)}
+  if(!study){text(5860,2880,'餐厅',266);text(5780,5330,'客厅',291);text(6080,7830,'南阳台',270)}
   path("M700 -710V-1530L548 -1170M700 -1530L852 -1170",ink,37);text(700,-1770,'北',210)
  }
  if(study)s+=study.dims
