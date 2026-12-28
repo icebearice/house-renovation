@@ -25,10 +25,10 @@ window.planAtlas = (() => {
   })
   add('dining','餐厅',{
     title:'折叠与展开，两人入座后怎么走',
-    keep:'成品餐边柜 1500 × 300，留给咖啡机、台式饮水机、咖啡豆和酒。西座靠柜，南座不动。两侧各折下 150，保留南北两段圆弧。',
-    trial:'另一人坐南侧。桌心距东墙 2010、距入户线 2880。钢琴贴东墙。展开时柜前 600，桌到琴身 760。原位折叠后分别为 750 和 910，西椅随桌沿向东挪 150。',
+    keep:'成品餐边柜 1500 × 400，留给咖啡机、台式饮水机、咖啡豆和酒。西座靠柜，南座不动。两侧各折下 150，保留南北两段圆弧。',
+    trial:'另一人坐南侧。桌心距东墙 1910、距入户线 2880。钢琴贴东墙。展开时柜前 600，桌到琴身 660。原位折叠后分别为 750 和 810，西椅随桌沿向东挪 150。',
     next:'西座从侧面进出，用餐时先关柜门。实摆检查餐椅坐深、踏板和琴腿，确认凳子能否向南收进 150。',
-    links:[['折叠桌与 400 深柜试摆','topics/living/fold.html?v=fd2'],['两种餐桌状态 · 图册','topics/living/fold.pdf?v=fd2'],['卫浴、客餐厅与电视墙 · 六页图册','topics/living/piano.pdf?v=sf65'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=pf24'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=sf65#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['折叠桌与 400 深柜试摆','topics/living/fold.html?v=fd2'],['两种餐桌状态 · 图册','topics/living/fold.pdf?v=fd2'],['历史 · 原餐柜与电视墙图册','topics/living/piano.pdf?v=sf65'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=pf24'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=sf65#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
   add('living','客厅',{links:[['双人沙发 2400 与阳台 · 第 3 页','topics/living/piano.pdf?v=sf65#page=3'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
@@ -47,7 +47,7 @@ window.planAtlas = (() => {
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['厨房 13 · 冰箱与横台','topics/living/kitchen-13.html?view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['厨房 13 · 深柜与桌位','topics/living/kitchen-13.html?v=depth400&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -366,11 +366,11 @@ window.planAtlas = (() => {
       V(k.door,meal.north,meal.x,5320,k.back,116)
       tag(meal.x,meal.y+48,meal.folded?'折叠':'圆桌',meal.folded?'1200×900':'Ø 1200',meal.folded?129:151)
       word(meal.west-290,3600,'西座',119)
-      word(5860,4130,'南座',119)
+      word(meal.x,4130,'南座',119)
       if(piano.lane)word(5780,4480,dims?'试走 600':'往客厅 ↓',125,pine)
       else word(6550,4100,'通道受限',112,red)
       if(bar.short)word(bar.back+225,2130,'咖啡柜',103,ink)
-      else if(!bar.clear)word(4510,bar.top+bar.length/2,'成品餐边柜',118,ink,-90)
+      else if(!bar.clear)word(bar.back+bar.depth/2,bar.top+bar.length/2,'成品餐边柜',118,ink,-90)
       if(k.outside&&dims)word(4650,k.fridge+609,'850 × 600',88,red)
       word(piano.front+420,3250,'立式钢琴',132,ink,-90)
       word(7670,1420,'玄关柜',116,ink,-90)
@@ -426,9 +426,9 @@ window.planAtlas = (() => {
         word(5253,(west.start+sy)/2,'约 '+west.corner,125,red)
         word(5580,4640,'试走 700',120,pine)
       }
-      word(5860,3600,'南座',116)
-      word(4980,2900,'西座',110)
-      word(5820,2780,meal.folded?'折叠桌':'圆桌',138)
+      word(meal.x,3600,'南座',116)
+      word(meal.west-280,2900,'西座',110)
+      word(meal.x,2780,meal.folded?'折叠桌':'圆桌',138)
       if(dims)word(5160,west.start+224,west.over>0?'探出 '+west.over:'退入 '+(-west.over),103,red)
       word(4580,west.start+180,'电视车',112)
       group('过道东口',['餐边柜南端至车北端',west.neck],[west.over>0?'电视车超出墙端':'电视车退在墙内',Math.abs(west.over)],['车北角至餐桌南座 · 斜距约',west.corner],['浅绿转弯试走带',700])

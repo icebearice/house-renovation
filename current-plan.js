@@ -41,10 +41,11 @@ window.sofaFit=(opt={})=>{
  return {gap,width,depth,top,bottom,center,back,front,seats:2,
    size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
-// Current dining geometry in mm. The long cabinet ends at x4660.
+// Only enable the deeper buffet in the live overview. Keep archive coordinates intact.
+const currentBuffet400=typeof document!=='undefined' && !!document.currentScript?.hasAttribute('data-buffet400')
 // Both dining seats are occupied, with a 450 wide × 500 deep footprint from the rim.
 window.mealFit=(opt={})=>{
- const x=5860,y=2880,r=600,w=450,d=500
+ const x=currentBuffet400?5960:5860,y=2880,r=600,w=450,d=500
  const folded=!!opt.tableFold,half=folded?450:r
  const west=x-half,east=x+half,north=y-r,south=y+r
  const seats=[[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
@@ -72,7 +73,9 @@ window.pianoFit = (opt={}) => {
  const toBody=front-table.east,parked=state==='south'||state==='park'
  const pinch=Math.min(toBody,toBench)
  // A 600-wide test strip, only drawn where it clears every object including seated diners.
- const lane=parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
+ const revisedLane=table.folded?[[6760,2400],[6750,2910],[6750,3270],[6680,3460],[6500,3700]]:
+  [[6880,2480],[6870,2880],[6858,3020],[6820,3170],[6760,3320],[6660,3465],[6500,3650]]
+ const lane=currentBuffet400?(parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],...revisedLane,[6500,4020],[6420,4250],[6140,4670],[5510,4670]]:null):parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
     ...(state==='park'?[[6765,2730],[6765,3200],[6650,3580]]:
       [[6840,2880],[6818,3100],[6715,3398]]),
     [6480,3900],[6420,4250],[6140,4670],[5510,4670]]:null
@@ -85,7 +88,7 @@ window.pianoFit = (opt={}) => {
 window.drinkStation = (cold,variant,wall,opt={}) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
-  const depth=short?450:clear?0:300, length=short?900:clear?0:cold.side
+  const depth=short?450:clear?0:currentBuffet400?400:300, length=short?900:clear?0:cold.side
   const top=cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
   const t=window.mealFit(opt),near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
   return {key,short,clear,top,bottom,edge,back,length,depth,chair:t.seats[0][0]-edge,gap:near.mm,
@@ -674,7 +677,7 @@ window.drawCurrentPlan = function(options={}){
   text(3700,990,'独厕',251);text(3860,2180,'洗漱',213)
   }
   text(1070,fold?3750:4280,'次卧',275);if(fold)text(1200,5150,'床已收起',207);text(1710,6715,'主卧',290)
-  if(!study){text(5860,2880,'餐厅',266);text(5780,5330,'客厅',291);text(6080,7830,'南阳台',270)}
+  if(!study){text(window.diningTable.x,2880,'餐厅',266);text(5780,5330,'客厅',291);text(6080,7830,'南阳台',270)}
   path("M700 -710V-1530L548 -1170M700 -1530L852 -1170",ink,37);text(700,-1770,'北',210)
  }
  if(study)s+=study.dims
