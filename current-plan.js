@@ -21,17 +21,17 @@ window.westFit=(opt={})=>{
  // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
  const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
  const wall=4283,door=7271,start=4303-shift,end=start+1720
- const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w*2
- const left=4324,right=left+d,plant=[left+d/2,bottom-w/2]
+ const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w
+ const left=4324,right=left+d
  const line=door-curtain,spare=line-bottom
  // South to north, as viewed from the sofa.
- const stacks=[1,2]
+ const stacks=[2]
  const turn=[[3160,3580],[4810,3580],[5060,3640],[5210,3880],[5260,4120],[5320,4400],[5510,4670]]
  const chair=window.diningTable.seats[1]
  const corner=Math.round(Math.hypot(chair[0]-4859,Math.max(0,start-chair[3])))
- return {turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
+ return {turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,
    over:wall-start,neck:start-3180,tail:door-bottom,spare,
-   unit:[w,d,h].join(' × '),size:[w*2,d,h*2].join(' × ')}
+   unit:[w,d,h].join(' × '),size:[w,d,h*2].join(' × ')}
 }
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
@@ -43,20 +43,27 @@ window.sofaFit=(opt={})=>{
 }
 // Current dining geometry in mm. The long cabinet ends at x4660.
 // Both dining seats are occupied, with a 450 wide × 500 deep footprint from the rim.
-window.diningTable=(()=>{
+window.mealFit=(opt={})=>{
  const x=5860,y=2880,r=600,w=450,d=500
- const west=x-r,east=x+r,north=y-r,south=y+r
+ const folded=!!opt.tableFold,half=folded?450:r
+ const west=x-half,east=x+half,north=y-r,south=y+r
  const seats=[[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
  const distance=(a,b)=>{
   const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
+  if(folded&&Math.abs(r*dx/len)>half){
+    const arc=Math.sqrt(r*r-half*half),endY=Math.max(-arc,Math.min(arc,dy))
+    const gap=Math.abs(dx)-half
+    return {mm:Math.round(Math.abs(dy)<=arc?gap:Math.hypot(gap,dy-endY)),from:[x+Math.sign(dx)*half,y+endY],to:[a,b]}
+  }
   return {mm:Math.round(len-r),from:[x+r*dx/len,y+r*dy/len],to:[a,b]}
  }
- return {x,y,r,west,east,north,south,seats,distance}
-})()
+ return {x,y,r,folded,west,east,north,south,seats,distance}
+}
+window.diningTable=window.mealFit()
 window.pianoFit = (opt={}) => {
  const gap=0 // Piano back fixed to the east wall in the plan.
  const state=['park','play','rise'].includes(opt.seat)?opt.seat:'south'
- const length=1550,depth=650,bench=300,span=554,wall=7870,table=window.diningTable
+ const length=1550,depth=650,bench=300,span=554,wall=7870,table=window.mealFit(opt)
  const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
  const reach={south:150,park:150,play:350+bench,rise:350+bench+150}[state]
  const left=front-reach, north=(top+bottom-span)/2+(state==='south'?400:0)
@@ -75,19 +82,19 @@ window.pianoFit = (opt={}) => {
    body:length+' × '+depth,stool:span+' × '+bench}
 }
 // Only the inside-fridge plan has these two comparison states.
-window.drinkStation = (cold,variant,wall) => {
+window.drinkStation = (cold,variant,wall,opt={}) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
   const depth=short?450:clear?0:300, length=short?900:clear?0:cold.side
   const top=cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
-  const t=window.diningTable,near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
+  const t=window.mealFit(opt),near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
   return {key,short,clear,top,bottom,edge,back,length,depth,chair:t.seats[0][0]-edge,gap:near.mm,
     ex:near.from[0],ey:near.from[1], label:clear?'留空对照':short?'咖啡柜':'餐边柜',
     size:clear?'留空':length+' × '+depth}
 }
 // Both spans measure projected furniture faces, before accounting for dining chairs.
 // Endpoints must fall on both faces, including with the alternate fridge or the short cabinet.
-window.diningSpans=(bar,piano)=>{
+window.diningSpans=(bar,piano,opt={})=>{
  const entryX=7470,entryEnd=2350
  const cut=(x,start,end,y)=>{
    const lo=Math.max(start,bar.top),hi=Math.min(end,bar.bottom)
@@ -97,7 +104,7 @@ window.diningSpans=(bar,piano)=>{
  return {
    entry:cut(entryX,390,entryEnd,Math.max(2040,bar.top+75)),
    keys:cut(piano.front,piano.top,piano.bottom,piano.top+40),
-   tableEntry:window.diningTable.distance(entryX,entryEnd).mm
+   tableEntry:window.mealFit(opt).distance(entryX,entryEnd).mm
  }
 }
 // 数值沿用厨房 06 A 北移版。原点为入户墙端，向南为正。
@@ -125,7 +132,7 @@ window.alternatives65 = Object.fromEntries(['纯帘','独立落地','单扇旋�
  const id='ABCD'[i]
  return ['65'+id,{...window.alternatives64['64O'],source:65,id,name,front:i?810:1920}]
 }))
-// 65S 为当前暂定。65B 保留独立屏风初版，便于旧链接回看。
+// 当前保留南缸，沿用原屏风坐标。
 window.alternatives65['65S'] = {
  ...window.alternatives65['65B'], id:'S', name:'南缸与落地挂架',
  wet:[0,0,1330,1200], tub:[15,1200,1315,1900],
@@ -173,7 +180,7 @@ window.drawCurrentPlan = function(options={}){
  const study=options.eastStudy
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
  const dw=window.diningWall(options,cold)
- const bar=window.drinkStation(cold,study?'long':options.bar,dw)
+ const bar=window.drinkStation(cold,study?'long':options.bar,dw,options)
  const m=window.mainEntry, shut=entryState==='closed', take=entryState==='wardrobe'
  const rust='#b34824', tile=options.tileId||(detail?'entry-tile':valetView?'valet-tile':'tile')
  const scene=study?study.scene:valetView?'-158 3960 4440 5120':detail?'1450 2820 3700 3720':'-350 -2110 8610 11300'
@@ -390,7 +397,20 @@ window.drawCurrentPlan = function(options={}){
   box(bar.back+340,1730,60,300,'#81918a',10)
   box(bar.back+30,2305,350,250,'#f1e6cc',18,line)
  }
- const meal=window.diningTable,piano=window.pianoFit(options)
+ if(!study){
+   s+='<g data-key="rug"><title>地毯试铺 1600 × 2400</title>'
+   box(5570,4200,1600,2400,'#d5b493',23,'#ae8660',9)
+   box(5620,4250,1500,2300,'#efe0c6',15,'#fbf3df',13)
+   box(5660,4290,1420,2220,'#ead9be',9,'#b9946b',6)
+   for(let k=0;k<28;k++)path('M'+(5600+k*56)+' 4200v-22m0 2422v22','#bd986b',9)
+   s+='</g><g data-key="tea-side"><title>圆边几 · 试摆 Ø350</title>'
+   oval(7330,6835,175,'#914428','#763b27',8)
+   oval(7330,6835,152,'#c9673a','#efa676',8)
+   oval(7370,6805,48,'#ffefd9','#84482d',5)
+   oval(7370,6805,34,'#633924')
+   s+='</g>'
+ }
+ const meal=window.mealFit(options),piano=window.pianoFit(options)
  if(options.room==='dining'&&piano.lane){
   const d='M'+piano.lane.map(a=>a.join(' ')).join('L')
   s+='<g data-key="walk-strip" fill="none" stroke-linejoin="round" stroke="#328479"><path d="'+d+'" stroke-width="600" opacity=".16"/><path d="'+d+'" stroke-width="13" stroke-dasharray="45 26"/></g>'
@@ -398,10 +418,18 @@ window.drawCurrentPlan = function(options={}){
   path('M'+(x-59)+' '+(y-132)+'l59 132 99 -100',teal,30)
  }
  s+='<g data-key="dinner">'
- oval(meal.x,meal.y,meal.r,wood);oval(meal.x,meal.y,meal.r-38,'#e6bb8c')
+ // Two side leaves share the 600 mm radius of the central panel.
+ {const q=Math.sqrt(600**2-450**2)
+ if(!meal.folded)oval(meal.x,meal.y,meal.r,wood)
+ s+='<g transform="translate('+meal.x+' '+meal.y+')"><path d="M-450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V'+q+' A600 600 0 0 1 -450 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/>'
+ for(const dir of [-1,1]){
+   s+='<g transform="scale('+dir+' 1) translate(450 0)"><g class="table-leaf" transform="scale('+(meal.folded?0:1)+' 1)"><path d="M0 '+(-q)+' A600 600 0 0 1 0 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/></g></g>'
+ }
+ s+='</g>'
+ }
  // Each chair is drawn in use with the same human footprint in both views.
  for(const [x,y,a,c] of [[meal.west,meal.y,90,'#376c67'],[meal.x,meal.south,0,'#96523b']]){
-  s+='<g transform="translate('+x+' '+y+') rotate('+a+')">'
+  s+='<g class="'+(a===90?'west-seat':'south-seat')+'"><g transform="translate('+x+' '+y+') rotate('+a+')">'
   box(-220,5,440,490,pale,70,line)
   box(-208,421,416,66,'#8f593c',30)
   oval(0,-167,99,paper,line,8);oval(0,-167,70,'#f2e7d1')
@@ -409,7 +437,7 @@ window.drawCurrentPlan = function(options={}){
   for(const dx of [-161,161])oval(dx,23,31,'#eab78a')
   box(-175,126,350,260,c,117)
   oval(0,242,114,'#ffefd9');oval(0,242,99,'#34423c')
-  s+='</g>'
+  s+='</g></g>'
  }
  s+='</g>'
  box(piano.left,piano.north,piano.bench,piano.span,'#835c44',35)
@@ -444,20 +472,20 @@ window.drawCurrentPlan = function(options={}){
   s+='<g data-key="curtain-strip"><title>窗帘试留 200</title>'
   box(4294,q.line,3576,q.curtain,'#d8c0a980')
   path('M4294 '+q.line+'H7870','#967b5a',11,'none','50 24')
-  s+='</g><g data-key="chest"><title>电视侧两只叠放，阳台侧一只放盆栽。组合最大外廓 '+q.size+'</title>'
+  s+='</g><g data-key="chest"><title>一列两只叠放，阳台侧留空。组合最大外廓 '+q.size+'</title>'
   for(const [i,count] of q.stacks.entries()){
     const y=q.bottom-(i+1)*q.w
-    s+='<g data-stack="'+count+'"><title>'+(i?'电视侧两只':'阳台侧一只')+' · 高 '+(count*q.h)+'</title>'
+    s+='<g data-stack="'+count+'"><title>'+'两只叠放'+' · 高 '+(count*q.h)+'</title>'
     box(q.left,y,q.d,q.w,'#72432c',7)
-    box(q.left+12,y+12,q.d-49,q.w-24,i?'#ad704c':'#d39c6e',5)
+    box(q.left+12,y+12,q.d-49,q.w-24,'#ad704c',5)
     path('M'+(q.right-18)+' '+(y+26)+'v508','#d0a77d',10)
     s+='</g>'
   }
   if(q.spare<0)box(q.left,q.line,q.d,-q.spare,'#cb4927aa')
   s+='</g>'
  }
- const pot=study?'translate(4554 6823)':'translate('+westPack.plant.join(' ')+') scale(.65)'
- s+='<g data-key="plant" transform="'+pot+'"><title>'+(study?'原绿植冠幅 400':'阳台侧低柜盆栽，试放冠幅 260')+'</title>'
+ if(study){
+ s+='<g data-key="plant" transform="translate(4554 6823)"><title>原绿植冠幅 400</title>'
  oval(0,0,200,'#dae3c6','#90a47e',6)
  oval(0,0,130,'#cc8155','#a35f39',8);oval(0,0,114,'#684634')
  for(let i=0;i<8;i++){
@@ -467,6 +495,7 @@ window.drawCurrentPlan = function(options={}){
   s+='</g>'
  }
  s+='</g>'
+ }
  // 墙线、窗、阳台，入户门外开
  // 外墙落在完成面以外，窗、门和家具不相互覆盖。外框厚度仅作图示。
  for(const a of [[-126,-120,window.northPassage.returnX+126,120],[-126,0,126,3166],[-126,4630,126,3881],[2010,-1754,180,864],[2010,-203,180,203],[2190,-1754,4448,180],[6558,-1574,80,1574],[6638,-170,212,170],[7700,-170,305,170],[7870,0,135,7271],[-126,8391,1390,120],[2911,8391,1383,120]])box(...a)

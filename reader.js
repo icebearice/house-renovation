@@ -1,40 +1,12 @@
 // The URL records the view, independently of the project's current design.
 function planReader(preview, redraw) {
   const byId = id => document.getElementById(id)
-  const picker = byId('choices')
-  const options = {}
-  const variants = new Map()
-  const baseline = {full:'A0', thin:'A1', dry:'E1'}
-  for (const group of picker.querySelectorAll('.switch')) {
-    const heading = document.createElement('h3')
-    heading.textContent = group.getAttribute('aria-label').replace(/轮/, '轮 · ')
-    group.before(heading)
-    for (const button of group.querySelectorAll('button')) {
-      const id = button.dataset.alt || button.dataset.legacy || baseline[button.id]
-      const round = heading.textContent.match(/\d+/)[0]
-      variants.set(id, {button, round})
-      button.onclick = () => select(id)
-    }
-  }
-
-  const currentId = () => options.alt || (options.legacy ? (options.tub ? '56T' : '56D')
-    : options.thin ? 'A1' : options.tub ? 'A0' : 'E1')
-
-  function change(id) {
-    const {button} = variants.get(id)
-    Object.assign(options, {
-      alt:button.dataset.alt || '', legacy:!!button.dataset.legacy,
-      thin:id === 'A1', tub:id !== 'E1' && id !== '56D'
-    })
-  }
-
+  const options = {alt:preview, legacy:false, thin:false, tub:true, wall:'bath'}
   function restore() {
     const query = new URLSearchParams(location.search)
-    const id = query.get('opt')
-    change(variants.has(id) ? id : preview)
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
-      wall:['200','dining'].includes(query.get('wall'))?query.get('wall'):'bath',
+      tableFold:query.get('table')==='fold',
       tvshift:parking.shift,drape:parking.curtain,
       sofa:query.get('sofa')==='100'?100:0,
       seat:['park','play','rise'].includes(query.get('seat'))?query.get('seat'):'south',
@@ -49,21 +21,6 @@ function planReader(preview, redraw) {
   }
   restore()
 
-  function select(id) {
-    change(id)
-    if (picker.open) picker.close()
-    redraw()
-  }
-  const quick = document.querySelectorAll('[data-quick]')
-  quick.forEach(b => b.onclick = () => select(b.dataset.quick))
-  byId('pick').onclick = () => {
-    picker.showModal()
-    const {button} = variants.get(currentId())
-    button.focus({preventScroll:true})
-    button.scrollIntoView({block:'center'})
-  }
-  byId('dismiss').onclick = () => picker.close()
-
   function link(explicit) {
     const url = new URL(location.href)
     if (explicit) {
@@ -76,14 +33,14 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
-      wall:options.wall==='bath'?'':options.wall,sofa:options.sofa||'',
+      wall:'',table:options.tableFold?'fold':'',sofa:options.sofa||'',
       tvshift:options.tvshift===280?'':String(options.tvshift),
       decor:'',
       drape:options.drape===200?'':String(options.drape),
       sofawidth:'',
       piano:'',seat:options.seat!=='south'?options.seat:'',
       cold:options.cold,bar:options.bar!=='long' && options.bar,
-      opt:explicit || url.searchParams.get('view') === 'plan' || currentId() !== preview ? currentId() : '',
+      opt:explicit || url.searchParams.get('view')==='plan' ? preview : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
       beams:options.beams && '1', fold:options.fold && '1', route:options.route && '1',
       site:main && options.valetSite === 'far' && 'far', leaf:main && options.valetOpen && '1',
@@ -116,29 +73,15 @@ function planReader(preview, redraw) {
   }
 
   function update(room) {
-    const id = currentId()
-    const {round, button} = variants.get(id)
-    const code = button.dataset.legacy ? button.firstChild.textContent : id
-    const name = button.dataset.alt && round !== '58' ? id : round+' '+code
-    quick.forEach(b => b.setAttribute('aria-pressed', b.dataset.quick === id))
-    for (const [variant, item] of variants) item.button.setAttribute('aria-pressed', variant === id)
-    byId('pick').classList.toggle('other', ![...quick].some(b => b.dataset.quick === id))
-    byId('caseName').textContent = byId('caseName').textContent.replace(/^[^·]+·/, name+' ·')
-    byId('viewLabel').textContent = '第 '+round+' 轮详图 ↗'
-    byId('viewLabel').href = 'round'+round+'.html'
-    if (id==='65S') {
-      byId('viewLabel').textContent='南缸与挂架详图 ↗'
-      byId('viewLabel').href='robe65.html?v=rack65'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
-    }
+    const name=preview
+    byId('viewLabel').textContent='南缸与挂架详图 ↗'
+    byId('viewLabel').href='robe65.html?v=sf65'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
     byId('zoomLabel').textContent = room.name
     byId('zoomTitle').textContent = name+' · 北 ↑'
     byId('fit').textContent = '适应'
     byId('fit').title = '显示完整选区'
     if (!room.wet && !['all','wash','guest'].includes(room.id)) {
       byId('readout').textContent = room.note || room.trial
-    }
-    if (round !== variants.get(preview).round && (room.wet || ['all','wash','guest'].includes(room.id))) {
-      byId('readout').append(' 本图为历史对照，设计进展按最新一轮说明。')
     }
     const next = link(false)
     if (next !== location.href && location.protocol !== 'file:') history.replaceState(history.state,'',next)
@@ -178,7 +121,7 @@ function planReader(preview, redraw) {
   byId('larger').onclick = () => resize(factor * 1.4)
   byId('close').onclick = () => big.close()
   window.addEventListener('resize', () => { if (big.open) resize(factor) })
-  for (const dialog of [big, picker]) {
+  for (const dialog of [big]) {
     dialog.onclick = e => {
       if (e.target !== dialog) return
       const {top, bottom, left, right} = dialog.getBoundingClientRect()

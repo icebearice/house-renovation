@@ -10,30 +10,30 @@
   const kitchen = 'topics/living/kitchen.html?v=sofa2p6'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['电视车北移 · 过道转弯','current.html?v=pf24&view=plan&dims=1#hall','过道 东口 车位 280 843 777 700 斗柜 电视车'],
-    ['低柜盆栽 · 窗帘与停车位','topics/living/index.html?v=pf24#decor','低柜 阳台 盆栽 帘布 358 158 550'],
+    ['电视车北移 · 过道转弯','current.html?v=sf65&view=plan&dims=1#hall','过道 东口 车位 280 843 777 700 斗柜 电视车'],
+    ['叠放斗柜 · 窗帘与停车位','topics/living/index.html?v=sf65#decor','斗柜 阳台 圆边几 帘布 918 718 550'],
 
-    ['电视左边 · 三只斗柜','current.html?v=pf24&view=plan&dims=1#living','客厅 窗帘 绿植 电视墙 电视车 斗柜 叠放 560 1120 1100'],
-    ['电视墙 · 沙发视角','topics/living/index.html?v=pf24#wall','柜顶 盆栽 车位 过道 843 973'],
+    ['电视左边 · 一列两层斗柜','current.html?v=sf65&view=plan&dims=1#living','客厅 窗帘 地毯 圆边几 电视墙 电视车 斗柜 叠放 560 1100 1100'],
+    ['电视墙 · 沙发视角','topics/living/index.html?v=sf65#wall','柜顶 立面 车位 过道 843 973'],
     ['折叠圆桌 · 餐边柜深 400 试摆','topics/living/fold.html?v=fd2','餐厅 1200 900 810 咖啡柜 琴凳 通行'],
-    ['圆桌 1200 · 两人坐下后的通道','current.html?v=pf24&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
-    ['餐边柜到玄关柜和钢琴','current.html?v=pf24&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
+    ['圆桌 1200 · 两人坐下后的通道','current.html?v=sf65&view=plan&dims=1#dining','餐厅 入户 餐椅 琴凳 600 716 760 1200'],
+    ['餐边柜到玄关柜和钢琴','current.html?v=sf65&view=plan&dims=1#dining','餐厅 家具间距 2810 2560 1500 300'],
     ['历史 · 圆桌还是长桌','topics/living/tables.html?v=pf24','圆桌 1000 长桌 1200 800 餐边柜 椭圆桌 聚餐'],
-    ['钢琴贴墙 · 餐桌与琴凳','current.html?v=pf24&view=plan&dims=1#dining','钢琴 1550 650 贴墙 760 716'],
-    ['卫浴 · 80 让给独厕和洗漱台','current.html?v=sofa2p6&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
-    ['双人沙发 2400 · 阳台与电视车','current.html?v=pf24&view=plan&dims=1#living','沙发 2400 671 517 2011 东墙 阳台'],
-    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=pf24','钢琴 餐厅 十二墙 L柱 PDF'],
+    ['钢琴贴墙 · 餐桌与琴凳','current.html?v=sf65&view=plan&dims=1#dining','钢琴 1550 650 贴墙 760 716'],
+    ['卫浴 · 80 让给独厕和洗漱台','current.html?v=sf65&view=plan&dims=1#wash','十二墙 120 原墙 200 餐厅 入户左墙 3510 3590'],
+    ['双人沙发 2400 · 阳台与电视车','current.html?v=sf65&view=plan&dims=1#living','沙发 2400 671 517 2011 东墙 阳台'],
+    ['卫浴与客餐厅尺寸图册','topics/living/piano.pdf?v=sf65','钢琴 餐厅 十二墙 L柱 PDF'],
     ['历史 · 咖啡柜试排','topics/living/coffee.html?v=pf24','餐边柜 杯子 咖啡机 饮水机 即热机 900 酒杯 咖啡豆 落杯 圆桌'],
     ['历史 · 咖啡柜图册','topics/living/coffee.pdf?v=pf24','餐边柜 台面 酒 咖啡机 饮水机 PDF'],
     ['冰箱外移 · 三档餐边柜对比','topics/living/kitchen-10.html?v=sofa2p6#try','厨房 10 门外 万能台 缩短 550 餐厅 开门 1200 1500 1000'],
     ['厨房门外 · 冰箱试开','topics/living/kitchen-10.html?v=sofa2p6&mode=door#try','冰箱门 收口 厨房 玄关 动线 523'],
     ['冰箱外移 · 四页图册','topics/living/kitchen-10.pdf?v=sofa2p6','厨房 10 餐柜 PDF'],
-    ['全屋横梁与净高','current.html?v=beam02&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
-    ['卫浴到家政 · 过道净宽','current.html?v=beam02&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
+    ['全屋横梁与净高','current.html?v=sf65&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
+    ['卫浴到家政 · 过道净宽','current.html?v=sf65&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角'],
     ['全屋梁位与过道图册','beam-guide.pdf?v=beam02','横梁 梁底 梁位 家政 过道 PDF'],
-    ['南缸北淋 · 独立落地挂衣架','robe65.html?v=rack65#rail','第65轮补充 65S 暂定 厨卫 卫浴 生活柜 独立屏风 410 372 更衣 挂架 挂袍 浴袍 底座 450 500'],
+    ['当前保留 · 南缸北淋','robe65.html?v=sf65#rail','第65轮补充 65S 当前 厨卫 卫浴 生活柜 独立屏风 410 372 更衣 挂架 挂袍 浴袍 底座 450 500'],
     ['南缸北淋 · 墙装折架备选','robe65-wall.html#rail','厨卫 备选 浴袍 生活柜 翻折'],
-    ['浴室门 · 开到多宽','robe65.html?v=rack65#door','门洞 开口 折叠门 浴门 净宽 平开 内折 800 880 690'],
+    ['浴室门 · 开到多宽','robe65.html?v=sf65#door','门洞 开口 浴门 净宽 800'],
     ['屏风与帘 · 客厅走近','round65.html?v=rack65#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
     ['屏风与帘 · 次卧开门','round65.html?v=rack65#room','次卧 屏风 卫浴 视线 开门 效果图'],
     ['屏风底脚与搬桌','round65.html?v=rack65#feet','次卧 更衣 过道 底脚 屏风 电竞桌'],
@@ -66,10 +66,10 @@
     ['客厅试放一张电竞桌',east+'&desk=1','客厅 书桌 电脑桌 1200×800 1200 800'],
     ['起居与三餐 · 客厅试摆','topics/living/#room','客厅 钢琴 沙发 圆桌 餐厅 餐边柜 斗柜 电视车 选品 设计专题 客餐厨'],
     ['移动电视 · 电视墙','topics/living/#wall','客厅 电视车 停车位 留白 75寸'],
-    ['主卧入口 · 挂衣车和柜门','current.html?v=rack65#main','主卧 收纳 飘窗 衣柜 次净衣 入口柜 门洞 开门 1054 3940'],
-    ['南阳台 · 开放、晾晒与活动','current.html?v=rack65#balcony','全屋 客厅 洗衣 晾衣 阳台'],
-    ['次卧现状 · 放床与开门','current.html?v=rack65#guest','次卧 收纳 墨菲床 侧翻床 衣柜 1500 1300 550 960 900'],
-    ['北侧洄游 · 全屋路线','current.html?v=rack65&route=1','全屋 厨卫 回游 动线 家政 过道'],
+    ['主卧入口 · 挂衣车和柜门','current.html?v=sf65#main','主卧 收纳 飘窗 衣柜 次净衣 入口柜 门洞 开门 1054 3940'],
+    ['南阳台 · 开放、晾晒与活动','current.html?v=sf65#balcony','全屋 客厅 洗衣 晾衣 阳台'],
+    ['次卧现状 · 放床与开门','current.html?v=sf65#guest','次卧 收纳 墨菲床 侧翻床 衣柜 1500 1300 550 960 900'],
+    ['北侧洄游 · 全屋路线','current.html?v=sf65&route=1','全屋 厨卫 回游 动线 家政 过道'],
     ['原始户型图','assets/original-floor-plan.png','全屋 原图 原户型 原始平面图'],
     ['全屋漫游 · 视频','home-walk.mp4','全屋 效果图 3D 影像 动画'],
     ['180° 门专项','round43.html#door','次卧 外开门 平开门 铰链 180度'],
@@ -151,7 +151,7 @@
     links.replaceChildren()
     if (scheme && ['全部','次卧','厨卫','全屋'].includes(topic)) {
       const a = document.createElement('a')
-      a.href = 'current.html?v=rack65&opt='+encodeURIComponent(scheme.id)+'#plan'
+      a.href = 'current.html?v=sf65&opt='+encodeURIComponent(scheme.id)+'#plan'
       a.textContent = '在全屋图中查看 '+code+' ↗'
       links.append(a)
     }
