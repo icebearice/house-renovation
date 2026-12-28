@@ -4,11 +4,15 @@
 @media screen and (max-width:940px){.cards,.grid,.dual{grid-template-columns:1fr}.cards article:not(.active){display:none}.mobile{display:flex;justify-content:space-around;gap:4px;margin-bottom:10px}.mobile button{flex:1;padding:8px 2px}.tabs{gap:4px}.tabs button,.tools label{font-size:14px;padding:8px}.intro{padding:16px 0 6px}.box,article{padding:12px}table{font-size:13px}td,th{padding:10px 2px}td:first-child,th:first-child{width:33%}h2{font-size:23px}.drawing{max-width:520px;margin:auto;width:100%}#cards{touch-action:pan-y pinch-zoom}.intro p{font-size:15px}}
 @media print{@page{size:1280px 985px;margin:0}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}body>*:not(#print){display:none!important}#print{display:block}.sheet{padding:30px 36px;break-after:page}.sheet:last-child{break-after:auto}.sheet h1{font-size:34px}.sheet article{padding:11px}.sheet .drawing{display:flex;align-items:center;justify-content:center}.sheet svg{max-height:580px}.sheet button{display:none}.sheet p{font-size:16px}.sheet .cards{margin:18px 0}.sheet .dual{grid-template-columns:1.1fr 1fr}.sheet .dual p{margin-top:16px}}
 </style></head><body>
-<header><a href="../../index.html">← 居所志</a><a href="../../current.html?v=n11&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="kitchen-11.pdf" download>下载图册 ↓</a></header>
+<header><a href="../../index.html">← 居所志</a><a href="../../current.html?v=hb1&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="kitchen-11.pdf?v=hb1" download>下载图册 ↓</a></header>
 <main><div class="intro"><div class="cap">起居与三餐　 /　厨房 11　·　试排</div>
 <h1>横台能给客厅腾出多少空间？</h1>
 <p>入户右手边确实宽了 <b>650 mm</b>。但餐桌、钢琴和沙发留在原位时，客厅开间和餐桌旁的通道都没变。先看电视车与 L 柱之间，哪种排法能留住转弯的空间。</p></div>
 <div id="compare">
+<div class="box" id="hobPanel">
+<div class="line"><h3>B 案局部试排 · 只移动灶台</h3><div class="tabs" id="stove"><button data-hob="east">B 东侧灶</button><button data-hob="north">B′ 北侧灶</button></div></div>
+<p id="hobNote"></p>
+</div>
 <div class="tools"><div class="tabs" id="views"><button data-view="hall">客厅转角</button><button data-view="entry">入户</button><button data-view="north">厨房家政</button><button data-view="home">全屋</button></div>
 <div class="tabs"><label><input id="dims" type="checkbox" checked>尺寸</label><label><input id="fold" type="checkbox">收桌</label><label><input id="swing" type="checkbox">冰箱开门</label><label><input id="path" type="checkbox">洄游</label></div></div>
 <div class="mobile" id="choose"><button data-case="A">A 原案</button><button data-case="B">B 顺排</button><button data-case="C">C 北移</button></div>
@@ -23,8 +27,13 @@
 <div class="box"><h3>B　横台南边顺排</h3><p>从入户墙线向南量，800 过道加 650 台深、850 冰箱、1200 餐边柜，共 3500。西墙只有 3180，柜尾有 320 失去墙背。西座还在原位，坐下后开冰箱要另外留站位。</p></div>
 <div class="box"><h3>C　横台北边放冰箱</h3><p>冰箱移至玻璃门外西端，沿墙试留 50，冰箱占 850，再留 50，横台退至 950。餐边柜在 2800 结束，距柱南端 380。此案改变了 B 的 800 过道，需核实冰箱背后的玻璃收扇位置。</p></div>
 </div></section>
-<section id="cook"><h2>新厨房里，灶具和洗碗机最需要复核</h2>
-<div class="box dual"><div id="detailPlan"></div><div id="detailNotes">
+<section id="cook"><h2>东侧灶与北侧灶，分别还剩多少台面？</h2>
+<div class="box dual" style="margin-bottom:14px"><div id="newPlan"></div>
+<div id="hobText"><h3>B′　灶具放进原切配段</h3>
+<p>北排 2598，依次为电器高柜 600、槽柜 850、原切配段 1148。水槽外框 750 × 480 保留。860 × 460 灶具暂时居中，左右各余 144，前后各余 95。槽外框与灶外框之间共 194，包含槽柜右侧 50。</p>
+<p>原东台 650 × 924 腾出约 0.60 ㎡，在玻璃门内。南侧隔断沿入户线补到东墙，整段长 2198，实际开口要扣收扇。北台前沿到万能台为 924 + 800 = 1724，中间有门线。</p>
+<p>这一步保留北台高 860 的前提，仅核平面占位。灶台完成高度、开孔边距、排烟和管线待核。原切配位不再能摆砧板，洗碗机位置未定。横台、冰箱、餐桌不动，客厅转角仍是 523。</p></div></div>
+<div class="box dual"><div id="detailPlan"></div><div id="detailNotes"><h3>B、C　原东侧灶</h3>
 <p><b>整排 4368</b>　家政 1700，暂留分隔 70，厨房 2598。北排从西到东为电器高柜 600、槽柜 850、独立切配 498、转角 650。单槽外框 750 × 480。切配总长 1148，含转角。</p>
 <p><b>高台一直到东墙</b>　北台高 860、东灶台高 800，深度均为 650。1574 − 650 = 924。灶具外框 860 × 460 居中试摆，两端各剩 32。先核开孔、锅柄、高低差与玻璃门收边，不能把 32 当作安装许可。</p>
 <p><b>洗碗机仍按 600</b>　498 直段差 102。先核电器高柜下部能否装入，600 外宽不等于 600 净空。也可研究放到横台下，需另核排水、开门与过道。两种都未锁定。</p>
@@ -35,7 +44,7 @@
 <p>第一列的设备外廓、承托和表位尚未核实。第三列的 400 是外宽，扣两块 18 侧板只剩 364。洗地机底座、工具和把手都要按实物核对。</p>
 <p>卫浴进家政墙口 900。往东转的柜前通道按两条墙线分别为 924 和 804，后者只比 800 多 4。旧量北侧总长 4261，较合图少 107，若差值全在切配段，498 只剩 391。</p>
 </div></div></section>
-<footer class="line"><a href="kitchen.html#view">原厨房 06 A ↗</a><a href="kitchen-10.html#try">上轮冰箱外移 ↗</a><a href="kitchen-11.pdf">查看三页图册 ↗</a></footer></main>
+<footer class="line"><a href="kitchen.html#view">原厨房 06 A ↗</a><a href="kitchen-10.html#try">上轮冰箱外移 ↗</a><a href="kitchen-11.pdf?v=hb1">查看四页图册 ↗</a></footer></main>
 <dialog id="dialog"><div class="line"><strong id="zoomTitle"></strong><button id="closeZoom">关闭</button></div><div id="zoom"></div></dialog><div id="print"></div>
 <script src="../../current-plan.js?v=n11"></script><script>const $=id=>document.getElementById(id)
 const cases={
@@ -47,19 +56,27 @@ const views={hall:[3260,980,4880,5450],entry:[3260,-1870,4880,5600],north:[1840,
 const captions={hall:'从电视车北端量到柱或柜的突出端。这里比较转弯截面，不代表整条路线的最小净宽。',entry:'从东侧玄关柜前沿量到台端。入户门洞仍为 850，跨过门槛后才感到变化。',north:'实线柜体按图面尺寸，玻璃门只画分隔线。灰橙带标示两份墙线相差的 120。',home:'同一套 65S 全屋底图。只比较厨房、家政和餐边柜，其余空间保持原位。'}
 const query=new URLSearchParams(location.search)
 let view=Object.hasOwn(views,query.get('view'))?query.get('view'):'hall',active=Object.hasOwn(cases,query.get('case'))?query.get('case'):'B',seq=0
+let northHob=query.get('hob')==='1'
 const ink='#183b33',red='#ac451d',blue='#006e78'
 const rect=(x,y,w,h,f,c='none',r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="10"/>'
 const line=(d,c=ink,w=12,a='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-dasharray="'+a+'" stroke-linejoin="round"/>'
 const label=(x,y,t,n=146,c=ink,rot=0)=>'<text transform="translate('+x+' '+y+') rotate('+rot+')" font-weight="650" font-size="'+n+'" text-anchor="middle" dy=".35em" stroke="#fffaf0" stroke-width="32" paint-order="stroke" fill="'+c+'">'+t+'</text>'
 const dim=(x,y,l,vertical=false,c=red,n=135)=>'<g transform="translate('+x+' '+y+') rotate('+(vertical?-90:0)+')">'+line('M0 -42V42M0 0H'+l+'M'+l+' -42V42',c,10)+label(l/2,0,l,n,c)+'</g>'
 const glass=d=>line(d,'#c4ebe8',51)+line(d,blue,23,'59 28')
-function trial(k){
+function trial(k,moved=false){
  const a=cases[k],y=a.table-650
  let s=rect(2190,-1574,4368,1574,'#f1ebde')
- for(const [x,w,f] of [[2190,650,'#c4d8ca'],[2840,650,'#c4d8ca'],[3490,400,'#c4d8ca'],[3960,600,'#be8457'],[4560,850,'#97bcb3'],[5410,498,'#f2cc89'],[5908,650,'#f2cc89']])s+=rect(x,-1574,w,650,f,'#8e8064')
+ const last=moved?[[5410,1148,'#f2cc89']]:[[5410,498,'#f2cc89'],[5908,650,'#f2cc89']]
+ for(const [x,w,f] of [[2190,650,'#c4d8ca'],[2840,650,'#c4d8ca'],[3490,400,'#c4d8ca'],[3960,600,'#be8457'],[4560,850,'#97bcb3'],...last])s+=rect(x,-1574,w,650,f,'#8e8064')
  s+=rect(4610,-1489,750,480,'#d9f1ee','#527974',49)+line('M4985 -1574v167',ink,27)
+ if(moved){
+  s+='<g data-hob-box="north">'+rect(5554,-1479,860,460,'#2c423c',ink,20)
+  for(const cx of [5769,6199])s+='<circle cx="'+cx+'" cy="-1249" r="132" fill="none" stroke="#adc9b9" stroke-width="18"/>'
+  s+='</g>'+rect(5908,-924,650,924,'#c4e1cf')+line('M5908 -924V0H6558','#46836e',12,'36 23')
+ }else{
  s+=rect(5908,-924,650,924,'#b1b6a7',ink)+rect(6003,-892,460,860,'#2c423c',ink,20)
  for(const cy of [-688,-238])s+='<circle cx="6233" cy="'+cy+'" r="132" fill="none" stroke="#adc9b9" stroke-width="18"/>'
+ }
  s+=rect(3890,-1574,70,650,'#51635a')
  s+=rect(4360,y,1548,650,'#efc283','#995c32',9)+rect(4360,a.fridge,600,850,'#8ba9a3',ink,12)+rect(4360,a.bar,300,1200,'#bb8054','#865b3b')
  if(k==='B')s+=rect(4360,3180,300,320,'#da7853',red)
@@ -67,10 +84,11 @@ function trial(k){
 }
 function plan(k,v,opts={}){
  const a=cases[k],isA=k==='A',isB=k==='B',home=v==='home',hall=v==='hall',north=v==='north',dz=opts.dims!==false
- const base=drawCurrentPlan({alt:'65S',atlas:true,tileId:'grid'+(++seq),northTrial:isA?'':trial(k),tableFold:!!opts.fold})
+ const moved=isB&&opts.hob
+ const base=drawCurrentPlan({alt:'65S',atlas:true,tileId:'grid'+(++seq),northTrial:isA?'':trial(k,moved),tableFold:!!opts.fold})
  let s=base.replace(/viewBox="[^"]+"/,'viewBox="'+views[v].join(' ')+'"').replace('</svg>','')
  const edge=opts.fold?6310:6460
- if(!isA)s+=glass('M3925 -924V-120')+glass('M2190 0H3090')+glass('M4360 0H5908')
+ if(!isA)s+=glass('M3925 -924V-120')+glass('M2190 0H3090')+glass(moved?'M4360 0H6558':'M4360 0H5908')
  if(opts.path){
   const cross=isA?5330:5480
   const route='M2640 2020V-465H'+cross+'V'+(isA?1800:420)+'H6880V2580L6740 3340L6400 4000L5730 4650'
@@ -87,7 +105,7 @@ function plan(k,v,opts={}){
   if(north){
    if(dz)s+=dim(2190,-1950,4368,false,ink,157)
    let x=2190
-   for(const w of isA?[650,650,800,70,599,900,49,650]:[650,650,400,70,600,850,498,650]){if(w>100&&dz)s+=dim(x,-1670,w,false,ink,119);x+=w}
+   for(const w of moved?[650,650,400,70,600,850,1148]:isA?[650,650,800,70,599,900,49,650]:[650,650,400,70,600,850,498,650]){if(w>100&&dz)s+=dim(x,-1670,w,false,ink,119);x+=w}
    s+=label(2940,-540,'家政',166)+label(2650,260,isA?'卫浴入口':'常开玻璃门',132,blue)
    if(dz&&!isA)s+=dim(3690,-120,804,true,red,128)
    s+=label(2515,-1240,isA?'洗':'双口',144)+label(3165,-1240,isA?'烘':'洗烘',144)+label(isA?3890:3690,-1240,'清洁',129)
@@ -96,7 +114,9 @@ function plan(k,v,opts={}){
    s+=label(4660,-1230,'出餐')+label(5409,-1230,dz?'灶 860':'灶')+label(6233,-620,'切配')+label(6233,60,'单槽')+label(4660,240,'电器柜',137)+label(6233,890,'万能台',142,ink,-90)
    if(dz)s+=dim(4960,500,948)+dim(5040,1506,868)
   }else{
-   s+=label(4260,-1240,'高柜',155)+label(4985,-1240,dz?'槽 750':'单槽',146)+label(5960,-1240,dz?'切配 1148':'切配',146)+label(6233,-460,dz?'灶 860':'灶',153,ink,-90)
+   s+=label(4260,-1240,'高柜',155)+label(4985,-1240,dz?'槽 750':'单槽',146)
+   if(moved)s+=label(5984,-1249,dz?'灶 860':'灶',147)+label(6233,-510,dz?'腾空':'空',149,blue)
+   else s+=label(5960,-1240,dz?'切配 1148':'切配',146)+label(6233,-460,dz?'灶 860':'灶',153,ink,-90)
    s+=label(4970,-464,'厨房',188)+label(5134,a.table-325,dz?'万能台 1548 × 650':'万能台',148)+label(5330,-134,'直线玻璃门',133,blue)
    if(dz)s+=dim(5685,a.table-650,a.table-650,true)+dim(6725,0,924,true,red,134)
   }
@@ -129,8 +149,11 @@ function plan(k,v,opts={}){
 }
 function card(k,v,o){
  const a=cases[k],m=window.pianoFit({tableFold:o.fold})
+ const moved=k==='B'&&o.hob
+ const name=moved?'B′　北侧一字灶':k+'　'+a.name
+ const notes=moved?'灶具平移到北排并旋转 90°，东侧台面撤掉。绿色为腾出的地面，横台和餐桌未移动。':a.notes
  const foot={hall:'转角 '+a.neck+'　·　桌到琴 '+m.toBody,entry:'入户柜前 '+a.entry+'　·　门洞 850',home:'沙发到电视车 2011　·　转角 '+a.neck,north:k==='A'?'家政 2170　·　厨房 2198':'家政 1770　·　厨房 2598'}[v]
- return '<article data-plan="'+k+'" class="'+(active===k?'active':'')+'"><div class="line"><h3>'+k+'　'+a.name+'</h3><button data-zoom="'+k+'">放大 ↗</button></div><div class="drawing">'+plan(k,v,o)+'</div><p>'+a.notes+'</p><div class="readout">'+foot+'</div></article>'
+ return '<article data-plan="'+k+'" class="'+(active===k?'active':'')+'"><div class="line"><h3>' +name+'</h3><button data-zoom="'+k+'">放大 ↗</button></div><div class="drawing">'+plan(k,v,o)+'</div><p>'+notes+'</p><div class="readout">'+foot+'</div></article>'
 }
 const trio=(v,o)=>Object.keys(cases).map(k=>card(k,v,o)).join('')
 function metrics(fold){
@@ -147,11 +170,20 @@ function elevation(){
  return s+label(950,1690,'宽度按比例　·　高低分层示意',76)+'</svg>'
 }
 function render(){
- const o={dims:$('dims').checked,fold:$('fold').checked,swing:$('swing').checked,path:$('path').checked}
+ for(const b of document.querySelectorAll('[data-hob]'))b.setAttribute('aria-pressed',b.dataset.hob===(northHob?'north':'east'))
+ $('hobNote').textContent=northHob?'B′ 把 860 灶具居中放进 1148，左右各余 144。东侧腾空约 0.60 ㎡，玻璃门仍在入户线。A、C 保持原样。':'B 的灶具在东侧。切换到 B′ 看同一位置改为一字型厨房，原案 A 和对照 C 不跟着变。'
+ document.querySelector('[data-case=B]').textContent=northHob?'B′ 北灶':'B 顺排'
+ const o={hob:northHob,dims:$('dims').checked,fold:$('fold').checked,swing:$('swing').checked,path:$('path').checked}
  $('cards').innerHTML=trio(view,o)
  $('caption').textContent=captions[view]+(o.swing?' 开门弧按两扇各 425 试画，切到入户或厨房可看全。':'')
  $('metrics').innerHTML=metrics(o.fold)
  for(const b of document.querySelectorAll('[data-view],[data-case]'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.case===active)
+}
+$('stove').onclick=e=>{
+ if(!e.target.dataset.hob)return
+ northHob=e.target.dataset.hob==='north'; active='B'
+ if(view==='hall')view='north'
+ render()
 }
 $('views').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;render()}}
 $('choose').onclick=e=>{if(e.target.dataset.case){active=e.target.dataset.case;render()}}
@@ -165,11 +197,12 @@ $('cards').onclick=e=>{
  $('dialog').showModal()
  $('zoom').scrollLeft=($('zoom').scrollWidth-$('zoom').clientWidth)/2
 }
+$('newPlan').innerHTML=plan('B','north',{hob:true})
 $('detailPlan').innerHTML=plan('B','north',{})
 $('elevation').innerHTML=elevation()
 function book(){
- const page=(i,title,html)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 11　　'+i+' / 3　　北 ↑　·　mm　·　暂定比选</div><h1>'+title+'</h1>'+html+'</div>'
- $('print').innerHTML=page(1,'客厅转角　｜　原位圆桌与南移琴凳','<div class="cards">'+trio('hall',{})+'</div><p>西墙柜尾到电视车北端，B 仅余 523。C 保住 843，桌北沿到横台改为 680。三案沙发前均为 2011，桌到琴身均为 760。收桌后桌到琴身均为 910。</p>')+page(2,'从入户往餐厅　｜　冰箱门向东试开','<div class="cards">'+trio('entry',{swing:true})+'</div><p>橙色弧线按单扇 425 试画。玄关台边宽出 650。扣除柜体、台面和冰箱，B 与 C 在入户线以南均多出约 0.39 ㎡地面。入户门洞与沙发区没有扩大。</p>')+page(3,'家政与厨房　｜　北侧尺寸与待核项',$('cook').querySelector('.dual').outerHTML.replaceAll('grid','printGrid').replaceAll('id="detail','id="book')+'<p style="margin-top:22px">家政柜从西至东为 650 基站与双口迷你机、650 洗烘、400 清洁。表位、检修、支撑及西窗待核。卫浴到家政墙口 900，转东后柜前 804 或 924。若北侧实际总长只有 4261，需重排北柜。</p>')
+ const page=(i,title,html)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 11　　'+i+' / 4　　北 ↑　·　mm　·　暂定比选</div><h1>'+title+'</h1>'+html+'</div>'
+ $('print').innerHTML=page(1,'客厅转角　｜　原位圆桌与南移琴凳','<div class="cards">'+trio('hall',{})+'</div><p>西墙柜尾到电视车北端，B 仅余 523。C 保住 843，桌北沿到横台改为 680。三案沙发前均为 2011，桌到琴身均为 760。收桌后桌到琴身均为 910。</p>')+page(2,'从入户往餐厅　｜　冰箱门向东试开','<div class="cards">'+trio('entry',{swing:true})+'</div><p>橙色弧线按单扇 425 试画。玄关台边宽出 650。扣除柜体、台面和冰箱，B 与 C 在入户线以南均多出约 0.39 ㎡地面。入户门洞与沙发区没有扩大。</p>')+page(3,'家政与厨房　｜　北侧尺寸与待核项',$('cook').querySelector('.dual:last-child').outerHTML.replaceAll('grid','printGrid').replaceAll('id="detail','id="book')+'<p style="margin-top:22px">家政柜从西至东为 650 基站与双口迷你机、650 洗烘、400 清洁。表位、检修、支撑及西窗待核。卫浴到家政墙口 900，转东后柜前 804 或 924。若北侧实际总长只有 4261，需重排北柜。</p>') +page(4,'B′　｜　只把灶具移入北排，横台不动','<div class="dual box"><div>'+plan('B','north',{hob:true})+'</div><div>'+$('hobText').innerHTML+'</div></div><p style="margin-top:20px">绿色为撤掉东侧台面后腾出的地面，蓝绿虚线为隔断。北排从西往东为 600 + 850 + 144 + 860 + 144 = 2598。尺寸只供试排，不用于下单。</p>')
 }
 window.addEventListener('beforeprint',book)
 render()
