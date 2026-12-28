@@ -3,7 +3,7 @@
 window.westView=(q,dims=true,prefix='west')=>{
  const base=1810,door=240,end=door+q.door-q.wall,c=door+q.tail,tv=c+2*q.w+q.gap
  const walnut='#533420',ink='#234739',paper='#fffaf0',rust='#a44324',id=prefix
- let s='<svg role="img" aria-label="从沙发看西墙。左侧靠南阳台的四只斗柜，两列两层，矮盆栽放在左上方。右侧是移动电视。" width="100%" style="display:block;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3620 2170">'
+ let s='<svg role="img" aria-label="从沙发看西墙。左侧靠南阳台的四只斗柜，两列两层，柜顶留有绿植。右侧是移动电视。" width="100%" style="display:block;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3620 2170">'
  const rect=(x,y,w,h,f,r=0)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'}
  const line=(d,stroke=ink,w=5,fill='none',more='')=>{s+='<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" fill="'+fill+'" '+more+'/>'}
  const txt=(x,y,m,z=92,col=ink,angle=0)=>{s+='<text transform="translate('+x+' '+y+') rotate('+angle+')" font-size="'+z+'" fill="'+col+'" font-weight="600" text-anchor="middle" stroke="'+paper+'" stroke-width="18" paint-order="stroke" dy=".33em">'+m+'</text>'}
@@ -18,8 +18,8 @@ window.westView=(q,dims=true,prefix='west')=>{
  rect(door,1730,2988,80,'#d1c3af')
  rect(0,base,3620,70,'#e9dcc9')
  for(let i=0;i<4;i++){
-  const x=door+50*i
-  line('M'+x+' 195l-8 1590q20 20 52 0L'+(x+48)+' 195','#c4b6a4',4,i%2?'#d9cbbc':'#e8dece')
+  const fold=q.curtain/4,x=door+fold*i
+  line('M'+x+' 195l-4 1590q'+(fold/2)+' 20 '+fold+' 0L'+(x+fold-2)+' 195','#c4b6a4',4,i%2?'#d9cbbc':'#e8dece')
  }
  line('M'+end+' 195V1810','#9e7653',6,'none','stroke-dasharray="26 19"')
  s+='<g data-unit="four">'
@@ -41,7 +41,7 @@ window.westView=(q,dims=true,prefix='west')=>{
   s+='</g>'
  }
  s+='</g>'
- const px=c+280
+ const px=c+(q.decor==='top'?400:280)
  s+='<g transform="translate('+px+' '+(base-1100)+')">'
  for(const [dx,h,rot] of [[-86,205,-57],[104,233,47],[-55,286,-23],[58,290,39],[4,330,-8],[34,215,56],[-97,258,-33]]){
    line('M0 -98Q'+(dx*.45)+' -211 '+dx+' -'+h,'#455737',7)
@@ -50,7 +50,32 @@ window.westView=(q,dims=true,prefix='west')=>{
  line('M-83 -145H83L64 -7Q0 3 -64 -7Z','#934726',5,'#c96938')
  rect(-87,-150,174,24,'#9d4728',10)
  s+='</g>'
+ if(q.decor==='top'){
+  grad('lacquer','#d46534','#8a2618')
+  s+='<g data-ornament="top" transform="translate('+(c+145)+' '+(base-1650)+')">'
+  line('M-33 0H33V136C33 192 90 193 90 256C90 327 49 332 53 395L71 550H-71L-53 395C-49 332 -90 327 -90 256C-90 193 -33 192 -33 136Z','none',0,ref('lacquer'))
+  rect(-33,0,66,18,'#803d24',5)
+  line('M-20 36V139Q-20 179 -55 221M-71 240Q-77 285 -49 317','#f2a775',7)
+  line('M-55 408H55','#dfac70',9)
+  s+='</g>'
+ }else if(q.decor==='floor'&&q.spare>=0){
+  s+='<g data-ornament="floor" transform="translate('+(c-q.buffer-q.floorWidth)+' '+(base-1650)+')">'
+  if(q.fits){
+   grad('post','#d87a43','#872e1a')
+   rect(0,1595,100,55,'#432f2a',8)
+   rect(39,610,22,985,'#502f22')
+   rect(18,1220,64,376,ref('post'),20)
+   rect(5,0,90,790,ref('post'),44)
+   rect(18,62,13,652,'#e79b69',6)
+   rect(29,818,42,28,'#b77b41',10)
+  }else{
+   line('M0 0H100V1650H0Z',rust,8,'#d965402b','stroke-dasharray="30 17"')
+   line('M5 540L95 675M95 540L5 675',rust,10)
+  }
+  s+='</g>'
+ }
  s+='<g transform="translate('+tv+' 0)">'
+
  rect(0,256,1720,1447,ref('wood'),28)
  rect(28,300,1664,940,'#121616',15)
  rect(44,316,1632,908,ref('screen'),8)
@@ -65,15 +90,16 @@ window.westView=(q,dims=true,prefix='west')=>{
    measure(door,end,105,'原墙 2988')
    measure(c,c+1120,2000,'560 + 560')
    measure(tv,tv+1720,2000,'电视车 1720')
-   const ax=c-65
+   const ax=q.decor==='none'?c-65:105
    line('M'+ax+' 710v1100m-28 0h56M'+(ax-28)+' 710h56')
    txt(ax,1260,'高 1100',88,ink,-90)
+   if(q.decor!=='none'&&q.spare>=0)txt(110,515,q.decor==='floor'&&!q.fits?'试放不足':'顶高 1650',76,q.decor==='floor'&&!q.fits?rust:ink,-90)
    if(q.over>0){
     line('M'+end+' 244h'+q.over+'M'+end+' 205v78M'+(end+q.over)+' 205v78',rust,8)
     txt(end+241,650,'出墙端 '+q.over,78,rust,-90)
    }else{
     rect(c,710,-q.spare,1100,'#da673485')
-    txt(116,1240,'帘位差 122',77,rust,-90)
+    txt(3380,860,'帘位差 '+(-q.spare),82,rust,-90)
    }
  }
  return s+'</svg>'

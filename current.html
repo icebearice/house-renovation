@@ -65,7 +65,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=west4"></script><script src="current-plan.js?v=west4"></script>
+<script src="current-data.js?v=corner1"></script><script src="current-plan.js?v=corner1"></script>
 <style>.figure .quick{grid-template-columns:repeat(5,minmax(0,1fr)) 1.8fr}@media(max-width:480px){.figure .quick button{font-size:12px}}</style><link rel="stylesheet" href="atlas.css?v=beam02"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style></head>
 <body id="top">
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=reader1#archive">历轮方案</a></nav></header>
@@ -103,7 +103,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div><button data-sofa="0">贴墙试尺</button><button data-sofa="100">原留 100</button></div></div>
 <div class="coldOptions" id="tvCases" hidden>
 <div>四只斗柜 · 两列两层</div>
-<div role="group" aria-label="电视车和斗柜沿墙位置"><button data-tvshift="150">北移 150 · 留帘</button><button data-tvshift="0">原车位对照</button></div>
+<div role="group" aria-label="电视车和斗柜沿墙位置"><button data-tvshift="150">北移 150</button><button data-tvshift="200">试挪 200</button><button data-tvshift="0">原车位</button></div>
 </div>
 <div id="map"></div><div hidden id="frontSpans" aria-live="polite" style="margin:9px 0 6px;font-size:14px;color:#155549;line-height:1.65"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
 <div class="coldOptions" id="wallCompare" hidden>
@@ -115,7 +115,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p>琴凳 554 × 300。收好时假设能伸入琴下 150。南移时沿琴身向沙发挪 400，离琴南端 98。若受琴腿或踏板影响，整凳露在外面，贴墙试排的 716 会降到约 580。</p>
 <p>弹奏时凳子居中，近边距琴前 350，起身再退 150。量到凳角，未扣人体。图中的 600 宽浅绿带用来试走，西座不留身后通道，南座不用让位。</p>
 <p><a href="https://member.jp.yamaha.com/topics/myujin/2015/wm-6063">雅马哈</a>与<a href="https://www.kawai.jp/column/20241031/">卡瓦依</a>的摆放建议均为琴背留 100～150。选定实琴后按说明书、踢脚线和脚轮复核。</p></details>
-<a href="topics/living/tables.html?v=west4">历史桌形对比 ↗</a>　<a href="topics/living/piano.pdf?v=west4">卫浴与客餐厅 · 图册 ↓</a></div>
+<a href="topics/living/tables.html?v=corner1">历史桌形对比 ↗</a>　<a href="topics/living/piano.pdf?v=corner1">卫浴与客餐厅 · 图册 ↓</a></div>
 <div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
@@ -123,10 +123,16 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="planRefs"><a hidden id="alignLink" href="topics/living/kitchen.html?v=sofa2p6#align">北移对照 ↗</a><a hidden id="towerLink" href="topics/living/kitchen.html?v=sofa2p6#tower">电器柜三案 ↗</a><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=beam02">梁位与过道图册 ↓</a></div>
 <section id="frontWall" hidden style="margin:12px 0 16px;padding:14px 0 2px;border-top:1px solid #d8cdbb;color:#28473d">
 <div class="line"><strong>坐在沙发看西墙</strong><small>左为阳台 · 右为过道</small></div>
-<div id="frontArt" style="margin:10px 0"></div>
-<div id="westNote" style="font-size:14px;line-height:1.68" aria-live="polite"></div>
+<div class="coldOptions" style="margin:8px 0">
+<div role="group" aria-label="左侧装饰"><button data-decor="none">仅绿植</button><button data-decor="top">柜顶高瓶</button><button data-decor="floor">左侧落地</button></div>
+<div style="margin:8px 0 4px">帘布与门件从门线向内占深 · 试算</div>
+<div role="group" aria-label="试算室内占深"><button data-drape="200">200 暂留</button><button data-drape="160">160</button><button data-drape="120">120</button></div>
+</div>
+<div id="frontArt"  style="margin:10px 0"></div>
+<div id="decorNote" aria-live="polite" style="margin:8px 0;font-weight:650;line-height:1.6;font-size:15px"></div>
+<div id="westNote"  style="font-size:14px;line-height:1.68" aria-live="polite"></div>
 <p style="font-size:13px;line-height:1.6;margin:8px 0">四只柜体按外形叠放试尺，柜顶试放小盆栽。需向厂家核对叠放许可、连接和防倾倒要求。屏幕高度与纹样示意。</p>
-<a href="topics/living/piano.pdf?v=west4#page=4">两种车位对照图册 ↗</a>
+<a href="topics/living/index.html?v=corner1#decor">高瓶和落地摆件同视角对比 ↗</a>　<a href="topics/living/piano.pdf?v=corner1#page=5">图册第 5 页 ↗</a>
 </section>
 <div id="readout"  aria-live="polite"></div>
 <a id="eastCompare" href="topics/living/east.html?v=rack65">历史对照 · 玄关从 2350 加到 2600，琴与沙发南移 ↗</a>
@@ -213,9 +219,9 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=beam02"></script>
-<script src="topics/living/west-view.js?v=west4"></script>
-<script src="atlas.js?v=west4"></script>
-<script src="reader.js?v=west4"></script>
+<script src="topics/living/west-view.js?v=corner1"></script>
+<script src="atlas.js?v=corner1"></script>
+<script src="reader.js?v=corner1"></script>
 <script>
 const {revision,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -223,9 +229,9 @@ const el=id=>document.getElementById(id)
 const reader=planReader(window.homeStatus.preview,()=>draw())
 const opts=reader.options
 document.querySelectorAll('[data-dining-wall]').forEach(b=>b.onclick=()=>{opts.wall=b.dataset.diningWall;draw()})
-for(const key of ['piano','seat','sofa','sofawidth','tvshift']){
+for(const key of ['piano','seat','sofa','sofawidth','tvshift','decor','drape']){
  document.querySelectorAll('[data-'+key+']').forEach(b=>b.onclick=()=>{
-   opts[key]=key==='seat'?b.dataset[key]:Number(b.dataset[key])
+   opts[key]=['seat','decor'].includes(key)?b.dataset[key]:Number(b.dataset[key])
    draw()
  })
 }
@@ -285,7 +291,13 @@ function draw(){
  el('frontWall').hidden=opts.room!=='living'
  document.querySelectorAll('[data-tvshift]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tvshift)===west.shift))
  el('frontArt').innerHTML=opts.room==='living'?westView(west,el('dimensions').checked):''
- el('westNote').textContent=west.shift?'车位北移 150，柜子距阳台门线 228，扣掉帘位还剩 28。车头超出墙端 130，过道东口余 973。':'保留原车位，过道东口 1123。柜端距阳台门线只剩 78，与 200 帘位重叠 122。'
+ document.querySelectorAll('[data-decor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.decor===west.decor))
+ document.querySelectorAll('[data-drape]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.drape)===west.curtain))
+ const spare=west.spare>=0?'还剩 '+west.spare:'柜体已与帘位重叠 '+(-west.spare)
+ const floor=west.floorRoom<0?'还差 '+(-west.floorRoom):'试摆余 '+west.floorRoom
+ el('decorNote').style.color=west.fits?'#175548':'#a13719'
+ el('decorNote').textContent=west.spare<0?'当前柜体和帘位冲突，先调整停车位置。':west.decor==='top'?'左列放直径 180、高 550 的陶瓶，顶高 1650。绿植向右让位，地面不增加占位。':west.decor==='floor'?'落地摆件含底座宽 100、深 260、高 1650。两侧试留各 20，需 140，'+floor+'。'+(west.fits?'仍需核实底座、稳定性和门扇。':'虚线只示意冲突。'):'暂只放绿植。左侧落地按宽 100、两侧各留 20 试算，'+floor+'。'
+ el('westNote').textContent='柜端距阳台门线 '+west.tail+'，扣掉 '+west.curtain+' 后'+spare+'。'+(west.shift?'车位北移 '+west.shift+'，车头超出墙端 '+west.over:'保留原车位')+'，过道东口 '+west.neck+'。窗帘盒藏轨道，放摆件要量帘布拉合、收起和门件活动时最靠室内的位置。'
  const spans=window.diningSpans(bar,p)
  const showSpan=el('dimensions').checked && ['all','dining'].includes(opts.room) && spans.entry && spans.keys
  el('frontSpans').hidden=!showSpan
@@ -294,7 +306,7 @@ function draw(){
   const topic=el('viewLabel')
   topic.href=cold.outside?'topics/living/kitchen-10.html?v=sofa2p6&cold='+cold.key+'#try':'topics/living/kitchen.html?v=sofa2p6#view'
   topic.textContent=cold.outside?'冰箱开门与动线 ↗':'厨房平面与动线 ↗'
-  if(opts.room==='dining'&&!cold.outside){topic.href='topics/living/piano.pdf?v=west4#page=2';topic.textContent='圆桌通行图册 ↗'}
+  if(opts.room==='dining'&&!cold.outside){topic.href='topics/living/piano.pdf?v=corner1#page=2';topic.textContent='圆桌通行图册 ↗'}
  }
 }
 function renderDrawing(){

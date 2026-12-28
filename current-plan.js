@@ -17,12 +17,21 @@ window.bathGain=(d,wall)=>{
 }
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
- const shift=String(opt.tvshift)==='0'?0:150
- const wall=4283,door=7271,curtain=200,start=4303-shift,end=start+1720
+ const shift=[0,200].includes(Number(opt.tvshift))?Number(opt.tvshift):150
+ const decor=['floor','top'].includes(opt.decor)?opt.decor:'none'
+ // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
+ const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
+ const wall=4283,door=7271,start=4303-shift,end=start+1720
  const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w*2
- const left=4324,right=left+d,plant=[left+d/2,bottom-w/2]
- return {shift,wall,door,curtain,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
-   over:wall-start,neck:start-3180,tail:door-bottom,spare:door-bottom-curtain,
+ const left=4324,right=left+d,plant=[left+d/2,bottom-(decor==='top'?400:w/2)]
+ const line=door-curtain,spare=line-bottom
+ const buffer=20,floorWidth=100,need=2*buffer+floorWidth
+ const floorRoom=spare-need
+ const high=decor==='top'?[left+110,bottom-235,left+290,bottom-55]:
+   decor==='floor'?[left+70,bottom+buffer,left+330,bottom+buffer+floorWidth]:null
+ const fits=decor==='floor'?floorRoom>=0:spare>=0
+ return {shift,wall,door,curtain,decor,line,fits,high,buffer,need,floorWidth,floorRoom,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
+   over:wall-start,neck:start-3180,tail:door-bottom,spare,
    unit:[w,d,h].join(' × '),size:[w*2,d,h*2].join(' × ')}
 }
 window.sofaFit=(opt={})=>{
@@ -429,15 +438,29 @@ window.drawCurrentPlan = function(options={}){
  }else{
   const q=westPack
   s+='<g data-key="curtain-strip"><title>窗帘试留 200</title>'
-  box(4294,7071,3576,200,'#d8c0a980')
-  path('M4294 7071H7870','#967b5a',11,'none','50 24')
+  box(4294,q.line,3576,q.curtain,'#d8c0a980')
+  path('M4294 '+q.line+'H7870','#967b5a',11,'none','50 24')
   s+='</g><g data-key="chest"><title>斗柜两列，每列叠两只。组合 '+q.size+'</title>'
   for(const y of [q.top,q.top+q.w]){
     box(q.left,y,q.d,q.w,'#72432c',7)
     box(q.left+12,y+12,q.d-49,q.w-24,'#ba865e',5)
     path('M'+(q.right-18)+' '+(y+26)+'v508','#d0a77d',10)
   }
-  if(q.spare<0)box(q.left,7071,q.d,-q.spare,'#cb4927aa')
+  if(q.spare<0)box(q.left,q.line,q.d,-q.spare,'#cb4927aa')
+  s+='</g>'
+ }
+ if(!study&&westPack.high){
+  const q=westPack,[x1,y1,x2,y2]=q.high
+  s+='<g data-key="decor-'+q.decor+'">'
+  if(q.decor==='top'){
+   oval((x1+x2)/2,(y1+y2)/2,90,'#ba4c2a','#793321',7)
+   oval((x1+x2)/2,(y1+y2)/2,43,'#782b15','#eb9966',12)
+  }else if(q.fits){
+   box(x1,y1,x2-x1,y2-y1,'#7d3522',12)
+   box(x1+16,y1+14,x2-x1-32,y2-y1-28,'#b04b28',12)
+  }else if(q.spare>=0){
+   s+='<rect x="'+x1+'" y="'+y1+'" width="260" height="100" stroke="#ac341c" stroke-width="11" stroke-dasharray="25 12" fill="#e8926755"/>'
+  }
   s+='</g>'
  }
  const pot=study?'translate(4554 6823)':'translate('+westPack.plant.join(' ')+') scale(.65)'

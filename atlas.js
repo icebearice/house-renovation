@@ -28,9 +28,9 @@ window.planAtlas = (() => {
     keep:'成品餐边柜 1500 × 300，留给咖啡机、台式饮水机、咖啡豆和酒。柜前 600 给一人坐，身后不通行。只看圆桌展开的状态。',
     trial:'另一人坐南侧。桌心距东墙 2010、距入户线 2880。琴身贴墙时东侧留 760。收好的琴凳往南放 400，桌沿距凳角约 716。居中收凳约 616。',
     next:'西座从侧面进出，用餐时先关柜门。实摆检查餐椅坐深、琴背留缝、踏板和琴腿，确认凳子能否向南收进 150。',
-    links:[['卫浴、客餐厅与电视墙 · 四页图册','topics/living/piano.pdf?v=west4'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=west4'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
+    links:[['卫浴、客餐厅与电视墙 · 五页图册','topics/living/piano.pdf?v=corner1'],['历史 · 1000 圆桌与长桌','topics/living/tables.html?v=corner1'],['客厅','#living'],['餐边柜与冰箱','topics/living/kitchen-10.html?v=sofa2p6#try'],['门内尺寸表','topics/living/kitchen.html?v=sofa2p6#list'],['历史 · 南台与北椅','topics/living/kitchen-09.html?v=k09&s=team&move=1#compare'],['N · 餐柜与桌距','topics/living/kitchen-n.html?s=team#try'],['餐桌试摆','topics/living/index.html?v=side07#meal'],['钢琴和沙发南移','topics/living/east.html?v=rack65']]
   })
-  add('living','客厅',{links:[['卫浴、客餐厅与电视墙 · 四页图册','topics/living/piano.pdf?v=west4'],['餐厅与钢琴','#dining'],...source.living.links]})
+  add('living','客厅',{links:[['卫浴、客餐厅与电视墙 · 五页图册','topics/living/piano.pdf?v=corner1'],['餐厅与钢琴','#dining'],...source.living.links]})
   add('balcony','南阳台')
   add('main','主卧')
   add('guest','次卧')
@@ -43,7 +43,7 @@ window.planAtlas = (() => {
   ]
   for (const [id,name,title,keep,next] of washAreas) {
     add(id,name,{title,keep,next,wet:true,trial:source.wash.trial,
-      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=west4'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
+      links:[['卫浴总览','#wash'],['现状 · 卫浴与客餐厅图册','topics/living/piano.pdf?v=corner1'],['第 65 轮屏风与帘','round65.html?v=rack65'],['南缸和落地挂架','robe65.html?v=rack65']]})
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -132,18 +132,24 @@ window.planAtlas = (() => {
       }
     }
     function westGroup(){
-      group('电视左侧 · 两列两层',['单只 · 宽 × 深 × 高',west.unit],['四只 · 宽 × 深 × 高',west.size],['柜顶绿植 · 试放冠幅',260],['电视车至斗柜',west.gap],['柜端至阳台门线',west.tail],['窗帘暂留',west.curtain],[west.spare<0?'与帘位重叠':'柜端至帘线',Math.abs(west.spare)],[west.over>0?'车超出墙端':'车退在墙内',Math.abs(west.over)],['餐边柜南端至车北端',west.neck])
+      group('电视左侧 · 两列两层',['单只 · 宽 × 深 × 高',west.unit],['四只 · 宽 × 深 × 高',west.size],['柜顶绿植 · 试放冠幅',260],['电视车至斗柜',west.gap],['柜端至阳台门线',west.tail],['帘布与门件 · 试占',west.curtain],[west.spare<0?'与帘位重叠':'柜端至帘线',Math.abs(west.spare)],[west.over>0?'车超出墙端':'车退在墙内',Math.abs(west.over)],['餐边柜南端至车北端',west.neck])
+      group('斗柜左侧 · 试摆',['布置方式',({top:'柜顶高瓶',floor:'左侧落地',none:'仅绿植'})[west.decor]],
+        west.decor==='top'&&['柜顶瓶 · 最大直径 × 高','180 × 550'],
+        west.decor==='floor'&&['落地外廓 · 含底座','100 × 260 × 1650'],
+        west.decor!=='none'&&['装饰顶标高',1650],
+        ['落地试留 · 两侧各 20',west.need],
+        [west.floorRoom>=0?'落地试留后余':'落地试留还差',Math.abs(west.floorRoom)])
     }
     function cabinetLabels(){
       word(4525,west.top+280,'斗柜',121,ink,-90)
-      word(5110,west.top+827,'柜顶绿植',111,pine)
+      word(5150,west.top+802,west.decor==='top'?'高瓶和绿植':west.decor==='floor'?(west.fits?'落地试放':'落地不足'):'柜顶绿植',110,west.decor==='floor'&&!west.fits?red:pine)
       V(west.top,west.bottom,4324,4090,1120,129)
       if(dims){
         H(west.left,west.right,west.top+550,west.top+550,400,100)
         const mid=(west.bottom+7271)/2
         lines+='<path d="M4724 '+west.bottom+'H4845V7271H4724M4845 '+mid+'L5130 7110H5340" fill="none" stroke="#9e5832" stroke-width="8"/>'
         word(5350,7110,'至门 '+west.tail,108,red)
-        word(6240,7171,'帘位 200',108,red)
+        word(6240,7171,'帘位 '+west.curtain,108,red)
       }
     }
     function passageGroup(){
@@ -390,7 +396,7 @@ window.planAtlas = (() => {
       furnitureSpans()
       group('观看与通行',['图上开间','3576'],['电视墙长度','2988'],['电视车图示','1720 × 535'],['车至沙发前沿',couch.clear],['电视车中心偏北 · 停放时',couch.offset],['沙发背距',String(couch.gap)],['斗柜面至沙发',couch.front-west.right])
       group('东墙 · 北至南',['玄关','2350'],['玄关至钢琴','150'],['钢琴',piano.body],['琴背离墙',String(piano.gap)],['琴至沙发',couch.top-piano.bottom],['沙发 · 沿墙宽 × 收起深',couch.size],['沙发南端至阳台线',couch.balcony])
-      notes=(west.shift?'车位北移 150，车头超出墙端 130。':'车位不变时，柜体压入原帘位 122。')+'柜面朝沙发，盆栽放在南列柜顶。沙发南端到阳台线 '+couch.balcony+'，去阳台从沙发前走。电视车停好后，中心比沙发偏北 '+couch.offset+'。车至沙发量外沿，实际观影距离取眼睛到屏幕。主图移开桌椅量距，电动靠背和脚托展开另核。'
+      notes=(west.shift?'车位北移 '+west.shift+'，车头超出墙端 '+west.over+'。':'车位不变，柜体与帘位重叠 '+(-west.spare)+'。')+'盆栽放在南列柜顶。沙发南端到阳台线 '+couch.balcony+'，去阳台从沙发前走。电视车停好后，中心比沙发偏北 '+couch.offset+'。车至沙发量外沿，实际观影距离取眼睛到屏幕。主图移开桌椅量距，电动靠背和脚托展开另核。'
     }
     if(key==='balcony'){
       view([4294,5740,7870,8443],[395,215,425,385],156,85)
@@ -597,6 +603,7 @@ window.planAtlas = (() => {
     }
     if(['living','balcony'].includes(key)){
       item([west.left,west.top,west.right,west.bottom],'斗柜 · 两列两层',west.size)
+      if(west.high&&(west.fits||west.decor==='top'))item(west.high,west.decor==='top'?'柜顶高瓶 · 直径 × 高':'落地摆件 · 含底座',west.decor==='top'?'180 × 550':'100 × 260 × 1650')
       const [x,y]=west.plant
       item([x-130,y-130,x+130,y+130],'柜顶绿植 · 冠幅',260)
     }
@@ -700,7 +707,7 @@ window.planAtlas = (() => {
       routeLink.href=href
       routeLink.textContent=({entry:'玄关专题',utility:'家政口对照',kitchen:'厨房 A · 平面与动线',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
       if(room.id==='entry')routeLink.href='topics/living/foyer.html?v=f3'
-      if(room.id==='living'){routeLink.href='topics/living/index.html?v=west4#wall';routeLink.textContent='电视墙立面 ↗'}
+      if(room.id==='living'){routeLink.href='topics/living/index.html?v=corner1#wall';routeLink.textContent='电视墙立面 ↗'}
     }
     id('eastCompare').hidden=!['all','entry','living','dining'].includes(room.id)
     const ledger=id('measurements')

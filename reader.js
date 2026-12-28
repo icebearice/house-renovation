@@ -34,7 +34,9 @@ function planReader(preview, redraw) {
     change(variants.has(id) ? id : preview)
     Object.assign(options, {
       wall:['200','dining'].includes(query.get('wall'))?query.get('wall'):'bath',
-      tvshift:query.get('tvshift')==='0'?0:150,
+      tvshift:window.westFit({tvshift:query.get('tvshift')??150}).shift,
+      decor:window.westFit({decor:query.get('decor')}).decor,
+      drape:window.westFit({drape:query.get('drape')}).curtain,
       sofawidth:query.get('sofawidth')==='2100'?2100:2600,
       sofa:query.get('sofa')==='100'?100:0,
       piano:['0','100','150'].includes(query.get('piano'))?Number(query.get('piano')):0,
@@ -78,7 +80,9 @@ function planReader(preview, redraw) {
     const main = options.room === 'main'
     const values = {
       wall:options.wall==='bath'?'':options.wall,sofa:options.sofa||'',
-      tvshift:options.tvshift===0?'0':'',
+      tvshift:options.tvshift===150?'':String(options.tvshift),
+      decor:options.decor==='none'?'':options.decor,
+      drape:options.drape===200?'':String(options.drape),
       sofawidth:options.sofawidth===2100?'2100':'',
       piano:options.piano!==0?String(options.piano):'',seat:options.seat!=='south'?options.seat:'',
       cold:options.cold,bar:options.bar!=='long' && options.bar,
