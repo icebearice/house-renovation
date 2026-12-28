@@ -47,7 +47,7 @@ window.planAtlas = (() => {
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['厨房 13 · 深柜与桌位','topics/living/kitchen-13.html?v=depth400&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['厨房 13 · 深柜与桌位','topics/living/kitchen-13.html?v=sink750&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -264,7 +264,7 @@ window.planAtlas = (() => {
       H(4360,6558,-1574,-1925)
       H(4360,4979,-1574,-1740); H(4979,5839,-1574,-1740); H(5839,6558,-1574,-1740)
       V(-1574,-924,6558,6770)
-      V(-924,-324,6558,6770);V(-324,426,6558,6770);V(426,k.end,6558,6770)
+      V(-924,-324,6558,6770);V(-324,426,6558,6770,'槽长 750',105);V(426,k.end,6558,6770)
       V(-1574,k.end,6558,6930)
       V(-924,-124,4360,4160);V(-124,606,4360,4160);V(k.fridge,k.fridge+850,4360,4160)
       H(4360,5040,k.outside?k.sideTop:k.door,Math.max(k.door,k.sideTop-124)+225);H(5040,5908,k.door,Math.max(k.door,k.sideTop-124)+225);H(5908,6558,k.end,Math.max(k.door,k.sideTop-124)+225)
@@ -272,7 +272,7 @@ window.planAtlas = (() => {
       tag(4664,-1274,'出餐','灶左',99);word(6249,-1274,'转角',100)
       if(dims)lines+='<path d="M5908 -1574V-924" fill="none" stroke="#ac421e" stroke-width="19" stroke-dasharray="38 15"/>'
       block([5908,-924,6558,-324],'切配','600');word(6233,-403,'台下洗碗机',82)
-      block([5983,-324,6463,426],'单槽','750 × 480',true)
+      block([5983,-324,6463,426],'大单槽','750 × 480',true)
       block([5908,426,6558,k.end],'万能台',k.bench+' × 650',k.bench>650)
       block([4360,-124,4960,606],'电器高柜','730')
       block([4360,k.fridge,4960,k.fridge+850],k.outside?'冰箱在外':'冰箱','850 × 600',true)
@@ -286,7 +286,7 @@ window.planAtlas = (() => {
       group('高低台试排 · 完成面高度',['东侧洗切、长台与东北角','860'],['灶台与灶左出餐','800'],['暂定高差','60'],['灶面至交界 · 水平','69'])
       group('厨房空间分配',['入户线以北 · 深 1574','约 3.46 ㎡'],['入户线以南 · 至门槽外沿','约 '+(2198*k.door/1e6).toFixed(2)+' ㎡'],['厨房至门槽外沿','约 '+(2198*(1574+k.door)/1e6).toFixed(2)+' ㎡'],['万能台朝玄关的一边',k.bench],['朝餐厅的台端','650'])
       group('北面 · 烹饪',['北台','2198 × 650'],['灶下柜宽','900'],['灶具面板','860 × 460'],['灶中心距西边','1049'],['灶面左侧 / 右侧','619 / 719'])
-      group('东面 · 洗切备餐',['台面深度','650'],['切配段','600'],['同高转角与切配直段','1250'],['槽柜试排','850 × 650'],['大单槽成品 · 含边框','750 × 480'],['万能台',k.bench+' × 650'],['厨房侧暂留','75'],['玄关侧暂留','95'],['槽外框 / 柜体过墙端','426 / 526'])
+      group('东面 · 洗切备餐',['台面深度','650'],['切配段','600'],['同高转角与切配直段','1250'],['槽柜试排','850 × 650'],['水槽成品长 · 含边框','750'],['水槽前后宽 · 含边框','480'],['万能台',k.bench+' × 650'],['厨房侧暂留','75'],['玄关侧暂留','95'],['槽外框 / 柜体过墙端','426 / 526'])
       group('西面 · 出餐与家政',['灶左出餐 · 计入北台','619 × 650'],['电器高柜','730 × 600'],['冰箱试摆','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','800'],['冰箱位置',k.outside?'移门外':'移门内'],k.outside&&['高柜南侧过渡段',k.west],k.outside&&['门槽外沿至冰箱 · 暂留',k.reserve],['门槽外沿至圆桌北沿',k.back])
       group('电器柜 · 暂定高度分区',['通顶柜宽 × 深','730 × 600'],['设备列宽','600'],['下层消毒柜','100 – 750'],['中层微烤一体机','800 – 1300'],['柜顶净高','待复尺'])
       group('开门试排 · 各伸出 600',['高柜下层消毒柜位','600 × 600'],['切配台下洗碗机净宽','600'],['万能台下可分柜',k.storage],['两门投影南北错开','265'],['高柜拉出后局部余','348'])
