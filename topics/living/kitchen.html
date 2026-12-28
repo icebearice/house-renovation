@@ -45,13 +45,16 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 #lvReason{font-size:15px}#lvReason p{margin:12px 0}
 @media(max-width:760px){.lvGrid{display:block}#lvSection{margin-top:10px}#levels article p{font-size:14px}#levels button[data-level]{padding:5px 9px;font-size:14px}}
 @media print{.sheet .lvPrint .pic svg{max-height:95mm}.lvPrint article p{font-size:9.5pt}.lvPrint{margin-bottom:4mm}}
+#tower{border-top:1px solid var(--rule);padding-top:25px}#tower .choices{margin:16px 0 9px}#towerChoice{color:var(--green);font-weight:600;margin:0 0 16px}#tower .pic svg{max-height:480px}#tower article{margin:10px 0}#towerRules b{color:var(--green)}#towerRules .warn b{color:var(--red)}
+@media(max-width:760px){#tower button[data-tower]{font-size:13px;padding:5px 7px}#tower .pic svg{max-height:108vw}#tower article p{font-size:14px}}
+@media print{.towerPrint{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:5mm 0}.sheet .towerPrint article{padding:8px;text-align:left}.towerPrint article p{font-size:9.5pt}.sheet .towerPrint .pic svg{max-height:90mm}}
 </style></head>
 <body>
-<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=serve6">图册 PDF ↓</a></header>
+<header id="top"><a href="../../index.html#topics">← 居所志首页</a><span>厨房 06 A　·　保留方案</span><a href="kitchen.pdf?v=tw06">图册 PDF ↓</a></header>
 <main>
 <div class="intro"><h1>直角 U 形厨房，逆时针做饭</h1>
 <p id="lead">从冰箱转身放菜，向左洗菜、切配，转到北墙炒菜，在灶左盛盘。进门右手的台面保持通长，随时换用途。</p>
-<nav class="links"><a href="#view">平面图</a><a href="#levels">高低台</a><a href="#window">大单槽</a><a href="#balance">空间分配</a><a href="#fridge">冰箱尺寸</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=serve6&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
+<nav class="links"><a href="#view">平面图</a><a href="#tower">通顶电器柜</a><a href="#levels">高低台</a><a href="#window">大单槽</a><a href="#balance">空间分配</a><a href="#fridge">冰箱尺寸</a><a href="#bench">台面试摆</a><a href="#list">尺寸表</a><a href="#check">现场复核</a><a href="../../current.html?v=tw06&amp;view=plan&amp;dims=1#kitchen">全屋图 ↗</a></nav></div>
 <div class="tools" id="tools"><div id="modes" class="choices"></div><div class="choices" aria-label="家政口对照"><button data-bridge="none">不装翻板 · 建议</button><button data-bridge="1">原案铺平</button><button data-bridge="0">原案收起</button></div></div>
 <div id="view"><div id="plans"></div>
 <aside><div class="tag">阶段定稿　/　单位 mm</div>
@@ -61,10 +64,28 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <div class="measure">槽柜试排（宽 × 深）<b>800 × 600</b></div>
 <div class="measure">入户右手万能台<b>1154 × 600</b></div>
 <div id="modeNote" aria-live="polite"></div>
-<div id="serveNote"><p><b>先在灶左出餐。</b> 左侧台面宽 669、深 600，按两只直径 240 的盘子试摆。冰箱旁 730 固定台可暂放第二批菜。家政口保留独立隔断。</p></div>
+<div id="serveNote"><p><b>先在灶左出餐。</b> 左侧台面宽 669、深 600，按两只直径 240 的盘子试摆。冰箱旁改成 <a href="#tower">730 × 600 通顶电器柜</a>。家政口保留独立隔断。</p></div>
 <div id="center"><p><b>灶具仍居中。</b> 灶面宽 860，左右各余 669，靠右交界另核 69。两排固定柜间 998。原案铺板后两侧水平投影各余 69。建议不装翻板。家政口 974 未扣门框与五金。</p><p>灶中心距两端各 1099。盘子仅试平面占位，锅柄、热区、隔断和门扇另核。</p></div>
 <small>图纸上北下南。厨房暂按开间 2198 和东墙 1574 推演，现场复尺后再出加工尺寸。</small>
 </aside></div>
+<section id="tower">
+<div class="tag">厨房 06 A　/　西侧通顶电器柜 · 设备试排</div>
+<h2>冰箱旁的 730，怎么放电器？</h2>
+<p>沿墙宽 730、深 600，原暂放台改成通顶电器柜。冰箱仍留 850，餐厅的成品餐边柜仍长 1500。灶左出餐，取菜和放烤盘用对面的万能台。</p>
+<div class="choices" aria-label="电器柜分配"><button data-tower="0">A　微烤一体</button><button data-tower="1">B　分开叠放</button><button data-tower="2">C　分开低放</button></div>
+<p id="towerChoice" aria-live="polite"></p>
+<div class="lvGrid"><div id="towerFace"></div><div id="towerDoors"></div></div>
+<div id="towerRules">
+<p><b>洗碗机靠水槽。</b> 万能台下从水槽起分为 30 收口、600 洗碗机、524 余段。留在这里方便清理残渣后装机，也避免跨过道接水。余段可试收独立空气炸锅，先扣掉板材和五金再量净宽、深度及高度。使用时取到台面，按说明书留散热距离。</p>
+<p><b>高柜不再提供台面。</b> 少了约 0.44 ㎡。取热盘前先腾出对面万能台靠水槽的一端，避开洗碗机和冰箱开门。原来的 974 家政口和两道隔断都保留。</p>
+<div class="note warn"><b>图中高度为分区，不能照抄开孔。</b> 宽 730 先按 65 ＋ 600 ＋ 65 分配，余量给收口和侧向开门。上段示意到顶，先量梁底和吊顶。按型号复核承重层板、叠装许可、进排风、电源、检修和冰箱抽屉。机身深 565 与总深 600 只差 35，不能据此认定装得下。</div>
+</div>
+<small>只对照尺寸，未定型号。按宽 × 高 × 深，单位 mm　
+<a href="https://www.haier.com/kitchen_appliances/xdg/20130521_91430.shtml">消毒柜 595 × 598 × 460</a>　
+<a href="https://www.haier.com/kitchen_appliances/zhx/20260922_295143.shtml">微蒸烤一体机 595 × 455 × 565</a>　
+<a href="https://www.haier.com/kitchen_appliances/zhx/20191029_155255.shtml">紧凑蒸烤箱 595 × 455 × 565</a>　
+<a href="https://media3.bosch-home.com/Documents/specsheet/en-XN/BFL524MS0.pdf">微波炉 594 × 382 × 317</a></small>
+</section>
 <section id="levels">
 <div class="tag">06 A　/　台面高度试排 · 单位 mm</div>
 <h2>洗切台 860，灶台 800</h2>
@@ -75,7 +96,7 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <div><div id="lvSection"></div>
 <div id="lvReason">
 <p><b>东侧台面高 860。</b> 水槽、切配和万能台齐平。若砧板厚 20，刀下工作面就是 880。槽深会影响手洗姿势。</p>
-<p><b>灶台与西侧台面高 800。</b> 锅架和锅沿会把操作位置抬高。灶左出餐台跟灶台齐平。隔着家政口的固定台也高 800，移盘要端起。</p>
+<p><b>灶台与灶左出餐台高 800。</b> 锅架和锅沿会把操作位置抬高。西侧电器柜通顶，不计入低台。</p>
 <div class="note warn"><b>下单前先核灶右侧。</b> 北墙宽 2198，居中灶面宽 860，右侧余 669。扣去转角深 600，只剩 69。按选定灶具的安装图复核侧向要求，试大锅和锅柄，再定交界。两种位置均需核验。</div>
 <p><b>现场试高。</b> 穿常用室内鞋，试切菜、伸手洗锅、握铲翻炒。用冷锅模拟实际锅架高度。另核洗碗机、消毒柜净安装高度、窗轨与隔断五金。</p>
 </div></div>
@@ -92,7 +113,7 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <h3>北侧的宽度怎么分了？</h3>
 <p>原厨房宽 3038。合图北边共 4368，家政侧分到 2170，厨房余 2198，比原来少 840。家政柜本身长 2100，柜前兼作洄游。缩短排柜只会先腾出北边一段，南边仍是独厕和洗漱区。</p>
 <h3>往南伸了 1680，换来了什么？</h3>
-<p>以入户墙端为界，北段深 1574，南段深 1680。南段西侧放固定台和冰箱，东侧接水槽和长台。取菜转身就能放。玄关柜满深处横向共 3510，扣掉柜深 400 和通道 900，厨房最多分到 2210，比现图只多 12。</p>
+<p>以入户墙端为界，北段深 1574，南段深 1680。南段西侧放通顶电器柜和冰箱，东侧接水槽和长台。取菜转身就能放。玄关柜满深处横向共 3510，扣掉柜深 400 和通道 900，厨房最多分到 2210，比现图只多 12。</p>
 <h3>坐在餐桌边能接触到哪一段？</h3>
 <p>面向餐厅的 2198，由移门收纳段 680、预留入口 918 和台面端头 600 组成。能隔台协作的 1154 长边在玄关侧。餐厅这边方便进出，端菜从灶左经过冰箱前方再出厨房。</p>
 <div class="note"><b>分开看两种用途。</b> 取、洗、切、炒、盛能顺着做。要面对餐厅一起备菜，平面上缺的却是一段朝南的长边。缩短餐边柜能腾出南北长度，无法直接加宽这一面。</div>
@@ -117,21 +138,22 @@ details{margin-top:12px}summary{color:var(--green);cursor:pointer;font-weight:60
 <tr><td>大单槽</td><td>成品 800 × 480<br>槽柜 800 × 600</td><td>成品含边框。台深 600，厨房侧暂余 50，玄关侧 70。开孔和最小柜宽待核。</td></tr>
 <tr><td>万能台</td><td>1154 × 600</td><td>从槽柜南端 ＋526 到门线 ＋1680。上方保持开放，不划专属用途。</td></tr>
 <tr><td>家政口</td><td>974</td><td>建议不装翻板，保留隔断。原案两片各 487 × 600，收起暂余 914，铺平时暂停通行。</td></tr>
-<tr><td>灶左出餐</td><td>669 × 600</td><td>已计入北台，靠西侧盛盘。冰箱旁另有 730 × 600 固定台，下设消毒柜试位。</td></tr>
+<tr><td>灶左出餐</td><td>669 × 600</td><td>已计入北台，靠西侧盛盘。试放两盘。</td></tr>
+<tr><td>通顶电器柜</td><td>730 × 600</td><td>试排下消毒、中微烤。洗碗机在万能台下。</td></tr>
 <tr><td>冰箱</td><td>850 × 600</td><td>西南侧，朝东开。沿墙 ＋730 至 ＋1580。图示外廓，型号、高度及容量待定。</td></tr>
 <tr><td>隔断及餐边柜</td><td>移门收纳 680 × 100<br>餐边柜 1500 × 300</td><td>沿西侧 730 ＋ 850 ＋ 100 ＋ 1500 ＝ 3180，齐 L 柱南边。</td></tr>
 <tr><td>过道</td><td>998 / 918 / 912</td><td>依次为两排柜之间、移门收纳处到东台、东台到玄关柜满深段。按关闭状态量。</td></tr>
 </tbody></table></div><p class="small">坐标基准为入户墙端，往北为负，往南为正。宽度按沿墙长度标注。尺寸用于平面设计，柜门、收口、踢脚和设备安装另核。</p></div></section>
 <section id="check"><div class="tag">04　/　落地前</div><h2>灶左出餐，家政口是否还要翻板？</h2>
-<div id="bridgeNote" class="note"><b>建议先不装，尚未定案。</b> 在灶左直接盛盘，开口处能站到盘子前面。翻板铺平会多 974 × 600 的台面，约 0.58 ㎡，能把整排菜平推到西侧固定台，但要先清空再收板。做饭本就可以暂停洄游，是否常要连续摆很多盘才是取舍重点。两处隔断都保留。</div>
+<div id="bridgeNote" class="note"><b>建议先不装，尚未定案。</b> 在灶左直接盛盘，开口处能站到盘子前面。旧案翻板铺平多 974 × 600 的台面，约 0.58 ㎡，可连到原暂放台。现改通顶柜，原来的连续台面已断开。若再加翻板，须重核支撑、收板和开门。两处隔断都保留。</div>
 <div id="around"></div>
-<div id="devices"><div class="note" id="fridge" style="scroll-margin-top:110px"><b>冰箱暂按宽 850 × 深 600 毫米摆放。</b> 西侧沿墙 3180，扣掉固定台 730、移门槽 100 和餐边柜 1500，刚好剩 850。选机要把两侧安装缝算进这 850，另核开门角度和抽屉能否拉出。<br>按图上开间 2198、对面台深 600，冰箱关门后前方余 998。要留 900 过道，从墙面到门把手最外沿最多 698，含背部间隙。先复尺再定型号。</div>
-<p><b>台下要错时开门。</b> 先沿用东侧洗碗机、西侧消毒柜。各宽 600，洗碗机从 ＋556 到 ＋1156，消毒柜从 ＋65 到 ＋665。两台若各拉出 600，投影重叠 202 × 109。单台开启后局部只余 398，也要避开冰箱门。</p></div>
+<div id="devices"><div class="note" id="fridge" style="scroll-margin-top:110px"><b>冰箱暂按宽 850 × 深 600 毫米摆放。</b> 西侧沿墙 3180，扣掉电器柜 730、移门槽 100 和餐边柜 1500，刚好剩 850。选机要把两侧安装缝算进这 850，另核开门角度和抽屉能否拉出。<br>按图上开间 2198、对面台深 600，冰箱关门后前方余 998。要留 900 过道，从墙面到门把手最外沿最多 698，含背部间隙。先复尺再定型号。</div>
+<p><b>A、B 两案要错时开门。</b> 东侧洗碗机、西侧高柜下层消毒柜。各宽 600，洗碗机从 ＋556 到 ＋1156，消毒柜从 ＋65 到 ＋665。两台若各拉出 600，投影重叠 202 × 109。单台开启后局部只余 398，也要避开冰箱门。</p></div>
 <div id="verify"><div class="note warn"><b>先对齐两组量线。</b> 北侧合图总长 4368，旧量 4261。若差额 107 全落在厨房，998 的过道会缩到 891，灶台中线也要重算。家政柜前有 804 和 924 两条墙线，974 是局部开口，不能代表整段通道。</div>
 <p><b>东墙长度影响长台。</b> 按 1574 设计。若现场只有 1454，保留 700 切配、800 槽柜与门线，则水槽和槽柜均伸出 646、万能台余 1034。先核起止点是否一致。</p>
 <p><b>定制前核对。</b> 灶具、排烟、燃气、开孔与锅柄空间，家政隔断、折窗与移门收口，冰箱开门、进排水和净水器检修都待现场确认。钻石角只作后备。</p></div></section>
 </main>
-<div class="foot"><a href="index.html?v=serve6#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=serve6&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
+<div class="foot"><a href="index.html?v=tw06#kitchen">客餐厨与历次试排</a><a href="kitchen-05.html">上一版 · 钻石角对照</a><a href="kitchen-04.html">早期 · 顺时针厨房</a><a href="../../current.html?v=tw06&amp;view=plan&amp;dims=1#kitchen">全屋现状</a><a href="#top">回顶部 ↑</a></div>
 <dialog><div class="bar"><b id="focusTitle"></b><div class="choices"><button id="bigger">放大 ＋</button><button id="fit">适应</button><button id="close">关闭</button></div></div><div id="large"></div></dialog>
 <div id="print"></div>
 <script>
@@ -183,7 +205,7 @@ const notes={
  base:'虚线按各拉出 600 模拟。红块是两台设备的开门重叠区，先一开一关。机型、门厚及把手待核。',
  all:'红虚线是入户墙端。右手台边到玄关柜满深段 912。厨房门线到北餐椅背的南北投影为 500。'
 }
-function plan(mode,flat=null){
+function plan(mode,flat=null,split=false){
  const full=mode==='all',base=mode==='base',g=canvas(full?'-2460 -1980 6230 6300':'-419 -2130 3230 4170',modes[mode]+'，上北下南')
  const {r,t,l,c,h,v,p,rot}=g
  if(full){r(0,1680,2198,1500,paper);context(g,flat);r(-600,2980,600,200,wall);t(-300,3080,'L 柱',112,cream);r(0,1680,300,1500,'#bb885a',ink);t(150,2430,'餐边柜 1500',125,cream,-90)}
@@ -210,8 +232,8 @@ function plan(mode,flat=null){
  }
  if(!full)v(-974,0,-272,'家政口 974',99)
  l(0,-974,0,0,gr,10,'38 22')
- r(0,0,600,730,'#cc9765',ink)
- if(!base){t(300,266,'暂放',115);t(300,460,'730',109)}
+ r(0,0,600,730,flat===null?'#b78055':'#e0b889',ink)
+ if(!base){t(300,266,flat===null?'电器高柜':'暂放台',110);t(300,460,'730',109)}
  r(0,730,600,850,'#b6ccd0',ink,8,15)
  l(544,730,544,1580,blue,9);l(544,1155,600,1155,blue,8)
  t(271,1071,'冰箱',118,blue);t(271,1249,'850×600',94,blue)
@@ -219,7 +241,7 @@ function plan(mode,flat=null){
  l(680,1680,1598,1680,gr,12,'40 22')
  r(1598,-974,600,700,'#edc387',ink)
  r(1723,-874,350,500,'#fff0d5',och,7,26)
- t(1898,-624,'切配 700',102,och,-90)
+ if(!split)t(1898,-624,'切配 700',102,och,-90)
  r(1598,-274,600,800,'#92babe',blue,7)
  r(1648,-274,480,800,'#e8f5f2',blue,9,38)
  c(1880,-131,27,'#bbdcd5',blue);c(2156,126,21,blue,blue);l(2156,126,2038,126,blue,18)
@@ -253,7 +275,8 @@ function plan(mode,flat=null){
    r(x,y,600,600,'#a9d3ca',gr,8);t(x+300,y+215,name,106);t(x+300,y+397,'600',99)
    p('M'+s+' '+y+'h600v600h-600Z','#468bb11f',blue,8,'26 16')
   }
-  bay(0,65,'消毒柜',600);bay(1598,556,'洗碗机',998)
+  if(split)bay(1598,-924,'消毒柜',998)
+  bay(0,65,split?'烤箱':'消毒柜',600);bay(1598,556,'洗碗机',998)
   r(998,556,202,109,'#df8c6b',red,7);l(998,610,841,815,red,8)
   t(814,926,'重叠',91,red);t(1073,1341,'202 × 109',105,red)
  }else{
@@ -308,7 +331,7 @@ function balanceMap(edge){
   r(0,-1574,2198,600,pale,stroke,9)
   r(669,-1504,860,460,ink);t(1099,-1274,'灶',195,cream)
   t(300,-1274,'出餐',179,och);t(455,-520,'← 家政',166,gr)
-  r(0,0,600,730,'#e0b889',stroke,9);t(300,238,'暂放',165);t(300,493,'730',165)
+  r(0,0,600,730,'#e0b889',stroke,9);t(300,238,'电器柜',158);t(300,493,'730',165)
   r(0,730,600,850,'#b4c8ca',stroke,9);t(300,1160,'冰箱',181)
   r(1598,-974,600,700,pale,stroke,9);t(1898,-770,'切配',171);t(1898,-504,'700',171)
   r(1598,-274,600,800,'#bcdad9',stroke,9);t(1898,143,'单槽',179)
@@ -322,7 +345,7 @@ function balanceMap(edge){
   p('M1898 2080V2420 M1795 2300L1898 2420L2001 2300','none',red,23)
   t(504,1906,'680',160)
   t(1100,526,'厨房',190)
-  t(-1190,1290,'西侧',178,ink);t(-1190,1570,'暂放',178,ink)
+  t(-1190,1290,'西侧',178,ink);t(-1190,1570,'通顶柜',178,ink)
   p('M-917 1290L-443 1290L125 615','none',red,15)
  }
  return g.out()
@@ -349,7 +372,7 @@ function levelPlan(fallback){
  r(0,-1574,2198,3254,paper)
  r(0,-1574,2198,600,warm,ink,8)
  l(0,y,0,0,gr,11,'33 22')
- r(0,0,600,730,warm,ink,8)
+ r(0,0,600,730,'#e6dfd2',ink,8)
  r(0,730,600,850,'#dfe2dc',grey,7);t(300,1155,'冰箱',107,grey)
  r(0,1580,680,100,wall)
  l(680,1680,x,1680,gr,9,'32 20')
@@ -361,7 +384,7 @@ function levelPlan(fallback){
  t(1099,-1357,'灶',105,cream);t(1099,-1195,low,103,cream)
  t(300,-1370,'出餐',107,och);t(300,-1190,low,120,och)
  t(312,-464,'← 家政',108,gr)
- t(300,262,'暂放',111,och);t(300,462,low,122,och)
+ t(300,262,'电器柜',111,ink);t(300,462,'通顶',108,grey)
  const corner=fallback?och:gr
  t(1898,-1370,'转角',107,corner);t(1898,-1190,fallback?low:high,120,corner)
  t(1980,-690,'切配',100,gr);t(1980,-510,high,112,gr)
@@ -422,6 +445,55 @@ function setLevel(i){
  $('#lvPlan').innerHTML=levelFigure(i)
  $('#lvSection').innerHTML=fig(levels[i][2],levelSection(i===1),i?'低台向前延伸到北台前沿。':'图中 69 是灶面到高台的水平距离，60 是台面高差。')
  document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===i)))
+}
+// 立面以完成地面为 0。高度为分配区间，板材、通风和开孔随选品深化。
+const equipment=[
+ {name:'A　微烤一体',low:'消毒柜',slots:[[100,750,'消毒柜'],[800,1300,'微烤一体机']],sub:'首选。高柜放两台，保留切配台下的抽屉。',note:'常用热菜、烘焙集中在中层。若选带热风炸功能的机型，空气炸锅也可以省下。'},
+ {name:'B　分开叠放',low:'消毒柜',slots:[[100,750,'消毒柜'],[750,1250,'紧凑烤箱'],[1250,1680,'微波炉']],sub:'紧凑烤箱居中，微波炉底部升到约 1250。',note:'三台同柜只作比较。热汤取放偏高，先实测转盘高度、端碗视线和开门角度。三机组合未经厂家确认，不按此下单。'},
+ {name:'C　分开低放',low:'烤箱',slots:[[100,750,'烤箱'],[800,1230,'微波炉']],sub:'消毒柜移到 700 切配台下。烤箱要弯腰取盘。',note:'微波炉回到中层。切配台下按 50 ＋ 600 ＋ 50 试排消毒柜，会少一组顺手的抽屉。复核转角收口、灶前站位和拉篮。'}
+]
+function towerFront(i){
+ const a=equipment[i],g=canvas('-82 -190 1770 2340',a.name+'，从厨房看西侧电器柜正面，完成地面为零')
+ const {r,l,c,t,h,p}=g, y=z=>2020-z
+ const top=a.slots.at(-1)[1]
+ r(0,40,730,1980,'#cf9869',ink,6)
+ r(0,y(100),730,100,wall)
+ r(65,40,600,y(top)-40,'#e0b58b',ink,4)
+ l(365,40,365,y(top),ink,3)
+ for(const pos of [335,395])l(pos,y(top)-159,pos,y(top)-59,och,9)
+ h(0,730,-88,'柜宽 730',72)
+ t(1170,-83,'完成地面起算',71,grey)
+ p('M-8 105H287L340 70L390 140L446 105H742','none',cream,25)
+ t(1160,123,'至顶待复尺',87,gr)
+ t(1160,246,'上段放轻物',70,grey)
+ for(const [lo,hi,title] of a.slots){
+  const sy=y(hi),height=hi-lo,my=sy+height/2
+  r(65,sy,600,height,'#354743',ink,4,8)
+  const clean=title==='消毒柜'
+  r(91,sy+115,548,height-144,clean?'#526760':'#20332e','#70827d',3,6)
+  if(clean)l(91,my+54,639,my+54,ink,6)
+  for(const x of [139,591])c(x,sy+53,19,'none',cream,4)
+  l(300,sy+54,429,sy+54,'#e8cab0',8)
+  l(156,sy+141,574,sy+141,'#f1e5ce',10)
+  l(710,my,833,my,och,5)
+  t(1230,my-58,title,92,ink)
+  t(1230,my+65,lo+' – '+hi,82,gr)
+ }
+ l(0,2020,1610,2020,ink,6)
+ t(1190,1962,'踢脚试留 100',67,grey)
+ t(808,2093,'设备列 600　·　柜深 600　·　单位 mm',69,gr)
+ return g.out()
+}
+function towerFigure(i){
+ const a=equipment[i]
+ return fig(a.name,towerFront(i),a.sub)
+}
+function setTower(i){
+ const a=equipment[i]
+ $('#towerFace').innerHTML=towerFigure(i)
+ $('#towerDoors').innerHTML=fig('开门投影　·　'+a.low+'与洗碗机',plan('base',null,i===2),'虚线按分别伸出 600 试画。红色交叠区需要错时使用，单开一台局部只余 398。')
+ $('#towerChoice').textContent=a.note
+ for(const el of document.querySelectorAll('[data-tower]'))el.setAttribute('aria-pressed',String(+el.dataset.tower===i))
 }
 function entry(){
  const g=canvas('1200 -720 2360 2480','入户端与水槽外露位置'),{r,p,l,c,h,v,t}=g
@@ -491,12 +563,12 @@ let mode=Object.hasOwn(modes,q.get('mode'))?q.get('mode'):'plan'
 function render(save=false){
  const f=bridge==='none'?null:bridge==='1'
  const label=f===null?'建议不装翻板':f?'原案铺平':'原案收起'
- const details=f===null?'家政口 974，保留独立隔断':f?'铺平时暂停通行':'收起暂余 914，另核隔断'
+ const details=f===null?'电器柜通顶，家政口 974，保留独立隔断':f?'旧低台方案，铺平时暂停通行':'旧低台方案，收起暂余 914'
  $('#plans').innerHTML=fig(modes[mode]+'　·　'+label,plan(mode,f),details)
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
  for(const b of document.querySelectorAll('[data-bridge]'))b.setAttribute('aria-pressed',String(b.dataset.bridge===bridge))
- $('#modeNote').textContent=notes[mode]+(f===null?' 灶左放盘，暂不装翻板。':f?' 翻板 974 × 600，和固定台连起来。':' 收起后试扣 60。')
- if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=serve6&mode='+mode+'&flat='+bridge+'#tools')
+ $('#modeNote').textContent=notes[mode]+(f===null?' 冰箱旁改通顶柜，暂不装翻板。':f?' 旧低台方案，翻板 974 × 600 接固定台。':' 旧低台方案，收起后试扣 60。')
+ if(save&&location.protocol!=='file:')history.replaceState(null,'','?v=tw06&mode='+mode+'&flat='+bridge+'#tools')
 }
 function printPages(){
  const pages=[],get=id=>$('#'+id).innerHTML
@@ -508,15 +580,18 @@ function printPages(){
  add('两个人做饭，台面怎么用',pair(fig('逆时针走一遍',plan('flow')),fig('一人炒菜，一人洗菜',plan('both')))+'<p>'+notes.flow+'</p><p>'+notes.both+'</p>'+benchHTML)
  add('灶左出餐，翻板可选',pair(fig('建议 · 不装翻板',plan('all')),fig('原案 · 铺平翻板',plan('all',true)))+'<p>'+notes.all+'</p>'+get('bridgeNote')+get('verify'))
  add('三面台的分段尺寸',get('dims')+'<div class="note">复尺时先标出入户墙端，再量北墙完成面。总开间优先核对 2198，东侧墙长核对 1574。冰箱、翻板、门窗和设备按实际完成尺寸深化。</div>')
- add('台下设备与开门检查','<div class="solo">'+fig('消毒柜与洗碗机开门投影',plan('base'))+'</div>'+get('devices')+'<p>净水器放在槽柜下。上下水、抽拉软管、滤芯拆换和插座位置按实机校核。两台下柜设备的开门范围按 600 试画。</p>')
+ add('高柜下层与台下设备 · 开门检查','<div class="solo">'+fig('消毒柜与洗碗机开门投影',plan('base'))+'</div>'+get('devices')+'<p>净水器放在槽柜下。上下水、抽拉软管、滤芯拆换和插座位置按实机校核。两台设备的开门范围按 600 试画。</p>')
  add('厨房向餐厅延伸，长台却朝向玄关',pair(balanceFig(0),balanceFig(1),'balancePrint')+get('balanceText'))
  add('高低台试排 · 同一平面，两种交界','<p>从完成地面量到台面。红线标交界，绿箭头表示推盘方向。首选沿东北转角西边变高，备选沿南边变高。</p>'+pair(levelFigure(0),levelFigure(1),'lvPrint')+get('lvReason')+'<small>参考 Cleanup 与 nobilia 的台面选高方法。高度及交界待试用与器具安装复核。</small>')
+ add('通顶电器柜 · 三种分配','<p>沿墙 730 × 深 600。下图按完成地面标注设备分区，单位 mm。首选 A。开门范围示例见第 6 页。</p><div class="towerPrint">'+equipment.map((a,i)=>towerFigure(i)).join('')+'</div>'+get('towerRules')+'<small>外形试排参考海尔 ZQD100F-6、FQG-E50TFYAU1、H1SO46MGU1 及博世 BFL524MS0。型号与组合待核。</small>')
  $('#print').innerHTML=pages.join('')
 }
 function init(){
  for(const b of document.querySelectorAll('[data-bridge]'))b.onclick=()=>{bridge=b.dataset.bridge;render(true)}
  $('#modes').innerHTML=Object.entries(modes).map(([id,label])=>'<button data-mode="'+id+'">'+label+'</button>').join('')
  for(const bt of document.querySelectorAll('[data-mode]'))bt.onclick=()=>{mode=bt.dataset.mode;render(true)}
+ setTower(0)
+ for(const el of document.querySelectorAll('[data-tower]'))el.onclick=()=>setTower(+el.dataset.tower)
  setLevel(0)
  for(const button of document.querySelectorAll('[data-level]'))button.onclick=()=>setLevel(+button.dataset.level)
  setBalance(1)
