@@ -96,7 +96,7 @@ window.westView=(q,dims=true,prefix='west')=>{
    if(q.decor!=='none'&&q.spare>=0)txt(110,515,q.decor==='floor'&&!q.fits?'试放不足':'顶高 1650',76,q.decor==='floor'&&!q.fits?rust:ink,-90)
    if(q.over>0){
     line('M'+end+' 244h'+q.over+'M'+end+' 205v78M'+(end+q.over)+' 205v78',rust,8)
-    txt(end+241,650,'出墙端 '+q.over,78,rust,-90)
+    txt(end+Math.max(241,q.over+57),650,'出墙端 '+q.over,78,rust,-90)
    }else{
     rect(c,710,-q.spare,1100,'#da673485')
     txt(3380,860,'帘位差 '+(-q.spare),82,rust,-90)

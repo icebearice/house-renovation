@@ -17,8 +17,8 @@ window.bathGain=(d,wall)=>{
 }
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
- const shift=[0,200].includes(Number(opt.tvshift))?Number(opt.tvshift):150
- const decor=['floor','top'].includes(opt.decor)?opt.decor:'none'
+ const shift=[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
+ const decor=['floor','top','none'].includes(opt.decor)?opt.decor:(shift>=262?'floor':'none')
  // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
  const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
  const wall=4283,door=7271,start=4303-shift,end=start+1720
@@ -29,8 +29,11 @@ window.westFit=(opt={})=>{
  const floorRoom=spare-need
  const high=decor==='top'?[left+110,bottom-235,left+290,bottom-55]:
    decor==='floor'?[left+70,bottom+buffer,left+330,bottom+buffer+floorWidth]:null
+ const turn=[[3160,3580],[4810,3580],[5060,3640],[5210,3880],[5260,4120],[5320,4400],[5510,4670]]
+ const chair=window.diningTable.seats[1]
+ const corner=Math.round(Math.hypot(chair[0]-4859,Math.max(0,start-chair[3])))
  const fits=decor==='floor'?floorRoom>=0:spare>=0
- return {shift,wall,door,curtain,decor,line,fits,high,buffer,need,floorWidth,floorRoom,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
+ return {turn,corner,shift,wall,door,curtain,decor,line,fits,high,buffer,need,floorWidth,floorRoom,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,plant,
    over:wall-start,neck:start-3180,tail:door-bottom,spare,
    unit:[w,d,h].join(' × '),size:[w*2,d,h*2].join(' × ')}
 }
@@ -428,6 +431,11 @@ window.drawCurrentPlan = function(options={}){
  for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
  s+='</g>'
  }
+ if(!study && options.room==='hall'){
+   const track='M'+westPack.turn.map(p=>p.join(' ')).join('L')
+   s+='<g data-key="hall-turn" fill="none" stroke-linejoin="round" stroke="#1f7c6e"><path d="'+track+'" stroke-width="700" opacity=".15"/><path d="'+track+'" stroke-width="14" stroke-dasharray="38 26"/></g>'
+   path('M5150 4320L5320 4400L5420 4240',teal,26)
+ }
  const rolled=study&&study.rolled
  if(study){
   s+='<g data-key="chest" transform="'+(rolled?'translate(7240 7000) rotate(-90)':'translate(4324 6073)')+'"><title>早期短斗柜 500 × 400</title>'
@@ -608,7 +616,7 @@ window.drawCurrentPlan = function(options={}){
    // The west diner occupies the entire cabinet-side recess. Return via the piano side.
    const stool=window.pianoFit(options)
    const via=stool.lane?.slice(3).map(a=>a.join(' ')).join('L')
-   const back=via?'L'+via+'L5300 4330L4900 3720H2870':''
+   const back=via?'L'+via+'L'+westPack.turn.slice(0,-1).reverse().map(p=>p.join(' ')).join('L')+'L2870 3680':''
    const trace=(alt?'M2870 3680V2150H2600V-380H5280V1850':'M2870 3680V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1850')+'H6350'+back
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
    if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
