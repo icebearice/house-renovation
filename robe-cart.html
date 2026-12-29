@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活柜与浴袍 · 柜前停车六张图｜居所志</title>
+<script defer src="directory.js?v=cart06"></script><script defer src="reading.js?v=cart06"></script>
+<style>
+:root{--ink:#1c3b34;--pine:#176054;--rust:#9e4625;--edge:#d6d5c6;--paper:#fffaf1;--serif:"Songti SC","STSong",serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{color:var(--ink);background:#f6f3eb;font:16px/1.67 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{max-width:1230px;width:94%;margin:0 auto}
+a{color:var(--pine);text-underline-offset:4px;font-weight:580}
+button{color:var(--ink);background:#fffdf8;font:inherit;line-height:1.4;border:1px solid #b8c5b6;border-radius:8px;cursor:pointer;padding:8px 13px}
+button[aria-pressed=true]{background:#21574d;border-color:#21574d;color:white}
+button:hover,a:hover{filter:brightness(.88)}:focus-visible{outline:3px solid #be7847;outline-offset:3px}
+h1,h2{text-wrap:balance;font-family:var(--serif);line-height:1.32;letter-spacing:.02em}
+h1{font-size:clamp(30px,3.6vw,46px);margin:6px 0}
+h2{font-size:clamp(24px,2.55vw,32px)}
+h3{font-size:18px;line-height:1.45}
+.cap,.tag,.key{color:var(--rust);letter-spacing:.1em;font-weight:650;font-size:13px}
+.mast{padding-top:23px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mast p{max-width:46em;color:#52645d}
+.download{border-radius:8px;white-space:nowrap;background:#1b5146;color:white;padding:11px 18px;text-decoration:none}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:#fffdf7;border:1px solid var(--edge);border-radius:10px;margin-top:20px;overflow:hidden}
+nav a{text-align:center;white-space:nowrap;padding:12px 0;text-decoration:none;border-right:1px solid var(--edge);font-size:15px}
+nav a:last-child{border:0}
+nav span{margin-right:6px;color:var(--rust);font-size:.83em}
+nav a:hover{background:#e3ecdf;filter:none}
+article{position:relative;scroll-margin-top:62px;padding:34px 0 30px;border-bottom:1px solid var(--edge)}
+.arthead{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-top:6px}
+.intro{color:#425a50;max-width:62em;margin:7px 0 16px}
+.choices{display:flex;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.spread{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:32px}
+#front .spread,#side .spread,#route .spread{grid-template-columns:1.1fr 1fr}
+figure{background:var(--paper);border:1px solid #e1dccc;border-radius:12px;min-width:0;padding:13px;position:relative}
+.plate{cursor:zoom-in}
+.plate svg{display:block;width:100%;height:auto;max-height:580px}
+figcaption{font-size:13px;color:#556b61;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 1px 0}
+figcaption button{font-size:13px;white-space:nowrap;padding:6px 11px;border-radius:30px}
+.note{background:#dfebe0;border-left:4px solid #246e5c;padding:15px 18px;border-radius:0 9px 9px 0;margin:0 0 13px}
+.note.warn{background:#f6e6d5;border-left-color:#b75b30;color:#703d24}
+.big{font-family:var(--serif);font-size:clamp(27px,2.5vw,35px);font-weight:650;line-height:1.35;display:block;margin-bottom:6px}
+dl{margin-bottom:13px}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--edge);padding:8px 0}
+dt{color:#425b52}dd{text-align:right;font-weight:650;color:var(--pine)}
+.detail{margin-top:12px}.detail strong{color:var(--rust)}
+.readout p,.note{font-size:16px}
+#places .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.option{display:grid;grid-template-rows:auto 1fr;align-content:start}
+.option h3{margin:9px 0 0}.option figcaption{margin-top:4px}.option p{font-size:15px;color:#445a50;margin-top:5px}
+.option:last-child figure{border:2px solid #628977;padding:12px}
+table{width:100%;border-collapse:collapse;margin:14px 0}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--edge);font-size:15px}
+th{font-weight:550;color:#50665a}tr.mark{background:#dce9df;font-weight:680}td:first-child,th:first-child{text-align:left;padding-left:7px}td:last-child,th:last-child{padding-right:7px}
+.steps{padding-left:22px;margin:0}li{margin:9px 0}
+.tail{color:#56695e;margin-top:15px;font-size:14px;line-height:1.57}
+.end{padding:21px 0 42px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.pap{display:none}
+dialog{width:min(96vw,1350px);height:94dvh;max-width:100vw;max-height:100dvh;border:0;background:#fffbf1;color:var(--ink);border-radius:10px;padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#132e29ae}
+.dialogbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#f7f3e8;border-bottom:1px solid var(--edge);font-size:14px}
+.dialogbar b{margin-right:auto}.dialogbar button{padding:8px;flex-shrink:0}
+#detailArt{overflow:auto;overscroll-behavior:contain;flex:1}
+#detailArt svg{display:block;width:100%;height:100%}
+#detailArt.zoom svg{width:max(1050px,165%);height:auto}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:900px){
+.spread,#front .spread,#side .spread,#route .spread{grid-template-columns:1fr;gap:12px}
+.wrap,main{max-width:710px}.arthead{align-items:flex-start;flex-direction:column;gap:9px}nav{grid-template-columns:repeat(3,1fr)}nav a:nth-child(-n+3){border-bottom:1px solid var(--edge)}nav a:nth-child(3){border-right:0}
+#places .trio{grid-template-columns:1fr;gap:18px}.option{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:16px}
+}
+@media(max-width:620px){
+body{font-size:15px}.mast{display:block}.mast .download{display:inline-block;margin-top:12px;padding:7px 15px;font-size:14px}
+nav a{font-size:14px;padding:10px 0}nav span{margin-right:3px}
+.wrap,main{width:92%}.plate svg{max-height:480px}article{padding:25px 0}
+figure,.option:last-child figure{padding:7px}#places .option{display:block}
+.option .plate svg{max-height:355px}.choices{gap:6px}.choices button{font-size:14px;padding:7px 10px}
+.intro{margin:9px 0 12px}td,th{font-size:13px}.note{padding:12px}
+.readout p,.note{font-size:15px}.end{display:grid;grid-template-columns:1fr 1fr}.dialogbar{padding:8px}
+}
+@media(max-width:370px){nav a{font-size:12px}h2{font-size:22px}}
+@page{size:A4 landscape;margin:0}
+@media print{
+body{background:#fffdf7;font-size:12pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body>*:not(main),.web,.choices,dialog,figcaption button{display:none!important}
+main{width:100%;max-width:none}
+article{break-after:page;width:297mm;height:209.8mm;padding:9mm 13mm 10mm;border:0}
+article:last-of-type{break-after:auto}
+.pap{display:flex;align-items:center;justify-content:space-between;color:#486257;letter-spacing:.04em;font-size:10.5pt}
+.head{border-bottom:1px solid #b4c8b7;margin-bottom:3.2mm;padding-bottom:2mm}
+.foot{position:absolute;left:13mm;right:13mm;bottom:6mm;border-top:1px solid var(--edge);padding-top:2mm}
+.cap{display:none}.arthead{margin:0}h2{font-size:22pt}
+.intro{margin:5px 0 11px;font-size:12pt;max-width:100%}
+.spread{display:grid;grid-template-columns:1.48fr 1fr;gap:8mm}
+#front .spread,#side .spread,#route .spread{grid-template-columns:1fr 1fr}
+.plate svg,.option .plate svg{height:124mm;max-height:124mm}#overview .plate svg{height:119mm}
+#front .plate svg,#side .plate svg,#route .plate svg{height:131mm;max-height:131mm}
+figure{padding:8px;border-radius:7px}
+#places .trio{grid-template-columns:repeat(3,1fr);gap:6mm}
+.option{display:block}.option .plate svg{height:93mm;max-height:93mm}.option p{font-size:11.4pt}
+figcaption{font-size:10.4pt;justify-content:center;line-height:1.35;margin:5px 0 1px}.tail{margin:10px 0 0;font-size:10.8pt}
+.note{padding:12px 14px}.big{font-size:21pt}td,th{padding:7px 5px}dl div{padding:7px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="mast"><div><div class="tag">居所志　/　卫浴更衣　·　条件试排</div><h1>生活柜做薄，推车停在前面</h1>
+<p>两件浴袍各用一只衣架长挂，原推车仍分脏净两层。先看 300 深的柜子能否让出浴门，再看拿里面那件浴袍要不要移车。尺寸单位为毫米。</p></div>
+<a class="download" href="robe-cart.pdf" download>下载六页图册 ↓</a></div>
+<nav aria-label="六张图的目录"></nav></div>
+<main></main>
+<div class="end wrap"><a href="current.html?view=plan&amp;dims=1#change">全屋更衣区 ↗</a><a href="shower-desk.html#wash">浴室换位图 ↗</a><a href="index.html#topics/wash">卫浴专题 ↗</a><a href="#">回到图目 ↑</a></div>
+<dialog aria-labelledby="detailTitle"><div class="dialogbar"><b id="detailTitle"></b><button id="bigger" aria-pressed="false">放大</button><button id="dismiss">关闭</button></div><div id="detailArt" tabindex="0"></div></dialog>
+<script>// 统一使用 65S 的室内坐标。量到物件外沿，向东、向南为正。
+function cartPlan(kind='home',arg='B'){
+ const full=kind==='home',detail=kind==='door',under=kind==='under',east=kind==='east'
+ const depth=detail?Number(arg):under?460:300
+ const edge=depth+450,free=1400-Math.max(edge,750),mid=1400-free/2
+ const ink='#203f38',green='#086e63',paper='#fffaf1',oak='#edcb9f',wood='#955c32',rust='#ad4925',clay='#e7a07a',rail='#955675'
+ const tone=free>=620?green:rust
+ let s=''
+ const r=(x,y,w,h,c,b='none',n=9,rx=0,d='')=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+n+'" rx="'+rx+'" stroke-dasharray="'+d+'"/>'}
+ const p=(v,c=ink,n=9,d='',f='none')=>{s+='<path d="'+v+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+n+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+d+'"/>'}
+ const o=(x,y,r,c,b,n=8,d='')=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+n+'" stroke-dasharray="'+d+'"/>'}
+ const t=(x,y,txt,sz=114,c=ink,a=0,b='none')=>{s+='<text transform="translate('+x+' '+y+') rotate('+a+')" dy=".35em" text-anchor="middle" fill="'+c+'" font-size="'+sz+'" stroke="'+b+'" stroke-width="24" stroke-linejoin="round" paint-order="stroke" font-weight="630">'+txt+'</text>'}
+ const v=(x,y,z,l,c=green,zs=110,b=paper)=>{p('M'+x+' '+y+'V'+z+'m-36 0h72M'+(x-36)+' '+y+'h72',c,9);t(x,(y+z)/2,l,zs,c,-90,b)}
+ const h=(a,b,y,l,c=green,zs=119)=>{p('M'+a+' '+y+'H'+b+'m0 -39v78M'+a+' '+(y-39)+'v78',c,10);t((a+b)/2,y,l,zs,c,0,paper)}
+ function car(x,y,turn=false){
+  s+='<g transform="translate('+x+' '+y+')'+(turn?' rotate(90)':'')+'">'
+  r(0,0,650,430,'#fff0dc',rust,10,25)
+  r(22,25,533,380,'#f3c0a6',rust,7,37)
+  p('M568 97H623V333H568',rust,16)
+  for(let a of [63,488])for(let b of [51,361])p('M'+a+' '+b+'h35',rust,9)
+  if(detail||full){
+   t(289,145,'推车',detail?90:110,rust)
+   t(289,276,'650 × 430',detail?85:95,ink)
+  }else t(294,215,'推车',127,rust)
+  s+='</g>'
+ }
+ const bounds=full?[-325,-315,4835,3630]:detail?[345,-258,2650,2130]:[840,-170,2500,2930]
+ r(...bounds,paper)
+ r(0,0,1330,1660,'#d5ebe4')
+ r(1450,0,720,1532,'#eef0df')
+ const walls=[[0,-120,2190,120],[0,1660,1450,120],[1330,0,120,750],[1330,1500,120,880],[1330,2380,130,120],[2360,2380,160,120],[2400,2500,120,900],[3090,0,1150,120],[3090,120,120,350],[3090,1270,1150,120]]
+ for(const q of walls)r(...q,ink)
+ r(300,-120,1800,120,'#e7f3f2')
+ p('M300 -105H2100M300 -16H2100M1200 -105V-16',green)
+ p('M305 -64H1200M1200 -49H2090',green,6)
+ p('M3090 470V1270',wood,14,'29 21')
+ if(full){
+  r(-120,-120,120,3500,ink)
+  p('M20 -156V-254m-45 48 45-48 45 48',ink,12)
+  t(130,-217,'北',103);t(1200,-214,'窗洞示意',109)
+  r(15,0,1300,700,'#73a9a1',green,9,75)
+  r(50,36,1230,628,paper,'none',1,90)
+  r(89,80,1152,540,'#d7ebe9','#c8e3e4',7,168)
+  o(1135,350,29,paper,green,8)
+  t(600,249,'北窗浴缸',128);t(600,433,'1300 × 700',116,green)
+  v(-225,0,700,'700');v(-225,700,1660,'960')
+  t(639,945,'南侧单淋',142);t(639,1143,'1330 × 960',128)
+  p('M665 1640V1445M552 1630H778',green,21)
+  o(665,1450,101,paper,green,11)
+  for(const i of [-1,0,1])for(const j of [-1,0,1])o(665+i*39,1450+j*39,8,green,'none')
+  r(15,1780,1300,550,oak,wood)
+  for(let i=1;i<4;i++)p('M'+(15+325*i)+' 1780v550',wood,6)
+  t(661,2060,'次卧衣柜 1300',121,ink,0,oak)
+  t(669,2790,'次卧',174)
+  r(4240,0,120,2580,ink)
+  r(4160,2580,200,600,wood);r(3760,2980,600,200,wood)
+  t(4045,3080,'L 柱',113,paper)
+  r(3500,132,450,690,'#f6faf7','#729b93',11,180);r(3480,120,490,176,'#f6faf7','#729b93',11,29)
+  t(3724,1028,'独厕',142)
+  const b=arg==='B',top=b?1760:1410
+  p('M3610 '+top+'H4240V2580H4160V2960H3610Z',green,10,'','#b8ded1')
+  r(3660,top+45,450,2870-top,'#f6faf7','#729b93',10,56)
+  for(const cy of b?[2060,2660]:[1835,2585])p('M4100 '+cy+'h-114',green,39)
+  if(b){r(3610,1410,650,350,oak,wood);r(4240,1410,20,350,rust);t(3935,1583,'清洁柜',129)}
+  t(3827,(top+2960)/2,'洗漱台 '+(2960-top),136,ink,-90)
+  h(2520,3610,2680,'1090',green,155);h(2520,3760,3080,'1240',wood,155)
+  t(2640,120,'↑ 家政',146)
+  t(2480,515,'东帘',110,rail)
+  p('M2690 1890V1075H2295m85 -80 -85 80 85 80',green,17)
+  t(2846,1510,'进浴室',123,green,-90)
+ }
+ // 内折后占南端 100，门洞北沿和推车南沿分别量。
+ r(955,1400,495,100,'#93b5bf','#345e6b',8)
+ p('M970 1431H1435M970 1471H1435','#f1ffff',9)
+ p('M2170 0V1570',rail,14,'27 31')
+ r(2142,8,56,142,rail)
+ for(const x of [1506,2066])r(x,1400,48,300,'#c69157',wood,7)
+ r(1450,1532,720,38,wood)
+ r(1450,0,680,depth,oak,wood,9)
+ p('M1475 '+(depth-18)+'h630',wood,10)
+ if(under){
+  r(1465,15,650,430,'#ffffff50',rust,10,16,'21 19')
+  t(1790,145,'原柜',126);t(1790,313,'柜下车',119,rust)
+ }else{
+  t(1790,depth/2,detail?'柜 680 × '+depth:'薄柜 300',detail?97:116)
+  if(east)car(2620,1400,true)
+  else car(1465,depth+20)
+ }
+ if(detail){
+  t(835,324,'浴缸南端',108)
+  p('M0 694H1325',green,11)
+  t(836,1090,'淋浴区',112)
+  t(912,1555,'内折占 100',89)
+  p('M1094 750H1450M1094 1500H1330',green,7,'18 17')
+  v(1160,750,1500,'门洞 750',green,94,'#d5ebe4')
+  v(1390,750,1400,'650',green,100)
+  h(1450,2130,-123,'680',wood,94)
+  p('M2135 0H2450M2135 '+depth+'H2450M2120 '+(depth+20)+'H2365M2115 '+edge+'H2438M2100 1400H2440',wood,6,'20 15')
+  v(2390,0,depth,depth,wood,94)
+  v(2325,depth+20,edge,'430',rust,93)
+  v(2390,edge,1400,free,tone,109)
+  p('M2175 '+(depth+10)+'h365l100 -70',ink,7)
+  t(2780,depth-61,'缝 20',90)
+  t(2665,1110,'直行',101,tone,-90)
+  t(2535,1555,'屏风',106,wood)
+  p('M2180 1550H2372',wood,8)
+  t(1790,1786,'↓ 次卧门',94)
+  p('M2090 750H2640',green,8,'26 19')
+  t(2766,747,'门线',94,green)
+  if(free<650)r(1450,750,665,edge-750,'#b2361745')
+  o(1790,mid,300,'#ffffff55',tone,9,'23 16')
+  t(1790,mid,'Ø600',108,tone)
+ }else{
+  p('M1460 2380H2360','#647970',9,'30 16')
+  p('M1460 2500H2360','#a6906b',15)
+  t(1910,2642,'次卧门 900',full?133:128)
+  v(1800,1570,2380,'810',green,full?139:130)
+  if(!east)v(2090,1700,2380,'680',wood,full?139:130)
+  if(full){
+   v(1390,750,1400,'650',green,111)
+   o(1790,1075,300,'#ffffff82',green,9,'26 18')
+   t(1790,1075,'Ø600',118,green)
+   t(2426,1550,'屏风',116,wood);p('M2170 1550H2260',wood,8)
+  }else{
+   t(1090,1084,'浴门',123,green,-90)
+   v(1390,750,1400,'650',green,121)
+   t(2660,305,'↑ 家政',133)
+   t(2735,826,'过道',131)
+   t(1923,1240,'更衣',112)
+   if(east){
+    h(2620,3090,1395,'≈470',rust,114)
+    v(2274,2050,2380,'330',rust,107)
+    p('M2190 2050H2360M2190 2380H2360',rust,7,'20 16')
+    t(2880,1920,'独厕墙角',116,rust,-90)
+   }else{
+    t(2425,1550,'屏风',123,wood)
+    p('M2170 1550H2270',wood,8)
+    if(!under)h(1465,2115,919,'650',rust,108)
+    else t(1790,848,'空地',121,green)
+   }
+  }
+ }
+ const desc=full?'全屋 '+arg+' 卫浴局部，柜前停车，浴门可用 650':detail?'柜深 '+depth+'、车深 430，门外直走 '+free:under?'原柜下停车':east?'屏风东侧竖停，墙角余约 470':'薄柜前横停'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+bounds.join(' ')+'" role="img" aria-label="'+desc+'" width="100%" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>'+desc+'</title>'+s+'</svg>'
+}
+
+// 柜顶为 y=0，地面 y=1970。正面从南往北看，剖面从西往东看。
+function cabinetFront(mode='park'){return cabinetElevation(false,300,mode)}
+function cabinetSide(depth=300,mode='park'){return cabinetElevation(true,Number(depth),mode)}
+function cabinetElevation(side,depth,mode){
+ const cart=mode!=='bare',w=side?depth:680,car=side?w+20:15,cw=side?430:650
+ const ink='#224940',teal='#116b65',pale='#cee6df',paper='#fffaf0',oak='#e3ba89',wood='#986436',rust='#b34525'
+ const left=side?-620:-630,end=left+1940
+ let s=''
+ const rect=(x,y,b,h,f,c='none',r=0,n=4)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+n+'"/>'}
+ const path=(d,c=ink,n=5,f='none',dash='')=>{s+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+n+'" fill="'+f+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'}
+ const dot=(x,y,r,f,c='none',n=5)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+n+'"/>'}
+ const word=(x,y,t,z=78,c=ink,a=0,bg=paper)=>{s+='<text transform="translate('+x+' '+y+') rotate('+a+')" text-anchor="middle" dy=".35em" font-size="'+z+'" font-weight="650" fill="'+c+'" stroke="'+bg+'" stroke-width="15" paint-order="stroke" stroke-linejoin="round">'+t+'</text>'}
+ const v=(x,t,b,label,color=teal)=>{
+  path('M'+(x-30)+' '+t+'h60m-30 0V'+b+'m-30 0h60',color,5)
+  word(x,(t+b)/2,label,83,color,-90)
+ }
+ const h=(l,r,y,label)=>{
+  path('M'+l+' '+(y-28)+'v56m0 -28H'+r+'m0 -28v56',teal,5)
+  word((l+r)/2,y,label,81,teal)
+ }
+ const leader=(x,y,u,v,t,c=teal)=>{
+  const sign=u>x?1:-1
+  path('M'+x+' '+y+'L'+(u-sign*(t.length*20+42))+' '+v+'H'+u,c,4)
+  dot(x,y,9,c)
+  word(u,v,t,76,c)
+ }
+ rect(left,-196,1940,2390,paper)
+ path('M-90 1970H'+(end-65),ink,7)
+ rect(0,0,w,1970,'#f4e8d2')
+ // 18 厚试板，顶格下沿离地约 1700。挂区全高贯通。
+ rect(0,0,18,1970,oak,wood)
+ if(!side)rect(662,0,18,1970,oak,wood)
+ for(const y of [0,252,1952])rect(0,y,w,18,oak,wood)
+ if(side){
+  rect(38,64,Math.min(280,w-60),166,pale,teal,44)
+  path('M71 174H'+Math.min(290,w-45),teal,5)
+  leader(w-45,149,w+326,145,'卷浴巾',wood)
+ }else{
+  rect(331,18,18,234,oak,wood)
+  for(const x of [101,248,432,579]){
+   const c=x<340?teal:wood
+   dot(x,176,72,x<340?pale:'#f4ceac',c)
+   path('M'+x+' 176c-20 -17 -31 18 -4 23c39 8 51 -44 12 -59c-64 -25 -92 73 -14 94',c,5)
+  }
+  leader(572,108,1004,114,'卷巾两格',wood)
+ }
+ h(0,w,-100,w)
+ v(-515,0,1970,1970)
+ if(side){
+  v(-330,370,1670,'垂长 1300')
+  v(-330,1670,1970,'300')
+  // 两只衣架分别落在同一根前后向短杆上，220 是含袖的总厚度试值。
+  const start=(w+18-220)/2
+  path('M47 282V370H'+(w-32)+'V282',ink,11)
+  for(let i=0;i<2;i++){
+   const u=start+110*i,c=i?teal:wood
+   s+='<g transform="translate('+u+' 0)">'
+   path('M42 381C34 349 80 352 66 379L55 395V450',ink,8)
+   path('M32 474Q55 423 78 474',wood,12)
+   path('M33 445Q48 426 75 442L95 510Q111 620 95 731L89 920C74 1040 117 1315 106 1662Q66 1678 8 1661C23 1512 -3 1340 12 1138L23 909L6 661Q0 530 33 445Z',c,5,i?pale:'#f2c799')
+   path('M36 494Q12 610 31 803L18 1046Q55 1062 77 1044Q65 907 79 781L71 563',c,5,i?'#b5dbd1':'#e7b57d')
+   path('M22 1009L76 1008M49 1082Q29 1290 53 1610M81 1133Q76 1310 89 1620',c,4)
+   s+='</g>'
+  }
+  leader(start+55,535,-140,534,'后袍',wood)
+  leader(start+170,535,w+199,536,'前袍')
+  leader(w-42,370,w+362,356,'挂点 1600')
+  path('M'+(w+70)+' 786h692m-71 -47l71 47 -71 47',teal,10)
+  word(w+405,660,'向前取衣',83,teal)
+  path('M'+start+' 1719v44m0 -22h220m0 -22v44',wood,5)
+  leader(start+110,1741,-110,1820,'厚 220',wood)
+  if(cart){
+   path('M'+w+' 1013v63m20 -63v63',rust,6)
+   leader(w+10,1032,w+307,933,'柜车间距 20',rust)
+  }else{
+   leader(start+151,1031,w+343,1042,'各用一只衣架')
+   leader(start+185,1668,w+316,1668,'袍底 300')
+  }
+ }else{
+  path('M340 273V370',ink,17)
+  dot(340,370,19,ink)
+  path('M323 376Q321 342 345 350Q371 358 340 390V420L110 493H570L340 420',wood,10)
+  // 后袍只露出袖缘与下摆，前袍在正中遮住它。
+  path('M340 429L110 495Q65 543 49 812L35 1066L110 1080L89 1668Q343 1651 591 1670L570 1073L645 1061L621 719Q610 536 570 495Z',wood,6,'#eab47d')
+  path('M284 425L110 493L145 867Q164 1062 105 1651Q201 1674 326 1650Q447 1676 577 1655Q532 1136 535 880L570 493L397 425Z',teal,6,pale)
+  path('M110 493Q67 588 72 781L60 1020L170 1039L193 762L182 610M570 493Q612 588 607 781L619 1020L509 1039L487 762L498 610',teal,6,'#a7d4c9')
+  path('M63 970L173 988M616 970L506 988M275 465L338 640L405 465',teal,6,paper)
+  path('M297 420L248 453L383 832L428 857L297 420M390 420L437 454L283 872L232 884Z',teal,6,'#91c4b7')
+  path('M168 860Q343 880 512 858V908Q340 927 168 912Z',teal,6,'#88bfb3')
+  path('M317 887L265 1190L302 1199L336 927L399 1135L437 1126L353 886Z',teal,5,'#99c8b8')
+  rect(304,859,66,69,'#76aa9d',teal,17)
+  path('M184 1101L267 1122L254 1270H176ZM421 1122L505 1101L510 1270H435ZM335 1192Q337 1440 326 1650M210 1360L194 1609M469 1342L487 1612',teal,5)
+  leader(6,264,-250,266,'约 1700',wood)
+  leader(344,370,1010,363,'挂点 1600')
+  leader(52,836,-233,766,'后袍',wood)
+  leader(456,730,968,733,'前袍')
+  leader(568,495,1015,548,'肩宽 460')
+  if(cart)v(-238,1060,1970,'车高 910',wood)
+  else{
+   leader(552,1661,1002,1808,'袍底 300')
+   v(766,370,1670,'垂长 1300')
+  }
+ }
+ if(cart){
+  s+='<g transform="translate('+car+' 0)">'
+  for(const x of [49,cw-49]){
+   path('M'+x+' 1085V1918',ink,14)
+   dot(x,1935,35,ink)
+   dot(x,1935,15,paper)
+  }
+  path('M14 1159V1107Q14 1068 50 1068H'+(cw-50)+'Q'+(cw-14)+' 1068 '+(cw-14)+' 1107V1159',ink,16)
+  path('M32 1861H'+(cw-32),ink,15)
+  for(const [y,c,f,name] of [[1140,wood,'#f3cc9d','脏篮'],[1535,teal,'#b9ded4','净篮']]){
+   s+='<g transform="translate(0 '+y+')">'
+   path('M12 16H'+(cw-12)+'l-35 266Q'+(cw-50)+' 305 '+(cw-78)+' 305H78Q50 305 47 282Z',c,6,f)
+   rect(0,0,cw,38,f,c,15,7)
+   rect(cw/2-63,60,126,29,paper,c,14,5)
+   for(let x=78;x<cw-55;x+=38)rect(x,238,16,36,c,'none',8)
+   word(cw/2,162,name,87,ink,0,f)
+   s+='</g>'
+  }
+  s+='</g>'
+  h(car,car+cw,2082,cw)
+  if(side){
+   const x=w+617
+   path('M'+(car+cw-50)+' 1060H'+x+'M'+(w/2+100)+' 1670H'+(car+55)+'M'+(car+cw-55)+' 1670H'+x,rust,4,'none','12 11')
+   v(x,1060,1670,'高差 610',rust)
+   v(1220,1060,1970,'车高 910',wood)
+  }else{
+   leader(659,1071,1000,1068,'横停车',wood)
+   leader(630,1935,1000,1895,'脚轮')
+  }
+ }
+ const title=(side?'生活柜侧剖面，外深 '+w:'生活柜正立面，外宽 680')+'，高 1970，两只衣架前后挂，挂点 1600，袍底 300，'+(cart?'柜前横停车，车顶与袍底高差 610':'移车查看全袍')
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="'+left+' -196 1940 2390" width="100%" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title>'+title+'</title>'+s+'</svg>'
+}
+
+// 湿室西北内角为原点。每幅保持同一比例，轮脚、扶手须含在试排外廓内。
+function cartRoute(stage='all'){
+ const modes={
+  all:['推车从更衣区到家政区','同一辆车的三个位置，车身不转向'],
+  park:['①　柜前待位','先收东帘，独厕门关好，浴袍收起'],
+  east:['②　先东拉，再换手横移','向东拉 310，绕到车南侧，再横移 500'],
+  north:['③　沿墙口向北推','车心保持在 x2600，向北推 1015']
+ }
+ if(!Object.hasOwn(modes,stage))stage='all'
+ const [title,sub]=modes[stage],all=stage==='all'
+ const ink='#224940',green='#116b65',red='#ab4526',paper='#fffaf1',wood='#986436',plum='#9c4764'
+ let s=''
+ const box=(x,y,w,h,c,b='none',r=0,n=6,d='')=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="'+b+'" rx="'+r+'" stroke-width="'+n+'" stroke-dasharray="'+d+'"/>'}
+ const path=(d,c=ink,w=8,dash='')=>{s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'}
+ const txt=(x,y,t,n=76,c=ink,rot=0,bg=paper)=>{s+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" dy=".34em" font-size="'+n+'" font-weight="650" fill="'+c+'" stroke="'+bg+'" stroke-width="16" stroke-linejoin="round" paint-order="stroke">'+t+'</text>'}
+ const dot=(x,y,r,fill,stroke='none')=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="6"/>'}
+ const dim=(a,b,y,t)=>{path('M'+a+' '+y+'H'+b+'M'+a+' '+(y-25)+'v50M'+b+' '+(y-25)+'v50',green,6);txt((a+b)/2,y,t,72,green)}
+ box(1000,-1580,2640,3330,paper)
+ txt(2205,-1433,title,108)
+ txt(2205,-1269,sub,79,green)
+ path('M3460 -1280v-147m-40 52 40-52 40 52',ink,12)
+ txt(3460,-1500,'北',71)
+ // 门洞以西、东两堵墙的边线为准，东帘仅北端收拢。
+ box(1080,-120,2460,1630,'#f2e9d9')
+ box(2190,-924,1350,924,'#e6f2ec')
+ box(1080,-120,1110,120,ink)
+ box(2190,-1102,1350,178,'#bcd5cb',ink)
+ path('M2840 -1102V-924')
+ txt(2865,-1015,'洗烘柜前沿  y−924',75,ink,0,'none')
+ box(3090,0,450,120,ink)
+ box(3090,120,120,350,ink)
+ box(3090,1270,450,120,ink)
+ box(3210,120,330,1150,'#e5efe7')
+ box(3108,470,50,800,'#b98152',wood,4)
+ txt(3360,712,'独厕门关闭',78,ink,-90)
+ box(1080,0,250,700,'#c5e1d9')
+ box(1330,0,120,750,ink)
+ txt(1190,345,'北缸',77,ink,-90)
+ box(1080,700,250,700,'#e4f1ec')
+ txt(1190,1030,'浴门',78,ink,-90)
+ box(1080,1400,370,100,'#94b7bb',ink)
+ box(1450,0,680,300,'#e9bd87',wood,8)
+ txt(1790,86,'生活柜',82,ink,0,'none')
+ txt(1790,211,'680 × 300',72,ink,0,'none')
+ path('M2170 156V1560',plum,8,'20 25')
+ box(2142,8,56,142,plum,plum,6,1)
+ for(const x of [1506,2066])box(x,1400,48,300,'#b9855b',wood,5)
+ box(1450,1532,720,38,wood)
+ txt(1810,1450,'屏风',67,wood)
+ txt(1780,1224,'东帘已收 →',69,plum)
+ dim(2190,3090,-164,'墙口 900')
+ // 拖车外包络。朝东的小竖条为扶手，各状态均在外廓以内。
+ const cart=(id,x,y,t)=>{
+  const current=stage===id||all&&id==='park',show=current||all
+  if(!show)return
+  s+='<g data-cart-stop="'+id+'">'
+  box(x-325,y-215,650,430,current?'#d4e8de':'#fffdf499',green,24,9,current?'':'28 17')
+  if(current)box(x-286,y-174,538,348,'#edf6ef','#79a797',19,5)
+  path('M'+(x+291)+' '+(y-103)+'v206',wood,31)
+  txt(x-10,y+(id==='north'?-100:104),t,73,green)
+  s+='</g>'
+ }
+ cart('park',1790,535,'① 待位')
+ cart('east',2600,535,'② 对正')
+ cart('north',2600,-480,'③ 到站')
+ if(stage==='park'){
+  txt(1785,423,'650 × 430',68)
+  txt(2640,418,'扶手朝东',78,wood)
+  path('M2430 457H2270L2090 520',wood,6)
+  txt(2630,730,'车高 910',75)
+  txt(2650,-496,'北侧家政区',78)
+ }else{
+  if(stage!=='north'){
+   path('M1790 535H2577',green,18)
+   path('M2510 481L2585 535L2510 589',green,18)
+   dot(1790,535,15,green)
+   dot(2100,535,24,red,paper)
+   path('M2100 565V871H1830',red,7)
+   txt(1830,963,'东拉 310',80,red)
+   txt(2420,897,'换手再移 500',70,red)
+   path('M2740 765Q2740 1065 2425 1065H2285',red,10,'20 15')
+   path('M2336 1026L2285 1065L2336 1104',red,10)
+   txt(2600,1206,'改从南侧推 ↑',71,red)
+   if(stage==='east')txt(1765,557,'由此出车',70,green)
+  }
+  if(stage!=='east'){
+   path('M2600 535V-104M2600 -226V-460',green,18)
+   path('M2544 -400L2600 -466L2656 -400',green,18)
+   txt(2675,100,'北推 1015',67,green,-90)
+   if(stage==='north'){
+    path('M2275 535H2925',green,8,'28 18')
+    txt(2610,737,'从南侧推',80)
+    txt(2600,975,'车宽 650',72)
+   }
+  }else txt(2640,-498,'北侧家政区',78)
+ }
+ // 余量按直线扫过的最大外廓计算。
+ for(const x of [2275,2925])path('M'+x+' 305V-704','#599a8c',5,'15 19')
+ path('M2275 -695H2925M2600 -695V-924',red,6,'16 12')
+ txt(2600,-808,'余 229',70,red)
+ path('M2190 -615H2275M2925 -615H3090M2190 -640V-590M3090 -640V-590',red,6)
+ path('M2232 -615L2070 -726H1910M3008 -615L3150 -726H3320',red,6)
+ txt(1730,-725,'西余 85',75,red)
+ txt(3300,-635,'东余 165',72,red)
+ path('M2198 80H2275M2236 80V-341H1945',plum,6)
+ txt(1612,-342,'帘堆处余 77',76,plum)
+ txt(1612,-516,'过口不转车',79)
+ txt(1380,-1025,'06　/　mm',78,wood)
+ txt(2860,1436,all?'实线待位 · 虚线移位':'扶手始终朝东',74,green)
+ txt(2860,1580,'箭头示方向，站位待试',67)
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="1000 -1580 2640 3330" role="img" aria-label="'+title+'" font-family="PingFang SC, Microsoft YaHei, sans-serif" data-cart-route="'+stage+'"><title>'+title+'</title>'+s+'</svg>'
+}
+
+;(()=>{
+ const by=id=>document.getElementById(id)
+ const sheets=[
+ ['overview','卫浴总图','车停帘内，浴门还剩多宽？','北窗下放缸，淋浴在南，生活柜面南。柜子做薄到 300，原车横停在柜前，东边留给拉帘和出车。','平面向北看　·　图中只放一辆推车'],
+ ['places','车位比较','同一辆车，三个停法','三张图比例相同，北面在上。橙色是车，棕色横线是独立屏风，紫色虚线是东帘。先看人从次卧出来怎么转弯。',''],
+ ['door','浴门净宽','柜子加深，门外还剩多宽？','门洞始终是 750。折门在淋浴区内向南收拢，暂按占 100 试算。图中左边量浴门，右边量车南沿到屏风脚的空档。','北 ↑　·　虚圆按直径 600 试站，橙色提示不足或贴线'],
+ ['front','正立面','两件长袍前后挂，车停柜前','从更衣区面向北柜看。两件浴袍各用一只衣架，前后一排，绿色是前袍，杏色是后袍。原推车的上篮收脏衣，下篮放净衣。','正面看　·　袍袖和车篮外形为示意'],
+ ['side','取袍剖面','取里面那件，要先越过车顶','从西侧往东看，左边是柜背，右边是人站的位置。两只衣架分开挂，车停在柜外。图中尺寸从地面和物件外沿起量。','侧剖　·　箭头是拿取方向，未模拟衣料摆动'],
+ ['route','出车路线','先往东拉，再换手向北推','东帘收拢，独厕门关好。扶手朝东，车身保持同一方向。先试能否在到达独厕前换到车南侧，再把车推到洗烘区。','北 ↑　·　沿用柜深 300，车位及移动距离均按外廓计算']
+ ]
+ const options={
+ overview:[['B','B · 洗漱台嵌柜'],['A','A · 连续洗漱台']],
+ door:[['300','深 300'],['330','深 330'],['350','深 350'],['460','原深 460']],
+ front:[['park','柜前停车'],['bare','移车看全长']],
+ side:[['park','柜前停车'],['bare','车移开后']],
+ route:[['all','整条路线'],['park','① 待位'],['east','② 东移'],['north','③ 北推']]
+ }
+ const query=new URLSearchParams(location.search)
+ const state={overview:query.get('scheme')==='A'?'A':'B',door:'300',front:'park',side:'park',route:'all'}
+ for(const id of Object.keys(state))if(options[id].some(v=>v[0]===query.get(id)))state[id]=query.get(id)
+ const num=i=>String(i+1).padStart(2,'0')
+ const note=(title,body,warn=false)=>'<div class="note'+(warn?' warn':'')+'"><b class="big">'+title+'</b>'+body+'</div>'
+ const rows=x=>'<dl>'+x.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'
+ const text=(a,b)=>'<p class="detail"><strong>'+a+'</strong>　'+b+'</p>'
+ function art(id,label){
+  return '<figure><div class="plate" id="'+id+'Art" aria-label="'+label+'"></div><figcaption><span id="'+id+'Caption">'+label+'</span><button type="button" data-zoom="'+id+'" aria-label="放大查看'+label+'">放大看图 ↗</button></figcaption></figure>'
+ }
+ const places=[
+  ['under','原柜下停车','挂不下 1300 长袍','原柜下空高 1170。即使把车推走，也比袍长少 130。要保留这个车位，就得另找长挂处。'],
+  ['east','屏风东端竖停','转角仅余约 470','车离独厕墙角太近，次卧门东端有 170 宽的一段，门前只剩 330。去独厕、进浴室都要绕车。'],
+  ['frontPark','薄柜前横停','优先试这一个','车在生活柜前，南沿正好对上浴门北边。门前留 650，保住次卧门正中的 810。取后袍要越过车。']
+ ]
+ document.querySelector('nav').innerHTML=sheets.map(([id,name],i)=>'<a href="#'+id+'"><span>'+num(i)+'</span>'+name+'</a>').join('')
+ document.querySelector('main').innerHTML=sheets.map(([id,name,title,desc,caption],i)=>{
+  const tabs=options[id]?'<div class="choices" role="group" aria-label="'+name+'">'+options[id].map(([k,l])=>'<button type="button" data-field="'+id+'" data-value="'+k+'">'+l+'</button>').join('')+'</div>':''
+  const panels=id==='places'?'<div class="trio">'+places.map(([key,title,sub,copy])=>'<div class="option">'+art(key,title)+'<div><h3>'+sub+'</h3><p>'+copy+'</p></div></div>').join('')+'</div>':'<div class="spread">'+art(id,caption)+'<div id="'+id+'Notes" class="readout" aria-live="polite"></div></div>'
+  return '<article id="'+id+'"><div class="pap head"><b>居所志　 /　 生活柜与浴袍</b><span>0'+(i+1)+'　'+name+'　 ·　 mm</span></div><div class="cap">图 '+num(i)+'　/　'+name+'</div><div class="arthead"><h2>'+title+'</h2>'+tabs+'</div><p class="intro">'+desc+'</p>'+panels+'<p class="tail" id="'+id+'Tail"></p><div class="pap foot"><span>卫浴更衣　 ·　 试排尺寸，门框、五金、衣物及设备外廓需实测</span><b>'+num(i)+'　 /　 06</b></div></article>'
+ }).join('')
+ function paint(id,svg,body,tail){
+  by(id+'Art').innerHTML=svg
+  by(id+'Notes').innerHTML=body
+  by(id+'Tail').textContent=tail
+ }
+ function render(id){
+  const k=state[id]
+  document.querySelectorAll('[data-field="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===k)))
+  if(id==='overview'){
+   const b=k==='B'
+   by('overviewCaption').textContent=k+' 案洗漱台　·　北 ↑　·　车在柜前，旧挂架已移走'
+   paint(id,cartPlan('home',k),
+    note('门外留 650','柜深 300 ＋ 间隙 20 ＋ 车深 430，合计 750。车停到浴门北边，保留折门收好后的通行宽度。')+
+    rows([['生活柜 · 宽 × 深','680 × 300'],['双层车 · 长 × 宽 × 高','650 × 430 × 910'],['次卧门前 / 屏风支脚','810 / 680'],['次卧墙到台面 / 到柱边','1090 / 1240'],['洗漱台长',b?'1200':'1550']])+
+    text('先看车头','东侧扶手距帘线 55。出车前拉开帘子，侧向把手和脚轮都须算进 650 × 430。'),
+    b?'B 案北端嵌清洁柜，深 650 时柜背还需借 20，墙后条件待核。A 案是连续台面。两案的生活柜、屏风和门口相同。':'A 案的清洁柜留在家政区。柜前停车不改变次卧东墙、屏风或洗漱台前沿。')
+  }
+  if(id==='door'){
+   const depth=Number(k),end=depth+450,free=1400-end,slack=(free-600)/2
+   const tab='<table><thead><tr><th>柜深</th><th>车南沿¹</th><th>可直行</th><th>单侧余量</th></tr></thead><tbody>'+[300,330,350,460].map(d=>'<tr class="'+(depth===d?'mark':'')+'"><td>'+d+'</td><td>'+(d+450)+'</td><td>'+(950-d)+'</td><td>'+(d>350?'缺 55':(350-d)/2)+'</td></tr>').join('')+'</tbody></table>'
+   paint(id,cartPlan('door',depth),
+    note('直行宽度 '+free,(free===650?'车南沿恰好与门洞北沿齐平。':'车向门口多伸出 '+(end-750)+'。')+(slack>0?'按 600 身位居中直走，每侧余 '+slack+'。':slack===0?'600 身位已贴边，没给安装误差留空间。':'600 身位差 110，不能沿图示路线直穿。'),slack<=0)+tab+
+    text('量线','由北墙向南，门洞从 750 到 1500。收扇后的南边和屏风脚北端都在 1400。')+
+    text('复尺','先实量门框、把手和折门收拢后的占宽，再试推车停歪或衣物外伸时的通行。'),
+    '¹ 车南沿从柜背所在的北墙量起，等于柜深加 450。四行都把车停在柜前，原深 460 这一行与图 02 的柜下停车不同。')
+  }
+  if(id==='front'){
+   const parked=k==='park'
+   paint(id,cabinetFront(k),
+    note(parked?'柜宽 680，车长 650':'中间留作通长挂区',parked?'正面看，车比柜子窄 30，居中两端各收 15。车在柜外，宽度不用再扣两边柜板。':'每只衣架肩宽按 460，柜内净宽试取 644，肩线两侧各余 92。宽袖、腰带或厚领还会外伸。')+
+    rows([['柜高 / 顶格底面高','1970 / 1700'],['浴巾两格 · 每格净宽','313'],['挂点 / 袍底离地','1600 / 300'],['从挂钩量到下摆','1300'],['上篮 / 下篮','脏衣 / 净衣']])+
+    text('随手台要挪','旧台面高 1188，会横穿浴袍。图中先留通高，手机、眼镜的独立搁位还没有定。'),
+    '柜体按 18 厚板、正面敞开试排。上格净高约 234，需核对柜背窗洞、取巾高度及最长浴袍的垂长。')
+  }
+  if(id==='side'){
+   const d=Number(state.door),parked=k==='park'
+   paint(id,cabinetSide(d,k),
+    note(parked?'车顶高出袍底 610':'移开车，正面取袍',parked?'衣服静止时与车前后错开。往外取时，下摆要先提过车沿，上层是脏衣篮，尤其要试拿后面那件。':'车移走后能靠近柜面。若每次取袍都要移车，柜前停车就会增加一次日常动作。',parked)+
+    rows([['柜外深 / 试扣背板',d+' / 18'],['柜内净深 / 双袍总厚',(d-18)+' / 220'],['前后居中各余',(d-238)/2],['车高 / 袍底离地','910 / 300']])+
+    text('实际试一次','先挂后袍，再挂前袍。往上篮放入换下的衣服，再逐件拿出浴袍，观察衣摆能否越过车沿、避开脏衣。'),
+    '图 03 和本页共用柜深。图示 20 是柜面到车外沿的距离。未假设自带篮盖，也未验证隔车伸手能否够到挂钩。')
+  }
+  if(id==='route'){
+   const texts={all:['先向东 810，再向北 1015','车到墙口时西侧余 85、东侧余 165，帘堆处西侧缩到 77。'],park:['收东帘，独厕门关好','车靠柜横停，东侧扶手距帘线 55。先收好浴袍，检查衣角和车轮。'],east:['东拉 310，换手横移 500','如果一直站在扶手侧往东拉，车到墙边时只剩 165。要提早绕到车南侧。'],north:['沿 900 墙口推向北侧','车身保持横向，停下后到洗烘柜前沿余 229。机门开启和卸衣站位仍需另试。']}
+   paint(id,cartRoute(k),note(...texts[k])+
+    '<ol class="steps"><li><b>扶手朝东。</b> 先拉 310，车还没贴近独厕墙，人从车的东南角绕到南侧。</li><li><b>抓长边横移。</b> 再向东挪 500，对正家政入口。车轮要能横移，长边要能握住。</li><li><b>推至家政区。</b> 向北推 1015。图中终点距洗烘柜前沿 229，取放衣物还需挪车。</li></ol>'+
+    text('换手最紧','用直径 600 的圆试走，换手过程采样最小单侧余量约 15，手到接触点最远约 530。'),
+    '沿用原墙位及洗烘柜前沿。门洞尺寸未扣门框。车身轨迹按平移核算，真人转身、湿手抓握和机门开启另验。')
+  }
+ }
+ places.forEach(([key])=>{by(key+'Art').innerHTML=cartPlan(key)})
+ by('placesTail').textContent='旧柜下预留为 680 × 460 × 1170，按两侧不落板试算。屏风东端方案把车转向 90°。图中三个位置互为对照，不同时占用。'
+ for(const id in options)render(id)
+ document.querySelectorAll('[data-field]').forEach(b=>b.addEventListener('click',()=>{
+  const {field,value}=b.dataset
+  state[field]=value;render(field)
+  if(field==='door')render('side')
+  const u=new URL(location.href)
+  u.searchParams.set(field==='overview'?'scheme':field,value);u.hash=field;history.replaceState(null,'',u)
+ }))
+ const modal=document.querySelector('dialog')
+ function zoom(on){
+  by('detailArt').classList.toggle('zoom',on)
+  by('bigger').textContent=on?'适应屏幕':'放大'
+  by('bigger').setAttribute('aria-pressed',String(on))
+ }
+ function show(key){
+  by('detailTitle').textContent=by(key+'Art').closest('article').querySelector('.cap').textContent
+  by('detailArt').innerHTML=by(key+'Art').innerHTML
+  zoom(false);modal.showModal()
+ }
+ document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>show(b.dataset.zoom))
+ document.querySelectorAll('.plate').forEach(p=>p.onclick=()=>show(p.id.slice(0,-3)))
+ by('bigger').onclick=()=>zoom(!by('detailArt').classList.contains('zoom'))
+ by('dismiss').onclick=()=>modal.close()
+ modal.onclick=e=>{if(e.target===modal)modal.close()}
+ if(sheets.some(([id])=>'#'+id===location.hash))window.addEventListener('load',()=>requestAnimationFrame(()=>by(location.hash.slice(1))?.scrollIntoView()))
+})()
+</script></body></html>

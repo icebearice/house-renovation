@@ -157,6 +157,10 @@ window.homeTrials=(()=>{
         label.href='shower-desk.html?scheme='+scheme+'#'+anchor
         label.textContent=({wash:'卫浴四区总图',basin:'洗漱台两案',hall:'台前与柱边',change:'挂袍与开门'}[room]||'浴室换位')+' ↗'
       }
+      if(room==='change'&&single){
+        label.href='robe-cart.html?scheme='+scheme+'#overview'
+        label.textContent='生活柜与浴袍六图 ↗'
+      }
       if(room==='guest'||desks&&living){
         label.href=room==='guest'?'desks.html#bedroom':'desks.html#living'
         label.textContent=room==='guest'?'整桌与开柜 ↗':'桌位和脚托 ↗'
@@ -166,7 +170,7 @@ window.homeTrials=(()=>{
   }
   function robeNotes(id){
     if(!['change','wash','utility'].includes(id))return ''
-    return '<details class="sources robeNotes"><summary>薄柜前停推车，还能取两件长袍吗？</summary>'+
+    return '<details class="sources robeNotes"><summary>薄柜前停推车，还能取两件长袍吗？</summary><p><a href="robe-cart.html#places">三个停车位</a>　<a href="robe-cart.html#door">四种柜深</a>　<a href="robe-cart.html#front">正立面</a>　<a href="robe-cart.html#side">取袍剖面</a>　<a href="robe-cart.html#route">出车路线</a></p>'+
       '<p><b>优先试薄柜，车停在柜前。</b> 面南柜外宽 680，试深 300。柜前留 20，横停原车 650 × 430 × 910，扶手朝东。车南沿与浴门北沿齐平，到收起的折扇余 650。柜深改成 330 时余 620，沿用 460 则只余 490。按直径 600 试走，前两种单边各余 25 和 10，未扣门框、外伸和转身。</p>'+
       '<p><b>挂两件，怎么取里侧那件？</b> 两件浴袍各用衣架自然长挂，不折叠。挂点高 1600、垂长 1300，袍底离地 300，比车顶低 610。拿里侧一件要越过车，得防止蹭到上层脏衣篮。可试干净罩布、敞开挂格。原高 1188 的随手台不能横穿长挂区，浴巾和随手台要另排。</p>'+
       '<p><b>推车继续脏净分层、投衣和转运。</b> 不停在洗漱台下。若紧贴屏风东端，最窄约 470，门前局部约 330。优先在柜前试，柜深、取袍和出车都要实测。</p>'+

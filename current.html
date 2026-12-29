@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=ab03"></script><script defer src="reading.js?v=ab02"></script>
+<script defer src="directory.js?v=cart06"></script><script defer src="reading.js?v=ab02"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="home-trials.js?v=ab03"></script><script src="current-data.js?v=ab03"></script><script data-buffet400 src="current-plan.js?v=ab02"></script>
+<script src="home-trials.js?v=cart06"></script><script src="current-data.js?v=cart06"></script><script data-buffet400 src="current-plan.js?v=ab02"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -238,7 +238,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <script src="topics/living/west-view.js?v=ab02"></script>
 <script src="house-schemes.js?v=ab02"></script>
 <script src="scheme-drawings.js?v=ab02"></script>
-<script src="atlas.js?v=ab03"></script>
+<script src="atlas.js?v=cart06"></script>
 <script src="reader.js?v=ab02"></script>
 <script src="scheme-view.js?v=ab03"></script>
 <script>
@@ -286,6 +286,9 @@ document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+
 function readingList(r) {
  const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
  const links=[]
+ const cart='robe-cart.html?scheme='+(opts.scheme==='A'?'A':'B')
+ if(['wash','change','shower','utility'].includes(r.id))links.push(['生活柜与浴袍六图',cart+(r.id==='shower'?'#door':r.id==='utility'?'#route':'#overview')])
+ if(r.id==='change')links.push(['取袍剖面',cart+'#side'],['六页图册','robe-cart.pdf'])
  const wet='shower-desk.html?scheme='+(opts.scheme==='A'?'A':'B')
  if(['all','guest','wash','shower','change','hall','basin','toilet'].includes(r.id)){
    if(['all','wash','shower','guest'].includes(r.id))links.push(['浴室换位 · 北缸南单淋',wet+'#wash'])
