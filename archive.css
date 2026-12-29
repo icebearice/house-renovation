@@ -46,6 +46,9 @@ figcaption{position:absolute;bottom:10px;right:12px;background:#291d12a8;color:w
 .latest{margin:24px 0 36px;background:var(--tint);border-radius:7px;justify-content:space-between;padding:0 23px}
 #lastChange{gap:18px;flex:1;padding:17px 0}
 #lastChange b{font-size:17px}
+#privacyStudy{flex-shrink:0;font-size:14px;color:var(--pine);border-left:1px solid #ccc6b9;padding:0 22px;white-space:nowrap}
+@media(max-width:980px){.latest .jump{display:none}#privacyStudy{padding:0 15px;font-size:13px}}
+@media(max-width:720px){.latest{flex-wrap:wrap}.latest #lastChange{flex-basis:100%;padding:3px 0 2px}.latest #privacyStudy{border-left:none;padding:4px 0;margin:0}}
 .tag{font-size:12px;letter-spacing:.04em;color:#963c1c;background:#f4e1d2;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap}
 .adopted{background:#dfebe4;color:#265142}
 .jump{color:var(--clay);margin-left:auto;padding-right:26px}

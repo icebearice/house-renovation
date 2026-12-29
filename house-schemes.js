@@ -13,15 +13,14 @@ window.houseSchemes = (() => {
     slim:[4360,850,4610,1300], buffet:[4360,1300,4760,2300], stools:[5009.5,5508.5], fridge:[4360,2330,4960,3180],
     stoolWidth:400, stowedY:870, seatedY:1100, seatDepth:500,
     cleaner:[3610,1410,4260,1760], sink:[3610,1760,4160,2960],
-    daily:[5960,1700], table:[5960,1980],
     pianoY:2380, sofaY:3960, tvShift:0, ornament:[4404,6732,4644,6972]
   }
   const study='topics/living/kitchen-15.html'
   const cabinet='topics/living/kitchen-11.html?view=north&hob=1#recess'
   const sources={
-    all:study+'?v=pair500#align', kitchen:study+'?v=pair500#align', utility:study+'?v=pair500#laundry',
-    dining:study+'?v=pair500#daily', entry:study+'?v=pair500#daily', hall:study+'?v=pair500#livingB',
-    living:study+'?v=pair500#livingB', balcony:study+'?v=pair500#livingB', basin:cabinet, wash:cabinet
+    all:study+'?v=fixed01#align', kitchen:study+'?v=fixed01#align', utility:study+'?v=fixed01#laundry',
+    dining:study+'?v=fixed01#daily', entry:study+'?v=fixed01#daily', hall:study+'?v=fixed01#livingB',
+    living:study+'?v=fixed01#livingB', balcony:study+'?v=fixed01#livingB', basin:cabinet, wash:cabinet
   }
   // Keep the room, its discussion and the two sides of each comparison together.
   // An absent override means the room uses the shared layout with the selected bath trial.
@@ -29,10 +28,10 @@ window.houseSchemes = (() => {
     all:{
       title:'从厨房到客厅，哪一段变宽了？',
       A:'U 型围合，食材从门内冰箱直接上纵台。餐桌靠近客厅。',
-      B:'沿北墙洗切炒。冰箱移到门外，横台朝餐厅，折叠桌两侧各坐两人。',
-      trial:'北排左灶右槽，横台北沿齐拟建墙，冰箱在两只成品柜南端。四人用餐时吧凳收好，两人用吧台时餐桌向南挪 280。清洁柜试移到洗漱台北端，两卧沿用原位。钢琴和沙发向北收紧，电视车回到原车位。',
-      next:'同时试走厨房右口与餐桌东侧，检查冰箱开门、西座起身和吧台离席。北侧合图 4368 与旧量 4261 相差 107，需先复核两端。',
-      rows:[['厨房走道','948','924'],['入口图示宽','868','800 目标'],['直线切配','600','800'],['桌心距入户线','2880','1700'],['桌南沿至沙发 · 纵向','720','1660']],
+      B:'沿北墙洗切炒。冰箱移到门外，横台朝餐厅，保留固定折桌四席。',
+      trial:'北排左灶右槽，横台北沿齐拟建墙，冰箱在两只成品柜南端。餐桌固定，转向试南北各两席。收放吧凳时四把餐椅不动。清洁柜试移到洗漱台北端，两卧沿用原位。钢琴和沙发向北收紧，电视车回到原车位。',
+      next:'同时试走厨房右口与餐桌东侧，检查冰箱开门、西南椅起身和吧台离席。北侧合图 4368 与旧量 4261 相差 107，需先复核两端。',
+      rows:[['厨房走道','948','924'],['入口图示宽','868','800 目标'],['直线切配','600','800'],['桌心距入户线','2880','2600'],['桌南沿至沙发 · 纵向','720','910']],
       note:'两案共用外墙、柱梁和客厅开间。先看厨房，再看餐厅、过道和洗漱台。入口尚未扣门框。'
     },
     kitchen:{
@@ -56,32 +55,32 @@ window.houseSchemes = (() => {
       note:'两案均先按原墙位余 804 核对。只有独厕北墙向南移 120 才有 924，移墙尚未确认。'
     },
     dining:{
-      title:'四个人吃饭，冰箱还能开吗？',
+      title:'四把餐椅不动，两只吧凳能拉出吗？',
       A:'圆桌居中靠近客厅。冰箱在厨房内，餐边柜位于门外。',
-      B:'折叠桌东西各两席，吧凳收好。西南席到冰箱北扇扫区约 155，开门取物需实摆。',
-      keep:'保留可折叠圆桌，日常试摆四把餐椅。成品柜收纳咖啡、饮水和酒具，横台兼顾短坐和两人吃饭。',
-      trial:'四人常驻先试收桌，桌心距入户线 1700、距东墙 1910。北段薄柜 450 × 250，南段深柜 1000 × 400，试放咖啡机和饮水设备，至冰箱留缝 30。',
-      next:'冰箱两扇各按 425 试开。门尖到桌沿的空隙仅说明两者是否相碰，还要试人站哪里、抽屉能否拉出、吧凳怎么退。',
-      rows:[['桌心距入户线','2880','1700'],['柜后墙距东墙','3510','3510'],['餐边柜','1500 × 400','北浅南深两只'],['冰箱位置','厨房内','餐边柜南端'],['桌南沿至沙发 · 纵向','720','1660']],
-      note:'B 采用折叠桌，四席时吧凳推入。椅背留量未计拉椅和人体，需用实物复核。'
+      B:'餐桌和四把椅子固定。折桌转向试摆，南北各两席。吧台只收放两只凳。',
+      keep:'餐桌只有一个常驻位置。折桌两侧各坐两人，不因使用吧台而移桌或撤椅。原偏好为东西各两席。',
+      trial:'折桌改试东西长 1200、南北宽 900，桌心固定（6000，2600），两排椅子都向西偏 70。四把椅子各宽 450、占深 500。右吧位正对西北椅，按坐人占深 500 检查。',
+      next:'冰箱北扇扫到约 75° 时离桌最近约 49。机身到桌仅 440，门厚、拉手、抽屉和站位都要实测。餐椅靠近弧边，实坐前不能认定六人能一起起身。',
+      rows:[['桌心距入户线','2880','2600'],['柜后墙距东墙','3510','3510'],['餐边柜','1500 × 400','北浅南深两只'],['冰箱位置','厨房内','餐边柜南端'],['桌南沿至沙发 · 纵向','720','910']],
+      note:'为固定餐桌，B 先试南北各两席。原方向西侧两椅共占 950，吧台坐人到冰箱北门只有 980，前后合计只剩 30。'
     },
     entry:{
       title:'进门先经过纵台，还是看见横台？',
       A:'入户右侧为纵台，和玄关满深柜相对的一段宽 912。',
       B:'厨房口对齐入户线，玄关柜不动。钢琴与玄关柜之间只试留 30。',
-      trial:'沿用玄关的 2350 分段，满深 400。对侧原纵台移除，厨房横台在右前方，四人用餐时东侧椅背距玄关柜 560。',
+      trial:'沿用玄关的 2350 分段，满深 400。对侧原纵台移除，厨房横台在右前方，东北椅侧面到玄关柜 1065。',
       next:'在满深柜前试换鞋和转身，连同圆桌收展、镜子侧抽和厨房玻璃门一起复核。',
-      rows:[['玄关柜总长','2350','2350'],['满深柜深','400','400'],['厨房对侧','纵台','横台与入口'],['桌心距入户线','2880','1700']],
+      rows:[['玄关柜总长','2350','2350'],['满深柜深','400','400'],['厨房对侧','纵台','横台与入口'],['桌心距入户线','2880','2600']],
       note:'门边尺寸与柜内分段暂共用。只在 A 有纵台与满深玄关柜并行的 912 走道。'
     },
     living:{
       title:'沙发北移，电视车回到墙内',
       keep:'保留东墙钢琴、双人沙发、移动电视和一列叠放的两只斗柜。南边留出通往阳台的路线。',
       A:'桌南沿至沙发北端的纵向差为 720，放下南椅后余 220。',
-      B:'钢琴北移 120，沙发北移 240，电视车回到原位。四人收桌后，桌南沿到沙发的纵向差为 1660。',
+      B:'钢琴北移 120，沙发北移 240，电视车回到原位。固定折桌南沿到沙发的纵向差为 910，南排椅背至沙发北端的纵向差为 410。',
       trial:'玄关柜到钢琴、钢琴到沙发各留 30。沙发和电视车中心错开 3。地毯、圆几随沙发北移，沙发南端距阳台线 911。斗柜南侧试放细高摆件。',
-      next:'复核拉椅、琴凳起身和电视车转弯。沙发脚托、南侧圆几、帘位与阳台门件仍要实摆。',
-      rows:[['桌南沿至沙发 · 纵向','720','1660'],['玄关到琴、琴到沙发','各 150','各 30'],['沙发至阳台线','671','911'],['客厅开间','3576','3576']],
+      next:'B 琴凳居中弹奏时离桌仅 34，再退 150 会压进桌沿约 96。书桌坐用时先收脚托，旧停椅位与固定餐桌冲突。',
+      rows:[['桌南沿至沙发 · 纵向','720','910'],['玄关到琴、琴到沙发','各 150','各 30'],['沙发至阳台线','671','911'],['客厅开间','3576','3576']],
       note:'纵向差按两件家具在南北方向上的投影量取，未扣拉椅和过人所需的位置。'
     },
     balcony:{
@@ -96,7 +95,7 @@ window.houseSchemes = (() => {
     hall:{
       title:'同一处转角，车头旁边的家具换了',
       A:'东口北边是餐边柜，南座靠近电视车。看车角与椅背之间的斜距。',
-      B:'东口北边换成冰箱，餐桌西南席靠近冰箱。冰箱比餐边柜多突出 200。',
+      B:'东口北边换成冰箱，西南餐椅到冰箱南扇扫区约 70。冰箱比餐边柜多突出 200。',
       trial:'柱和两卧门洞不动。冰箱南端仍与 L 柱南边齐平，车头退入墙端 20。过道东口至车头 1123，至墙端 1103。试走还要留意冰箱开门。',
       next:'核对冰箱含门深度、车体转向、收帘厚度和拉椅后的占位。过道东口与车角斜距要分别看。',
       rows:[['东口北边','餐边柜','嵌入冰箱'],['柜体进深','400','600'],['柱至主卧门墙','1103','1103']],
@@ -121,26 +120,21 @@ window.houseSchemes = (() => {
       note:'两案共用 L 柱边线。清洁柜深 650，要比原台面借深 20。需核对隔墙和背侧收口。'
     }
   }
+  function diningStudy(opt){
+    const scene=['bar','pull'].includes(opt.scene)?opt.scene:'daily'
+    return sources.dining.replace('#daily','&scene='+scene+'#daily')
+  }
   function studyFor(id,opt){
     const diff=differences[id]
     if(id==='wash'){
       if(opt.bath==='65S')return {...diff,title:'65S 旧图 · 卫浴与洗漱台',note:'原屏风至次卧门 810，底脚处 680。独立屏风和双花洒已取消，旧图仅供回看。'}
       return {...diff,note:window.homeTrials.describe(window.homeTrials.entry(opt))+' 一幅隐私帘沿顶装 L 形轨拉到浴室南墙，另核门框、叠帘和转弯半径。'}
     }
-    if(!diff||opt.scene!=='bar')return diff
-    const change={
-      all:{B:'沿北墙洗切炒，冰箱移到门外。吧台坐两人，餐桌回到原试排位置。'},
-      entry:{trial:'玄关柜和门洞不动。吧台使用时桌椅比四人位向南移 280，桌心距入户线 1980。'},
-      dining:{
-        title:'吧台坐两人，右边怎么离席？',
-        B:'桌心南移 280，餐桌只留西、南两席。吧台右席外角距桌沿约 '+barFit(opt).right+'，收桌后仍要从侧面离席。',
-        trial:'两张吧凳按 998 均分，左侧另留 150。餐桌回到距入户线 1980 的位置。每人按占深 500 试算，折下两翼仍保留北侧圆弧。',
-        note:'右席到桌沿的斜距不能当过道。左凳直退时离深柜侧边约 50，要试脚踏。冰箱门尖按北扇开 90° 估算。'
-      },
-      living:{B:'桌南沿至沙发北端纵向差 1380，放下南椅后余 880。沙发和地毯比 A 北移 240。',trial:'玄关柜到琴、琴到沙发各留 30。餐桌西侧与南侧各一座，桌南沿至沙发比 A 多 660。'},
-      hall:{B:'东口北边换成冰箱，南座挪到靠近北侧的位置。冰箱比餐边柜多突出 200。'}
-    }[id]
-    return {...diff,...change}
+    if(id==='dining'){
+      const f=window.fixedDiningB.use(opt.scene)
+      return {...diff,B:diff.B+f.label+'时，'+(f.stowed?'凳脚':'人位')+'到西北椅 '+f.chair+'。',trial:diff.trial+'当前'+f.label+'，到西北椅 '+f.chair+'。'}
+    }
+    return diff
   }
   function room(base,scheme,opt={}){
     const diff=studyFor(base.id,opt)
@@ -154,11 +148,7 @@ window.houseSchemes = (() => {
     const d=differences[id]
     if(!d)return []
     const rows=d.rows.map(row=>row.slice())
-    const bar=opt.scene==='bar'
-    for(const row of rows){
-      if(row[0]==='桌心距入户线')row[2]=bar?1980:1700
-      if(row[0]==='桌南沿至沙发 · 纵向')row[2]=layout.sofaY-(bar?layout.table:layout.daily)[1]-600
-    }
+    const fixed=window.fixedDiningB
     const a={...opt,scheme:'A'}, b={...opt,scheme:'B'}
     if(['wash','basin','hall'].includes(id))rows.push(['东墙至洗漱台前沿',1090,1090],['东墙至 L 柱',1240,1240])
     if(['wash','hall','all'].includes(id)&&opt.bath==='single'){
@@ -174,8 +164,8 @@ window.houseSchemes = (() => {
     }
     if(id==='dining'||id==='entry')rows.push(['桌沿到玄关柜角',...[a,b].map(s=>window.mealFit(s).distance(7470,2350).mm)])
     if(id==='dining'){
-      if(bar)rows.push(['右席外角至桌沿','无吧台',barFit(opt).right],['北扇门尖至桌沿','不相邻',doorGap(opt)])
-      else rows.push(['餐椅分布','西、南各一','东西各二'],['冰箱扫区至西南席','不相邻',dailyGaps().fridge],['收凳至桌沿','无吧台',dailyGaps().stowed])
+      const f=fixed.use(opt.scene), g=fixed.gaps
+      rows.push(['餐椅分布','西、南各一','南、北各二'],['北扇扫区至桌沿','不相邻',g.north.mm],['南扇扫区至西南椅','不相邻',g.southChair],[f.label+'至西北椅','无吧台',f.chair])
     }
     if(id==='balcony'){
       const wa=window.westFit(a),wb=window.westFit(b)
@@ -187,18 +177,9 @@ window.houseSchemes = (() => {
     }
     return rows
   }
-  function dailyGaps(){
-    const meal=window.mealFit({scheme:'B'}), sw=meal.seats[1], se=meal.seats[3]
-    return {fridge:layout.fridge[1]-sw[3],west:sw[0]-layout.buffet[2],east:7470-se[2],
-      stowed:meal.distance(layout.stools[1]+layout.stoolWidth/2,layout.stowedY+layout.stoolWidth/2).mm,
-      piano:Math.round(Math.hypot(7220-se[2],layout.pianoY-se[3]))}
-  }
   function barFit(opt){
-    const meal=window.mealFit({...opt,scheme:'B',scene:'bar'})
-    const {stools,stoolWidth,buffet,counter,seatDepth}=layout
-    return {right:meal.distance(counter[2],counter[3]+seatDepth).mm,
-      left:stools[0]-stoolWidth/2-buffet[2],between:stools[1]-stools[0]-stoolWidth}
+    const {stools,stoolWidth,buffet}=layout
+    return {...window.fixedDiningB.use(opt.scene),left:stools[0]-stoolWidth/2-buffet[2],between:stools[1]-stools[0]-stoolWidth}
   }
-  const doorGap = opt => window.mealFit({...opt,scheme:'B'}).distance(layout.fridge[2]+425,layout.fridge[1]).mm
-  return {options,parse,route,layout,sources,differences,studyFor,room,figures,doorGap,dailyGaps,barFit}
+  return {options,parse,route,layout,sources,diningStudy,differences,studyFor,room,figures,barFit}
 })()

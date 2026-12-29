@@ -44,16 +44,55 @@ window.sofaFit=(opt={})=>{
 }
 // Only enable the deeper buffet in the live overview. Keep archive coordinates intact.
 const currentBuffet400=typeof document!=='undefined' && !!document.currentScript?.hasAttribute('data-buffet400')
-// Both dining seats are occupied, with a 450 wide × 500 deep footprint from the rim.
+// 厨房 15 和全屋 B 共用这一个折桌。只变吧凳，所有场景的桌面与四席完全相同。
+window.fixedDiningB=(()=>{
+ const x=6000,y=2600,r=600,half=450,flat=Math.sqrt(r*r-half*half)
+ const west=x-r,east=x+r,north=y-half,south=y+half
+ // 顺序与点选名称一致：西北、西南、东北、东南。四椅整体向西试偏 70。
+ const seats=[x-70-250,x-70+250].flatMap(cx=>[north-500,south].map(top=>[cx-225,top,cx+225,top+500]))
+ const [nw,sw,ne,se]=seats
+ function distance(a,b){
+   const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
+   const inside=len<r&&Math.abs(dy)<half
+   let px=len?r*dx/len:0,py=len?r*dy/len:half
+   if(Math.abs(py)>half||inside&&half-Math.abs(dy)<r-len){
+     px=Math.min(flat,Math.max(-flat,dx))
+     py=(dy<0?-1:1)*half
+   }
+   const sign=inside?-1:1
+   return {mm:Math.round(sign*Math.hypot(dx-px,dy-py)),from:[x+px,y+py],to:[a,b]}
+ }
+ // 两扇门从关到开 90°。每个角度均取整片线段至桌沿的距离。
+ function door(side,degrees){
+   const top=side==='north', hy=top?2330:3180,hx=4960
+   const angle=Math.atan2(x-hx,Math.abs(y-hy))*180/Math.PI
+   const at=degrees??angle,rad=at*Math.PI/180,vx=Math.sin(rad),vy=(top?1:-1)*Math.cos(rad)
+   const len=Math.min(425,Math.max(0,(x-hx)*vx+(y-hy)*vy))
+   const clearance=distance(hx+len*vx,hy+len*vy)
+   return {...clearance,angle:at,hinge:[hx,hy],tip:[hx+425*vx,hy+425*vy]}
+ }
+ const room={x,y,r,west,east,north,south,seats,folded:true,fixed:true,distance}
+ const gaps={north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
+   northChair:Math.round(Math.hypot(nw[0]-5385,2330-nw[3])),southChair:sw[0]-5385,
+   fridge:west-4960,entry:7470-ne[2],piano:7220-east,bench:7070-se[2],
+   sofa:3960-se[3],diagonal:Math.round(Math.hypot(6870-se[2],3960-se[3])),
+   straight:Math.round(2*flat),overWest:Math.round(x-flat-sw[0]),overEast:Math.round(se[2]-x-flat)}
+ const scenes={daily:[870,'收好吧凳'],bar:[1100,'吧台两人'],pull:[1200,'人凳退 100']}
+ function use(scene='daily'){
+   const [sy,label]=scenes[scene]||scenes.daily, stowed=sy===870
+   const end=sy+(stowed?200:250)
+   return {sy,label,stowed,end,chair:nw[1]-end,foot:nw[1]-sy-200,table:north-end}
+ }
+ return {room,gaps,door,use,scenes}
+})()
+// 早期专题及全屋 A 继续使用西、南两席和原收展逻辑。
 window.mealFit=(opt={})=>{
- const daily=opt.scheme==='B'&&opt.scene!=='bar'
- const [x,y]=opt.scheme==='B'?window.houseSchemes.layout[daily?'daily':'table']:[currentBuffet400?5960:5860,2880]
+ if(opt.scheme==='B')return {...window.fixedDiningB.room,...window.fixedDiningB.use(opt.scene)}
+ const [x,y]=[currentBuffet400?5960:5860,2880]
  const r=600,w=450,d=500
- const folded=daily||!!opt.tableFold,half=folded?450:r
+ const folded=!!opt.tableFold,half=folded?450:r
  const west=x-half,east=x+half,north=y-r,south=y+r
- const seats=daily?
-   [west-d,east].flatMap(left=>[y-250,y+250].map(cy=>[left,cy-w/2,left+d,cy+w/2])):
-   [[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
+ const seats=[[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
  const distance=(a,b)=>{
   const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
   if(folded&&Math.abs(r*dx/len)>half){
@@ -63,7 +102,7 @@ window.mealFit=(opt={})=>{
   }
   return {mm:Math.round(len-r),from:[x+r*dx/len,y+r*dy/len],to:[a,b]}
  }
- return {x,y,r,daily,folded,west,east,north,south,seats,distance}
+ return {x,y,r,folded,west,east,north,south,seats,distance}
 }
 window.diningTable=window.mealFit()
 window.pianoFit = (opt={}) => {
@@ -75,12 +114,15 @@ window.pianoFit = (opt={}) => {
  const left=front-reach, north=(top+bottom-span)/2+(state==='south'?400:0)
  // Nearest point is the north-west corner of the bench in all four positions.
  const diagonal=table.distance(left,north),toBench=diagonal.mm
- const toBody=opt.scheme==='B'?table.distance(front,top).mm:front-table.east,parked=state==='south'||state==='park'
+ const toBody=front-table.east,parked=state==='south'||state==='park'
  const pinch=Math.min(toBody,toBench)
  // A 600-wide test strip, only drawn where it clears every object including seated diners.
  const revisedLane=table.folded?[[6760,2400],[6750,2910],[6750,3270],[6680,3460],[6500,3700]]:
   [[6880,2480],[6870,2880],[6858,3020],[6820,3170],[6760,3320],[6660,3465],[6500,3650]]
- const lane=opt.scheme==='B'?null:currentBuffet400?(parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],...revisedLane,[6500,4020],[6420,4250],[6140,4670],[5510,4670]]:null):parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
+ // 600 试走只覆盖琴凳南收、沙发贴墙、脚托收好的一档。沿折线每毫米复核。
+ const entranceB=[[7180,0],[7030,520],[6960,1550],[6910,2250],[6910,2740],[6850,2980],[6750,3200],[6750,3500],[6715,3666],[6580,3820],[6460,3950],[6360,4140],[6140,4460],[5510,4670]]
+ const laneB=state==='south'&&Number(opt.sofa||0)===0&&!(opt.desks&&['leg','park'].includes(opt.rest))?entranceB:null
+ const lane=opt.scheme==='B'?laneB:currentBuffet400?(parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],...revisedLane,[6500,4020],[6420,4250],[6140,4670],[5510,4670]]:null):parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
     ...(state==='park'?[[6765,2730],[6765,3200],[6650,3580]]:
       [[6840,2880],[6818,3100],[6715,3398]]),
     [6480,3900],[6420,4250],[6140,4670],[5510,4670]]:null
@@ -468,8 +510,16 @@ window.drawCurrentPlan = function(options={}){
  }
  const meal=window.mealFit(options),piano=window.pianoFit(options)
  if(branch && options.room==='dining' && options.dims!==false){
-  path('M4960 2755A425 425 0 0 0 5385 2330H4960','#a64729',14,'#e59a592e','35 18')
-  path('M4960 2330H5385','#a64729',22)
+  for(const [name,hinge,sense] of [['north',2330,0],['south',3180,1]]){
+    s+='<g data-sweep="'+name+'">'
+    path('M4960 2755A425 425 0 0 '+sense+' 5385 '+hinge+'H4960Z','#a64729',13,'#e59a592e','33 18')
+    path('M4960 '+hinge+'H5385','#a64729',18)
+    const {tip,from}=name==='north'?window.fixedDiningB.gaps.north:{tip:[5385,hinge],from:[meal.seats[1][0],hinge]}
+    if(name==='north')path('M4960 '+hinge+'L'+tip.join(' '),'#9a4622',10,'none','19 14')
+    path('M'+tip.join(' ')+'L'+from.join(' '),'#8a3118',16)
+    for(const p of [tip,from])oval(...p,15,'#8a3118')
+    s+='</g>'
+  }
  }
  if(options.room==='dining'&&piano.lane&&!options.paired){
   const d='M'+piano.lane.map(a=>a.join(' ')).join('L')
@@ -481,20 +531,22 @@ window.drawCurrentPlan = function(options={}){
  // Two side leaves share the 600 mm radius of the central panel.
  {const q=Math.sqrt(600**2-450**2)
  if(!meal.folded)oval(meal.x,meal.y,meal.r,wood)
- s+='<g transform="translate('+meal.x+' '+meal.y+')"><path d="M-450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V'+q+' A600 600 0 0 1 -450 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/>'
+ s+='<g transform="translate('+meal.x+' '+meal.y+')"><g transform="rotate('+(meal.fixed?90:0)+')"><path d="M-450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V'+q+' A600 600 0 0 1 -450 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/>'
  for(const dir of [-1,1]){
    s+='<g transform="scale('+dir+' 1) translate(450 0)"><g class="table-leaf" transform="scale('+(meal.folded?0:1)+' 1)"><path d="M0 '+(-q)+' A600 600 0 0 1 0 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/></g></g>'
  }
- s+='</g>'
+ s+='</g></g>'
  }
  // Each chair is drawn in use with the same human footprint in both views.
  const diners=meal.seats.map(([l,t,r,b],i)=>{
-   if(!meal.daily&&i===1)return [(l+r)/2,t,0,'#96523b']
+   if(meal.fixed)return [(l+r)/2,i%2?t:b,i%2?0:180,i<2?'#376c67':'#96523b']
+   if(i===1)return [(l+r)/2,t,0,'#96523b']
    return i<2?[r,(t+b)/2,90,'#376c67']:[l,(t+b)/2,-90,'#96523b']
  })
  for(const [x,y,a,c] of diners){
-  s+='<g class="'+(a===90?'west-seat':a===-90?'east-seat':'south-seat')+'"><g transform="translate('+x+' '+y+') rotate('+a+')">'
-  box(-220,5,440,490,pale,70,line)
+  s+='<g class="'+(a===90?'west-seat':a===-90?'east-seat':a===180?'north-seat':'south-seat')+'"><g transform="translate('+x+' '+y+') rotate('+a+')">'
+  if(meal.fixed)box(-225,0,450,500,pale,45,line)
+  else box(-220,5,440,490,pale,70,line)
   box(-208,421,416,66,'#8f593c',30)
   oval(0,-167,99,paper,line,8);oval(0,-167,70,'#f2e7d1')
   path('M-142 265Q-213 195 -162 36M142 265Q213 195 162 36',c,63)
@@ -505,6 +557,15 @@ window.drawCurrentPlan = function(options={}){
  }
  s+='</g>'
  box(piano.left,piano.north,piano.bench,piano.span,'#835c44',35)
+ if(branch&&options.room==='dining'&&piano.toBench<0){
+   // 凳子按矩形外廓，冲突只涂凳角与圆弧的真实交集。
+   const l=piano.left,t=piano.north
+   const edgeX=meal.x+Math.sqrt(meal.r**2-(t-meal.y)**2)
+   const edgeY=meal.y+Math.sqrt(meal.r**2-(l-meal.x)**2)
+   s+='<g data-key="bench-hit"><title>琴凳起身位置压入桌沿约 '+(-piano.toBench)+'</title>'
+   path('M'+l+' '+t+'H'+edgeX+'A600 600 0 0 1 '+l+' '+edgeY+'Z','#8d3015',10,'#fe9066')
+   s+='</g>'
+ }
  box(piano.front,piano.top,piano.depth,piano.length,'#654335',27)
  const ivory=piano.front+30
  box(ivory,piano.top+130,185,1290,paper,12)
@@ -704,7 +765,7 @@ window.drawCurrentPlan = function(options={}){
    const via=stool.lane?.slice(3).map(a=>a.join(' ')).join('L')
    const back=via?'L'+via+'L'+westPack.turn.slice(0,-1).reverse().map(p=>p.join(' ')).join('L')+'L2870 3680':''
    const trace=branch
-    ? 'M2870 3680V2150H2600V-410H6140V325L7180 1060V2270L6810 2770V4020L6160 4660H5510L'+westPack.turn.slice(0,-1).reverse().map(p=>p.join(' ')).join('L')+'L2870 3680'
+    ? 'M2870 3680V2150H2600V-410H6158V330'+(via?'L6730 800L6960 1550'+back:'')
     : (alt?'M2870 3680V2150H2600V-380H5280V1850':'M2870 3680V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1850')+'H6350'+back
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
    if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)

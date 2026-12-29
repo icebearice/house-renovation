@@ -1,7 +1,7 @@
 // Keep room navigation, drawing controls and history in one reader.
 function schemeView(reader,rooms,choose) {
   const get=id=>document.getElementById(id)
-  const {options:plans,studyFor,figures,doorGap}=window.houseSchemes
+  const {options:plans,studyFor,figures}=window.houseSchemes
   const state=reader.options
   const bar=get('switchPlan'), picker=get('roomPick'), pair=get('pair')
   picker.innerHTML=rooms.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')
@@ -30,7 +30,7 @@ function schemeView(reader,rooms,choose) {
       get('pairFeature').hidden=true
       reader.update(rooms.find(r=>r.id===state.room))
       document.dispatchEvent(new CustomEvent('house-view'))
-      get('viewLabel').href='schemes.pdf?v=track12'
+      get('viewLabel').href='schemes.pdf?v=fixed01'
       get('viewLabel').textContent='下载全屋图册 ↓'
     }
   })
@@ -57,7 +57,7 @@ function schemeView(reader,rooms,choose) {
     get('story').innerHTML='<div class="comparisonStory"><div><span class="stamp">'+room.name+'　/　'+(shared?'两案共用':'同尺对照')+'</span>'+
       '<h2>'+(d?.title||room.title)+'</h2><p>'+(d?d.next:'保留已讨论的布局和待核项目。')+'</p></div><div>'+comparison+'</div></div>'+readingList(room)
     get('mapHint').textContent=room.id==='all'?'点图中房间，同步查看两案':shared?'共用一张图':'两图同一范围、同一比例'
-    get('viewLabel').href='schemes.pdf?v=track12'
+    get('viewLabel').href='schemes.pdf?v=fixed01'
     get('viewLabel').textContent='下载全屋图册 ↓'
   }
   function display(room,readingList){
@@ -82,18 +82,19 @@ function schemeView(reader,rooms,choose) {
       get('pairMaps').replaceChildren()
       if(scheme==='B'){
         if(room.id==='dining'){
-          const piano=window.pianoFit(state), bar=state.scene==='bar'
-          const lead=bar?'桌沿到琴角约 '+piano.toBody:'东南椅到琴角约 '+window.houseSchemes.dailyGaps().piano
-          get('pianoResult').textContent=lead+' · '+piano.name+'，桌沿到凳角'+piano.clearance+' mm'
-          get('pianoNote').textContent=bar?'琴凳按 554 × 300 试摆，起身时还要留出人的位置。':'琴角按最近的两个外角量斜距。东侧两椅有人时，需试走玄关到客厅。'
-          get('viewLabel').href=bar?'topics/living/kitchen-15.html?v=pair500#pair':window.houseSchemes.sources.dining
-          get('viewLabel').textContent=bar?'吧台与两只成品柜 ↗':'四人桌位与冰箱开门 ↗'
+          const piano=window.pianoFit(state),se=window.fixedDiningB.room.seats[3]
+          const side=piano.left-se[2]
+          get('pianoResult').textContent='桌沿到琴身 '+piano.toBody+' · '+piano.name+'，桌沿到凳角'+piano.clearance+' mm'
+          const benchHint={south:piano.lane?'绿色按 600 宽试走。琴凳向南错开 400，柜门关闭，沙发贴墙。转弯最紧处两边各约 10，需实摆。':'该组合未验证 600 宽的通道，请先收好脚托并检查沙发和椅位。',park:'居中收凳时，桌边到凳角不足 600。向南错开 400 再试走。',play:'弹奏位置到桌沿仅余 34，已经没有人从这里穿过的空间。',rise:'红色是凳角与桌面的重叠。居中弹奏位沿水平方向只够再退约 38，试退 150 会碰桌，起身动作待试。'}
+          get('pianoNote').textContent='东南椅到琴凳侧面 '+side+'。'+benchHint[piano.state]
+          get('viewLabel').href=window.houseSchemes.diningStudy(state)
+          get('viewLabel').textContent='固定四席与冰箱扫区 ↗'
         }
         if(room.id==='balcony'){
           get('viewLabel').href=window.houseSchemes.sources.balcony
           get('viewLabel').textContent='B · 琴与沙发间距 ↗'
         }
-        get('tableInfo').textContent='桌心距入户线 1980 · 冰箱北扇开 90°，门尖至桌沿约 '+doorGap({...state,scene:'bar'})+' mm'
+        get('tableInfo').textContent='固定四席 · 桌心（6000，2600）'
       }else if(state.cold!=='inside'&&['all','entry','dining','kitchen','living','hall'].includes(room.id)){
         get('compareLink').textContent='正在试摆 A 的门外冰箱，餐边柜长 '+state.cold+'。切换到同尺对照可回看 A 原图。'
       }

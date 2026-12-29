@@ -226,7 +226,7 @@
   for(const row of destinations)record(...row)
   for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+(rooms[id]||'全屋'))
   // The homepage is intentionally a summary. The full update log lives at #updates.
-  get('version').textContent='平面设计　/　北缸单淋与单幅帘'
+  get('version').textContent='平面设计　/　全屋 A 与 B'
   get('now-summary').textContent=baseline
   get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
   get('lastChange').href=changes[0][3] || plan(changes[0][0])
@@ -280,10 +280,11 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    return '<div class="line"><a href="'+(file?pdf:path)+'">'+
+    const link = p=>/^(?:schemes|desks|topics\/living\/kitchen-15)\.pdf$/.test(p)?p+'?v=fixed01':p
+    return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+
-      (pdf&&!file?'<a class="pdf" aria-label="'+title+' PDF" href="'+pdf+'">PDF ↓</a>':'')+'</div>'
+      (pdf&&!file?'<a class="pdf" aria-label="'+title+' PDF" href="'+link(pdf)+'">PDF ↓</a>':'')+'</div>'
   }
   function topics(id){
     const group=groups.find(g=>g.id===id)||groups[0]

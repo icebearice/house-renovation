@@ -5,7 +5,7 @@
 - [全屋 A · U 型厨房与门内冰箱](current.html?scheme=A&view=plan#all)
 - [全屋 B · 一字型厨房与横台](current.html?scheme=B&view=plan#all)
 - [全屋同尺对照](current.html?scheme=compare&view=plan#all) · [全屋对照图册](schemes.pdf)
-- [四人坐餐桌](current.html?scheme=B&view=plan&dims=1#dining) · [两人坐吧台](current.html?scheme=B&scene=bar&view=plan&dims=1#dining)
+- [B 固定四席 · 收好吧凳](current.html?scheme=B&view=plan&dims=1#dining) · [两人坐吧台](current.html?scheme=B&scene=bar&view=plan&dims=1#dining) · [后退 100](current.html?scheme=B&scene=pull&view=plan&dims=1#dining) · [拖动冰箱门](topics/living/kitchen-15.html?v=fixed01#daily)
 - [北窗下放缸与南侧单淋](shower-desk.html#wash) · [浴室换位图册](shower-desk.pdf) · [生活柜与两件浴袍](current.html?view=plan&dims=1#change)
 - [台前 1090 和柱边 1240](current.html?scheme=compare&view=plan&dims=1#basin) · [合帘到门 680](current.html?view=plan&dims=1#change) · [开帘至车 1530](current.html?view=plan&dims=1&privacy=open#change) · [移车至柜 1980](current.html?view=plan&dims=1&privacy=away#change)
 - [生活柜与单幅帘](robe-cart.html#track) · [墙袋推拉](robe-cart.html#slider) · [走廊与吊顶](robe-cart.html#ceiling) · [次卧门内退试算](robe-cart.html#setback) · [生活柜 13 页图册](robe-cart.pdf) · [原屏风旧图](shower-desk.html#overview)
@@ -27,8 +27,8 @@
 - `current-plan.js` 提供共用平面，`scheme-drawings.js` 绘制变动区域，`atlas.js` 统一视野、标注和点选尺寸。用相同取景对照 A 和 B，保留旧专题独立的试排。
 - `home-trials.js` 在当前全屋图上切换卫浴、衣柜和桌椅。默认试北缸单淋，`bath=65S` 保留南缸旧图。隔墙与衣柜移 240 只是整桌试排的条件。双花洒及独立屏风已取消。两袍自然长挂，挂法待选。
 - 两案均按面南柜深 400 和 910 门洞复核。`privacy=open` 收帘，`privacy=away` 再移车。`opening=750` 对照门洞整体南移。`opening=800` 试墙袋推拉门，`cabinet=460` 比较原柜深。折扇占 100 仅用于比较名义余量与停车后直行宽度，优先核对墙袋推拉。
-- `desks=1` 在全屋和分区叠加两张移动桌，`ward=step` 试西柜减深 50，`rest=leg` 试南脚托，`rest=park` 在 B 四人档移椅、开两只脚托。切换到吧台时移椅位不可用。
-- `reader.js` 保存网址和看图状态，`scheme-view.js` 切换方案和对照图。房间写入锚点，`scene=bar` 表示 B 使用吧台。四人用餐时折叠桌与吧凳位置固定。讨论时可用“复制此图链接”保留当前视图。
+- `desks=1` 在全屋和分区叠加两张移动桌，`ward=step` 试西柜减深 50，`rest=leg` 试南脚托，`rest=park` 叠画旧停椅位与固定桌、两把南椅的重叠。三种吧凳状态下均不能在这里停椅。
+- `reader.js` 保存网址和看图状态，`scheme-view.js` 切换方案和对照图。房间写入锚点，B 默认收凳，`scene=bar` 表示两人坐吧台，`scene=pull` 是人凳后退 100。三档共用 `current-plan.js` 的 `fixedDiningB` 几何，桌心固定（6000，2600），原偏好东西各两席，为避开吧台退凳和冰箱开门试改南北各两席。讨论时可用“复制此图链接”保留当前视图。
 
 首页与全屋图共用 `current-data.js`。发布新一轮或专题时，对照已确认的决定更新摘要、对应房间的需求、试排、待核问题、来源和最近变化，再更新复核轮次。保留历轮图纸作为当时的记录。
 
