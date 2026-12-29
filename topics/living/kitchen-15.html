@@ -60,7 +60,7 @@
 <div class="pair barPair" id="appliance"></div>
 <div id="barCopy" class="facts">
 <p><b>西端 · 600 洗碗机</b>留在最西端，门朝北开向厨房。南侧接餐边柜的转角不设机门。背后余深先留给管线和检修，不能再算一组柜。</p>
-<p><b>东端 · 两面各一人</b>两边各试留 270 腿深，中间 260 是含板厚的毛宽。从东端做约 300 深的无门浅格，放杯垫、餐垫或小托盘。里面够不到的部分留给支撑。</p>
+<p><b>东端 · 两面各一人</b>取消中间浅格，两侧腿深各从 270 加到 350。中间的 100 只示意承托位置，实际构造待核。过道侧不设柜门或抽屉。</p>
 <p><b>隔断与水路</b>保留家政门及入厨隔断。横台段按台上可开启玻璃，台下北面留空。若采用落地玻璃、轨道挡住机门或不能跨过道接水排水，此机位需重排。</p>
 </div>
 <p class="fine">默认横台 1398 × 800，高 900，吧凳座高试 650。图示 600 为洗碗机预留净宽目标，另留 50 给隔板与收口，实际核机型、管线、支撑和端板。<a href="#size">调整入口框扇与操作过道 ↑</a></p></section>
@@ -197,7 +197,7 @@ function plan(k,v,o){
 }
 let barState='idle'
 function barFit(frame=0,aisle=800){
- const span=1398-frame,depth=800,pocket=270,core=depth-2*pocket,available=span-650
+ const span=1398-frame,depth=800,pocket=350,core=depth-2*pocket,available=span-650
  return {span,pocket,core,available,mid:650+available/2,seatClear:aisle-500,doorClear:aisle-600}
 }
 function seating(frame,state){
@@ -209,15 +209,14 @@ function seating(frame,state){
  return s
 }
 function barPlan(frame,state,aisle){
- const {span,available,mid,doorClear,seatClear}=barFit(frame,aisle)
+ const {span,available,mid,doorClear,seatClear,pocket,core}=barFit(frame,aisle)
  let s=rect(0,-aisle-142,span,142,'#e2d4bb')+label(span/2,-aisle-70,'北排操作台',63)
  s+=rect(0,800,400,443,'#d2a17a',ink)+label(200,1010,'餐柜',70)
  s+=rect(0,0,span,800,'#efd5ac',ink)+rect(0,0,600,600,'#8ab5a9',ink)+rect(600,0,50,800,'#855535')
  s+=label(300,235,'洗碗机',82)+label(300,378,'600',81)+label(300,690,'管线待核',68)
- s+=rect(650,0,available,270,'#d4ebe2',ink)+rect(650,530,available,270,'#d4ebe2',ink)
- s+=rect(650,270,available,260,'#be9368',ink)+rect(span-300,270,300,260,'#efd4ac',ink)
- s+=label(mid,140,'北腿位 270',65)+label(mid,665,'南腿位 270',65)+label(span-154,401,'浅格 →',59)
- s+=label((span+350)/2,401,'支撑',60)
+ s+=rect(650,0,available,pocket,'#d4ebe2',ink)+rect(650,800-pocket,available,pocket,'#d4ebe2',ink)
+ s+=rect(650,pocket,available,core,'#be9368',ink)
+ s+=label(mid,162,'北腿位 '+pocket,65)+label(mid,637,'南腿位 '+pocket,65)+label(mid,401,'承托示意',54)
  s+=line('M0 0h600',blue,24)+dim(0,-aisle-247,span,false,ink,76)
  s+=dim(-116,800,800,true,ink,76)+dim(650,1405,available,false,blue,73)
  s+=seating(frame,state)
@@ -228,19 +227,19 @@ function barPlan(frame,state,aisle){
  return '<svg viewBox="-220 -1310 1730 2850" width="100%" role="img" aria-label="横台西端预留洗碗机，东段两侧腿位">'+s+'</svg>'
 }
 function section(){
- let s=rect(0,0,800,52,'#c48650',ink)+rect(270,52,260,848,'#ddbc94',ink)
- for(const y of [312,593])s+=line('M270 '+y+'h260',ink,10)
+ const {pocket,core}=barFit()
+ let s=rect(0,0,800,52,'#c48650',ink)+rect(pocket,52,core,848,'#ddbc94',ink)
  for(const [cx,t] of [[-112,'厨房'],[912,'餐厅']]){
   s+=rect(cx-160,250,320,55,'#c48650',ink,25)+line('M'+(cx-100)+' 305l-57 595M'+(cx+100)+' 305l57 595',ink,16)
   s+=label(cx,130,t,61)
  }
  s+=line('M-377 900H1177',ink,10)+dim(0,-145,800,false,ink,74)
- for(const [x,n] of [[0,270],[270,260],[530,270]])s+=dim(x,1010,n,false,x===270?red:blue,59)
- return '<svg role="img" aria-label="东端剖面，两侧各留270腿深" viewBox="-345 -235 1490 1340" width="100%">'+s+'</svg>'
+ for(const [x,n] of [[0,pocket],[pocket,core],[800-pocket,pocket]])s+=dim(x,1010,n,false,x===pocket?red:blue,x===pocket?44:59)
+ return '<svg role="img" aria-label="东端剖面，两侧各试留350腿深" viewBox="-345 -235 1490 1340" width="100%">'+s+'</svg>'
 }
 function barPair(frame,state,aisle){
  const f=barFit(frame,aisle)
- return '<div class="box"><h3>台下平面 · 上北下南</h3>'+barPlan(frame,state,aisle)+'<p>长 '+f.span+'，西端 600 机位，隔板与收口 50，东段剩 '+f.available+'。右端通道保持 800。</p></div><div class="box"><h3>从东端看 · 只取最外一段</h3>'+section()+'<p>深 800 − 两侧各 270 = 260。浅格朝东，260 是毛宽，300 是取物深度。台高暂按 900，凳高 650。</p></div>'
+ return '<div class="box"><h3>台下平面 · 上北下南</h3>'+barPlan(frame,state,aisle)+'<p>长 '+f.span+'，西端 600 机位，隔板与收口 50，东段剩 '+f.available+'。右端通道保持 800。</p></div><div class="box"><h3>从东端看 · 台下只留承托</h3>'+section()+'<p>深 800，两侧各试留 350，中间 100 示意承托位置。台高暂按 900，凳高 650。</p></div>'
 }
 function gear(){
  let s=''
