@@ -21,12 +21,15 @@
 @media print{.sheet .mural{grid-template-columns:1fr 3.6fr 1fr;gap:10px}.sheet .mural .coffee{grid-column:2}.sheet .mural svg{height:205px;background:#f0e4d2}.sheet .mural figure{border-radius:0}.sheet .mural figcaption{padding:3px}.sheet .mural .coffee svg{height:135px}.sheet:nth-child(6) .note{margin-top:6px;font-size:14px;line-height:1.35}.sheet:nth-child(6) .note p{font-size:14px;line-height:1.35;margin:3px 0}.sheet #wallDetailsPrint{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:15px;line-height:1.42}.sheet #wallDetailsPrint p{margin:4px 0}.sheet #wallDetailsPrint b{display:block}.sheet .sceneInfo{font-size:14px}.sheet .triple~.pair svg{max-height:175px}.sheet .triple~.pair p{font-size:14px;line-height:1.34;margin:3px 0}}
 #levels{scroll-margin-top:15px}#levelPair svg{display:block;max-height:400px;margin:10px auto}.levelText{margin-top:14px}
 @media print{.sheet .levelText{font-size:16px}.sheet .levelPair svg{max-height:380px!important}}
+#bay{scroll-margin-top:12px}.bayRow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}.bayRow svg{display:block;width:100%}.bayRow p{margin:.5em 0}.bayRow output{font-size:22px;font-weight:650;color:#86411e}#bayButtons{gap:7px}#bayButtons button{padding:6px 12px}
+@media screen and (max-width:940px){.bayRow{grid-template-columns:1fr}.bayRow output{font-size:18px}}
+@media print{.sheet .bayRow svg{max-height:410px}.sheet .bayRow{font-size:16px}.sheet .bayRow output{font-size:20px}}
 </style></head><body>
-<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-14.pdf?v=heights" download>七页图册 ↓</a></header>
+<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-14.pdf?v=bay" download>八页图册 ↓</a></header>
 <main><div class="intro"><div class="cap">厨房 14　 /　两套候选　·　北 ↑　·　mm</div>
 <h1>转身就拿菜，还是隔着横台一起做饭？</h1>
-<p>A 把冰箱和电器留在厨房里。B 已选左灶右槽，餐边柜连到 800 深的吧台。灶左、切配、槽侧和咖啡区四面墙一起用。</p></div>
-<div class="tabs" id="quickLayout"><b>B 北排</b><button data-mode="even">右灶 · 对照</button><button data-mode="reverse">左灶 · 已选</button><a href="#reverse">看两人站位 ↓</a>　<a href="#walls">四面墙挂法 ↓</a>　<a href="#levels">高低台对照 ↓</a></div>
+<p>A 把冰箱和电器留在厨房里。B 已选左灶右槽，优先研究灶位局部下沉。图示按下沉段宽 1000 试算，待选型。灶左、切配、槽侧和咖啡区四面墙一起用。</p></div>
+<div class="tabs" id="quickLayout"><b>B 北排</b><button data-mode="even">右灶 · 对照</button><button data-mode="reverse">左灶 · 已选</button><a href="#reverse">看两人站位 ↓</a>　<a href="#walls">四面墙挂法 ↓</a>　<a href="#bay">局部下沉 ↓</a></div>
 <div class="tools"><div class="tabs" id="views"><button data-view="kitchen">厨房</button><button data-view="public">客餐厅</button><button data-view="home">全屋</button></div>
 <div class="tabs" id="tools"><label class="peg"><input type="checkbox" id="pegCheck" checked>洞洞板</label><a href="#walls">看四墙 ↓</a><label><input id="dims" type="checkbox" checked>尺寸</label><label><input id="open" type="checkbox">开冰箱</label><label><input id="fold" type="checkbox">收桌</label><label><input id="route" type="checkbox">做饭动线</label></div></div>
 <div class="tabs" id="size" style="margin:8px 0"><b>B · 右侧净 800</b><label>灶前 <select id="aisle"><option>800</option><option>924</option></select></label><label>框扇占宽 <select id="frame"><option value="0">0 · 上限</option><option value="50">50</option><option value="100">100</option></select></label><label><input type="checkbox" checked id="seat">吧凳就座</label></div>
@@ -34,30 +37,37 @@
 <div id="cards" class="cards"></div>
 <p class="fine">点图放大。B 左灶图的莓红、绿色、蓝色、棕色短线分别对应分菜、洗切、锅盖、咖啡。青色虚线为可封闭边界。做饭动线按先备齐再关门模拟，取菜时先打开隔断，取完关冰箱再走。餐桌、餐椅随布局移动。</p>
 <div class="fine" id="barStatus"></div><div class="note" id="status"></div>
+<section id="bay"><div class="cap">B　/　左灶　·　局部下沉优先验证</div><h2>让锅降下来，两侧保留高台</h2>
+<p>灶具中心、750 水槽和 2998 总长不变。只把承托灶具的台面降低，前沿敞开，不做四边围起的凹坑。下沉段按整段宽度试算，含面板和两侧过渡。</p>
+<div class="tabs" id="bayButtons"><b>比较下沉段宽度</b><button data-bay="1000">1000</button><button data-bay="1060">1060</button><button data-bay="1136">1136</button><button data-bay="1230">保住 300 · 只升右侧</button></div>
+<div id="bayDrawing" class="bayRow"></div>
+<div id="bayNote" class="note"><p><strong>嵌平和下沉解决两个问题。</strong> 嵌平指面板顶面与台面齐平。这里想降低的是锅架上的锅。按同一灶具、同一安装方式，承托台从 860 降至 800，锅也随之降 60。</p>
+<p>各档只算空间，不代表允许的侧距。只有所选燃气灶厂家明确支持这种落差，核过两侧高台、锅柄、进风散热、台面开孔、烟机和玻璃门后才能定。若不支持，回到整段 1298 低台对照。几何宽度未扣折边、圆角和挡水，不能据此下料。</p></div>
+<p class="fine">此处切换只改试算图。主图按首档示意。<a href="#levels">对照原整段低台与同高台 ↓</a>　<a href="#walls">看四面墙 ↓</a></p></section>
 <section id="walls"><div class="cap">B　/　左灶已选　·　四面墙联用提案</div>
 <h2>一圈做饭工具，转过身是咖啡角</h2>
 <div id="scenesNav" class="tabs"><button data-scene="daily">日常</button><button data-scene="cook">备齐工具</button><button data-scene="clear">取下挂件</button><a href="#stove">看灶具占台 ↓</a></div>
 <div id="scenes"></div><div id="wallDetails">
 <p><b>01　西侧短墙，关火后盛盘</b>从台前向里留 150，装 250，再留 250。仅试挂扁公勺和分菜夹。含挂件若凸 40，局部到灶边余 260。70 厚分隔是否有实墙、玻璃收扇方向和灶具侧距待核。若门扇向北收在此侧或需避热，就取消这块，改放抽屉。</p>
-<p><b>02　北墙，切配段一板两用</b>从高低差向右约 180 开始，挂板宽 500，到水槽还余约 120。左挂锅铲、夹子，右挂削皮器、滤勺。常爆炒就收起靠灶的两件，灶背整面留给擦洗。</p>
+<p><b>02　北墙，切配段一板两用</b>从水槽左沿向左留约 120 后开始，挂板宽 500，位置不跟着台阶移动。左挂锅铲、夹子，右挂削皮器、滤勺。常爆炒就收起靠灶的两件，灶背整面留给擦洗。</p>
 <p><b>03　东墙，水槽右手边</b>从台前向里留 120，装 360，再留 170。洗净的 Ø280 锅盖配接水托。含盖若凸 90，距槽沿还剩 60。先试龙头摆幅和单手取放，不在门口过道上方挂。</p>
 <p><b>04　餐边柜，面向餐厅</b>1500 柜居中挂 600，左右各留 450。咖啡机和饮水机分居两端，中间配窄木托、量勺和刷子。杯子用墨绿与柿橙点色。避开蒸汽口，先核墙后湿区管线，也可用柜上自立背板。</p>
 </div><p class="fine">各板暂高 450，底离地 1000。立面分别缩放，挂件与电器仅示意。灶左只试薄件，图上距离不能用于判定安全间距。南面传菜口与家政玻璃保持净空。<a href="#peg">对照原两块短板 ↓</a></p>
 <div class="box" id="stove"><h2>嵌入灶实际占了多少台面？</h2><div id="stoveMap"></div>
-<div id="hobText"><p><strong>低台共 1298 × 650，灶面板宽 860，深暂按 460。</strong> 左侧 300 × 650 盛盘，右侧 138 × 650 放筷勺托。两侧合计 438，分在两头。若面板居中，前后各余 95，作为收边，不计切配。</p>
+<div id="hobText"><p><strong>原整段低台对照 1298 × 650，灶面板宽 860，深暂按 460。</strong> 左侧 300 × 650 盛盘，右侧 138 × 650 放筷勺托。两侧合计 438，分在两头。若面板居中，前后各余 95，作为收边，不计切配。</p>
 <p>切配高台约 800 × 650，与低台相差 60。右侧 138 可辅助备菜，不能和切配区拼成一块平面。灶具如选窄款，在低台总长和右侧 138 保持不变时，省下的宽度全加给左侧盛盘台。</p>
 <p class="fine">面板外廓、台面开孔和下柜净空分开核对。等具体型号的安装图齐备后，再核开孔长宽、圆角、边距、通风和抽屉避让。</p></div></div></section>
-<section id="levels"><div class="cap">B　/　同一段台面　·　高度再比较</div><h2>灶边 138，能不能并进切配？</h2>
+<section id="levels"><div class="cap">B　/　同一段台面　·　高度再比较</div><h2>旧案对照 · 整段低台和同高台</h2>
 <p>只放大灶和槽之间这一段。上方看俯视，下方看台面高差。两图用同一块 450 × 300 砧板和一只直径 260 的盘子，位置完全相同。</p>
 <div class="pair levelPair" id="levelPair"></div>
 <div class="note levelText"><p><b>两种排法都有 938 宽的台面。</b> 同高让其中 138 和砧板连成一片，面积没变。938 指面板边到槽边的几何距离，炒菜时还要给锅柄和热锅让位，图示仅模拟备菜。</p>
-<p>若 800 已够切配，先保留原高低台试用。若常铺开做面点、想一抹到底，试同高。840 仅作比较，用常用炒锅、锅架和砧板试动作，再看洗槽底部是否要弯腰。高低差与嵌入开孔的余量要让台面厂家复核。</p></div></section>
+<p>若不做局部下沉，可比较这两种原排法。若常铺开做面点、想一抹到底，试同高。840 仅作比较，用常用炒锅、锅架和砧板试动作，再看洗槽底部是否要弯腰。高低差与嵌入开孔的余量要让台面厂家复核。</p></div></section>
 <section id="reverse"><h2>B · 炒菜的人站入口边，还是站里面？</h2>
 <div id="flip" class="triple"></div>
 <div id="flipText" class="note"><p>上北下南，右下方进厨房。绿色短线标洗碗机。两人分别面向水槽和灶台，站位暂按宽 520、深 400。只比较身体占位，未计伸手、锅柄和转身。</p>
 <p><strong>原排法 · 右灶。</strong> 水槽在里面，洗菜的人和入口分开。炒好后转身传菜近，但灶中心离入口中线横向只差 180，端热锅时要和进出的人错开。</p>
-<p><strong>左灶 · 更适合先取齐、再关门做饭。</strong> 进门洗，向左切，再向左炒。直接镜像只给灶左 150。第三种把灶左加到 300，能放一只小盘。槽右只余 150，食材先放横台。两种朝向都有人站在入口投影内，灶前深 800 时，站人之后身后约 400，不宜同时穿行。</p>
-<p>左灶留 300 时，灶中心西移 1688，水槽中心东移 1798。核烟道与排烟路径、燃气接入、灶边与家政玻璃间距、给排水及洗碗机走管。300 只是试排尺寸。设备条件不合适则保留原排法。</p></div>
+<p><strong>左灶 · 更适合先取齐、再关门做饭。</strong> 进门洗，向左切，再向左炒。直接镜像只给灶左 150。第三种把灶左加到 300，局部下沉后还要扣掉过渡边，详见上方试算。槽右只余 150，食材先放横台。两种朝向都有人站在入口投影内，灶前深 800 时，站人之后身后约 400，不宜同时穿行。</p>
+<p>灶左总宽 300 时，灶中心西移 1688，水槽中心东移 1798。核烟道与排烟路径、燃气接入、灶边与家政玻璃间距、给排水及洗碗机走管。300 只是试排尺寸。设备条件不合适则保留原排法。</p></div>
 </section>
 <section id="peg"><h2>早期对照 · 两块短板的挂法</h2>
 <p class="fine">原木柜体配不锈钢台面，洞洞板暂用同色拉丝金属。两块板都高 450，示意图省略中间墙面。B 此处仅保留早期挂法，<a href="#walls">回到四墙方案</a>。左灶时把两小板都收在切配墙，槽右窄边不挂东西。</p>
@@ -71,7 +81,7 @@
 <div class="pair"><div id="row"></div><div id="explain"></div></div>
 <p class="fine">长边总长 2998，台深 650。洗切面暂高 860，灶面暂高 800，图中棕线为高差位置。水槽含边框 750 × 480，灶具外框 860 × 460。台面分段与下柜开口分别核对。北侧合图 4368 与早期量数 4261 差 107，待复尺。</p></div></section>
 <section><h2>高低台和吧凳怎么配？</h2><div class="box"><div class="pair"><div id="heights"></div><div id="barSide"></div></div>
-<p class="fine">左图从厨房看向北墙，灶区整段降低 60，切配和水槽同高。右图为横台侧面，深 800 包含设备区 530 与膝位 270，台沿到凳面高差 250。均为试排，按锅架、砧板、台板厚度和实际坐姿复核。灶前净 800 时，洗碗机开门伸出 600，局部仅余 200，先关机门再通行。</p></div></section>
+<p class="fine">左图从厨房看向北墙，左灶已选档仅灶具承托段降低 60，切配和水槽同高。右图为横台侧面，深 800 包含设备区 530 与膝位 270，台沿到凳面高差 250。均为试排，按锅架、砧板、台板厚度和实际坐姿复核。灶前净 800 时，洗碗机开门伸出 600，局部仅余 200，先关机门再通行。</p></div></section>
 <section><h2>从厨房走到餐厅</h2><div id="matrix"></div>
 <p class="fine">两套都按冰箱 850 × 600，门扇各 425，圆桌前两座分别在西、南。琴凳收在南侧，琴背和 2400 沙发贴东墙。A 门口为图面预留。B 右侧目标净 800，框扇侵入多少，横台同步缩短多少。南座至沙发量纵向投影差。</p></section>
 <section><h2>B · 餐边柜转向横台，坐一人</h2><div class="pair"><div class="box" id="appliance"></div><div class="box" id="notes">
@@ -87,7 +97,7 @@
 <p><strong>B 更适合把备餐延伸到餐厅。</strong> 从靠柱冰箱取菜，先放横台，经右侧门入厨，再沿北排洗、切、炒，出餐转到横台。可从敞开的台口交接食材。爆炒封闭后，补拿东西要再开门。灶前留 800 时柜端余 154，留 924 时余 30，冰箱靠柱，西座与冰箱南北错开 125。北排西扩 400，洗地机改试洗漱侧 350 × 650 嵌柜，盆台约 1200。</p>
 <p>两案均保留北侧洄游、家政入口和厨房隔断。B 按家政侧两列各 650、分隔 70 试排，清洁柜借深、玻璃线北移 124 后西端与墙头收口、两处玻璃门净宽、烟机位置、燃气管线和电器安装图都待核。</p>
 </div></section>
-<footer class="line"><a href="kitchen.html">原厨房详情 ↗</a><a href="kitchen-13.html?view=kitchen">北排高柜与冰箱朝北 ↗</a><a href="kitchen-14.pdf?v=heights">查看图册 ↗</a></footer></main>
+<footer class="line"><a href="kitchen.html">原厨房详情 ↗</a><a href="kitchen-13.html?view=kitchen">北排高柜与冰箱朝北 ↗</a><a href="kitchen-14.pdf?v=bay">查看图册 ↗</a></footer></main>
 <dialog id="dialog"><div class="line"><strong id="zoomTitle"></strong><button id="closeZoom">关闭</button></div><div id="zoom"></div></dialog><div id="print"></div>
 <script src="../../current-plan.js?v=k14"></script><script>const $=id=>document.getElementById(id)
 const ink='#183b33',red='#ac451d',blue='#006e78'
@@ -134,7 +144,7 @@ function north(id,d=true,large=false){
  let s=''
  for(const [a,l,c,t] of [[rev?sink+750:3560,left,'#edd4ae','落物'],[sink,750,tea,'水槽'],[cut,prep,light,'切配'],[hob,zone,'#e7b484','']]){
   s+=rect(a,-1574,l,650,c,'#926344')
-  if(d)s+=dim(a,-1710,l,false,ink,large?85:Math.min(124,l/2.4))
+  if(d&&id!=="reverse")s+=dim(a,-1710,l,false,ink,large?85:Math.min(124,l/2.4))
   if(t==='落物')s+=label(a+l/2,-1249,left<200?'留边':t,large?91:Math.min(124,left*.62),ink,-90)
   if(t==='切配')s+=label(a+l/2,-1274,t,large?96:136)
  }
@@ -142,7 +152,11 @@ function north(id,d=true,large=false){
  s+=rect(x,-1479,860,460,'#263f39',ink,20)
  for(const cx of [x+215,x+645])s+='<circle cx="'+cx+'" cy="-1249" r="134" fill="none" stroke="#aec2b9" stroke-width="13"/>'
  if(d||large)s+=label(x+430,-1249,'灶 860',large?92:130)
- s+=line('M'+(rev?cut:hob)+' -1574v650',red,22)
+ if(id==='reverse'){
+  if(d)for(const [a,l] of [[3560,230],[3790,1000],[4790,868],[5658,750],[6408,150]])s+=dim(a,-1710,l,false,ink,Math.min(85,l/2.5))
+  s+=rect(3560,-1574,230,650,light)+rect(4790,-1574,68,650,light)
+  s+=line('M3790 -1574v650M4790 -1574v650',red,17)
+ }else s+=line('M'+(rev?cut:hob)+' -1574v650',red,22)
  if(large){
   s+=dim(3560,-1980,2998,false,blue,92)
   s+=label(cut+prep/2,-1085,'下方洗碗机 600',67,blue)
@@ -260,7 +274,7 @@ function plan(k,v,o){
    if(b&&d){
     const q=fit(o.mode)
     s+=dim(3560,-2070,2998,false,blue,138)
-    for(const [a,l] of [[q.rev?q.sink+750:3560,q.left],[q.sink,750],[q.cut,q.prep],[q.hob,q.zone]])s+=dim(a,-1710,l,false,ink,Math.min(129,l/2.35))
+    for(const [a,l] of (o.mode==="reverse"?[[3560,230],[3790,1000],[4790,868],[5658,750],[6408,150]]:[[q.rev?q.sink+750:3560,q.left],[q.sink,750],[q.cut,q.prep],[q.hob,q.zone]]))s+=dim(a,-1710,l,false,ink,Math.min(129,l/2.35))
     s+=label(q.x+430,-1249,'灶 860',130)+label(q.cut+q.prep/2,-680,'高 860',118,blue)+label(q.x+430,-680,'低 800',118,red)
    }
    tag(2515,-1249,'双口');tag(3165,-1249,'洗烘')
@@ -313,7 +327,7 @@ function reverseCard(id){
  for(const [cx,c,t] of [[q.sink+375,washTone,'洗'],[q.x+430,berry,'炒']]){
   s+=rect(cx-260,-894,520,400,c+'33',c,116)+'<circle cx="'+cx+'" cy="-694" r="128" fill="'+c+'"/><text x="'+cx+'" y="-646" text-anchor="middle" font-size="131" font-weight="650" fill="white">'+t+'</text>'
  }
- const n=q.rev?(id==='mirror'?'左灶 · 直接镜像':'左灶 · 已选 300'):'右灶 · 原排法'
+ const n=q.rev?(id==='mirror'?'左灶 · 直接镜像':'左灶 · 左侧共 300'):'右灶 · 原排法'
  const t=q.rev?'灶左 '+q.side+'，灶右 138，槽右 '+q.left+'。槽中心与门中线横差 '+(6158-q.sink-375)+'。':'落物 300，灶左 138，灶右 150。灶中心与门中线横差 180。'
  return '<div class="box"><h3>'+n+'</h3><svg viewBox="3280 -2110 3420 2920" width="100%" role="img" aria-label="'+n+'北排与入厨门">'+s+'</svg><p>'+t+'</p></div>'
 }
@@ -326,8 +340,9 @@ function rowView(id){
 }
 function explain(id){
  const f=fit(id)
+ if(id==='reverse')return '<h3>左高台 230 ＋ 下沉段 1000 ＋ 切配 868</h3><p>再接 750 水槽和 150 槽右余边。面板到左墙 300、到原切配分界 138，按下沉段每侧暂占 70 试算，安装图待核。左高台不足以平放 Ø260 盘，另试左台随灶下降。</p><p>洗碗机仍在切配下靠水槽一侧，进门洗，向左切炒。</p>'
  if(f.rev)return '<h3>灶位 '+f.zone+' ＋ 切配 800 ＋ 水槽 750 ＋ 槽右 '+f.left+'</h3><p>灶位内含左 '+f.side+'、面板 860、右 138。由东向西洗、切、炒。灶台左边盛盘，贴家政隔断的一侧不挂锅具。洗碗机在切配下靠水槽侧。</p><p>槽中心距入口中线横向差 '+(6158-f.sink-375)+'。洗菜的人会占用入口，备齐后再开火。洗碗机开门时暂停通行。</p>'
- return '<h3>槽左 '+f.left+' ＋ 水槽 750 ＋ 切配 '+f.prep+' ＋ 灶位 '+f.zone+'</h3><p>' + ({even:'首选这一档。原高柜 600 分成槽左 300、给切配加 100、给灶位加 200。灶左出餐时，先把刀板收起，盘子放切配台靠右一侧。',serve:'灶左低台接近 300，方便盛盘。切配回到上轮的 700，槽左只能放小盆。',flat:'水槽和灶具都不移位，左边留出完整 600 台面，下方可试消毒柜。代价是灶具两边仍各剩 44。'}[id])+'</p><p>灶面板两边剩 '+f.side+' 和 '+f.right+'。水槽边到灶具面板相距 '+(f.prep+f.side)+'，跨过高低差的部分不算切配。灶具、烟机和临墙距离按所选产品复核。</p>'
+ return '<h3>槽左 '+f.left+' ＋ 水槽 750 ＋ 切配 '+f.prep+' ＋ 灶位 '+f.zone+'</h3><p>' + ({even:'原右灶对照。原高柜 600 分成槽左 300、给切配加 100、给灶位加 200。灶左出餐时，先把刀板收起，盘子放切配台靠右一侧。',serve:'灶左低台接近 300，方便盛盘。切配回到上轮的 700，槽左只能放小盆。',flat:'水槽和灶具都不移位，左边留出完整 600 台面，下方可试消毒柜。代价是灶具两边仍各剩 44。'}[id])+'</p><p>灶面板两边剩 '+f.side+' 和 '+f.right+'。水槽边到灶具面板相距 '+(f.prep+f.side)+'，跨过高低差的部分不算切配。灶具、烟机和临墙距离按所选产品复核。</p>'
 }
 function stool(seated){
  const cy=seated?1060:735
@@ -352,7 +367,7 @@ function cards(v,o){
 }
 function metrics(o){
  const f=fit(o.mode),m=mealFit({tableFold:o.fold}),p=(x,y)=>m.distance(x-100,y+900).mm
- const rows=[['水槽成品','750 × 480','750 × 480'],['切配直段',600,f.prep],['灶左 / 右','619 / 719¹',f.side+' / '+f.right],['入口毛宽',868,800+o.frame],['台边至桌沿',m.distance(5860,1456).mm,p(5758-o.frame,o.aisle-124)],['厨房内过道',948,o.aisle],['洗切 / 灶高','860 / 800','860 / 800'],['万能台','1030 × 650',(1398-o.frame)+' × 800'],['冰箱开门²','道内余 523','距桌 '+p(5385,2330)],['柜前至桌',o.fold?750:600,o.fold?750:600],['桌沿至琴身',o.fold?810:660,p(7220,2500)],['桌沿至玄关柜',m.distance(7370,2350).mm,o.fold?1060:910],['南座至沙发',220,1120],['转角至电视车',843,843]]
+ const rows=[['水槽成品','750 × 480','750 × 480'],['连续切配',600,o.mode==='reverse'?'868 试算':f.prep],['灶左 / 右','619 / 719¹',f.side+' / '+f.right],['入口毛宽',868,800+o.frame],['台边至桌沿',m.distance(5860,1456).mm,p(5758-o.frame,o.aisle-124)],['厨房内过道',948,o.aisle],['洗切 / 灶高','860 / 800','860 / 800'],['万能台','1030 × 650',(1398-o.frame)+' × 800'],['冰箱开门²','道内余 523','距桌 '+p(5385,2330)],['柜前至桌',o.fold?750:600,o.fold?750:600],['桌沿至琴身',o.fold?810:660,p(7220,2500)],['桌沿至玄关柜',m.distance(7370,2350).mm,o.fold?1060:910],['南座至沙发',220,1120],['转角至电视车',843,843]]
  return '<table><thead><tr><th>单位 mm</th><th>A · 纵台</th><th>B · 横台</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="fine">¹ A 灶右 719 包含 650 转角高台，低台只余 69。² 开到 90° 的局部几何距离，未扣门厚与拉手。B 南座与门尖的横向差仅 350，需实测取物和抽屉。</p>'
 }
 function elevation(id){
@@ -360,10 +375,11 @@ function elevation(id){
  const lo=q.hob-3560,hi=q.rev?step:0,hw=2998-q.zone
  let s=rect(hi,0,hw,860,'#d6af88')+rect(lo,60,q.zone,800,'#be895e')
  s+=line(q.rev?'M0 60H'+step+'V0H2998':'M0 0H'+step+'v60H2998',ink,30)+line('M-75 860H3100',ink,12)
+ if(id==='reverse')s=rect(0,0,230,860,'#d6af88')+rect(230,60,1000,800,'#be895e')+rect(1230,0,1768,860,'#d6af88')+line('M0 0H230V60H1230V0H2998',ink,23)+line('M-75 860H3100',ink,12)
  const machine=q.cut-3560+(q.rev?160:40)
  s+=rect(machine,46,600,733,'#86a19e',ink)+rect(q.sink-3560+40,0,670,220,'#abd2ce',ink,12)+rect(q.x-3560,17,860,43,ink)
  s+=label(q.sink-3560+375,433,'槽下净水',105)+label(machine+300,410,'洗碗机',107)+label(lo+q.zone/2,455,'灶下柜',110)
- s+=dim(q.rev?3135:-139,860,860,true,blue,113)+dim(q.rev?-139:3135,860,800,true,red,113)+label(hi+hw/2,-168,'洗切台',132,blue)+label(lo+q.zone/2,-168,'低灶台',132,red)
+ s+=dim(q.rev?3135:-139,860,860,true,blue,113)+dim(id==='reverse'?245:q.rev?-139:3135,860,800,true,red,100)+label(hi+hw/2,-168,'洗切台',132,blue)+label(lo+q.zone/2,-168,'低灶台',132,red)
  return '<svg viewBox="-270 -320 3540 1320" width="100%">'+s+'</svg>'
 }
 function section(){
@@ -405,12 +421,13 @@ $('cards').onclick=e=>{
 $('closeZoom').onclick=()=>$('dialog').close()
 $('appliance').innerHTML=detail()
 function book(){
- const page=(i,t,html)=>'<div class="sheet"><div class="cap">居所志　/　厨房 14　　'+i+' / 7　　北 ↑　　mm　　·　　候选方案</div><h1>'+t+'</h1>'+html+'</div>'
- $('print').innerHTML=page(1,'原纵台和新横台，怎么选？','<div class="cards">'+cards('kitchen',standard)+'</div><p>两套均保留洄游和两道隔断。B 玻璃线北移 124，灶前留 800，北排，灶位 1298（含盛盘 300、面板 860、余边 138）、切配约 800、槽 750、槽右 150。台深 650，水槽成品 750 × 480。右侧净 800，横台最长 1398、深 800、高 900，框扇占宽需减去。吧凳与餐桌之间不通行。北侧合图 4368 与旧量 4261 差 107，需复尺。</p>')+page(2,'桌椅北移 900，客厅多出多少？','<div class="cards">'+cards('public',{...standard,open:true})+'</div><p>南座到沙发纵向投影差 220 → 1120。桌沿至琴身 660 → 763。两套均按 1200 圆桌、1500 × 400 餐柜和 850 × 600 冰箱。A 开门后操作道局部余 523。B 门尖距桌沿约 73，实际取物需复核站位。</p>')+page(3,'B　取消高柜后，电器放在哪儿？','<div class="pair"><div class="box">'+detail()+'</div><div class="box">'+$('notes').innerHTML+'</div></div><div class="pair"><div>'+rowView('reverse')+'</div><div>'+explain('reverse')+'</div></div>')
+ const page=(i,t,html)=>'<div class="sheet"><div class="cap">居所志　/　厨房 14　　'+i+' / 8　　北 ↑　　mm　　·　　候选方案</div><h1>'+t+'</h1>'+html+'</div>'
+ $('print').innerHTML=page(1,'原纵台和新横台，怎么选？','<div class="cards">'+cards('kitchen',standard)+'</div><p>两套均保留洄游和两道隔断。B 玻璃线北移 124，灶前留 800，北排，左高台 230、下沉段 1000（含面板 860）、切配约 868、槽 750、槽右 150。台深 650，水槽成品 750 × 480。右侧净 800，横台最长 1398、深 800、高 900，框扇占宽需减去。吧凳与餐桌之间不通行。北侧合图 4368 与旧量 4261 差 107，需复尺。</p>')+page(2,'桌椅北移 900，客厅多出多少？','<div class="cards">'+cards('public',{...standard,open:true})+'</div><p>南座到沙发纵向投影差 220 → 1120。桌沿至琴身 660 → 763。两套均按 1200 圆桌、1500 × 400 餐柜和 850 × 600 冰箱。A 开门后操作道局部余 523。B 门尖距桌沿约 73，实际取物需复核站位。</p>')+page(3,'B　取消高柜后，电器放在哪儿？','<div class="pair"><div class="box">'+detail()+'</div><div class="box">'+$('notes').innerHTML+'</div></div><div class="pair"><div>'+rowView('reverse')+'</div><div>'+explain('reverse')+'</div></div>')
  $('print').innerHTML+=page(4,'早期对照 · 纵台和右灶的两块挂板','<div class="pair">'+pegPair('even')+'</div><div class="note">'+$('pegTips').innerHTML+'</div>')
  $('print').innerHTML+=page(5,'B　已选左灶，保留另两案对照','<div class="triple">'+reversals()+'</div><div class="note">'+$('flipText').innerHTML+'</div><div class="pair"><div>'+elevation('reverse')+'</div><div>'+explain('reverse')+'</div></div>')
- $('print').innerHTML+=page(6,'B　四面墙一起用 · 左灶与分菜台',scenes('cook')+'<div id="wallDetailsPrint">'+$('wallDetails').innerHTML+'</div><div class="note">'+$('hobText').innerHTML+'</div>')
- $('print').innerHTML+=page(7,'B　灶槽之间的 938 · 高低台还是同高？',$('levels').querySelector('p').outerHTML+'<div class="pair levelPair">'+$('levelPair').innerHTML+'</div>'+$('levels').querySelector('.levelText').outerHTML)
+ $('print').innerHTML+=page(6,'B　四面墙一起用 · 下方文字对照原低台',scenes('cook')+'<div id="wallDetailsPrint">'+$('wallDetails').innerHTML+'</div><div class="note">'+$('hobText').innerHTML+'</div>')
+ $('print').innerHTML+=page(7,'B　原案对照 · 灶槽之间的 938 · 高低台还是同高？',$('levels').querySelector('p').outerHTML+'<div class="pair levelPair">'+$('levelPair').innerHTML+'</div>'+$('levels').querySelector('.levelText').outerHTML)
+ $('print').innerHTML+=page(8,'B　局部下沉 · 让锅降低，两侧留高台','<div class="bayRow">'+bayContent(1000)+'</div><p>下沉段宽 1000 / 1060 / 1136，左高台分别为 230 / 200 / 162，右侧连续切配为 868 / 838 / 800。灶具中心不动，左右对称试算。若只在右侧升高，低台 1230 含左侧盛盘 300、面板 860、过渡 70，切配仍为 868。</p><div class="note">'+$('bayNote').innerHTML+'</div>')
 }
 window.addEventListener('beforeprint',book)
 render()
@@ -448,7 +465,7 @@ function wallArt(wall,state){
  s+=r(0,-450,width,1800,url('room'))
  if(north){
   s+=drawers(0,650,300,800)+drawers(300,650,860,390)+drawers(1160,650,138,800)+drawers(1298,590,200,860)+drawers(1498,590,600,860)+drawers(2098,590,450,860)+drawers(2548,590,450,860)
-  s+=r(0,624,1298,32,steel)+r(1298,564,1700,32,steel)+r(1298,593,10,63,steel)
+  s+=r(0,564,230,32,steel)+r(0,596,230,60,oak)+r(220,590,10,65,steel)+r(230,624,1000,32,steel)+r(1230,564,1768,32,steel)+r(1230,593,68,65,oak)+r(1230,593,10,63,steel)
   s+=r(300,604,860,20,dark,5)+r(383,580,250,24,dark,7)+r(818,580,250,24,dark,7)
   s+=r(0,-445,2998,208,oak)+r(0,-271,2998,25,'#50331f')+r(1190,-247,1808,8,'#fff6d4')
   for(const x of [280,1180,1786,2392])s+=r(x,-445,6,199,'#4c2e1e')
@@ -459,10 +476,10 @@ function wallArt(wall,state){
   if(daily)s+=item(1778,88,peel)+item(1903,63,net)
   if(daily)s+=shadow(r(1637,535,350,26,oak,5)+c(1765,501,35,'#b34520')+c(1822,504,32,'#d69125')+p('M1765 472l8-12',green,6))
  }else if(west){
-  s+=drawers(0,650,650,850)+r(0,624,650,32,steel)+r(0,-430,650,216,oak)+r(0,-222,650,13,dark)
+  s+=drawers(0,590,650,850)+r(0,564,650,32,steel)+r(0,-430,650,216,oak)+r(0,-222,650,13,dark)
   s+=panel(150,250)
   if(hot)s+=g(213,63,shadow(hook+r(-7,14,14,228,steel,7)+c(0,270,41,'#72756c')+c(0,270,36,steel)))+g(338,63,shadow(hook+r(-10,14,20,155,steel,8)+tongs))
-  if(daily)for(let i=0;i<3;i++)s+=g(290,621-i*16,path('M-120 -24h240l-35 24H-85Z',cream,'#897863',3))
+  if(daily)for(let i=0;i<3;i++)s+=g(290,561-i*16,path('M-120 -24h240l-35 24H-85Z',cream,'#897863',3))
  }else if(east){
   s+=drawers(0,590,650,850)+r(0,564,650,32,steel)+r(0,-430,650,216,oak)+r(0,-222,650,13,dark)
   s+=panel(170,360)
@@ -528,4 +545,23 @@ function levelCard(flat){
  return '<div class="box"><h3>'+(flat?'同高试摆 · 连续 938':'高低台 · 连续 800')+'</h3><svg width="100%" viewBox="-275 -165 1510 1250" role="img" aria-label="灶槽之间同高台面 '+n+'">'+s+'</svg><p>'+(flat?'保留相同的灶、槽和柜体分段。砧板可往左调，擦台面少一道转折。若统一做 840，锅会抬高 40，水槽会降低 20。':'138 仍可放小件。450 的砧板加 260 的盘，800 还剩 90 分配给边距和间隙。砧板不能跨过 60 的高差。')+'</p></div>'
 }
 $('levelPair').innerHTML=levelCard(false)+levelCard(true)
+function bayContent(span){
+ const one=span===1230,lip=one?70:(span-860)/2,L=one?0:300-lip,R=938-lip,end=L+span
+ let s=rect(0,0,2098,650,'#b7d3c6')+rect(L,0,span,650,'#e9b988')+rect(300,95,860,460,'#29433e',ink,20)+rect(2098,85,234,480,'#def2f2',blue,10)
+ for(const cx of [515,945])s+='<circle cx="'+cx+'" cy="325" r="136" stroke="#bbd0c7" stroke-width="10" fill="none"/>'
+ s+=label(730,325,'面板 860',75)+label(2215,325,'槽',90)+label((end+2098)/2,325,'连续切配',85)
+ if(one)s+=label(150,325,'盛盘',70)
+ for(const [x,n] of (one?[[0,300],[300,930],[end,R]]:[[0,L],[L,span],[end,R]]))s+=dim(x,-110,n,false,ink,78)
+ s+=line(one?'M0 1060H1230V1000H2320':'M0 1000H'+L+'v60h'+span+'v-60H2320',ink,22)+rect(300,1024,860,36,ink)
+ for(const x of [385,815])s+=rect(x,990,260,35,ink)
+ s+=rect(2120,1000,210,169,'#bfdbd8',blue,14)+label(730,855,'下沉 60',84,red)+label(730,1200,'灶台 800',83)+label(1650,884,'高台 860',83,blue)
+ const info=one?'<div><output>左低台 300　连续切配 868</output><p>保留同一灶位。左侧 300 与灶台一起降低，低台共 1230，右侧过渡暂按 70。只做一处高差，连续切配仍为 868。</p><p>与原 1298 低台相比，台阶向左移 68。盛盘位可容纳 Ø260 盘子的轮廓，须避开灶左挂件、锅柄和热区。</p></div>':''
+ return '<svg viewBox="-55 -228 2450 1540" role="img" aria-label="下沉段 '+span+'，右侧切配 '+R+'">'+s+'</svg>'+(info||'<div><output>左 '+L+'　下沉 '+span+'　切配 '+R+'</output><p>假设 860 面板居中，两边过渡各占 '+lip+'。左边原有 300，剩 '+L+' 同高。右边原有 938，剩 '+R+' 连成一片。水槽右侧另有 150。</p><p>比原 800 切配多 '+(R-800)+'。'+(L<260?'左高台放不整只 Ø260 的盘子，盛盘需借切配台或横台。':'')+'不把过渡边重复算进去。</p></div>')
+}
+function setBay(span){
+ $('bayDrawing').innerHTML=bayContent(span)
+ for(const b of $('bayButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.bay)===span)
+}
+$('bayButtons').onclick=e=>{if(e.target.dataset.bay)setBay(Number(e.target.dataset.bay))}
+setBay(1000)
 </script></body></html>
