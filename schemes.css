@@ -1,0 +1,138 @@
+/* Scheme navigation stays in reach on the smallest drawing. */
+body{--tone:#214b40;--soft:#eaf0e7}
+body[data-scheme=B]{--tone:#904523;--soft:#f4e7d7}
+.schemeBar{display:flex;gap:18px;align-items:center;position:sticky;top:0;background:var(--paper);z-index:5;padding:10px 0;margin-bottom:12px;border-block:1px solid var(--line)}
+#switchPlan{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:3px;font-size:15px;background:#ede9de;padding:4px;border-radius:11px}
+#switchPlan a,.roomSelect,.schemeBook{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;min-height:42px;font-weight:600}
+#switchPlan a{padding:5px 21px;border-radius:8px}
+#switchPlan b{font:600 21px Georgia,serif}
+#switchPlan svg{fill:none;stroke:currentColor;stroke-width:1.5;width:21px;height:21px}
+#switchPlan a[aria-current]{background:var(--tone);color:#fffdf5}
+#switchPlan a:not([aria-current]):hover{background:#fffdf6}
+.roomSelect{font-size:14px;color:#50665a}
+.roomSelect select{border:1px solid #c8ccbd;border-radius:8px;background:#fffdf7;padding:7px 26px 7px 13px;color:var(--green);font:600 15px/1.4 system-ui;min-height:43px;cursor:pointer}
+.schemeBook{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.title .stamp,.title h1,#compareLink{color:var(--tone)}
+#compareLink{font-size:14px;line-height:1.6;margin:4px 0 10px}
+[data-scheme=A] .auditB,[data-scheme=B] .auditA{display:none}
+body[data-scheme=B] .tab[aria-current]{background:var(--tone);border-color:var(--tone)}
+body[data-scheme=compare] .layout{display:block}
+body[data-scheme=compare] :is(#map,#alignLink,#towerLink,#fridgeCases,#pianoCases,#pianoInfo,#frontSpans,#tableInfo,#measurements,#caseName,#tvCases,#sofaCases,#frontWall,#readout,#eastCompare,#goTurn,#enlarge,#wallCompare,#feature,#valetCard,#doorCard){display:none}
+body[data-scheme=compare] .tabs{display:none}
+body[data-scheme=compare] #story{margin-top:18px}
+body[data-scheme=compare] #plan{background:transparent;padding:0}
+body[data-scheme=compare] #plan>.options{justify-content:flex-start}
+body[data-scheme=compare] .options .switch{margin-left:0}
+body[data-scheme=compare] #plan>.planRefs{justify-content:flex-start;gap:20px}
+#pair{margin-top:10px}
+#pairMaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#pair figure{--shade:#214b40;margin:0;min-width:0;background:#fffdf6;border:1px solid #d8d6c9;border-radius:12px;overflow:hidden}
+#pair figure[data-drawing=B]{--shade:#8c4726}
+#pair figcaption{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:#e6ece3;color:var(--shade)}
+#pair [data-drawing=B] figcaption{background:#f3e7d9}
+#pair figcaption b{font:600 19px/1.45 "Songti SC",STSong,serif}
+#pair button{min-height:36px;font-size:14px}
+#pair svg{display:block;width:100%;max-height:clamp(390px,58vh,700px);margin:8px 0}
+#pair figure p{padding:11px 16px;border-top:1px solid #eeebdf;font-size:15px;line-height:1.65;color:#40534a}
+#pairFocus{display:none}
+#pair.oneDrawing #pairMaps{display:block;max-width:720px;margin:auto}
+#pair .part path{fill:transparent;cursor:pointer}
+#pair .part:is(:focus-visible,:hover,[aria-pressed=true]) path{fill:#b04e1529;stroke:#ac481f;stroke-width:9}
+#pair .zone:hover path,#pair .zone:focus-visible path{stroke-width:14}
+#pair .zone path,#pair .part path{pointer-events:all}
+#pair svg text{pointer-events:none}
+.comparisonStory{display:grid;grid-template-columns:minmax(225px,2fr) minmax(360px,3fr);gap:34px;padding-bottom:18px}
+.comparisonStory p{color:#45594c;font-size:15px;margin-bottom:10px}
+.comparisonStory table{width:100%;border-collapse:collapse;font-size:15px;text-align:left;font-variant-numeric:tabular-nums;table-layout:fixed}
+.comparisonStory caption{text-align:left;font-size:13px;color:var(--muted);padding:6px 0}
+.comparisonStory tr{border-bottom:1px solid var(--line)}
+.comparisonStory td,.comparisonStory th{padding:8px 4px;line-height:1.45}
+.comparisonStory tr>:nth-child(3){color:var(--rust)}
+.comparisonStory td{font-weight:600}
+.comparisonStory th[scope=row]{font-weight:400;color:var(--muted)}
+
+#useControls,#mealMode{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#useControls{margin-bottom:8px}
+#mealMode,#mealSwitch,.options{width:100%;min-width:0}
+#mealMode strong,#mealSwitch strong{font-size:14px;white-space:nowrap;min-width:2em}
+#mealMode .switch{display:flex;flex:1;max-width:380px}
+#mealMode button{flex:1;white-space:nowrap;font-size:14px;min-height:39px;padding:5px}
+#mealMode [aria-pressed=true]{background:#904523;color:#fffdf7}
+#useControls :is(#mealSwitch,.options){margin:0}
+body[data-scheme=compare] #useControls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));background:#f1ece1;border-radius:8px;padding:8px 12px;gap:8px 18px}
+body[data-scheme=compare] #useControls:not(:has(> :not([hidden]))){display:none}
+body[data-scheme=compare] .options{justify-content:center}
+body[data-scheme=compare] #useControls .switch button{font-size:13px;padding:5px 9px;min-height:36px}
+body[data-scheme=compare] #useControls .outline{background:#fffdf6}
+@media(max-width:780px){
+  #side>.tabs{order:0;margin-top:7px}
+  #side>.tabs:before{content:"切换空间";grid-column:1/-1;padding:7px 0;font-weight:600;color:#37554a}
+  #useControls #mealSwitch button{font-size:12px;padding:7px 4px}
+  #useControls #mealMode button{font-size:13px;min-height:33px}
+  body[data-scheme=compare] #useControls{padding:6px 8px}
+  body[data-scheme=compare] #useControls .switch button{padding:5px 3px;font-size:12px;min-height:30px}
+  body[data-scheme=compare] .options .switch{flex:1;max-width:220px}
+  body[data-scheme=compare] .options .switch button{flex:1}
+}
+@media(max-width:959px){
+  .schemeBar{gap:9px}
+  #switchPlan a{padding:5px 12px}
+  .roomSelect span{display:none}
+  .schemeBook{font-size:13px}
+}
+@media(max-width:759px){
+  .schemeBar{padding:6px 0;gap:6px;margin-bottom:9px}
+  #switchPlan{flex:1;min-width:0;padding:3px;gap:2px;grid-template-columns:1fr 1fr 1.35fr}
+  #switchPlan a{gap:4px;font-size:13px;padding:4px 3px;min-height:39px}
+  #switchPlan b{font-size:18px}
+  #switchPlan svg,.schemeBook{display:none}
+  #switchPlan span{font-size:0}
+  #switchPlan a[data-scheme=A] span:after{content:"U型";font-size:12px}
+  #switchPlan a[data-scheme=B] span:after{content:"一字";font-size:12px}
+  .roomSelect select{font-size:14px;width:88px;min-height:43px;padding:5px 4px}
+  .comparisonStory{display:block}
+  .comparisonStory table,.comparisonStory p{font-size:14px}
+  #pairMaps{display:block}
+  #pairFocus{display:grid;grid-template-columns:1fr 1fr;margin-bottom:7px;background:#ede9de}
+  #pairFocus [aria-pressed=true]{background:#214b40;color:#fffdf5}
+  #pairFocus [data-focus=B][aria-pressed=true]{background:#904523}
+  #pair[data-focus=A]:not(.oneDrawing) [data-drawing=B],#pair[data-focus=B]:not(.oneDrawing) [data-drawing=A]{display:none}
+  #pair figcaption{padding:4px 12px}
+  #pair figcaption b{font-size:16px}
+  #pair figure p{font-size:14px;padding:9px 11px}
+  #pair svg{max-height:54svh}
+  .title .muted{display:none}
+  #compareLink{font-size:13px}
+}
+@media(max-width:375px){
+  #switchPlan a{font-size:12px;gap:2px}
+  #switchPlan a span{display:none}
+  .roomSelect select{width:85px;font-size:13px}
+}
+@media print{
+  .schemeBar,#pairFocus,#pair button,.mapfoot{display:none!important}
+  #pairMaps{display:grid!important}
+  #pair figure{display:block!important}
+  #pair svg{max-height:123mm}
+}
+.layout{scroll-margin-top:82px}
+#schemeBar{scroll-margin-top:0}
+body[data-scheme=compare] #mealSwitch{order:-1}
+body[data-scheme=compare] .atlasBar{margin-bottom:8px}
+body[data-scheme=compare] #pair svg{max-height:clamp(365px,57vh,740px)}
+body[data-scheme=compare] #story table{line-break:strict}
+body[data-scheme=compare] .layout{min-width:0}
+@media(max-width:780px){
+  .layout{scroll-margin-top:67px}
+  #drawing{display:contents}
+  #measurements{order:3}
+  #side>:is(#valetCard,#doorCard){margin-top:10px}
+  #side>.tabs{margin-bottom:9px;order:1}
+  #side>#story{margin-top:12px}
+  #side>.tabs:before{padding:4px 0}
+  body[data-scheme=compare] #drawing{display:block}
+  body[data-scheme=compare] #pair svg{max-height:51svh}
+}
+/* Native #plan links scroll after the initial render. Keep layer toggles below the sticky picker. */
+#plan,:is(a,button,input,select):focus-visible{scroll-margin-top:82px}
+@media(max-width:780px){#plan,:is(a,button,input,select):focus-visible{scroll-margin-top:67px}}

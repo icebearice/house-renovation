@@ -1,0 +1,104 @@
+// Keep room navigation, drawing controls and history in one reader.
+function schemeView(reader,rooms,choose) {
+  const get=id=>document.getElementById(id)
+  const {options:plans,studyFor,figures,doorGap}=window.houseSchemes
+  const state=reader.options
+  const bar=get('switchPlan'), picker=get('roomPick'), pair=get('pair')
+  picker.innerHTML=rooms.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('')
+  picker.onchange=()=>{location.hash=picker.value}
+  bar.addEventListener('click',e=>{
+    const link=e.target.closest('a[data-scheme]')
+    if(!link||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    if(link.dataset.scheme===state.scheme)return
+    history.pushState(null,'',link.href)
+    reader.restore()
+    choose()
+    if(document.querySelector('.layout').getBoundingClientRect().top<0)get('schemeBar').scrollIntoView()
+  })
+  function focus(){
+    pair.dataset.focus=state.focus
+    for(const tab of pair.querySelectorAll('[data-focus]'))tab.setAttribute('aria-pressed',tab.dataset.focus===state.focus)
+  }
+  pair.addEventListener('click',e=>{
+    const button=e.target.closest('button')
+    if(!button)return
+    if(button.dataset.enlarge)reader.enlarge(button.dataset.enlarge)
+    if(button.dataset.focus){
+      state.focus=button.dataset.focus
+      focus()
+      get('pairFeature').hidden=true
+      reader.update(rooms.find(r=>r.id===state.room))
+      document.dispatchEvent(new CustomEvent('house-view'))
+      get('viewLabel').href='schemes.pdf'
+      get('viewLabel').textContent='下载全屋图册 ↓'
+    }
+  })
+  function compare(room,readingList){
+    const d=studyFor(room.id,state), shared=!d
+    pair.classList.toggle('oneDrawing',shared)
+    get('pairFocus').hidden=shared
+    get('pairFeature').hidden=true
+    focus()
+    get('pairMaps').innerHTML=(shared?['A']:['A','B']).map(scheme=>{
+      const options={...state,scheme,paired:true}
+      const caption=shared?'两案共用 · '+room.name:scheme+'　'+plans[scheme].name
+      return '<figure data-drawing="'+scheme+'"><figcaption><b>'+caption+'</b>'+
+        '<button data-enlarge="'+scheme+'" aria-label="放大'+caption+'">放大 ⤢</button></figcaption>'+
+        window.planAtlas.svg(options,false)+(shared?'':'<p>'+d[scheme]+'</p>')+'</figure>'
+    }).join('')
+    const rows=figures(room.id,state)
+    const comparison=shared?
+      '<p>两案共用这一张'+room.name+'图。当前布局与尺寸同步，切到任一方案可继续查看分项。</p>'+
+      '<p>'+room.trial+'</p><p><b>待核对　</b>'+room.next+'</p>':
+      '<p>'+d.note+'</p><table><caption>'+room.name+'对照 · 尺寸单位 mm</caption>'+
+      '<thead><tr><th scope="col">比较项</th><th scope="col">方案 A</th><th scope="col">方案 B</th></tr></thead>'+
+      '<tbody>'+rows.map(([label,a,b])=>'<tr><th scope="row">'+label+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table>'
+    get('story').innerHTML='<div class="comparisonStory"><div><span class="stamp">'+room.name+'　/　'+(shared?'两案共用':'同尺对照')+'</span>'+
+      '<h2>'+(d?.title||room.title)+'</h2><p>'+(d?d.next:'保留已讨论的布局和待核项目。')+'</p></div><div>'+comparison+'</div></div>'+readingList(room)
+    get('mapHint').textContent=room.id==='all'?'点图中房间，同步查看两案':shared?'共用一张图':'两图同一范围、同一比例'
+    get('viewLabel').href='schemes.pdf'
+    get('viewLabel').textContent='下载全屋图册 ↓'
+  }
+  function display(room,readingList){
+    const {scheme}=state, comparing=scheme==='compare'
+    const info=plans[scheme], d=studyFor(room.id,state)
+    document.body.dataset.scheme=scheme
+    get('revision').textContent=comparing?'全屋 A / B　·　'+state.alt:info.status+'　/　'+info.source+'　·　'+state.alt
+    document.querySelector('.title h1').textContent=comparing?'全屋方案对照':'全屋 '+scheme+'　'+info.name
+    get('roomPick').value=room.id
+    for(const link of bar.querySelectorAll('a')){
+      const key=link.dataset.scheme
+      link.href=reader.link(false,key)
+      if(key===scheme)link.setAttribute('aria-current','page')
+      else link.removeAttribute('aria-current')
+    }
+    pair.hidden=!comparing
+    get('compareLink').hidden=comparing||!d
+    get('compareLink').textContent=d&&!comparing?d[scheme]:''
+    if(comparing){
+      compare(room,readingList)
+    }else{
+      get('pairMaps').replaceChildren()
+      if(scheme==='B'){
+        if(room.id==='dining'){
+          const piano=window.pianoFit(state), bar=state.scene==='bar'
+          const lead=bar?'桌沿到琴角约 '+piano.toBody:'东南椅到琴角约 '+window.houseSchemes.dailyGaps().piano
+          get('pianoResult').textContent=lead+' · '+piano.name+'，桌沿到凳角'+piano.clearance+' mm'
+          get('pianoNote').textContent=bar?'琴凳按 554 × 300 试摆，起身时还要留出人的位置。':'琴角按最近的两个外角量斜距。东侧两椅有人时，需试走玄关到客厅。'
+          get('viewLabel').href=bar?'topics/living/kitchen-15.html?v=pair500#pair':window.houseSchemes.sources.dining
+          get('viewLabel').textContent=bar?'吧台与两只成品柜 ↗':'四人桌位与冰箱开门 ↗'
+        }
+        if(room.id==='balcony'){
+          get('viewLabel').href=window.houseSchemes.sources.balcony
+          get('viewLabel').textContent='B · 琴与沙发间距 ↗'
+        }
+        get('tableInfo').textContent='桌心距入户线 1980 · 冰箱北扇开 90°，门尖至桌沿约 '+doorGap({...state,scene:'bar'})+' mm'
+      }else if(state.cold!=='inside'&&['all','entry','dining','kitchen','living','hall'].includes(room.id)){
+        get('compareLink').textContent='正在试摆 A 的门外冰箱，餐边柜长 '+state.cold+'。切换到同尺对照可回看 A 原图。'
+      }
+    }
+    document.dispatchEvent(new CustomEvent('house-view',{detail:{scheme}}))
+  }
+  return {display}
+}

@@ -48,7 +48,8 @@
     u.searchParams.delete('v')
     return u.href
   }
-  const primary = current ? index('#updates') : site.plan(room)
+  const primary = current ? index('#updates') :
+    path==='topics/living/kitchen-15.html' ? 'current.html?scheme=B&view=plan&dims=1#kitchen' : site.plan(room)
   taken.add(key(absolute(primary)))
   for(const a of tools.querySelectorAll('a'))taken.add(key(a.href))
   const local=replace?[...old.querySelectorAll('a[href]')]:[]
@@ -131,12 +132,38 @@
   <dialog aria-label="全站目录">
     <div class="row"><b>全站目录</b><button aria-label="关闭目录">×</button></div>
     <div class="jump">${[...panes,['全站搜索','index.html#search']].map(([label,href])=>link(href,label)).join('')}</div>
+    <h3>全屋方案</h3>
+    <div class="jump">${link('current.html?scheme=A&view=plan#all','A · U 型')}${link('current.html?scheme=B&view=plan#all','B · 一字型')}${link('current.html?scheme=compare&view=plan#all','同尺对照')}${link('schemes.pdf','全屋图册 ↓')}</div>
     <details><summary>按专题找方案</summary>
     <div class="jump">${site.groups.map(g=>link(index(site.url(g.id)),g.name)).join('')}</div>
     </details><details><summary>按空间看图</summary>
     <div class="jump">${site.spaces.map(([id,name])=>link(site.plan(id),name)).join('')}</div>
   </details></dialog>`
   const dialog=shadow.querySelector('dialog')
+  if(current){
+    // The reader has a second room picker in the shared site menu. Keep its
+    // destinations aligned even for a middle-click or when opening a new tab.
+    const destinations=[...shadow.querySelectorAll('a')].map(a=>[a,new URL(a.href)])
+    function syncReader(){
+      const scheme=document.body.dataset.scheme
+      if(!['A','B','compare'].includes(scheme))return
+      const incoming=new URLSearchParams(location.search)
+      for(const [a,origin] of destinations){
+        const target=new URL(origin)
+        if(target.pathname===root.pathname+'index.html'){
+          target.searchParams.set('scheme',scheme)
+        }else if(target.pathname===root.pathname+'current.html'&&!origin.searchParams.has('scheme')){
+          target.searchParams.set('scheme',scheme)
+          for(const key of ['focus','scene','table','sofa','tvshift','drape','seat','fold','beams','route','dims']){
+            if(incoming.has(key))target.searchParams.set(key,incoming.get(key))
+          }
+        }else continue
+        a.href=target.href
+      }
+    }
+    document.addEventListener('house-view',syncReader)
+    syncReader()
+  }
   if(tools.children.length){
     shadow.querySelector('.end').before(tools)
     if(!round && tools.querySelector('.pdf'))tools.setAttribute('data-book','')

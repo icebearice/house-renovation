@@ -4,14 +4,17 @@ function planReader(preview, redraw) {
   const options = {alt:preview, legacy:false, thin:false, tub:true, wall:'bath'}
   function restore() {
     const query = new URLSearchParams(location.search)
+    const scheme=window.houseSchemes.parse(query.get('scheme'))
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
+      scene:query.get('scene')==='bar'?'bar':'daily',
+      scheme,focus:scheme==='compare'&&query.get('focus')==='B'?'B':'A',
       tableFold:query.get('table')==='fold',
       tvshift:parking.shift,drape:parking.curtain,
       sofa:query.get('sofa')==='100'?100:0,
       seat:['park','play','rise'].includes(query.get('seat'))?query.get('seat'):'south',
       bar:'long',
-      cold:window.coldLine?.(query.get('cold') || 'inside').key,
+      cold:scheme!=='A'?'inside':window.coldLine?.(query.get('cold') || 'inside').key,
       dims:['0','1'].includes(query.get('dims')) ? query.get('dims') === '1' : null,
       beams:query.get('beams')==='1', fold:query.get('fold') === '1', route:query.get('route') === '1',
       valetSite:query.get('site') === 'far' ? 'far' : 'near',
@@ -21,7 +24,7 @@ function planReader(preview, redraw) {
   }
   restore()
 
-  function link(explicit) {
+  function link(explicit,scheme=options.scheme) {
     const url = new URL(location.href)
     if (explicit) {
       // Copy only view parameters, without tracking strings from an incoming link.
@@ -33,13 +36,15 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
+      scene:options.scene==='bar'?'bar':'',
+      scheme,focus:scheme==='compare' && (options.scheme==='B'||options.focus==='B') && 'B',
       wall:'',table:options.tableFold?'fold':'',sofa:options.sofa||'',
       tvshift:options.tvshift===280?'':String(options.tvshift),
       decor:'',
       drape:options.drape===200?'':String(options.drape),
       sofawidth:'',
       piano:'',seat:options.seat!=='south'?options.seat:'',
-      cold:options.cold,bar:options.bar!=='long' && options.bar,
+      cold:scheme==='A'&&options.cold!=='inside'&&options.cold,bar:options.bar!=='long' && options.bar,
       opt:explicit || url.searchParams.get('view')==='plan' ? preview : '',
       dims:options.dims == null ? (explicit ? String(Number(options.room !== 'all')) : '') : String(Number(options.dims)),
       beams:options.beams && '1', fold:options.fold && '1', route:options.route && '1',
@@ -76,7 +81,7 @@ function planReader(preview, redraw) {
     const name=preview
     byId('viewLabel').textContent='南缸与挂架详图 ↗'
     byId('viewLabel').href='robe65.html?v=sf65'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
-    byId('zoomLabel').textContent = room.name
+    byId('zoomLabel').textContent = zoomCaption()
     byId('zoomTitle').textContent = name+' · 北 ↑'
     byId('fit').textContent = '适应'
     byId('fit').title = '显示完整选区'
@@ -110,12 +115,18 @@ function planReader(preview, redraw) {
       zoom.scrollTo(x * svg.clientWidth - zoom.clientWidth/2, y * svg.clientHeight - zoom.clientHeight/2)
     }
   }
-  byId('enlarge').onclick = () => {
+  let zoomScheme
+  const zoomCaption = () => (options.scheme==='compare' && !window.houseSchemes.differences[options.room]?'两案共用':'方案 '+(big.open?zoomScheme:options.scheme))+' · '+byId('areaName').textContent
+  const zoomPlan = () => window.planAtlas.svg({...options,scheme:zoomScheme,paired:options.scheme==='compare'}, true)
+  function enlarge(scheme) {
+    zoomScheme=scheme
     byId('bigFeature').hidden=true
-    zoom.innerHTML = window.planAtlas.svg(options, true)
+    zoom.innerHTML = zoomPlan()
     big.showModal()
+    byId('zoomLabel').textContent=zoomCaption()
     resize(1, true)
   }
+  byId('enlarge').onclick = () => enlarge(options.scheme)
   byId('fit').onclick = () => resize(1)
   byId('smaller').onclick = () => resize(factor / 1.4)
   byId('larger').onclick = () => resize(factor * 1.4)
@@ -130,9 +141,9 @@ function planReader(preview, redraw) {
   }
   function refreshZoom(){
     const width=zoom.querySelector('svg').style.width, x=zoom.scrollLeft, y=zoom.scrollTop
-    zoom.innerHTML=window.planAtlas.svg(options, true)
+    zoom.innerHTML=zoomPlan()
     zoom.querySelector('svg').style.width=width
     zoom.scrollTo(x,y)
   }
-  return {options, update, restore, refreshZoom}
+  return {options, update, restore, refreshZoom, link, enlarge}
 }

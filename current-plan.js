@@ -17,7 +17,8 @@ window.bathGain=(d,wall)=>{
 }
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
- const shift=[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
+ const other=opt.scheme==='B'
+ const shift=other?window.houseSchemes.layout.tvShift:[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
  // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
  const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
  const wall=4283,door=7271,start=4303-shift,end=start+1720
@@ -27,28 +28,32 @@ window.westFit=(opt={})=>{
  // South to north, as viewed from the sofa.
  const stacks=[2]
  const turn=[[3160,3580],[4810,3580],[5060,3640],[5210,3880],[5260,4120],[5320,4400],[5510,4670]]
- const chair=window.diningTable.seats[1]
+ const chair=window.mealFit(opt).seats[1]
  const corner=Math.round(Math.hypot(chair[0]-4859,Math.max(0,start-chair[3])))
- return {turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,
+ return {ornament:other?window.houseSchemes.layout.ornament:null,turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,
    over:wall-start,neck:start-3180,tail:door-bottom,spare,
    unit:[w,d,h].join(' × '),size:[w,d,h*2].join(' × ')}
 }
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
  const width=2400,depth=1000
- const back=7870-gap,front=back-depth,top=4200,bottom=top+width
+ const back=7870-gap,front=back-depth,top=opt.scheme==='B'?window.houseSchemes.layout.sofaY:4200,bottom=top+width
  const center=(top+bottom)/2,carCenter=window.westFit(opt).center
- return {gap,width,depth,top,bottom,center,back,front,seats:2,
+ return {sideY:bottom+235,gap,width,depth,top,bottom,center,back,front,seats:2,
    size:width+' × '+depth,clear:front-4859,balcony:7271-bottom,offset:center-carCenter}
 }
 // Only enable the deeper buffet in the live overview. Keep archive coordinates intact.
 const currentBuffet400=typeof document!=='undefined' && !!document.currentScript?.hasAttribute('data-buffet400')
 // Both dining seats are occupied, with a 450 wide × 500 deep footprint from the rim.
 window.mealFit=(opt={})=>{
- const x=currentBuffet400?5960:5860,y=2880,r=600,w=450,d=500
- const folded=!!opt.tableFold,half=folded?450:r
+ const daily=opt.scheme==='B'&&opt.scene!=='bar'
+ const [x,y]=opt.scheme==='B'?window.houseSchemes.layout[daily?'daily':'table']:[currentBuffet400?5960:5860,2880]
+ const r=600,w=450,d=500
+ const folded=daily||!!opt.tableFold,half=folded?450:r
  const west=x-half,east=x+half,north=y-r,south=y+r
- const seats=[[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
+ const seats=daily?
+   [west-d,east].flatMap(left=>[y-250,y+250].map(cy=>[left,cy-w/2,left+d,cy+w/2])):
+   [[west-d,y-w/2,west,y+w/2],[x-w/2,south,x+w/2,south+d]]
  const distance=(a,b)=>{
   const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
   if(folded&&Math.abs(r*dx/len)>half){
@@ -58,24 +63,24 @@ window.mealFit=(opt={})=>{
   }
   return {mm:Math.round(len-r),from:[x+r*dx/len,y+r*dy/len],to:[a,b]}
  }
- return {x,y,r,folded,west,east,north,south,seats,distance}
+ return {x,y,r,daily,folded,west,east,north,south,seats,distance}
 }
 window.diningTable=window.mealFit()
 window.pianoFit = (opt={}) => {
  const gap=0 // Piano back fixed to the east wall in the plan.
  const state=['park','play','rise'].includes(opt.seat)?opt.seat:'south'
  const length=1550,depth=650,bench=300,span=554,wall=7870,table=window.mealFit(opt)
- const rear=wall-gap,front=rear-depth,top=2500,bottom=top+length
+ const rear=wall-gap,front=rear-depth,top=opt.scheme==='B'?window.houseSchemes.layout.pianoY:2500,bottom=top+length
  const reach={south:150,park:150,play:350+bench,rise:350+bench+150}[state]
  const left=front-reach, north=(top+bottom-span)/2+(state==='south'?400:0)
  // Nearest point is the north-west corner of the bench in all four positions.
  const diagonal=table.distance(left,north),toBench=diagonal.mm
- const toBody=front-table.east,parked=state==='south'||state==='park'
+ const toBody=opt.scheme==='B'?table.distance(front,top).mm:front-table.east,parked=state==='south'||state==='park'
  const pinch=Math.min(toBody,toBench)
  // A 600-wide test strip, only drawn where it clears every object including seated diners.
  const revisedLane=table.folded?[[6760,2400],[6750,2910],[6750,3270],[6680,3460],[6500,3700]]:
   [[6880,2480],[6870,2880],[6858,3020],[6820,3170],[6760,3320],[6660,3465],[6500,3650]]
- const lane=currentBuffet400?(parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],...revisedLane,[6500,4020],[6420,4250],[6140,4670],[5510,4670]]:null):parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
+ const lane=opt.scheme==='B'?null:currentBuffet400?(parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],...revisedLane,[6500,4020],[6420,4250],[6140,4670],[5510,4670]]:null):parked&&pinch>=600?[[7275,0],[7040,520],[7010,1500],[6820,2200],
     ...(state==='park'?[[6765,2730],[6765,3200],[6650,3580]]:
       [[6840,2880],[6818,3100],[6715,3398]]),
     [6480,3900],[6420,4250],[6140,4670],[5510,4670]]:null
@@ -88,8 +93,8 @@ window.pianoFit = (opt={}) => {
 window.drinkStation = (cold,variant,wall,opt={}) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
-  const depth=short?450:clear?0:currentBuffet400?400:300, length=short?900:clear?0:cold.side
-  const top=cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
+  const depth=short?450:clear?0:currentBuffet400?400:300, length=opt.scheme==='B'?1000:short?900:clear?0:cold.side
+  const top=opt.scheme==='B'?window.houseSchemes.layout.buffet[1]:cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
   const t=window.mealFit(opt),near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
   return {key,short,clear,top,bottom,edge,back,length,depth,chair:t.seats[0][0]-edge,gap:near.mm,
     ex:near.from[0],ey:near.from[1], label:clear?'留空对照':short?'咖啡柜':'餐边柜',
@@ -182,7 +187,8 @@ window.drawCurrentPlan = function(options={}){
  const westPack=window.westFit(options)
  const study=options.eastStudy
  // 厨房 11 仅在无标注的对照底图替换北排、厨房与餐边柜。
- const north=options.atlas && options.northTrial
+ const branch=options.atlas && options.scheme==='B'
+ const north=branch || (options.atlas && options.northTrial)
  const cold=window.coldLine(study ? "inside" : (options.cold??"inside"))
  const dw=window.diningWall(options,cold)
  const bar=window.drinkStation(cold,study?'long':options.bar,dw,options)
@@ -225,7 +231,8 @@ window.drawCurrentPlan = function(options={}){
  box(0,0,dw.west,2380,"#e9ebe0");box(0,base,bay,2500-base,sand)
  path("M0 0H2190V-1574H6638V0H7870V8443H4294V8391H0Z","none",0,'url(#'+tile+')' )
  // 北侧洗烘、厨房和入户
- if(north)s+=north
+ if(branch)window.schemeDrawings.kitchen({box,oval,path},options)
+ else if(north)s+=north
  else{
  for(const [l,w] of [[2190,650],[2840,650],[3490,800]])box(l,-1574,w,650,pale,9,line,9)
  for(const l of [2515,3165]){oval(l,-1250,218,paper,line);oval(l,-1250,153,'#a0bfb6')}
@@ -290,13 +297,16 @@ window.drawCurrentPlan = function(options={}){
   rect(bowl,'#486f69',180)
   box(bowl[0]+55,bowl[1]+55,bowl[2]-bowl[0]-110,bowl[3]-bowl[1]-110,aqua,125)
   if(alt.ledge)rect(alt.ledge,'#cc9650')
-  rect(sink,teal,18)
-  box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
-  for(const j of (dw.bath?[425,1175]:[375,1125]))oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
+  if(!branch){
+   rect(sink,teal,18)
+   box(sink[0]+39,sink[1]+39,sink[2]-sink[0]-78,sink[3]-sink[1]-78,aqua,28)
+   for(const j of (dw.bath?[425,1175]:[375,1125]))oval(id==='C'?j:4080,id==='C'?1080:sink[1]+j,32,wood)
+  }
   for(const z of [...alt.parts,...alt.walls,...alt.room,...dw.parts])rect(z)
   if(alt.source===65){
    path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')
-   path('M4145 1460V2760','#325c81',23)
+   if(branch)window.schemeDrawings.basin({box,oval,path})
+   else path('M4145 1460V2760','#325c81',23)
    if(id==='65A')rect(alt.stack,'#9d3c5a',6)
    else{
     rect(window.northPassage.stack,'#9d3c5a',6)
@@ -404,21 +414,26 @@ window.drawCurrentPlan = function(options={}){
   box(bar.back+340,1730,60,300,'#81918a',10)
   box(bar.back+30,2305,350,250,'#f1e6cc',18,line)
  }
+ const couch=window.sofaFit(options)
  if(!study){
    s+='<g data-key="rug"><title>地毯试铺 1600 × 2400</title>'
-   box(5570,4200,1600,2400,'#d5b493',23,'#ae8660',9)
-   box(5620,4250,1500,2300,'#efe0c6',15,'#fbf3df',13)
-   box(5660,4290,1420,2220,'#ead9be',9,'#b9946b',6)
-   for(let k=0;k<28;k++)path('M'+(5600+k*56)+' 4200v-22m0 2422v22','#bd986b',9)
+   box(5570,couch.top,1600,2400,'#d5b493',23,'#ae8660',9)
+   box(5620,couch.top+50,1500,2300,'#efe0c6',15,'#fbf3df',13)
+   box(5660,couch.top+90,1420,2220,'#ead9be',9,'#b9946b',6)
+   for(let k=0;k<28;k++)path('M'+(5600+k*56)+' '+couch.top+'v-22m0 2422v22','#bd986b',9)
    s+='</g><g data-key="tea-side"><title>圆边几 · 试摆 Ø350</title>'
-   oval(7330,6835,175,'#914428','#763b27',8)
-   oval(7330,6835,152,'#c9673a','#efa676',8)
-   oval(7370,6805,48,'#ffefd9','#84482d',5)
-   oval(7370,6805,34,'#633924')
+   oval(7330,couch.sideY,175,'#914428','#763b27',8)
+   oval(7330,couch.sideY,152,'#c9673a','#efa676',8)
+   oval(7370,couch.sideY-30,48,'#ffefd9','#84482d',5)
+   oval(7370,couch.sideY-30,34,'#633924')
    s+='</g>'
  }
  const meal=window.mealFit(options),piano=window.pianoFit(options)
- if(options.room==='dining'&&piano.lane){
+ if(branch && options.room==='dining' && options.dims!==false){
+  path('M4960 2755A425 425 0 0 0 5385 2330H4960','#a64729',14,'#e59a592e','35 18')
+  path('M4960 2330H5385','#a64729',22)
+ }
+ if(options.room==='dining'&&piano.lane&&!options.paired){
   const d='M'+piano.lane.map(a=>a.join(' ')).join('L')
   s+='<g data-key="walk-strip" fill="none" stroke-linejoin="round" stroke="#328479"><path d="'+d+'" stroke-width="600" opacity=".16"/><path d="'+d+'" stroke-width="13" stroke-dasharray="45 26"/></g>'
   const [x,y]=piano.lane.at(-4)
@@ -435,8 +450,12 @@ window.drawCurrentPlan = function(options={}){
  s+='</g>'
  }
  // Each chair is drawn in use with the same human footprint in both views.
- for(const [x,y,a,c] of [[meal.west,meal.y,90,'#376c67'],[meal.x,meal.south,0,'#96523b']]){
-  s+='<g class="'+(a===90?'west-seat':'south-seat')+'"><g transform="translate('+x+' '+y+') rotate('+a+')">'
+ const diners=meal.seats.map(([l,t,r,b],i)=>{
+   if(!meal.daily&&i===1)return [(l+r)/2,t,0,'#96523b']
+   return i<2?[r,(t+b)/2,90,'#376c67']:[l,(t+b)/2,-90,'#96523b']
+ })
+ for(const [x,y,a,c] of diners){
+  s+='<g class="'+(a===90?'west-seat':a===-90?'east-seat':'south-seat')+'"><g transform="translate('+x+' '+y+') rotate('+a+')">'
   box(-220,5,440,490,pale,70,line)
   box(-208,421,416,66,'#8f593c',30)
   oval(0,-167,99,paper,line,8);oval(0,-167,70,'#f2e7d1')
@@ -450,9 +469,8 @@ window.drawCurrentPlan = function(options={}){
  box(piano.left,piano.north,piano.bench,piano.span,'#835c44',35)
  box(piano.front,piano.top,piano.depth,piano.length,'#654335',27)
  const ivory=piano.front+30
- box(ivory,2630,185,1290,paper,12)
- for(let i=0;i<42;i++){box(ivory,2640+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(ivory+80,2633+i*30,105,14,W)}
- const couch=window.sofaFit(options)
+ box(ivory,piano.top+130,185,1290,paper,12)
+ for(let i=0;i<42;i++){box(ivory,piano.top+140+i*30,185,5,W);if([1,2,4,5,6].includes(i%7))box(ivory+80,piano.top+133+i*30,105,14,W)}
  box(couch.front,couch.top,couch.depth,couch.width,"#343b36",119)
  const pitch=(couch.width-220)/couch.seats
  for(let i=0;i<couch.seats;i++)box(couch.front+40,couch.top+123+i*pitch,734,pitch-26,'#555b52',97)
@@ -476,10 +494,10 @@ window.drawCurrentPlan = function(options={}){
   s+='</g>'
  }else{
   const q=westPack
-  s+='<g data-key="curtain-strip"><title>窗帘试留 200</title>'
+  s+='<g data-key="curtain-strip"><title>窗帘试留 '+q.curtain+'</title>'
   box(4294,q.line,3576,q.curtain,'#d8c0a980')
   path('M4294 '+q.line+'H7870','#967b5a',11,'none','50 24')
-  s+='</g><g data-key="chest"><title>一列两只叠放，阳台侧留空。组合最大外廓 '+q.size+'</title>'
+  s+='</g><g data-key="chest"><title>一列两只叠放。组合最大外廓 '+q.size+'</title>'
   for(const [i,count] of q.stacks.entries()){
     const y=q.bottom-(i+1)*q.w
     s+='<g data-stack="'+count+'"><title>'+'两只叠放'+' · 高 '+(count*q.h)+'</title>'
@@ -487,6 +505,11 @@ window.drawCurrentPlan = function(options={}){
     box(q.left+12,y+12,q.d-49,q.w-24,'#ad704c',5)
     path('M'+(q.right-18)+' '+(y+26)+'v508','#d0a77d',10)
     s+='</g>'
+  }
+  if(q.ornament){
+    const [x,y,x2,y2]=q.ornament
+    box(x,y,x2-x,y2-y,'#cd945a',43,'#895232',9)
+    oval((x+x2)/2,(y+y2)/2,64,'#885438','#f4d1a5',8)
   }
   if(q.spare<0)box(q.left,q.line,q.d,-q.spare,'#cb4927aa')
   s+='</g>'
@@ -638,7 +661,9 @@ window.drawCurrentPlan = function(options={}){
    const stool=window.pianoFit(options)
    const via=stool.lane?.slice(3).map(a=>a.join(' ')).join('L')
    const back=via?'L'+via+'L'+westPack.turn.slice(0,-1).reverse().map(p=>p.join(' ')).join('L')+'L2870 3680':''
-   const trace=(alt?'M2870 3680V2150H2600V-380H5280V1850':'M2870 3680V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1850')+'H6350'+back
+   const trace=branch
+    ? 'M2870 3680V2150H2600V-410H6140V325L7180 1060V2270L6810 2770V4020L6160 4660H5510L'+westPack.turn.slice(0,-1).reverse().map(p=>p.join(' ')).join('L')+'L2870 3680'
+    : (alt?'M2870 3680V2150H2600V-380H5280V1850':'M2870 3680V2420Q2870 2170 2640 1900V-240Q2640 -455 2880 -455H5280Q5500 -455 5500 -250V1850')+'H6350'+back
    path(trace,paper,94);path(trace,"#ac4825",54,'none','100 41')
    if(!alt)for(const a of ['M2450 1050L2650 800L2850 1050','M3820 -630L4060 -455L3820 -280','M5320 690L5500 911L5680 690','M3640 3470L3360 3660L3640 3850'])path(a,'#ac4825',74)
   }

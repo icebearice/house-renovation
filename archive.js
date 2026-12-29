@@ -224,13 +224,13 @@
   for(const [id,name,desc] of spaces)record(name+' · '+desc,plan(id),'全屋 现状 分区 尺寸')
   for(const [title,path] of media)record(title,path,'漫游 影像 视频 MP4')
   for(const row of destinations)record(...row)
-  for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+rooms[id])
+  for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+(rooms[id]||'全屋'))
   // The homepage is intentionally a summary. The full update log lives at #updates.
-  get('version').textContent='平面主图　/　'+preview
+  get('version').textContent='平面设计　/　'+preview
   get('now-summary').textContent=baseline
   get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
   get('lastChange').href=changes[0][3] || plan(changes[0][0])
-  get('lastChange').innerHTML='<span class="tag">正在比较</span><b>'+ (comparison||changes[0][1])+'</b><span class="jump">看方案 ↗</span>'
+  get('lastChange').innerHTML='<span class="tag">最新试排</span><b>'+ (comparison||changes[0][1])+'</b><span class="jump">看方案 ↗</span>'
   const areas = [
     ['入户与家务',['entry','kitchen','utility','hall'],'M5 21h14M7 21V3h10v18M14 12h1'],
     ['客餐厅与阳台',['living','dining','balcony'],'M5 11V7q0-2 2-2h10q2 0 2 2v4M6 19v2m12-2v2M5 19h14q2 0 2-2v-5a2 2 0 0 0-4 0v3H7v-3a2 2 0 0 0-4 0v5q0 2 2 2Z'],
@@ -241,6 +241,36 @@
     '<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+
     (ids.includes('basin')?'<a href="'+plan('wash')+'">'+title+' ↗</a>':title)+'</h3>'+
     ids.map(id=>'<a class="room" href="'+plan(id)+'">'+rooms[id]+'<span>'+spaces.find(row=>row[0]===id)[2]+'</span></a>').join('')+'</section>').join('')
+  // The two thumbnails are crops from the actual drawings, at identical scale.
+  const home=window.houseSchemes
+  for(const a of document.querySelectorAll('#homePlans [data-scheme]')){
+    const scheme=a.dataset.scheme
+    a.href=home.route(scheme)
+    const target=a.querySelector('.planPreview')
+    if(!target)continue
+    target.innerHTML=window.drawCurrentPlan({alt:preview,scheme,atlas:true,mini:true,tileId:'preview'+scheme})
+    target.firstElementChild.setAttribute('viewBox','2070 -1790 4860 5880')
+    target.firstElementChild.setAttribute('focusable','false')
+  }
+  function spaceLinks(value){
+    const scheme=home.parse(value)
+    for(const b of get('homeChoice').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.scheme===scheme)
+    for(const a of get('spaceGrid').querySelectorAll('a'))a.href=home.route(scheme,a.hash.slice(1))
+    get('navPlan').href=home.route(scheme)
+    get('homeBeams').href='current.html?scheme='+scheme+'&view=plan&dims=1&beams=1#plan'
+  }
+  const readChoice=()=>spaceLinks(new URLSearchParams(location.search).get('scheme'))
+  get('homeChoice').addEventListener('click',e=>{
+    const button=e.target.closest('button')
+    if(!button)return
+    const value=button.dataset.scheme, u=new URL(location.href)
+    u.searchParams.set('scheme',value)
+    history.replaceState(history.state,'',u.href)
+    spaceLinks(value)
+  })
+  readChoice()
+  window.addEventListener('pageshow',readChoice)
+  window.addEventListener('popstate',readChoice)
   function menu(host,base,options,key) {
     get(host).innerHTML=options.map(([id,name])=>'<a href="#'+base+'/'+id+'"'+(id===key?' aria-current="page"':'')+'>'+name+'</a>').join('')
   }
@@ -258,7 +288,7 @@
   function topics(id){
     const group=groups.find(g=>g.id===id)||groups[0]
     menu('topicMenu','topics',groups.map(g=>[g.id,g.name]),group.id)
-    const limit=group.id==='kitchen'?2:group.items.length
+    const limit=group.id==='kitchen'?3:group.items.length
     get('selection').innerHTML=heading(group.name,plan(group.room),'看'+(rooms[group.room]||'全屋')+'主图')+
       '<p>'+group.description+'</p>'+group.items.slice(0,limit).map(i=>line(i)).join('')+
       (limit<group.items.length?'<details><summary>早期对照 · '+(group.items.length-limit)+' 项</summary>'+group.items.slice(limit).map(i=>line(i)).join('')+'</details>':'')+
@@ -280,7 +310,7 @@
     const data=groups.find(g=>g.id===key)
     if(key==='files') {
       books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
-        ['beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+        ['schemes.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
           const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
           return item?line(item,true):''
         }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'

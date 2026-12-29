@@ -167,3 +167,57 @@ summary{padding:18px 0;font-weight:600}
   #spaceGrid section{padding:0 8px}.heading>span{max-width:45%;text-align:right}
   #spaceGrid h3{font-size:14px}.hero h1{font-size:31px}.shortcuts span{font-size:11px}.shortcuts a{padding:12px 9px;gap:8px}
 }
+
+/* Home, two whole-home plans with the same north-up crop. */
+.hero .lead{min-width:0;padding:0}
+.hero h1{font-size:clamp(38px,3.65vw,54px);margin:10px 0 8px}
+.hero p{font-size:16px;line-height:1.75;max-width:none}
+.hero figure img{height:clamp(336px,29vw,393px)}
+#homePlans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.homePlan{display:flex;align-items:center;gap:12px;min-width:0;border:1px solid #d4d9cc;border-radius:9px;background:#fffdf6;padding:13px 10px;transition:background-color .2s,border-color .2s}
+.homePlan[data-scheme=B]{border-color:#dfd2c4}
+.homePlan:hover{background:#eef2e8;border-color:var(--pine);color:var(--ink)}
+.homePlan[data-scheme=B]:hover{background:#f6ede1;border-color:var(--clay)}
+.homePlan small,.homePlan b,.homePlan em{display:block;white-space:nowrap}
+.homePlan small{font-size:12px;font-weight:650;color:#276354}
+.homePlan[data-scheme=B] small{color:var(--clay)}
+.homePlan b{font:650 19px/1.45 var(--serif);margin:4px 0}
+.homePlan em{font-style:normal;font-size:13px;color:var(--muted)}
+.planPreview{display:block;width:39%;max-width:83px;flex-shrink:1}
+.planPreview svg{display:block;width:100%;pointer-events:none}
+#homePlans .actions{grid-column:1/-1;margin-top:6px;gap:clamp(15px,2vw,26px)}
+#homeChoice{display:flex;padding:3px;gap:2px;border-radius:8px;background:#eeeae0}
+#homeChoice button{padding:7px 18px;font-weight:600;font-size:14px;min-height:36px;border-radius:6px;white-space:nowrap}
+#homeChoice [aria-pressed=true]{background:var(--pine);color:white}
+#homeChoice [data-scheme=B][aria-pressed=true]{background:#904523}
+@media(min-width:701px) and (max-width:1070px){
+  .hero{grid-template-columns:1fr 1fr;gap:22px}
+  .homePlan{padding:11px 8px;gap:7px}
+  .homePlan b{font-size:17px}.homePlan em,.homePlan small{font-size:12px}
+  .hero p{font-size:15px}
+  #homePlans{gap:8px}.hero .primary{padding:10px 14px;gap:12px}
+  #homePlans .actions{gap:13px}.hero .inline{font-size:13px}
+}
+@media(max-width:700px){
+  .hero figure img{height:clamp(133px,38vw,215px)}
+  .hero h1{font-size:33px;margin:5px 0}
+  .hero p{font-size:14px}
+  #homePlans{gap:8px;margin-top:13px}
+  .homePlan{gap:7px;padding:10px 8px}
+  .homePlan small,.homePlan em{font-size:11px}
+  .homePlan b{font-size:17px;margin:3px 0}
+  #homePlans .actions{gap:19px}
+  #homeChoice button{padding:5px 10px;font-size:13px}
+  #spaces .heading{gap:4px}
+  #spaces h2{font-size:22px}
+  #lastChange b{line-height:1.6}
+}
+@media(max-width:374px){
+  .hero .primary{padding:10px 12px;gap:8px}
+  .hero .inline{font-size:13px}
+  #homePlans .actions{gap:12px}
+  #homeChoice button{padding:4px 7px;font-size:12px}
+  #spaces h2{font-size:19px}
+  .homePlan{gap:5px;padding:8px 5px}.homePlan b{font-size:15px}
+  .homePlan em{font-size:10px}
+}

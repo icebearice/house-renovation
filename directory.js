@@ -19,10 +19,11 @@ window.designDirectory = (() => {
     })
     groups.push({id,name,room,description,items})
   }
-  group('kitchen','厨房与家政','kitchen','全屋图沿用 06 A。厨房 15 对比 U 型与一字型，B 新增双人吧台短坐与用餐试排。',[
-    ['厨房 15 · U 型与一字型','kitchen-15.html',true,'洗烘柜 804 924 原墙 齐平 嵌入式 西式 下沉灶 整排同高 左灶右槽 两端墙 不锈钢 洞洞板 438 出餐 无吊柜 洗碗机 厨房侧抽屉 吧凳收纳 普通凳 折叠吧凳 腿位 200 250 300 350 柜深 600 洗碗机预深 650 通长腿位 250 两人并排 短坐 试坐 咖啡 并排用餐 右席 独立起身 端盘 后退 脚踏 收圆桌 998 1200 斜边 入口 598 成品餐边柜 转角留空 横台 900 餐厅侧外伸 一席 双侧腿位 吧凳 横台 微波炉 空气炸锅 烤箱 嵌入式冰箱 冰箱开门 90度 收桌 备菜 玻璃门 客餐厅','待选'],
+  group('kitchen','厨房与家政','kitchen','A 用厨房 06 A，B 用厨房 15 的一字型和横台。先同尺看两案，再进专题看细节。',[
+    ['厨房同尺对照 · 北排与横台','/current.html?scheme=compare&view=plan&dims=1#kitchen',null,'全屋AB 厨房对比','A / B'],
+    ['厨房 06 A · 直角 U 形，冰箱在内','kitchen.html',true,'双人下厨 电器柜 家政 翻板','全屋 A'],
+    ['厨房 15 · U 型与一字型','kitchen-15.html',true,'四人常驻 钢琴沙发 30 850 成品柜试拼 450 250 1000 400 1148 998 双人吧台 拉丝不锈钢 木柜身 洗烘柜 804 924 原墙 齐平 嵌入式 西式 下沉灶 整排同高 左灶右槽 两端墙 不锈钢 洞洞板 438 出餐 无吊柜 洗碗机 厨房侧抽屉 吧凳收纳 普通凳 折叠吧凳 腿位 200 250 300 350 柜深 600 洗碗机预深 650 通长腿位 250 两人并排 短坐 试坐 咖啡 并排用餐 右席 独立起身 端盘 后退 脚踏 收圆桌 998 1200 斜边 入口 598 成品餐边柜 转角留空 横台 900 餐厅侧外伸 一席 双侧腿位 吧凳 横台 微波炉 空气炸锅 烤箱 嵌入式冰箱 冰箱开门 90度 收桌 备菜 玻璃门 客餐厅','全屋 B'],
     ['厨房 14 · 旧台阶与纵台对照','kitchen-14.html',true,'洗切炒 高低台 门内冰箱 北排 横台 餐边柜 过道 800 选型 左灶 右灶 双人站位 洞洞板 挂板 四面墙 下沉灶 局部下沉 868 同高台 938 嵌入灶 出餐 咖啡','历史'],
-    ['厨房 06 A · 直角 U 形，冰箱在内','kitchen.html',true,'双人下厨 电器柜 家政 翻板','主图采用'],
     ['厨房 13 · 冰箱、深柜与桌位','kitchen-13.html',true,'水槽 750 切配 700'],
     ['厨房 12 · 餐桌北移与客厅空间','kitchen-12.html',true],
     ['厨房 11 · 横台与客厅转角','kitchen-11.html',true,'一字灶 洗漱台嵌柜'],
@@ -39,6 +40,10 @@ window.designDirectory = (() => {
     ['北侧厨餐与洗护四案','/north.html']
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
+    ['餐桌北移 · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 1660 220'],
+    ['四人用餐与冰箱开门','kitchen-15.html?v=pair500#daily',null,'四人常驻 收桌 1700 门扇'],
+    ['B · 钢琴两端各留 30','kitchen-15.html?v=pair500#livingB',null,'摆件 斗柜 沙发 电视车'],
+    ['两只成品柜与双人横台','kitchen-15.html?v=pair500#pair',null,'吧台 不锈钢 1148 998 450 250 400 1000'],
     ['起居与三餐 · 客餐厨试摆','index.html','topics/living/guide.pdf','客厅 钢琴 沙发 绿植 餐厅 家具'],
     ['电视墙 · 一列斗柜与沙发视角','index.html#wall',null,'电视车 电视柜 阳台'],
     ['圆桌收展与餐边柜','fold.html',true,'折叠 1200 钢琴 400'],
@@ -81,6 +86,9 @@ window.designDirectory = (() => {
     ['主卧四案 · 床尾朝向','/bedroom.html',true,'收纳 衣柜']
   ])
   group('whole','全屋与尺寸','all','核对原始户型、梁位、面积和动线。图纸尺寸使用毫米，施工前需复尺。',[
+    ['全屋 A / B · 同尺对照','/current.html?scheme=compare&view=plan#all','schemes.pdf','双方案 全屋AB 同比例 方案对比 全屋对照图册','两案对比'],
+    ['全屋 A · U 型厨房与门内冰箱','/current.html?scheme=A&view=plan#all',null,'方案A 全屋A 06A 65S 纵台','现行主图'],
+    ['全屋 B · 一字型厨房与横台','/current.html?scheme=B&view=plan#all',null,'方案B 全屋B 15B 门外冰箱 成品柜 1148','对照试排'],
     ['原始户型图','/assets/original-floor-plan.png',null,'原始平面图'],
     ['横梁位置与净高','/current.html?view=plan&beams=1&dims=1#plan','beam-guide.pdf','梁底 承重柱 层高 独厕 家政 柜前 原墙 804 924'],
     ['全屋面积与家务动线','/study.html'],

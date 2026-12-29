@@ -3,7 +3,7 @@
 window.westView=(q,dims=true,prefix='west')=>{
  const base=1810,door=240,end=door+q.door-q.wall,c=door+q.tail,tv=c+q.w+q.gap
  const walnut='#533420',ink='#234739',paper='#fffaf0',rust='#a44324',id=prefix
- let s='<svg role="img" aria-label="从沙发看西墙。从左到右为窗帘、两只叠放的斗柜和移动电视。" width="100%" style="display:block;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3620 2170">'
+ let s='<svg role="img" aria-label="从沙发看西墙。从左到右为窗帘、'+(q.ornament?'摆件、':'')+'两只叠放的斗柜和移动电视。" width="100%" style="display:block;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3620 2170">'
  const rect=(x,y,w,h,f,r=0)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'}
  const line=(d,stroke=ink,w=5,fill='none',more='')=>{s+='<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" fill="'+fill+'" '+more+'/>'}
  const txt=(x,y,m,z=92,col=ink,angle=0)=>{s+='<text transform="translate('+x+' '+y+') rotate('+angle+')" font-size="'+z+'" fill="'+col+'" font-weight="600" text-anchor="middle" stroke="'+paper+'" stroke-width="18" paint-order="stroke" dy=".33em">'+m+'</text>'}
@@ -22,6 +22,13 @@ window.westView=(q,dims=true,prefix='west')=>{
   line('M'+x+' 195l-4 1590q'+(fold/2)+' 20 '+fold+' 0L'+(x+fold-2)+' 195','#c4b6a4',4,i%2?'#d9cbbc':'#e8dece')
  }
  line('M'+end+' 195V1810','#9e7653',6,'none','stroke-dasharray="26 19"')
+ if(q.ornament){
+  // Placeholder profile only. The footprint, not the height, is being tested.
+  const x=door+q.door-q.ornament[3]
+  rect(x,base-55,240,55,walnut,12)
+  rect(x+103,base-740,34,710,'#9d5d35',15)
+  line('M'+(x+120)+' '+(base-610)+'q-185 -180 -58 -285q110 -82 128 85q10 90 -70 200Z',walnut,11,'#c08c5d')
+ }
  s+='<g data-unit="two">'
  for(const [a,count] of q.stacks.entries())for(let b=1;b<=count;b++){
   s+='<g data-module="560x400x550" data-side="tv" transform="translate('+(c+a*q.w)+' '+(base-b*q.h)+')">'
