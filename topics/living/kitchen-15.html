@@ -18,11 +18,11 @@
 #fridge{scroll-margin-top:15px} .fridgeCard svg{display:block;width:100%;max-height:386px}.fridgeCard h3{margin:0;font-size:18px}.fridgeCard p{font-size:14px;margin:6px 0}.fridgeCard{background:#fffdf7;border:1px solid #ded8c9;padding:12px;border-radius:14px}
 #drawers,#bar,#gear,#size{scroll-margin-top:16px}.barPair svg,#gearDraw svg,.gearStrip svg{display:block;width:100%;max-height:420px;margin:auto}.barPair h3{margin:0 0 10px}.barPair .box{padding:12px}.barPair .box p{margin:6px 0;font-size:14px}#notes p{margin:8px 0}#notes h3{margin:12px 0 0}.sheet .barPair svg{height:340px}.sheet .gearStrip svg{height:172px}.sheet .barPair p{font-size:14px}.sheet .barFacts{font-size:14px;line-height:1.44}.sheet .barFacts p{margin:4px 0}.sheet .barFacts b{display:block}
 #wideResult table,.sheet table{width:100%}#wideResult td,#wideResult th{font-size:clamp(11px,2.9vw,15px);padding:7px 2px}#wideResult td:first-child,#wideResult th:first-child{width:36%}#wideResult{overflow-x:auto}#emptyChair[hidden],#fullNotes[hidden],#wideNotes[hidden]{display:none}</style></head><body>
-<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-15.pdf?v=bar8" download>十三页图册 ↓</a></header>
+<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-15.pdf?v=bar9" download>十四页图册 ↓</a></header>
 <main><div class="intro"><div class="cap">厨房 15　 /　同尺对照　·　北 ↑　·　mm</div>
 <h1>U 型围合，还是一字排开？</h1>
 <p>A 保留厨房里的冰箱和电器高柜。B 把嵌入式冰箱放在餐边柜旁，灶、切配和单槽在一条线上，横台面向餐厅。B 暂定左灶右槽，不做吊柜。</p>
-<nav class="anchor"><a href="#drawers">通长腿位 250</a><a href="#bar">双侧吧台与电器</a><a href="#plates">两盘试摆</a><a href="#bench">切配尺寸</a><a href="#walls">两面洞洞板</a><a href="#fridge">冰箱开门</a><a href="#numbers">逐项尺寸</a><a href="#choice">怎么选</a></nav></div>
+<nav class="anchor"><a href="#duo">两人并排</a><a href="#drawers">通长腿位 250</a><a href="#bar">双侧吧台与电器</a><a href="#plates">两盘试摆</a><a href="#bench">切配尺寸</a><a href="#walls">两面洞洞板</a><a href="#fridge">冰箱开门</a><a href="#numbers">逐项尺寸</a><a href="#choice">怎么选</a></nav></div>
 <div id="compare">
 <div class="tools"><div class="tabs" id="views"><button data-view="kitchen">厨房</button><button data-view="public">客餐厅</button><button data-view="home">全屋</button></div>
 <div class="tabs" id="tools"><label class="peg"><input type="checkbox" id="pegCheck" checked>B 洞洞板</label><a href="#walls">看两端 ↓</a><label><input id="dims" type="checkbox" checked>尺寸</label><label><input id="open" type="checkbox">开冰箱</label><label><input id="fold" type="checkbox">收桌</label><label><input id="route" type="checkbox">做饭动线</label></div></div>
@@ -53,13 +53,21 @@
 <p><b>面向餐桌</b>以两扇等宽 425 的门估算。定型号后拿开门外廓图复核桌沿、西座和取物站位。先保留冰箱、餐桌与 1500 餐边柜的位置。</p></div></div></section>
 <section id="numbers"><h2>从厨房走到餐厅</h2><div id="matrix"></div>
 <p class="fine">两套都按冰箱 850 × 600，门扇各 425，圆桌前两座分别在西、南。琴凳收在南侧，琴背和 2400 沙发贴东墙。A 门口为图面预留。B 右侧目标净 800，框扇侵入多少，横台同步缩短多少。南座至沙发量纵向投影差。</p></section>
+<section id="duo"><div class="cap">B　/　通长腿位 · 使用对照</div>
+<h2>两个人并排坐，餐边柜移走前后</h2>
+<div class="tabs" id="twins"><button data-twin="use">并排就座</button><button data-twin="park">两凳推入</button><button data-twin="clear">移开凳子</button></div>
+<p class="step" id="twinStatus" aria-live="polite"></p>
+<div class="pair barPair" id="twinPair"></div>
+<div id="twinNotes" class="facts"><p><b>转角留空，方便以后换位置</b>1500 × 400 成品餐边柜独立摆放。西端 400 × 250 不加固定柜、封板或落地支腿，吧台独立承托，端面和地面完整收口。移走餐边柜就能从正面使用这一段。</p>
+<p><b>两把凳放得下，胳膊要试</b>凳脚和脚踏最宽按 400。图中虚线为分到的座位范围，向餐厅侧占 500 深。并排短坐可试，若经常一起吃饭，先按图示间距试用筷子、端碗、起身。</p>
+<p><b>先看桌边，再看座宽</b>餐桌按直径 1200 展开，未扣餐椅。东侧有人时，身后不作通道。移柜只增加西端宽度。框扇侵入量可在<a href="#size">上方调整</a>。</p></div></section>
 <section id="drawers"><div class="cap">B　/　横台向餐厅加深 100</div><h2>横台 1398 × 900，腿位延伸到洗碗机背后</h2>
 <div class="tabs"><b>深 900 · 厨房侧齐平</b><button data-extra="0" data-cabinet="650">整排 650 ＋ 通长 250</button><button data-extra="0" data-cabinet="600">原柜 600 ＋ 腿位 300</button></div>
 <div class="tabs" id="depthModes" style="margin-top:8px"><b>原深 800 · 柜 ＋ 腿位</b><button data-depth="600">600 ＋ 200</button><button data-depth="550">550 ＋ 250</button><button data-depth="500">500 ＋ 300</button><button data-depth="450">450 ＋ 350</button></div>
 <div class="tabs" id="drawerModes" style="margin-top:8px"><button id="emptyChair" data-store="empty">移开凳子看全长</button><button data-store="push">直接推入</button><button data-store="stow">折起收凳</button><button data-store="closed">拉出就座</button><button data-store="drawer">拉开抽屉</button><button data-store="sit">对照 · 两人对坐</button></div>
 <p class="step" id="storeText"></p>
 <div class="pair barPair" id="storagePair"></div>
-<div id="fullNotes" class="facts"><p><b>洗碗机净宽 600，预深 650</b>650 含机身和接管余量，实际进水、排水与电源走向按机型复核。机背、隔板、承托都要避开 250 腿位。</p><p><b>整段通到西端</b>隔板止于柜背。抽屉柜按同一背线试排，毛宽 748。西端餐边柜占正面 400，台下连续 1398，正面可坐 998，均为未扣入口框扇的上限。</p><p><b>一把凳，靠开口中心</b>凳子按 400 × 400，离背板 20，收起露 170。厨房过道和右侧入口各 800，餐边柜与冰箱仍余 54，净空和台面支撑待复尺。</p></div>
+<div id="fullNotes" class="facts"><p><b>洗碗机净宽 600，预深 650</b>650 含机身和接管余量，实际进水、排水与电源走向按机型复核。机背、隔板、承托都要避开 250 腿位。</p><p><b>整段通到西端</b>隔板止于柜背。抽屉柜按同一背线试排，毛宽 748。西端成品餐边柜可移走，转角留空。原位占正面 400，台下连续 1398，正面可坐 998，均为未扣入口框扇的上限。</p><p><b>单人对照 · 靠开口中心</b>凳子按 400 × 400，离背板 20，收起露 170。厨房过道和右侧入口各 800，餐边柜与冰箱仍余 54，净空和台面支撑待复尺。</p></div>
 <div id="wideNotes" class="facts"><p><b>向南加深，厨房过道不动</b>沿用北排 650、灶前 800、家政过道 800。厨房侧台边、柜面与玻璃线不动，南沿外伸 100。家政口原图 804，按净 800 控制。</p><p><b>餐边柜与冰箱余 54</b>1500 × 400 餐边柜顺移 100，桌心和冰箱不动。54 是图面余量，待核收口与安装缝。老图灶前 924 与新台合用会差 70。</p><p><b>凳子不动，外露少 100</b>凳子按 400 × 400，离柜背 20。柜深保留 600，台边多盖住 100，凳脚位置不变。300 悬挑的承托、净空及隔断做法待核。</p></div>
 <div id="wideResult"></div>
 <div id="previousNotes"><div id="deepNotes" class="facts"><p><b>600 ＋ 200 · 优先收纳，待试坐</b>左右柜背可按同一条线试排。600 从厨房侧台边量至餐厅侧柜背，包含收口和面板。柜位毛宽 748，实际抽深取决于导轨和背板。</p><p><b>多出 100 能放什么</b>若抽内净深达到 480，直径 260 的餐盘与 200 的碗可前后排，余 20。若净深不足，试左右排。先核常用餐具和导轨，再决定是否值得多占腿位。</p><p><b>用一块纸板试坐</b>在台边向内 200 竖放纸板，模拟柜背。按 900 台高、650 座高，试端碗、前倾和起身。若膝盖顶住或手肘够不到台面，纸板再往里移 50。</p></div>
@@ -93,7 +101,7 @@
 <p>两案均保留北侧洄游、家政入口和厨房隔断。B 按家政侧两列各 650、分隔 70 试排，清洁柜借深、玻璃线北移 124 后西端与墙头收口、两处玻璃门净宽、烟机位置、燃气管线和电器安装图都待核。</p>
 </div></section>
 
-<footer class="line"><a href="kitchen.html">06 A 基准 ↗</a><a href="kitchen-14.html">厨房 14 · 旧版对照 ↗</a><a href="kitchen-15.pdf?v=bar8">图册 ↗</a></footer></main>
+<footer class="line"><a href="kitchen.html">06 A 基准 ↗</a><a href="kitchen-14.html">厨房 14 · 旧版对照 ↗</a><a href="kitchen-15.pdf?v=bar9">图册 ↗</a></footer></main>
 <dialog id="dialog"><div class="line"><strong id="zoomTitle"></strong><button id="closeZoom">关闭</button></div><div id="zoom"></div></dialog><div id="print"></div>
 <script src="../../current-plan.js?v=k14"></script><script>const tea='#93b6ad'
 const $=id=>document.getElementById(id)
@@ -144,8 +152,7 @@ function pegMark(home,d){
  return s
 }
 function island(frame=0,total=800){
- const edge=total+1500
- return '<path d="M4360 0H'+(5758-frame)+'V'+total+'H4760V'+edge+'H4360Z" fill="#e4b37e" stroke="#9c633e" stroke-width="12"/>'+line('M4360 '+total+'h400','#9c633e',9,'35 18')+line('M4760 '+total+'h'+(998-frame),'#08775e',35)+(total>800?line('M4360 800h'+(1398-frame),'#93592a',10,'27 17'):'')
+ return rect(4360,0,1398-frame,total,'#e4b37e','#9c633e')+rect(4360,total,400,1500,'#cd9367','#855535')+line('M4760 '+total+'h'+(998-frame),'#08775e',35)+(total>800?line('M4360 800h'+(1398-frame),'#93592a',10,'27 17'):'')
 }
 function plan(k,v,o){
  const b=k==='B',kit=v==='kitchen',home=v==='home',d=o.dims&&!home
@@ -185,7 +192,7 @@ function plan(k,v,o){
    }else if(d)s+=dim(6350,-shift,o.aisle,true,blue,132)+dim(5758,263-shift,800,false,blue,136)+dim(3290,-120,804,true,blue,114)
   }
   tag(4660,fy+425,b?'嵌入冰箱':'冰箱',142,-90)
-  tag(4560,bar+750,d?'柜 1500 × 400':'餐边柜',132,-90)
+  tag(4560,bar+750,d?(b?'成品柜 1500 × 400':'柜 1500 × 400'):'餐边柜',120,-90)
   if(b){
    tag(4660,258-shift,'洗碗机',112)
    tag(5350-o.frame/2,239-shift,d?(1398-o.frame)+' × '+total:'横台',105)
@@ -347,12 +354,46 @@ function metrics(o){
  const rows=[['水槽成品','750 × 480','750 × 480'],['连续切配',600,800],['灶左盛盘',619,438],['灶面宽',860,860],['灶右相邻','转角 719¹','切配 800'],['入口毛宽',868,800+o.frame],['台边至桌沿',m.distance(5860,1456).mm,p(5758-o.frame,o.aisle-124+(o.total||800)-800)],['厨房内过道',948,o.aisle],['洗切 / 灶高','860 / 800','同高 · 暂 840'],['万能台','1030 × 650',(1398-o.frame)+' × '+(o.total||800)],['冰箱开门²','道内余 523','距桌 '+p(5385,2330)],['柜前至桌',o.fold?750:600,o.fold?750:600],['桌沿至琴身',o.fold?810:660,p(7220,2500)],['桌沿至玄关柜',m.distance(7370,2350).mm,o.fold?1060:910],['南座至沙发',220,1120],['转角至电视车',843,843]]
  return '<table><thead><tr><th>单位 mm</th><th>A · U 型</th><th>B · 一字型</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="fine">¹ A 灶右 719 包含 650 转角高台，低台只余 69。² 开到 90° 的局部几何距离，未扣门厚与拉手。B 西座与冰箱、餐桌的距离，需实测取物和抽屉。</p>'
 }
+let twinState='use'
+function twoFit(frame,moved){
+ const span=1398-frame,start=moved?0:400,opening=span-start,each=opening/2
+ return {span,start,opening,each,free:opening-800,between:each-400,table:mealFit().distance(4260+span,2176).mm}
+}
+function twinArt(frame,moved,state){
+ const {span,start,opening,each,between,table}=twoFit(frame,moved)
+ const seated=state==='use',pushed=state==='park'
+ let s=rect(0,0,span,650,'#e7c69a',ink)+rect(0,0,600,650,'#9bbeb4',ink)+rect(600,0,50,650,'#946642')
+ s+=label(300,259,'洗碗机',89)+label(300,413,'预深 650',75)+label(650+(span-650)/2,315,'抽屉柜',92)
+ s+=rect(0,650,span,250,'#c6e2d5',ink)+rect(0,650,400,250,'#ffe3a7',ink)
+ if(!pushed)s+=label(200,775,'留空',73)+label(400+opening/2-(moved?200:0),775,'腿深 250',79)
+ if(!moved)s+=rect(0,900,400,804,'#c68f68',ink)+label(200,1280,'成品餐边柜',82,ink,-90)
+ s+=dim(0,-116,span,false,ink,89)+dim(-95,900,250,true,blue,72)
+ if(state!=='clear')for(const i of [0,1]){
+  const x=start+each*(i+.5),y=seated?1150:870
+  if(seated)s+=rect(x-each/2,900,each,500,'#86aaa627')+'<rect x="'+(x-each/2)+'" y="900" width="'+each+'" height="500" stroke="'+blue+'" stroke-width="7" fill="none" stroke-dasharray="27 18"/>'
+  s+=rect(x-200,y-200,400,400,'#bb8054',ink,54)+rect(x-158,y-158,316,316,'#e2b584',ink,38)+label(x,y,'400',78)
+  s+=dim(x-each/2,1510,each,false,blue,74)
+ }
+ s+=line('M0 900H'+span,blue,10,'27 17')
+ const arc=mealFit().distance(4260+span,2176)
+ s+='<circle cx="1600" cy="2104" r="600" fill="#deb382" stroke="#9c633e" stroke-width="9"/>'+label(1450,1845,'圆桌',70)
+ s+=dim(start,1750,opening,false,ink,87)
+ if(seated)s+=line('M'+span+' 1400L'+(arc.from[0]-4260)+' '+(arc.from[1]-776),red,19)
+ const note=seated?'每人 '+each+'，东侧座位距桌沿约 '+table+'。':pushed?'两凳相隔 '+between+'，两侧各余 '+between/2+'。凳脚外露 170。':'腿位连续 '+span+'，正面可坐 '+opening+'。'
+ return '<div class="box"><h3>'+(moved?'移走后':'餐边柜原位')+' · 正面 '+opening+'</h3><svg viewBox="-205 -245 1970 2230" width="100%" role="img" aria-label="开口 '+opening+'，每人 '+each+'">'+s+'</svg><p>'+note+'</p></div>'
+}
+function twinPair(frame,state){return twinArt(frame,false,state)+twinArt(frame,true,state)}
+$('twins').onclick=e=>{if(e.target.dataset.twin){twinState=e.target.dataset.twin;render()}}
 function render(){
  const wide=wideInset!==null&&showStorage&&storeState!=='sit'
  const total=wide?900:800,inset=0
  const shownDepth=!wide&&storeDepth===650?600:storeDepth
  const o={total,inset,depth:shownDepth,state:showStorage?storeState:barState,aisle:Number($('aisle').value),frame:Number($("frame").value),seat:$("seat").checked};for(const key of ['dims','fold','route','open','pegCheck'])o[key]=$(key).checked
  o.peg=o.pegCheck
+ const duo=twoFit(o.frame,false)
+ $('twinPair').innerHTML=twinPair(o.frame,twinState)
+ $('twinStatus').textContent='横台长 '+duo.span+'，餐边柜原位时每人分到 '+duo.each+'。两把 400 宽的凳子合计余 '+duo.free+'，居中排放时凳间余 '+duo.between+'。'
+ for(const el of $('twins').querySelectorAll('button'))el.setAttribute('aria-pressed',el.dataset.twin===twinState)
  $('cards').innerHTML=cards(view,o)
  $('matrix').innerHTML=metrics(o)
  const f=barFit(o.frame,o.aisle)
@@ -445,7 +486,7 @@ function clearance(folded){
 }
 $('fridgePair').innerHTML=clearance(false)+clearance(true)
 function book(){
- const page=(i,t,h)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 15　　'+i+' / 13　　北 ↑　　mm　　·　　尺寸试排</div><h1>'+t+'</h1>'+h+'</div>'
+ const page=(i,t,h)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 15　　'+i+' / 14　　北 ↑　　mm　　·　　尺寸试排</div><h1>'+t+'</h1>'+h+'</div>'
  const pair=(v,opts={})=>'<div class="cards">'+cards(v,{...standard,...opts})+'</div>'
  $('print').innerHTML=page(1,'A　U 型　 /　 B　一字型',pair('kitchen')+'<p>同一比例。A 入厨后转身取菜，灶左 619。B 灶具向右移 138，左侧出餐 438。整排同高，暂定左灶右槽，紫色和蓝色线为两端满铺的洞洞板。两案均保留北侧洄游和两道隔断。</p>')+
  page(2,'同尺俯视 · 两盘菜怎么放？',plated()+'<p>同范围俯视。B 冰箱在餐厅，见第 5 页。图上盘子仅表示占地，盛盘应避开火源和锅柄。</p>')+
@@ -461,6 +502,7 @@ function book(){
  $('print').innerHTML+=page(11,'原深 800　B　600 深柜 ＋ 200 腿位 · 试排','<div class="pair barPair">'+storePair(0,'push',800,600)+'</div><p>'+variants+'</p><div class="facts barFacts">'+$('deepNotes').innerHTML+'</div><p>凳子外廓按 400 × 400，离柜背 20。圆桌展开，框扇不侵入，灶前 800。坐下按 500 × 500 估算，距桌沿 268，若后移 100 则余 176。未扣餐椅，座后不计通道。</p>')
  $('print').innerHTML+=page(12,'对照　向餐厅加深 100 · 柜深 600 ＋ 腿位 300','<div class="pair barPair">'+storePair(0,'push',800,600,900,0)+'</div><div class="facts barFacts">'+$('wideNotes').innerHTML+'</div>'+wideSummary())
  $('print').innerHTML+=page(13,'B　洗碗机预留深度 650 · 通长腿位 250','<div class="pair barPair">'+storePair(0,'empty',800,650,900,0)+'</div><div class="facts barFacts">'+$('fullNotes').innerHTML+'</div>'+wideSummary())
+ $('print').innerHTML+=page(14,'B　两人并排 · 西端 400 × 250 留空','<div class="pair barPair">'+twinPair(0,'use')+'</div><p>两把 400 宽的凳子按两席中心摆放，凳间余 99，两侧各余约 50。框扇占 50 或 100 时，原位人均宽度降至 474 或 449。</p><div class="facts barFacts">'+$('twinNotes').innerHTML+'</div>')
 }
 window.addEventListener('beforeprint',book)
 render()
