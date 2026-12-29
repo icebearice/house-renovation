@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=hub1"></script><script defer src="reading.js?v=hub1"></script>
+<script defer src="directory.js?v=bar11"></script><script defer src="reading.js?v=hub1"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=hub1"></script><script data-buffet400 src="current-plan.js?v=k13d"></script>
+<script src="current-data.js?v=bar11"></script><script data-buffet400 src="current-plan.js?v=k13d"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -223,6 +223,7 @@ function readingList(r) {
  const links=[['相关专题','index.html#topics/'+area]]
  if(['all','kitchen','living','dining','entry','utility','hall'].includes(r.id)){
    const anchor=r.id==='all'?'home':r.id==='kitchen'||r.id==='utility'?'kitchen':'public'
+   if(['kitchen','dining','living'].includes(r.id))links.push(['双人吧台 · 短坐与用餐','topics/living/kitchen-15.html?v=bar11#sit'])
    links.push(['厨房 15 · 比较两案','topics/living/kitchen-15.html?view='+anchor])
  }else if(r.id==='guest')links.push(['电竞桌常驻位','index.html#topics/desk'])
  else if(area==='wash')links.push(['南缸与独立挂架','robe65.html'])
