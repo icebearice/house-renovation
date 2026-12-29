@@ -1,0 +1,92 @@
+// Shared catalogue for the home page, topic index, downloads, search and reading bar.
+// A topic without a status is a comparison. It does not replace the plan.
+window.designDirectory = (() => {
+  const spaces = [
+    ['entry','玄关','鞋柜与换鞋凳'], ['kitchen','厨房','洗切炒与电器'], ['utility','家政','洗烘与清洁柜'], ['hall','过道','转角与净宽'],
+    ['living','客厅','沙发与电视墙'], ['dining','餐厅','圆桌与钢琴'], ['balcony','南阳台','晾晒与活动'],
+    ['main','主卧','床尾与衣柜'], ['guest','次卧','墨菲床与门位'], ['wash','卫浴','四区总览'],
+    ['basin','洗漱','双龙头与镜面'], ['toilet','独厕','门位与净空'], ['change','更衣','生活柜与推车'], ['shower','洗浴','泡缸与双淋浴']
+  ]
+  const rooms = Object.fromEntries(spaces.map(([id,name])=>[id,name]))
+  const plan = key => 'current.html?view=plan&dims=1#'+(key==='all'?'plan':key)
+  const groups = []
+  // title, path, PDF (true for the matching filename), keywords, label
+  function group(id,name,room,description,rows) {
+    const items = rows.map(([title,src,book,keys='',label=''])=>{
+      const path = src.startsWith('/') ? src.slice(1) : 'topics/living/'+src
+      const pdf = book === true ? path.split(/[?#]/)[0].replace(/\.html$/,'.pdf') : book
+      return {title,path,pdf,keys,label}
+    })
+    groups.push({id,name,room,description,items})
+  }
+  group('kitchen','厨房与家政','kitchen','全屋图沿用 06 A。厨房 14 把纵台与 L 形吧台放在同一尺度下比较。',[
+    ['厨房 14 · 纵台与 L 形吧台','kitchen-14.html',true,'洗切炒 高低台 门内冰箱 北排 横台 餐边柜 过道 800 选型','待选'],
+    ['厨房 06 A · 直角 U 形，冰箱在内','kitchen.html',true,'双人下厨 电器柜 家政 翻板','主图采用'],
+    ['厨房 13 · 冰箱、深柜与桌位','kitchen-13.html',true,'水槽 750 切配 700'],
+    ['厨房 12 · 餐桌北移与客厅空间','kitchen-12.html',true],
+    ['厨房 11 · 横台与客厅转角','kitchen-11.html',true,'一字灶 洗漱台嵌柜'],
+    ['厨房 10 · 冰箱移到门外','kitchen-10.html',true,'餐边柜'],
+    ['厨房 09 · 换入口，重排洗切炒','kitchen-09.html',true],
+    ['厨房 08 N · 餐边柜与两台小冰箱','kitchen-n.html',true],
+    ['厨房 08 · 冰箱换边与南台取舍','kitchen-08.html',true],
+    ['厨房 07 · 台面与封闭方式','kitchen-07.html',true],
+    ['厨房 05 · 逆时针，水槽进墙后','kitchen-05.html',true],
+    ['厨房 04 · 大单槽与 860 灶具','kitchen-04.html',true],
+    ['厨房 03 · 钻石角与两道门线','kitchen-03.html',true],
+    ['厨房 02 · 家政口翻板的两种状态','kitchen-02.html',true],
+    ['厨房 01 · 从拿菜到出餐','kitchen-01.html',true],
+    ['北侧厨餐与洗护四案','/north.html']
+  ])
+  group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
+    ['起居与三餐 · 客餐厨试摆','index.html','topics/living/guide.pdf','客厅 钢琴 沙发 绿植 餐厅 家具'],
+    ['电视墙 · 一列斗柜与沙发视角','index.html#wall',null,'电视车 电视柜 阳台'],
+    ['圆桌收展与餐边柜','fold.html',true,'折叠 1200 钢琴 400'],
+    ['钢琴位置与来客座次','index.html#room',null,'沙发 客厅 立式钢琴'],
+    ['餐边柜与咖啡台','coffee.html',true,'杯子 饮水机'],
+    ['圆桌与长桌对照','tables.html',true,'1000 横桌 竖桌'],
+    ['L 柱侧隔断','index.html#screen',null,'客厅 卫浴 屏风'],
+    ['按实物找家具比例','index.html#market']
+  ])
+  group('desk','电竞桌','guest','先看常驻位，再查桌面尺寸和转弯余量。放床和收床要分开看。',[
+    ['一室一桌 · 次卧保留电脑位','desk-pair.html',true,'一房一桌 双桌 客厅 次卧 电脑桌 常驻位 1200×700'],
+    ['放下墨菲床，次卧还能留桌吗？','bed-desk.html',true,'电脑桌 书桌 常驻位 衣柜'],
+    ['两张桌子都放客厅','two-desks.html',true,'双桌 电脑桌 常驻位'],
+    ['整桌从客厅推入次卧','desk-route.html',null,'移动 搬运 转角 过道']
+  ])
+  group('entry','玄关与收纳','entry','从门口的挂衣、换鞋和放包开始，比较柜体分列与东墙长度。',[
+    ['玄关六案 · 背板与随手台','foyer.html',true,'衣架 挂包 雨伞 换鞋凳'],
+    ['鞋柜容量与抽屉','shoes.html',true,'层板 靴子'],
+    ['全身镜的开合方式','entry.html',true,'镜子'],
+    ['玄关加长后的全屋对照','east.html',null,'钢琴 沙发 250'],
+    ['玄关五案 · 分列与尺寸','foyer-02.html',true],
+    ['早期五案 · 分列对照','foyer-01.html',true]
+  ])
+  group('wash','卫浴与更衣','wash','从四区总图看洗漱和更衣，再查屏风、浴袍和推车的局部图。',[
+    ['南缸北淋 · 独立屏风与挂架','/robe65.html',true,'浴室 浴袍 挂衣架 65S','主图采用'],
+    ['双龙头盆与洗漱台嵌柜','kitchen-11.html?view=north&hob=1#recess',null,'镜柜 马桶 独厕'],
+    ['生活柜与洗衣推车','/cabinet40.html',null,'毛巾 浴巾 清洁'],
+    ['墙装挂架对照','/robe65-wall.html',true,'浴袍'],
+    ['E3 · 浴室向东开门','/e3.html','e3-compare.pdf']
+  ])
+  group('guest','次卧与门位','guest','看墨菲床展开后的通行、门扇和取衣空间。',[
+    ['北枕与 900 门洞','/north41.html',true,'次卧 墨菲床 开门'],
+    ['180° 外开门专项','/round43.html#door',null,'合页 铰链 次卧'],
+    ['第 54 轮补图 · 衣柜与门位','/round54-more.html',null,'次卧 衣柜'],
+    ['第 54 轮补图 · 整区重排','/round54-zone.html',null,'次卧 北墙深柜 盆厕互换 无缸']
+  ])
+  group('main','主卧与衣柜','main','对照床尾朝向、墙线和转角，再看主卧入口的开门状态。',[
+    ['主卧入口 · 三种状态','/master-entry.png',null,'挂衣车 衣柜'],
+    ['主卧五案 · 墙与转角','/bedroom5.html',true,'收纳 衣柜'],
+    ['主卧四案 · 床尾朝向','/bedroom.html',true,'收纳 衣柜']
+  ])
+  group('whole','全屋与尺寸','all','核对原始户型、梁位、面积和动线。图纸尺寸使用毫米，施工前需复尺。',[
+    ['原始户型图','/assets/original-floor-plan.png',null,'原始平面图'],
+    ['横梁位置与净高','/current.html?view=plan&beams=1&dims=1#plan','beam-guide.pdf','梁底 承重柱 层高'],
+    ['全屋面积与家务动线','/study.html'],
+    ['卫浴与客餐厅尺寸图册','piano.pdf','topics/living/piano.pdf','沙发 钢琴 电视墙 圆桌 南阳台'],
+    ['第 60 轮 · 柜体图册','/round60-cabinets.pdf','round60-cabinets.pdf','收纳 生活柜']
+  ])
+  const media = [['全屋漫游','home-walk.mp4'],['D 方案漫游','d-tour.mp4']]
+  const url = id=>'#topics/'+id
+  return {lastRound:65,spaces,rooms,plan,groups,media,url}
+})()

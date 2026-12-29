@@ -723,6 +723,9 @@ window.planAtlas = (() => {
       const [name,href]=room.links.find(([,url])=>!url.startsWith('#'))||['主卧门位','master-entry.png?v=k6flat']
       routeLink.href=href
       routeLink.textContent=({entry:'玄关专题',utility:'家政口对照',kitchen:'厨房 A · 平面与动线',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
+      if(room.id==='utility')routeLink.href='topics/living/kitchen.html?v=sofa2p6#tools'
+      if(room.id==='dining')routeLink.href='topics/living/fold.html'
+      if(room.id==='kitchen')routeLink.href='topics/living/kitchen.html'
       if(room.id==='entry')routeLink.href='topics/living/foyer.html?v=f3'
       if(room.id==='living'){routeLink.href='topics/living/index.html?v=sf65#wall';routeLink.textContent='电视墙立面 ↗'}
     }

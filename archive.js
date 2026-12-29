@@ -133,11 +133,13 @@
   let topic = '全部', asc = false
   function render() {
     const raw = normalize(input.value.trim())
+    get('archive-title').textContent = raw||location.hash==='#search' ? '全站搜索' : '历轮方案'
     const match = raw.match(/^(?:第|r)?\s*([0-9]{1,2}|[一二三四五六七八九十]+)\s*轮?$/)
     const code = raw.replace(/\s/g,'').toUpperCase()
     const scheme = schemes.get(code)
     const number = scheme?.round || match && (roundNumbers.get(match[1]) || Number(match[1]))
-    const terms = raw.split(/\s+/)
+    const compact=raw.replace(/(厨房)\s*0?(\d+)/g,'$1$2')
+    const terms = compact.split(/\s+/)
     const matches = key => terms.every(term => key.includes(term))
     let count = 0
     for (const row of rows) {
@@ -159,22 +161,26 @@
     links.replaceChildren()
     if (scheme && ['全部','次卧','厨卫','全屋'].includes(topic)) {
       const a = document.createElement('a')
-      a.href = 'current.html?v=sf65&opt='+encodeURIComponent(scheme.id)+'#plan'
-      a.textContent = '在全屋图中查看 '+code+' ↗'
+      a.href = code===window.homeStatus.preview ? 'current.html?view=plan#plan' : get('r'+scheme.round).querySelector('.item').href
+      a.textContent = code===window.homeStatus.preview ? '当前全屋图 · '+code+' ↗' : '历史方案 '+code+' · 第 '+scheme.round+' 轮 ↗'
       links.append(a)
     }
     if (raw && !number && topic !== '已收藏') {
-      for (const [title,url,keywords] of destinations) {
-        if (topic !== '全部' && !keywords.includes(topic)) continue
-        if (!matches(normalize(title+' '+keywords))) continue
-        const a = document.createElement('a')
-        a.href = url
-        a.textContent = title+' ↗'
-        links.append(a)
-      }
+      const results=[...index.values()].filter(({words})=>
+        (topic==='全部'||words.includes(topic))&&matches(words))
+      results.sort((a,b)=>Number(b.words.startsWith(compact))-Number(a.words.startsWith(compact)))
+      const rest=document.createElement('details')
+      rest.innerHTML='<summary>其余 '+(results.length-5)+' 个结果</summary>'
+      results.forEach(({title,href},i)=>{
+        const a=document.createElement('a')
+        a.href=href
+        a.textContent=title+' ↗'
+        ;(i<5?links:rest).append(a)
+      })
+      if(results.length>5)links.append(rest)
     }
-    const n = links.childElementCount
-    links.hidden = !n
+    const n=links.querySelectorAll('a').length
+    links.hidden=!n
     get('count').textContent = (n ? n+' 个直达 · ' : '') + count+' 轮'
     get('empty').hidden = !!count || !!n
     get('empty').textContent = topic === '已收藏' && !saved.size
@@ -189,64 +195,181 @@
     get('sort').textContent = asc ? '最早在前 ↑' : '最新在前 ↓'
     get('rows').append(...(asc ? [...rows].reverse() : rows))
   }
-  // Keep the search in this browser's history entry, not in a public URL.
-  function apply() {
-    render()
-    history.replaceState({...history.state, archive:{topic,asc,q:input.value}},'')
+  const {spaces,rooms,plan,groups,media,url} = window.designDirectory
+  const {preview,baseline,changes,comparison} = window.homeStatus
+  const rounds = rows.map(row=>({
+    title:'第 '+Number(row.id.slice(1))+' 轮 · '+row.querySelector('.item span').textContent,
+    pdf:row.querySelector('.pdf')?.getAttribute('href')
+  })).filter(r=>r.pdf && /\.pdf(?:[?#]|$)/i.test(r.pdf))
+  // Prefer one result per destination. Keep anchors and interactive URL states distinct.
+  const index=new Map()
+  function record(title,href,keywords=''){
+    const target=new URL(href,location.href)
+    target.searchParams.delete('v')
+    if(target.pathname.endsWith('/'))target.pathname+='index.html'
+    target.searchParams.sort()
+    const key=target.href
+    const previous=index.get(key)
+    const words=normalize(title+' '+keywords).replace(/(厨房)\s*0?(\d+)/g,'$1$2')
+    if(previous)previous.words+=' '+words
+    else index.set(key,{title,href,words})
   }
-  function reset() {
-    input.value = ''
-    topic = '全部'
-    asc = false
-    sort()
-    apply()
-  }
-  function revealAnchor() {
-    const row = rows.find(r => '#'+r.id === location.hash)
-    if (!row || !row.hidden) return
-    reset()
-    row.scrollIntoView()
-  }
-  function restore() {
-    const state = history.state?.archive
-    if (state) {
-      topic = tabs.some(b => b.textContent === state.topic) ? state.topic : '全部'
-      asc = !!state.asc
-      input.value = state.q || ''
-      sort()
+  for(const group of groups){
+    for(const item of group.items){
+      const words=group.name+' '+item.keys+' '+item.label+' '+(['kitchen','wash'].includes(group.id)?'厨卫':'')
+      record(item.title,item.path,words)
+      if(item.pdf)record(item.title+' · PDF',item.pdf,words+' 图册 PDF')
     }
-    readSaved()
-    render()
-    revealAnchor()
   }
-  function find() {
-    get('archive').scrollIntoView()
+  for(const [id,name,desc] of spaces)record(name+' · '+desc,plan(id),'全屋 现状 分区 尺寸')
+  for(const [title,path] of media)record(title,path,'漫游 影像 视频 MP4')
+  for(const row of destinations)record(...row)
+  for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+rooms[id])
+  // The homepage is intentionally a summary. The full update log lives at #updates.
+  get('version').textContent='平面主图　/　'+preview
+  get('now-summary').textContent=baseline
+  get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
+  get('lastChange').href=changes[0][3] || plan(changes[0][0])
+  get('lastChange').innerHTML='<span class="tag">正在比较</span><b>'+ (comparison||changes[0][1])+'</b><span class="jump">看方案 ↗</span>'
+  const areas = [
+    ['入户与家务',['entry','kitchen','utility','hall'],'M5 21h14M7 21V3h10v18M14 12h1'],
+    ['客餐厅与阳台',['living','dining','balcony'],'M5 11V7q0-2 2-2h10q2 0 2 2v4M6 19v2m12-2v2M5 19h14q2 0 2-2v-5a2 2 0 0 0-4 0v3H7v-3a2 2 0 0 0-4 0v5q0 2 2 2Z'],
+    ['卧室',['main','guest'],'M3 20V5m0 12h18v3m0-3v-4q0-4-4-4h-6v5H3m4-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4'],
+    ['卫浴与更衣',['basin','toilet','change','shower'],'M2 12h20m-19 0 1 4q.5 3 4 3h8q3.5 0 4-3l1-4M5 12V6a3 3 0 0 1 6 0M9 7l3-2M7 19v2m10-2v2']
+  ]
+  get('spaceGrid').innerHTML=areas.map(([title,ids,icon])=>
+    '<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+
+    (ids.includes('basin')?'<a href="'+plan('wash')+'">'+title+' ↗</a>':title)+'</h3>'+
+    ids.map(id=>'<a class="room" href="'+plan(id)+'">'+rooms[id]+'<span>'+spaces.find(row=>row[0]===id)[2]+'</span></a>').join('')+'</section>').join('')
+  function menu(host,base,options,key) {
+    get(host).innerHTML=options.map(([id,name])=>'<a href="#'+base+'/'+id+'"'+(id===key?' aria-current="page"':'')+'>'+name+'</a>').join('')
+  }
+  function heading(title,link='',label='') {
+    return '<div class="heading"><h2>'+title+'</h2>'+(link?'<a class="inline" href="'+link+'">'+label+' ↗</a>':'')+'</div>'
+  }
+  function line(item,download=false) {
+    const {title,path,pdf,label} = item
+    const file = download || pdf===path
+    return '<div class="line"><a href="'+(file?pdf:path)+'">'+
+      (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
+      '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+
+      (pdf&&!file?'<a class="pdf" aria-label="'+title+' PDF" href="'+pdf+'">PDF ↓</a>':'')+'</div>'
+  }
+  function topics(id){
+    const group=groups.find(g=>g.id===id)||groups[0]
+    menu('topicMenu','topics',groups.map(g=>[g.id,g.name]),group.id)
+    const limit=group.id==='kitchen'?2:group.items.length
+    get('selection').innerHTML=heading(group.name,plan(group.room),'看'+(rooms[group.room]||'全屋')+'主图')+
+      '<p>'+group.description+'</p>'+group.items.slice(0,limit).map(i=>line(i)).join('')+
+      (limit<group.items.length?'<details><summary>早期对照 · '+(group.items.length-limit)+' 项</summary>'+group.items.slice(limit).map(i=>line(i)).join('')+'</details>':'')+
+      (['main','guest','wash','living'].includes(group.id)?'<a class="more" href="#archive?cat='+({wash:'厨卫',living:'客厅'}[group.id]||rooms[group.id])+'">查看相关轮次 →</a>':'')
+  }
+  function updates(id) {
+    const ids=[...new Set(changes.map(item=>item[0]))]
+    const key=ids.includes(id)?id:'all'
+    menu('changeMenu','updates',[['all','全部'],...ids.map(k=>[k,rooms[k]||'全屋'])],key)
+    get('changeList').innerHTML=changes.filter(([k])=>key==='all'||k===key).map(([k,title,detail,href])=>
+      '<a class="change" href="'+(href||plan(k))+'"><span>'+(rooms[k]||'全屋')+'</span><div><b>'+title+'</b><p>'+detail+'</p></div>↗</a>').join('')
+  }
+  function library(id) {
+    const sections=[['files','常用资料'],['video','方案影像'],['rounds','历轮图册'],...groups.filter(g=>g.items.some(i=>i.pdf)).map(g=>[g.id,g.name])]
+    const key=sections.some(([k])=>k===id)?id:'files'
+    menu('bookMenu','extras',sections,key)
+    const books=get('books')
+    const title=sections.find(([k])=>k===key)[1]
+    const data=groups.find(g=>g.id===key)
+    if(key==='files') {
+      books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
+        ['beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-14.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+          const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
+          return item?line(item,true):''
+        }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'
+    } else if(key==='video') {
+      books.innerHTML=heading(title)+'<p>漫游展示早期方案，最新墙线和家具以全屋图为准。</p>'+media.map(([title,path])=>line({title:'▶　'+title+' · MP4',path})).join('')
+    } else if(data) {
+      books.innerHTML=heading(title,url(key),'对照专题')+data.items.filter(i=>i.pdf).map(i=>line(i,true)).join('')
+    } else {
+      books.innerHTML=heading(title,'#archive','看全部轮次')+'<p>仅列有 PDF 的轮次，打开后可下载。</p>'+
+        rounds.map(i=>line(i,true)).join('')
+    }
+  }
+  const aliases={chair:'topics/living','chair-dining':'topics/living',kitchen:'topics/kitchen',wall:'topics/living',work:'extras',design:'extras',saved:'archive?cat=已收藏'}
+  let currentView
+  function route(initial=false){
+    const hash=location.hash.slice(1)
+    const [part,query='']=(aliases[hash]||hash).split('?')
+    const [key,id]=part.split('/')
+    const row=rows.find(r=>r.id===key)
+    const view=['topics','extras','updates'].includes(key)?key:
+      row||key==='archive'||key==='search'?'archive':'home'
+    currentView=view
+    for(const block of document.querySelectorAll('[data-view]')) block.hidden=block.id!==view
+    for(const a of document.querySelectorAll('[data-view-link]')){
+      if(a.dataset.viewLink===view)a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    }
+    const titles={topics:'设计专题',extras:'图册与影像',archive:'历轮方案',updates:'设计进展'}
+    document.title=view==='home'?'居所志 · 全屋设计与方案档案':titles[view]+' · 居所志'
+    if(view==='topics')topics(id)
+    if(view==='extras')library(id)
+    if(view==='updates')updates(id)
+    if(view==='archive'){
+      const params=new URLSearchParams(query)
+      topic=tabs.find(tab=>tab.textContent===params.get('cat'))?.textContent||'全部'
+      asc=params.get('order')==='asc'
+      input.value=history.state?.archive?.q||''
+      readSaved()
+      sort()
+      render()
+    }
+    if(row)row.scrollIntoView({block:'center'})
+    else if(hash==='work'||hash==='design'||hash==='spaces')get(hash==='spaces'?hash:'work').scrollIntoView()
+    else if(!initial||key==='search')window.scrollTo(0,0)
+    if(key==='search')input.focus({preventScroll:true})
+    showBack()
+  }
+  function apply() {
+    const params=new URLSearchParams()
+    // Search words stay in the local history entry, never the shareable URL.
+    if(topic!=='全部')params.set('cat',topic)
+    if(asc)params.set('order','asc')
+    history.replaceState({archive:{q:input.value}},'','#archive'+(params.size?'?'+params:''))
+    render()
+  }
+  function find(){
+    if(currentView!=='archive'||topic!=='全部'){
+      history.pushState(null,'','#search')
+      route()
+    }
+    get('archive-title').textContent='全站搜索'
+    window.scrollTo(0,0)
     input.focus({preventScroll:true})
     input.select()
   }
-  get('find').onclick = event => { event.preventDefault(); find() }
-  document.addEventListener('keydown',event => {
-    if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && event.target !== input) {
+  document.querySelector('header .logo').addEventListener('click',()=>window.scrollTo(0,0))
+  get('find').onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();find()}}
+  document.addEventListener('keydown',event=>{
+    if(event.key==='/'&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&event.target!==input){
       event.preventDefault()
       find()
     }
   })
-  tabs.forEach(b => b.onclick = () => { topic = b.textContent; apply() })
-  input.oninput = () => {
-    if (get('archive').getBoundingClientRect().top < -60) get('archive').scrollIntoView()
+  tabs.forEach(b=>b.onclick=()=>{topic=b.textContent;apply()})
+  input.oninput=()=>{
+    if(get('archive').getBoundingClientRect().top < -60)get('archive').scrollIntoView()
     apply()
   }
-  input.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing) input.blur() }
-  get('sort').onclick = () => { asc = !asc; sort(); apply() }
-  get('reset').onclick = reset
-  get('back').onclick = () => get('archive').scrollIntoView()
-  function showBack() {
-    const rect = get('archive').getBoundingClientRect()
-    get('back').hidden = rect.top > -400 || rect.bottom < 100
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)input.blur()}
+  get('sort').onclick=()=>{asc=!asc;sort();apply()}
+  get('reset').onclick=()=>{input.value='';topic='全部';asc=false;sort();apply();input.focus()}
+  get('back').onclick=()=>window.scrollTo(0,0)
+  function showBack(){
+    const rect=get('archive').getBoundingClientRect()
+    get('back').hidden=currentView!=='archive'||rect.top>-400||rect.bottom<100
   }
   window.addEventListener('scroll',showBack,{passive:true})
-  window.addEventListener('hashchange',revealAnchor)
-  window.addEventListener('storage',e => { if (!e.key || e.key === storageKey) {readSaved();render()} })
-  window.addEventListener('pageshow',e => { if (e.persisted) restore(); showBack() })
-  restore()
+  window.addEventListener('hashchange',()=>route())
+  window.addEventListener('storage',e=>{if(!e.key||e.key===storageKey){readSaved();render()}})
+  window.addEventListener('pageshow',e=>{if(e.persisted){readSaved();render()}showBack()})
+  route(true)
 })()

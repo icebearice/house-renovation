@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
+<script defer src="directory.js?v=hub1"></script><script defer src="reading.js?v=hub1"></script>
+
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
@@ -65,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=k14"></script><script data-buffet400 src="current-plan.js?v=k13d"></script>
+<script src="current-data.js?v=hub1"></script><script data-buffet400 src="current-plan.js?v=k13d"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -73,6 +75,15 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 #tableInfo{font-size:14px;line-height:1.45;color:#235548;width:100%}
 </style><link rel="stylesheet" href="atlas.css?v=beam02"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style></head>
 <body id="top">
+<style>
+#compareLink,.logLink,.sources{font-size:14px;color:#35574c;margin:10px 0}
+.logLink{padding-bottom:14px}.logLink a,#compareLink a{text-decoration:underline;text-underline-offset:3px}
+.sources summary{cursor:pointer;padding:12px 0;border-top:1px solid #dfded3}
+.sources .links{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:8px 15px}
+.sources .links a{padding:6px 0;white-space:normal}
+@media(max-width:540px){.sources .links{grid-template-columns:1fr}#compareLink{font-size:13px}}
+@media print{.sources,#compareLink,.logLink{display:none}}
+</style>
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=sf65#archive">历轮方案</a></nav></header>
 <main>
 <div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点选区域看局部图 · 图示尺寸为 mm，施工前需复尺</p></div>
@@ -84,7 +95,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
   <a href="#all" id="overview">返回全屋</a>
   <div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="dimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="beams">显示横梁</label></div>
 </div>
-<div style="font-size:14px;margin:8px 0"><a style="color:#155246;text-decoration:underline" href="topics/living/kitchen-14.html">厨房 14 · 纵台与吧台 ↗</a>　<a style="color:#155246;text-decoration:underline" href="topics/living/kitchen-13.html?v=prep700&amp;view=kitchen">厨房 13 · 水槽 750 与切配 700 ↗</a>　<a style="color:#155246;text-decoration:underline" href="topics/living/kitchen-12.html">厨房 12 · 餐桌北移对比 ↗</a>　<a href="topics/living/kitchen-11.html?view=north&amp;hob=1&amp;v=cl3#recess" style="color:#155246;text-decoration:underline">双龙头盆 · 嵌柜试排 ↗</a>　主图保留原案</div>
+<div id="compareLink" hidden></div>
 <div id="mealSwitch" hidden><strong>餐桌</strong><div class="switch" role="group" aria-label="餐桌收展"><button data-table-state="open">展开 Ø1200</button><button data-table-state="fold">折叠 1200 × 900</button></div><span id="tableInfo" aria-live="polite"></span></div>
 <div class="options"><span id="caseName"></span>
 <div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
@@ -167,17 +178,17 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p><strong>餐厅试摆</strong>　餐边柜深 400。圆桌可原位收展，折下两侧后直边相距 900。<a href="topics/living/fold.html?v=fd2">比较 1200 × 900 折叠桌和 400 深柜 ↗</a></p>
 <p><strong>客餐厅</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。电视侧一列叠放两只。沙发旁试放直径 350 圆几，地毯试铺 1600 × 2400。叠放条件和折叠门活动范围待核。按圆桌定位和东墙琴位试排。圆桌直径 1200，桌心距入户北墙 2880，距东墙 1910。柜门关闭，西、南两侧各计一人就座。图上的洄游线只表示路径。</p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
-<section class="changes"><h2>最近更新了什么</h2><div class="updates"></div></section>
+<p class="logLink"><a href="index.html#updates">查看全部设计进展 →</a></p>
 </main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html?v=sf65#archive">全部方案 ↗</a></footer>
 <dialog id="big" aria-label="放大全屋图"><div class="line"><b id="zoomLabel">全屋试排</b>
 <div class="magnify"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="还原全图">全图</button><button id="larger" aria-label="放大">＋</button></div>
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=beam02"></script>
 <script src="topics/living/west-view.js?v=sf65"></script>
-<script src="atlas.js?v=k14"></script>
+<script src="atlas.js?v=hub1"></script>
 <script src="reader.js?v=sf65"></script>
 <script>
-const {revision,changes}=window.homeStatus
+const {preview,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
 const el=id=>document.getElementById(id)
 const reader=planReader(window.homeStatus.preview,()=>draw())
@@ -204,9 +215,24 @@ for(const key of ['seat','sofa','tvshift','drape']){
 }
 document.querySelectorAll('[data-cold]').forEach(b=>b.onclick=()=>{opts.cold=b.dataset.cold;if(opts.cold!=='inside')opts.bar='long';draw()})
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
-el('revision').textContent='更新至'+revision
+el('revision').textContent='当前主图　/　'+preview
 document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+x.id+'">'+(x.short||x.name)+'</a>').join('')
-document.querySelector('.updates').innerHTML=changes.map(([k,title,detail,href])=>'<a href="'+(href||'#'+k)+'"><span class="stamp">'+list[k].name+' ↗</span><b>'+title+'</b><p>'+detail+'</p></a>').join('')
+// Keep old links accessible, outside the floor plan controls.
+function readingList(r) {
+ const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
+ const links=[['相关专题','index.html#topics/'+area]]
+ if(['all','kitchen','living','dining','entry','utility','hall'].includes(r.id)){
+   const anchor=r.id==='all'?'home':r.id==='kitchen'||r.id==='utility'?'kitchen':'public'
+   links.push(['厨房 14 · 比较两案','topics/living/kitchen-14.html?view='+anchor])
+ }else if(r.id==='guest')links.push(['电竞桌常驻位','index.html#topics/desk'])
+ else if(area==='wash')links.push(['南缸与独立挂架','robe65.html'])
+ else if(r.id==='main')links.push(['主卧入口','master-entry.png'])
+ const change=changes.find(([id])=>id===r.id)
+ if(change)links.push(['分区更新','index.html#updates/'+r.id])
+ const html=items=>items.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')
+ const more=r.links.filter(([,href])=>!links.some(([,url])=>url===href))
+ return '<div class="links">'+html(links)+'</div>'+(more.length?'<details class="sources"><summary>图纸来源与过往对照 · '+more.length+'</summary><div class="links">'+html(more)+'</div></details>':'')
+}
 const entryNotes={
  closed:'关门后，入口柜和柜前这段 1054 宽的过道都在主卧里。L 柱南面到原墙北端按图为 1103，次卧也从公区进出。',
  open:'主卧门跟原电视墙北端齐平，门扇向内靠次卧一侧打开。柜前墙到柜面 1054，图中门洞 900，安装后通行净宽还要扣除门框等占位。',
@@ -313,7 +339,9 @@ function choose(scroll){
  if(r.id!=='main'){opts.entryState='open';opts.valetOpen=false}
  document.querySelectorAll('.tab').forEach(a=>{if(a.hash==='#'+r.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
- el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try',r.wet||r.id==='wash'?'当前保留':'最新试排',r.trial)+row('todo','待决定或复核',r.next)+'<div class="links">'+r.links.map(([name,url])=>'<a href="'+url+'">'+name+' ↗</a>').join('')+'</div>'
+ el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try',r.wet||r.id==='wash'?'当前保留':'最新试排',r.trial)+row('todo','待决定或复核',r.next)+readingList(r)
+ el('compareLink').hidden=!['all','kitchen'].includes(r.id)
+ el('compareLink').innerHTML='主图沿用厨房 06 A　<a href="topics/living/kitchen-14.html?view='+(r.id==='all'?'home':'kitchen')+'">对照厨房 14 两案 ↗</a>'
  el('backPlan').onclick=()=>showPlan()
  draw()
  document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
