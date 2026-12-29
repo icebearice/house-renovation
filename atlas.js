@@ -47,7 +47,7 @@ window.planAtlas = (() => {
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['厨房 14 · 纵台与吧台','topics/living/kitchen-14.html?view='+(room.id==='all'?'home':room.id==='utility'?'kitchen':'public')],['厨房 13 · 水槽 750 与切配 700','topics/living/kitchen-13.html?v=prep700&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['厨房 15 · U 型与一字型','topics/living/kitchen-15.html?view='+(room.id==='all'?'home':room.id==='utility'?'kitchen':'public')],['厨房 13 · 水槽 750 与切配 700','topics/living/kitchen-13.html?v=prep700&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'

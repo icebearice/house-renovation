@@ -280,7 +280,7 @@
     const data=groups.find(g=>g.id===key)
     if(key==='files') {
       books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
-        ['beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-14.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+        ['beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
           const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
           return item?line(item,true):''
         }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'

@@ -223,7 +223,7 @@ function readingList(r) {
  const links=[['相关专题','index.html#topics/'+area]]
  if(['all','kitchen','living','dining','entry','utility','hall'].includes(r.id)){
    const anchor=r.id==='all'?'home':r.id==='kitchen'||r.id==='utility'?'kitchen':'public'
-   links.push(['厨房 14 · 比较两案','topics/living/kitchen-14.html?view='+anchor])
+   links.push(['厨房 15 · 比较两案','topics/living/kitchen-15.html?view='+anchor])
  }else if(r.id==='guest')links.push(['电竞桌常驻位','index.html#topics/desk'])
  else if(area==='wash')links.push(['南缸与独立挂架','robe65.html'])
  else if(r.id==='main')links.push(['主卧入口','master-entry.png'])
@@ -341,7 +341,7 @@ function choose(scroll){
  const row=(cls,h,str)=>'<div class="entry '+cls+'"><b>'+h+'</b><p>'+str+'</p></div>'
  el('story').innerHTML='<div class="line"><span class="stamp">'+r.name+'　/　设计进展</span><button class="phone" id="backPlan">看图 ↑</button></div><h2>'+r.title+'</h2>'+row('keep','已确认的需求',r.keep)+row('try',r.wet||r.id==='wash'?'当前保留':'最新试排',r.trial)+row('todo','待决定或复核',r.next)+readingList(r)
  el('compareLink').hidden=!['all','kitchen'].includes(r.id)
- el('compareLink').innerHTML='主图沿用厨房 06 A　<a href="topics/living/kitchen-14.html?view='+(r.id==='all'?'home':'kitchen')+'">对照厨房 14 两案 ↗</a>'
+ el('compareLink').innerHTML='主图沿用厨房 06 A　<a href="topics/living/kitchen-15.html?view='+(r.id==='all'?'home':'kitchen')+'">对照厨房 15 两案 ↗</a>'
  el('backPlan').onclick=()=>showPlan()
  draw()
  document.title=r.name==='全屋'?'全屋设计现状 · 居所志':r.name+' · 全屋设计现状'
