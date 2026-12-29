@@ -20,7 +20,7 @@ window.designDirectory = (() => {
     groups.push({id,name,room,description,items})
   }
   group('kitchen','厨房与家政','kitchen','全屋图沿用 06 A。厨房 14 把纵台与 L 形吧台放在同一尺度下比较。',[
-    ['厨房 14 · 纵台与 L 形吧台','kitchen-14.html',true,'洗切炒 高低台 门内冰箱 北排 横台 餐边柜 过道 800 选型 左灶 右灶 双人站位 洞洞板 挂板','待选'],
+    ['厨房 14 · 纵台与 L 形吧台','kitchen-14.html',true,'洗切炒 高低台 门内冰箱 北排 横台 餐边柜 过道 800 选型 左灶 右灶 双人站位 洞洞板 挂板 四面墙 嵌入灶 出餐 咖啡','待选'],
     ['厨房 06 A · 直角 U 形，冰箱在内','kitchen.html',true,'双人下厨 电器柜 家政 翻板','主图采用'],
     ['厨房 13 · 冰箱、深柜与桌位','kitchen-13.html',true,'水槽 750 切配 700'],
     ['厨房 12 · 餐桌北移与客厅空间','kitchen-12.html',true],
