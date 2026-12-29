@@ -32,15 +32,15 @@
 @media screen and (max-width:940px){.laundryNote{grid-template-columns:1fr;gap:9px;font-size:14px}.depthLine i{font-size:11px}}
 @media print{.sheet:first-child .drawing svg{height:496px}.sheet .laundryNote{padding:6px 0;font-size:15px;line-height:1.45}.sheet .laundryNote p{margin:0}}
 </style></head><body>
-<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-15.pdf?v=wall120" download>十六页图册 ↓</a></header>
+<header><a href="../../index.html">← 居所志</a><a href="../../current.html?view=plan&amp;dims=1#kitchen">全屋基准</a><a href="kitchen-15.pdf?v=pair500" download>二十二页图册 ↓</a></header>
 <main><div class="intro"><div class="cap">厨房 15　 /　同尺对照　·　北 ↑　·　mm</div>
 <h1>U 型围合，还是一字排开？</h1>
-<p>A 保留厨房里的冰箱和电器高柜。B 把嵌入式冰箱放在餐边柜旁，灶、切配和单槽在一条线上，横台面向餐厅。B 暂定左灶右槽，不做吊柜。</p>
-<nav class="anchor"><a href="#laundry">洗烘柜前 804 或 924</a><a href="#sit">短坐与用餐</a><a href="#flare">加宽到 1200</a><a href="#duo">两人并排</a><a href="#drawers">通长腿位 250</a><a href="#bar">双侧吧台与电器</a><a href="#plates">两盘试摆</a><a href="#bench">切配尺寸</a><a href="#walls">两面洞洞板</a><a href="#fridge">冰箱开门</a><a href="#numbers">逐项尺寸</a><a href="#choice">怎么选</a></nav></div>
+<p>A 保留厨房里的冰箱和电器高柜。B 把嵌入式冰箱放在餐边柜旁，灶、切配和单槽在一条线上，横台面向餐厅。B 试排同款拉丝不锈钢台面，吧台深 850。两只成品柜靠墙拼放，折桌两侧各坐两人。</p>
+<nav class="anchor"><a href="#align">齐平后还差多少</a><a href="#daily">四席与冰箱</a><a href="#pair">两只成品柜</a><a href="#finish">钢面或木面</a><a href="#appliances">三台电器常驻</a><a href="#livingB">钢琴、沙发和电视墙</a><a href="#laundry">洗烘柜前 804 或 924</a><a href="#sit">旧柜 · 短坐与用餐</a><a href="#flare">旧案 · 加宽到 1200</a><a href="#duo">两人并排</a><a href="#drawers">旧案 · 通长腿位 250</a><a href="#bar">双侧吧台与电器</a><a href="#plates">两盘试摆</a><a href="#bench">切配尺寸</a><a href="#walls">两面洞洞板</a><a href="#fridge">冰箱开门</a><a href="#numbers">逐项尺寸</a><a href="#choice">怎么选</a></nav></div>
 <div id="compare">
 <div class="tools"><div class="tabs" id="views"><button data-view="kitchen">厨房</button><button data-view="public">客餐厅</button><button data-view="home">全屋</button></div>
-<div class="tabs" id="tools"><label class="peg"><input type="checkbox" id="pegCheck" checked>B 洞洞板</label><a href="#walls">看两端 ↓</a><label><input id="dims" type="checkbox" checked>尺寸</label><label><input id="open" type="checkbox">开冰箱</label><label><input id="fold" type="checkbox">收桌</label><label><input id="route" type="checkbox">做饭动线</label></div></div>
-<div class="tabs" id="size" style="margin:8px 0"><b>B · 右侧净 800</b><label>灶前 <select id="aisle"><option>800</option><option value="924">924 · 原台</option></select></label><label>框扇占宽 <select id="frame"><option value="0">0 · 上限</option><option value="50">50</option><option value="100">100</option></select></label><label><input type="checkbox" id="seat">原深 800 双侧就座</label></div>
+<div class="tabs" id="tools"><label class="peg"><input type="checkbox" id="pegCheck" checked>B 洞洞板</label><a href="#walls">看两端 ↓</a><label><input id="dims" type="checkbox" checked>尺寸</label><label><input id="open" type="checkbox">开冰箱</label><label><input id="fold" type="checkbox">两席对照收桌</label><label><input id="route" type="checkbox">做饭动线</label></div></div>
+<div class="tabs" id="size" style="margin:8px 0"><label>B 试排 <select id="layoutB"><option value="four">齐平 850 · 折桌四人</option><option value="two">齐平 850 · 坐吧台</option><option value="previous">旧案 · 原整柜</option></select></label><b>右侧净 800</b><label>旧案灶前 <select id="aisle"><option>800</option><option value="924">924 · 原台</option></select></label><label>框扇占宽 <select id="frame"><option value="0">0 · 上限</option><option value="50">50</option><option value="100">100</option></select></label><label><input type="checkbox" id="seat">原深 800 双侧就座</label></div>
 <p class="fine" id="sizeNote"></p><div class="mobile" id="choose"><button data-case="A">A · U 型</button><button data-case="B">B · 一字型</button></div>
 <div id="cards" class="cards"></div>
 <div id="laundry" class="laundryNote">
@@ -49,7 +49,11 @@
 <p class="fine">点图放大。B 的莓红和蓝色短线分别标出灶左、槽右两块整墙板。青色虚线为可封闭边界。做饭动线按先备齐再关门模拟，取菜时先打开隔断，取完关冰箱再走。餐桌、餐椅随布局移动。</p>
 <div class="fine" id="barStatus"></div><div class="note" id="status"></div>
 
-</div><section id="plates"><div class="cap">A / B　·　同尺俯视</div><h2>两只 Ø260 的盘子，出锅后怎么放？</h2><div class="feature" id="dishes"></div><p class="fine">同一范围俯视，着重比较台面与餐具。仅示意盘子占地，不代表可以贴着点火中的灶具放菜。B 的冰箱在图下方，切到客餐厅看取物距离。</p></section><section id="bench"><div class="cap">B　/　从家政侧到入户侧</div><h2>把 138 让给灶左，出餐台加宽到 438</h2>
+</div>
+<section id="align"></section><section id="daily"></section>
+<section id="finish"></section><section id="pair"></section>
+<section id="appliances"></section><section id="livingB"></section>
+<section id="plates"><div class="cap">A / B　·　同尺俯视</div><h2>两只 Ø260 的盘子，出锅后怎么放？</h2><div class="feature" id="dishes"></div><p class="fine">同一范围俯视，着重比较台面与餐具。仅示意盘子占地，不代表可以贴着点火中的灶具放菜。B 的冰箱在图下方，切到客餐厅看取物距离。</p></section><section id="bench"><div class="cap">B　/　从家政侧到入户侧</div><h2>把 138 让给灶左，出餐台加宽到 438</h2>
 <div class="feature" id="rowArt"></div>
 <div id="benchText"><div class="facts">
 <p><b>01　左边盛菜</b>438 × 650。按挂件凸出 80 试算，余宽 358。图中两个 Ø260 盘沿进深排，合计 520，前后及盘间共余 130。这里只核轮廓，端盘时避开锅柄与热区。</p>
@@ -61,16 +65,16 @@
 <div class="feature" id="scenes"></div>
 <div id="boardText"><div class="facts"><p><b>西端 · 灶左</b>分菜勺、夹子和锅铲分开挂。常用的靠台前，盛盘处的下半截少挂东西。开火时先取下靠灶工具，重锅进抽屉。</p><p><b>北墙 · 不挂</b>原木色地柜搭配通长拉丝钢，墙上只保留烟机，灶背、切配和龙头后方全留空。两端板面同材质、同孔距，挂件按用途分配。</p><p><b>东端 · 槽右</b>洗净的锅盖、滤勺和削皮器。接水托可拆洗。按外凸 90 计，到槽边还余 60，试取锅盖和龙头摆幅。</p></div>
 <p class="fine">不设吊柜。两端按整面可用墙铺板，各宽 650，图示为台面以上的常用挂取区，顶部收口按梁底与现场墙高定。两侧立面分别展开。西侧 70 厚分隔须有可固定基层，核家政玻璃收扇、燃气灶侧距与烟机后再装。A 保留 U 型布局，槽右接纵台，没有同样的端墙。</p></div>
-</section><section id="fridge"><div class="cap">B　/　嵌入式冰箱　·　朝东开门</div>
+</section><section id="fridge"><div class="cap">B　/　两席对照桌位 · 四人常驻见上方</div>
 <h2>同一台冰箱，开到 90° 会碰桌子吗？</h2>
 <div id="fridgePair" class="pair"></div>
 <div id="fridgeNote"><p class="step"><strong>两种桌形都没有碰到。</strong> 标的是靠餐边柜一扇门的门尖至桌沿最短距离。绿色虚线内为西座占位，橙色为门扇扫过的范围。图示不含门厚、把手、铰链偏移和人转身的空间。</p>
-<div class="facts"><p><b>安装条件</b>机位先按宽 850、深 600。餐边柜深 400，同一背线下冰箱正面多出 200。嵌入式仍需按实机安装图核对预留尺寸、散热与侧板。</p>
+<div class="facts"><p><b>安装条件</b>机位先按宽 850、深 600。靠冰箱的柜子深 400，同一背线下冰箱正面多出 200。嵌入式仍需按实机安装图核对预留尺寸、散热与侧板。</p>
 <p><b>贴柜能开</b>优先选靠柜一侧能开 90°、常用抽屉在这个角度能拉到底的款式。清洗时能否整盒取出另核。</p>
-<p><b>面向餐桌</b>以两扇等宽 425 的门估算。定型号后拿开门外廓图复核桌沿、西座和取物站位。先保留冰箱、餐桌与 1500 餐边柜的位置。</p></div></div></section>
+<p><b>面向餐桌</b>以两扇等宽 425 的门估算。定型号后拿开门外廓图复核桌沿、西座和取物站位。本组按两席桌位，四人常驻时另看<a href="#daily">西南椅与门扇</a>。</p></div></div></section>
 <section id="numbers"><h2>从厨房走到餐厅</h2><div id="matrix"></div>
-<p class="fine">两套都按冰箱 850 × 600，门扇各 425，圆桌前两座分别在西、南。琴凳收在南侧，琴背和 2400 沙发贴东墙。A 门口为图面预留。B 右侧目标净 800，框扇侵入多少，横台同步缩短多少。南座至沙发量纵向投影差。</p></section>
-<section id="sit"><div class="cap">B　/　两人并排　·　试排，主图不变</div>
+<p class="fine">两套都按冰箱 850 × 600，门扇各 425，四人常驻用折桌，切到吧台时回到西、南两席桌位。琴凳收在南侧，琴背和 2400 沙发贴东墙。A 门口为图面预留。B 右侧目标净 800，框扇侵入多少，横台同步缩短多少。南座至沙发量纵向投影差。</p></section>
+<section id="sit"><div class="cap">旧案　/　整柜与 900 深吧台 · 比较两个坐法</div>
 <h2>喝杯咖啡，还是坐下来吃顿饭？</h2>
 <p>先看两人能否同时抬肘，再让右边的人先走。两图保留成品餐边柜、厨房内过道 800 和入口 800，第二张图把餐厅侧加宽。<a href="#flare">查看整块加长的代价 ↓</a></p>
 <div class="tools"><div class="tabs" id="sittingModes" role="group" aria-label="试坐场景"><button data-sit="coffee">喝咖啡</button><button data-sit="meal">并排吃饭</button><button data-sit="back">右席后退 100</button><button data-sit="exit">侧身离席与端盘</button></div>
@@ -81,13 +85,13 @@
 <p><b>用餐时，右席退得开吗？</b>从 998 加到 1200，右席分区到桌沿从 132 减到 104。直退 100 后约余 37 和 4。收桌只收左右两翼，这里不会变宽。</p>
 <p><b>先端菜，再起身</b>让左席留在原位，右席试向玄关侧转身。按离席和端盘各占 500 × 500 试摆，两处有重叠。先后通过，座后不留作通道。</p></div>
 <p class="fine">以上三点按框扇未占宽、两凳各宽 400 比较。离席图仅示意一个站位，端盘站位中心取右墙往西 258、台前沿往南 250。请用实际凳子和脚踏复核侧转、顶膝及端盘路线。</p></section>
-<section id="flare"><div class="cap">B　/　试排 · 仅供对照，主图保留 998</div><h2>吧台能到 1200，还能保留 800 入口吗？</h2>
+<section id="flare"><div class="cap">旧案　/　整柜前，斜切与整段加长</div><h2>吧台能到 1200，还能保留 800 入口吗？</h2>
 <div class="tabs" id="flareModes"><button data-flare="use">两人就座</button><button data-flare="park">两凳推入</button><button data-flare="clear">移开凳子看台面</button><a href="#size">调整框扇占宽 ↑</a></div>
 <p class="step" id="flareText"></p><div class="pair barPair" id="flarePair"></div>
 <div class="facts" id="flareNotes"><p><b>只改靠餐厅的台面</b>以入户墙端为起点，往南 250 再开始放宽，到 600 处接直边。末端仅深 176，两个座位中心仍有台面。柜体、玻璃线和水电位置沿用原图。</p>
 <p><b>门口要留给端菜的人</b>单人空手可试 598，端盘转弯更局促。斜边标注为墙端到斜边的最短直线距离。框扇按门线占宽模拟，需复核把手、转弯轨迹、台面支撑与圆角。</p>
 <p><b>宽度增加，座后更近</b>凳脚按宽 400，两凳之间余 200。坐人按进深 500，东侧座位离圆桌沿约 104，未扣餐椅。座后不留通道，右侧起身要现场试。</p></div></section>
-<section id="duo"><div class="cap">B　/　通长腿位 · 使用对照</div>
+<section id="duo"><div class="cap">旧案　/　整柜与通长腿位</div>
 <h2>两个人并排坐，餐边柜移走前后</h2>
 <div class="tabs" id="twins"><button data-twin="use">并排就座</button><button data-twin="park">两凳推入</button><button data-twin="clear">移开凳子</button></div>
 <p class="step" id="twinStatus" aria-live="polite"></p>
@@ -95,7 +99,7 @@
 <div id="twinNotes" class="facts"><p><b>转角留空，方便以后换位置</b>1500 × 400 成品餐边柜独立摆放。西端 400 × 250 不加固定柜、封板或落地支腿，吧台独立承托，端面和地面完整收口。移走餐边柜就能从正面使用这一段。</p>
 <p><b>两把凳放得下，胳膊要试</b>凳脚和脚踏最宽按 400。图中虚线为分到的座位范围，向餐厅侧占 500 深。并排短坐可试，若经常一起吃饭，先按图示间距试用筷子、端碗、起身。</p>
 <p><b>先看桌边，再看座宽</b>餐桌按直径 1200 展开，未扣餐椅。东侧有人时，身后不作通道。移柜只增加西端宽度。框扇侵入量可在<a href="#size">上方调整</a>。</p></div></section>
-<section id="drawers"><div class="cap">B　/　横台向餐厅加深 100</div><h2>横台 1398 × 900，腿位延伸到洗碗机背后</h2>
+<section id="drawers"><div class="cap">旧案　/　以下控件联动原整柜主图</div><h2>横台 1398 × 900，腿位延伸到洗碗机背后</h2>
 <div class="tabs"><b>深 900 · 厨房侧齐平</b><button data-extra="0" data-cabinet="650">整排 650 ＋ 通长 250</button><button data-extra="0" data-cabinet="600">原柜 600 ＋ 腿位 300</button></div>
 <div class="tabs" id="depthModes" style="margin-top:8px"><b>原深 800 · 柜 ＋ 腿位</b><button data-depth="600">600 ＋ 200</button><button data-depth="550">550 ＋ 250</button><button data-depth="500">500 ＋ 300</button><button data-depth="450">450 ＋ 350</button></div>
 <div class="tabs" id="drawerModes" style="margin-top:8px"><button id="emptyChair" data-store="empty">移开凳子看全长</button><button data-store="push">直接推入</button><button data-store="stow">折起收凳</button><button data-store="closed">拉出就座</button><button data-store="drawer">拉开抽屉</button><button data-store="sit">对照 · 两人对坐</button></div>
@@ -110,7 +114,7 @@
 <p><b>中、下抽 · 放碗盘</b>中抽放饭碗与小碟，下抽放常用盘。图示柜深含面板，抽屉净深按五金复核。先核最大餐盘，再定分隔。</p>
 <p><b>开抽时暂时占道</b>假设抽屉向北伸出 350，避免和西端机门同时拉开。保留台上开启玻璃，台下不设落地轨道。<a href="#size">调整门框与过道 ↑</a></p></div>
 <p class="fine">与下方双侧对坐二选一。两案都保留西端 600 洗碗机、50 隔板与收口，设备外廓与水路待核。</p></section>
-<section id="bar"><div class="cap">B　/　无吊柜 · 横台下方展开</div>
+<section id="bar"><div class="cap">旧案　/　无吊柜 · 横台下方展开</div>
 <h2>西端洗碗，东端两人面对面</h2>
 <div id="barModes" class="tabs"><button data-bar="idle">做饭 · 移走凳子</button><button data-bar="sit">两侧就座</button><button data-bar="load">打开洗碗机</button></div>
 <p class="step" id="barHint" aria-live="polite"></p>
@@ -121,21 +125,21 @@
 <p><b>隔断与水路</b>保留家政门及入厨隔断。横台段按台上可开启玻璃，台下北面留空。若采用落地玻璃、轨道挡住机门或不能跨过道接水排水，此机位需重排。</p>
 </div>
 <p class="fine">双侧对坐沿用原横台 1398 × 800，高 900，吧凳座高试 650。图示 600 为洗碗机预留净宽目标，另留 50 给隔板与收口，实际核机型、管线、支撑和端板。<a href="#size">调整入口框扇与操作过道 ↑</a></p></section>
-<section id="gear"><h2>三台独立电器，各有去处</h2><div class="box" id="gearDraw"></div>
+<section id="gear"><h2>旧整柜的电器分格</h2><p>上一版三个格合计要占整整 1500。两只成品柜改用<a href="#appliances">三台常驻的排法</a>。</p><div class="box" id="gearDraw"></div>
 <div id="notes">
 <h3>北排下柜 · 把洗碗机腾出的空间给消毒柜</h3>
 <p>438 试深抽收锅具。灶下 860 试排 600 独立烤箱和 260 窄柜。切配下 800 分 200 烤盘位、600 消毒柜，水槽下留净水和管线。烤箱能否装在灶下须按两台设备安装图核验，若不兼容先重排这两格。</p>
-<h3>餐边柜 · 1500 × 400，保留咖啡和饮水</h3>
-<p>台面沿用转角 400、咖啡机 350、即热机 250、接杯 250、余位 250。下方试排 600 浅型微波炉、450 电饭煲和 450 空气炸锅，三者各自独立。电饭煲靠近横台，饭煲和炸锅分时取出使用，不常驻台面。上部浅抽试放咖啡豆和小件。</p>
-<p>400 为柜外深，需扣门板、背板、电线和设备所需间隙。微波炉仅试适配浅柜的型号，另外两格按收纳试摆。低频锅机按实物尺寸共用可调层板，未核实能全部放下。洞洞板收常用厨具，重锅、碗盘和电器留在下柜。</p>
+<h3>两柜方案 · 咖啡和饮水在厚柜</h3>
+<p>450 × 250 薄柜收杯、豆袋和小件。1000 × 400 厚柜试摆咖啡机和即热机，留出接杯位。独立微波炉移到吧台下，饭煲和空气炸锅试放吧台北侧。</p>
+<p>成品柜外深 400。咖啡机和即热机先量含插头的总深，再试开盖、补水和接杯。少量酒留在厚柜下层。</p>
 </div></section>
 <section id="choice"><h2>两套怎么选</h2><div class="box" id="decision">
 <p><strong>A 适合关门后随时开冰箱。</strong> 从冰箱转身放到 1030 纵台，再洗、切、炒，灶左有 619 出餐，切配直段 600，另有转角可暂放。家政保留 800 清洁柜，电器高柜保留。入户一侧仍要解决转角隔断。</p>
-<p><strong>B 扩大客厅，嵌入式冰箱在厨房门外。</strong> 不设吊柜。洗碗机试放横台西端，餐厅侧留通长腿位。从靠柱冰箱取菜，先放横台，经右侧门入厨，再沿北排洗、切、炒，先在左侧盛盘，再转到横台。可从敞开的台口交接食材。爆炒封闭后，补拿东西要再开门。灶前 800 搭配深 900 横台，柜端余 54。旧台深 800 时余 154，冰箱靠柱，西座与冰箱南北错开 125。北排西扩 400，洗地机改试洗漱侧 350 × 650 嵌柜，盆台约 1200。</p>
-<p>两案均保留北侧洄游、家政入口和厨房隔断。B 按家政侧两列各 650、分隔 70 试排，清洁柜借深、玻璃线北移 124 后西端与墙头收口、两处玻璃门净宽、烟机位置、燃气管线和电器安装图都待核。</p>
+<p><strong>B 扩大客厅，嵌入式冰箱在厨房门外。</strong> 不设吊柜。洗碗机试放横台西端，餐厅侧留通长腿位。从靠柱冰箱取菜，先放横台，经右侧门入厨，再沿北排洗、切、炒，先在左侧盛盘，再转到横台。可从敞开的台口交接食材。爆炒封闭后，补拿东西要再开门。与拟建墙齐平时，灶前 924，吧台深 850，两柜合计 1450，柜端余 30。北排西扩 400，洗地机改试洗漱侧 350 × 650 嵌柜，盆台约 1200。</p>
+<p>两案均保留北侧洄游、家政入口和厨房隔断。B 按家政侧两列各 650、分隔 70 试排，清洁柜借深、拟建墙位与玻璃收口、两处玻璃门净宽、烟机位置、燃气管线和电器安装图都待核。</p>
 </div></section>
 
-<footer class="line"><a href="kitchen.html">06 A 基准 ↗</a><a href="kitchen-14.html">厨房 14 · 旧版对照 ↗</a><a href="kitchen-15.pdf?v=wall120">图册 ↗</a></footer></main>
+<footer class="line"><a href="kitchen.html">06 A 基准 ↗</a><a href="kitchen-14.html">厨房 14 · 旧版对照 ↗</a><a href="kitchen-15.pdf?v=pair500">图册 ↗</a></footer></main>
 <dialog id="dialog"><div class="line"><strong id="zoomTitle"></strong><button id="closeZoom">关闭</button></div><div id="zoom"></div></dialog><div id="print"></div>
 <script src="../../current-plan.js?v=wall120"></script><script>// 厨房 15 B。沿用第 14、15 页的分席范围，坐人占深 500，向南为正。
 // mealFit 的原点与 B 专题相差 (+100, -900)。直接以桌心对齐两套坐标。
@@ -231,6 +235,651 @@ function bindSitting(){
  $('trialFrame').onchange=e=>{$('frame').value=e.target.value;render()}
 }
 
+// 厨房 15 B 绝对坐标。各档只平移餐桌和餐椅，固定原位两只吧凳的中心线。
+const dailyPositions={
+ main:[5960,1700,'四席试摆'],
+ old:[5960,1980,'原 B 桌位'],
+ south:[5960,1800,'向南 100'],
+ east:[6060,1700,'向东 100'],
+ west:[5920,1700,'向西 40']
+}
+const dailyPianoTop=2380
+const dailyHalf=Math.sqrt(600**2-450**2)
+function dailyFit(x=5960,y=1700){
+ const w=x-950,e=x+950,s=y+475,n=y-475
+ const round=Math.round
+ // 在这五档中，西南椅跨过北门打开后的端点横坐标。负值为南缘越过门线的纵向投影。
+ const northDoor=2330-s
+ // 南扇最接近西南椅的角度在转动过程中，取该椅角到扇形圆心的距离减门长。
+ const southDoor=round(Math.hypot(w-4960,3180-s)-425)
+ // 北扇和桌子的最近点落在 90° 门尖。对准折叠直边、弧端和圆弧分别计算。
+ const dx=x-5385,dy=2330-y
+ const northTable=round(600*dx/Math.hypot(dx,dy)<=450?Math.hypot(dx,dy)-600:Math.hypot(dx-450,Math.max(0,dy-dailyHalf)))
+ // 本组坐标中，南扇与桌面、右凳与桌面的径向最近点均在保留的圆弧上。
+ const southTable=round(Math.hypot(x-4960,3180-y)-425-600)
+ return {x,y,w,e,s,n,west:w-4760,entry:7470-e,piano:round(Math.hypot(7220-e,Math.max(0,dailyPianoTop-s))),
+  northDoor,southDoor,northTable,southTable,stoolChair:n-1070,stoolTable:round(Math.hypot(x-5708.5,y-1070)-600)}
+}
+
+function dailyDining(x=5960,y=1700){
+ const a=dailyHalf
+ let s='<g data-daily-table="four" transform="translate('+x+' '+y+')">'+
+  '<path d="M-450 '+(-a)+'A600 600 0 0 1 450 '+(-a)+'V'+a+'A600 600 0 0 1 -450 '+a+'Z" fill="#ecd0a2" stroke="#945b37" stroke-width="11"/>'
+ for(const side of [-1,1])for(const cy of [-250,250]){
+  s+='<g data-daily-chair="'+(side<0?'west':'east')+'" transform="translate(0 '+cy+') scale('+side+' 1)">'+
+   rect(450,-225,500,450,'#ecdac0','#925d39',47)+rect(860,-195,69,390,'#9b6745','#764325',30)+
+   rect(496,-179,330,358,'#547f74','none',110)+line('M667 -150Q513 -217 410 -140M667 150Q513 217 410 140','#497164',60)+
+   '<circle cx="667" cy="0" r="100" fill="#294e46" stroke="#ffdfbd" stroke-width="21"/>'+
+   '<circle cx="260" cy="0" r="130" fill="#fff9ec" stroke="#be976a" stroke-width="8"/>'+
+   '<circle cx="260" cy="0" r="87" fill="#f5e5cb" stroke="#d1b385" stroke-width="6"/></g>'
+ }
+ return s+'</g>'
+}
+function dailyPlanArt(f){
+ const {x,y,w,e,n,s,west,entry,piano,northDoor}=f
+ let g=rect(4260,-124,100,3304,ink)+rect(4360,0,1398,850,'#cdddda',ink)+rect(6558,-124,292,124,ink)
+ g+=line('M5758 0H6558',blue,13,'45 20')+label(6158,92,'入口 800',114,blue)
+ g+=label(5059,146,'吧台 · 收凳',128)+line('M4360 650H5758',ink,8,'30 12')
+ for(const xc of [5009.5,5508.5]){
+  g+=rect(xc-200,670,400,400,'#e5b888','#8d623a',34)+rect(xc-152,718,304,304,'#cb955e','#8d623a',46)
+ }
+ g+=line('M4610 850H5758',blue,17)+label(5059,364,'外露 220',106,blue)
+ g+=rect(4360,850,250,450,'#a7cec1',ink)+label(4485,1075,'薄柜',101,ink,-90)
+ g+=rect(4360,1300,400,1000,'#dcb184',ink)+label(4560,1800,'厚柜 400',113,ink,-90)
+ g+='<path d="M7700 0V140L7470 390V2350H7870V0Z" fill="#dfbd94" stroke="'+ink+'" stroke-width="10"/>'+label(7670,1330,'玄关柜',125,ink,-90)
+ g+=rect(7220,dailyPianoTop,650,1550,'#7e5b43',ink)+rect(7250,dailyPianoTop+130,180,1290,'#fff9ec',ink)
+ for(let i=0;i<39;i++)g+=line('M7250 '+(dailyPianoTop+145+i*33)+'h180',ink,6)
+ g+=label(7660,2795,'钢琴',133,ink,-90)
+ g+=dailyDining(x,y)+label(x,y,'四席',123)
+ g+=dim(4760,y,west,false,blue,109)+dim(e,y,entry,false,blue,119)
+ const segment=(x1,y1,x2,y2,color)=>line('M'+x1+' '+y1+'L'+x2+' '+y2,color,17)+
+  [ [x1,y1],[x2,y2] ].map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="19" fill="'+color+'"/>').join('')
+ g+=segment(e,Math.min(s,dailyPianoTop),7220,dailyPianoTop,red)+label(6930,2545,piano,122,red)
+ g+=segment(5135,1070,5135,n,blue)+label(4918,(1070+n)/2,f.stoolChair,98,blue)
+ const k=600/Math.hypot(x-5708.5,y-1070)
+ g+=segment(5708.5,1070,x-(x-5708.5)*k,y-(y-1070)*k,blue)+label(5985,(1070+y-600)/2-68,f.stoolTable,101,blue)
+ g+=fridge({body:[4360,2330,600,850]},true)+label(4660,2755,'冰箱',126)
+ g+=segment(5290,s,5290,2330,red)
+ if(northDoor<0){
+  const edge=4960+Math.sqrt(425**2-northDoor**2)
+  g+='<path d="M'+w+' 2330H5385A425 425 0 0 1 '+edge+' '+s+'H'+w+'Z" fill="#b5432266" stroke="'+red+'" stroke-width="12" stroke-dasharray="24 10"/>'
+ }
+ g+=line('M5290 '+Math.max(2330,s)+'l265 217h165',red,9)
+ g+=label(6080,Math.max(2330,s)+217,northDoor<0?'撞椅 '+(-northDoor):'余 '+northDoor,126,red)
+ g+=label(5990,2970,'双门 0–90°',108,red)
+ return '<svg role="img" aria-label="四席俯视，西侧余 '+west+'，东侧余 '+entry+'，至钢琴角 '+piano+'，'+(northDoor<0?'冰箱门撞椅':'冰箱北门离椅 '+northDoor)+'" viewBox="4200 -210 3740 3470">'+g+'</svg>'
+}
+function dailyReadout(f){
+ const hit=f.northDoor<0
+ const door=hit?'北门撞西南椅，椅子向南越过门线 '+(-f.northDoor):'北门离西南椅 '+f.northDoor
+ const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>'
+ return '<h3>桌心（'+f.x+'，'+f.y+'）</h3><p class="step">'+door+'。'+(hit?'要开门，先移开这把椅子。':'西侧起身和开柜取物要错开。')+'</p>'+
+  '<dl class="dailyValues">'+row('西椅背至厚柜',f.west)+row('东椅背至玄关柜',f.entry)+row('东南椅至琴角',f.piano)+
+  row('北门、南门扫过时距西南椅',(hit?'撞椅':f.northDoor)+' / '+f.southDoor)+row('北门、南门扫过时距桌沿',f.northTable+' / '+f.southTable)+
+  row('收凳至桌沿、西北椅',f.stoolTable+' / '+f.stoolChair)+'</dl>'+
+  '<p>从玄关绕进客厅，先经过东椅背，再绕过钢琴角。图上 '+f.piano+' 是椅子外廓到琴角的最短距离，拉椅或有人经过时还会变窄。</p>'
+}
+function dailyNotes(){
+ return '<div class="facts dailyNotes"><p><b>两把椅子比直边更长</b>折桌东西宽 900、南北长 1200。每侧直边约 794。两椅各宽 450、占深 500，中间隔 50，合跨 950。两头各有约 78 对着圆弧，试坐时要看桌腿和折板会不会挡膝。</p>'+
+  '<p><b>四人吃饭，收起两把吧凳</b>凳脚含脚踏按 400 × 400，柜深 650，柜后留 20，推入 180，外露 220。要坐吧台，先把桌子移回原 B 桌位，餐椅只留西、南两席。吧凳拉出和起身空间另核。</p>'+
+  '<p><b>先取好菜，再坐西南席</b>橙色扇形画出两扇 425 宽的冰箱门从关到开 90° 的范围。按零厚门扇试算，拉手、抽屉、开门角度和人在冰箱前的站位需用实机复核。</p></div>'
+}
+function dailyMarkup(){
+ return '<style>'+
+ '#daily{scroll-margin-top:16px}.dailyLayout{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}.dailyLayout svg{max-height:565px}.dailyLayout .step{margin:10px 0}.dailyValues{margin:8px 0 14px;font-size:15px;font-variant-numeric:tabular-nums}.dailyValues div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px solid #e2ded0}.dailyValues dd{margin:0;font-weight:700;color:#106359;white-space:nowrap}.dailyNotes{margin-top:10px}'+
+ '@media screen and (max-width:940px){.dailyLayout{grid-template-columns:1fr;gap:14px}.dailyValues{font-size:14px}.dailyLayout svg{max-height:440px}}'+
+ '@media print{.sheet .dailyLayout svg{height:468px}.sheet .dailyLayout{gap:16px}.sheet .dailyValues{font-size:16px}.sheet .dailyNotes{font-size:16px;line-height:1.55}}'+
+ '</style><div class="cap">B　/　折桌四席 · 试排</div><h2>四个人吃饭，餐桌往哪边挪？</h2>'+
+ '<p>吧台北边与拟建墙齐平，台深 850。两只柜子沿墙长 450 和 1000，柜尾距冰箱 30。先把原 B 桌位向北移 280。东西两侧各坐两人，桌面仍保留南北圆弧。切换位置时四把餐椅跟桌走，柜子、钢琴和两把收好的吧凳不动。<a href="#livingB">钢琴距玄关柜暂留 30，查看客厅对照 ↓</a></p>'+
+ '<div class="tools"><div class="tabs" role="group" aria-label="四席餐桌位置">'+Object.entries(dailyPositions).map(([id,p])=>'<button type="button" data-daily="'+id+'">'+p[2]+'</button>').join('')+'</div></div>'+
+ '<p class="fine">方向均相对“四席试摆”。“原 B 桌位”保留四把椅子看冲突。上北下南，单位 mm，框扇占宽暂按 0。</p>'+
+ '<div class="dailyLayout box"><div id="dailyPlan"></div><div id="dailyResult" aria-live="polite"></div></div>'+dailyNotes()
+}
+function dailyBind(){
+ const root=$('daily')
+ function choose(id){
+  const [x,y]=dailyPositions[id],f=dailyFit(x,y)
+  for(const b of root.querySelectorAll('[data-daily]'))b.setAttribute('aria-pressed',b.dataset.daily===id)
+  $('dailyPlan').innerHTML=dailyPlanArt(f)
+  $('dailyResult').innerHTML=dailyReadout(f)
+ }
+ root.querySelector('[data-daily]').parentElement.onclick=e=>{if(e.target.dataset.daily)choose(e.target.dataset.daily)}
+ choose('main')
+}
+function dailyPrint(){
+ const f=dailyFit()
+ return '<p>吧台齐墙，深 850。柜尾距冰箱 30，玄关柜距钢琴 30。桌子从原 B 桌位向北移 280。原位放四椅时，西南椅超过冰箱北门线 125，开门会撞椅。</p>'+
+  '<div class="dailyLayout box"><div>'+dailyPlanArt(f)+'</div><div>'+dailyReadout(f)+'</div></div>'+dailyNotes()
+}
+
+// B 专题坐标。两柜背面同在 x4360，吧台南边 y850。这里只比较直边与两只成品柜。
+const pairOptions={length:450,depth:250,spread:0,back:0,foot:400,frame:0,folded:false}
+
+function pairFit({length=450,depth=250,spread=0,back=0,foot=400,frame=0,folded=false}={}){
+ const step=850+length,face=4360+depth,end=5758-frame
+ const start=spread?face:4760,each=(end-start)/2,left=start+each/2,right=end-each/2
+ // 含脚踏的外廓暂按矩形。只有两个方向同时越线才碰柜，不拿分席虚线判碰撞。
+ const x=left-foot/2,y=900+back,dx=x-4760,dy=step-(y+400)
+ const hit=dx<0&&dy<0,between=each-foot
+ const table=mealFit({tableFold:folded}),tx=5960-table.x,ty=1980-table.y
+ const [x1,y1,x2,y2]=table.seats[0]
+ return {length,depth,spread,back,foot,frame,folded,step,face,end,start,each,left,right,x,y,dx,dy,hit,between,
+  opening:end-face,elbow:4760-face,side:x-face,chair:[x1+tx,y1+ty,x2-x1,y2-y1],
+  gap:table.distance(end-tx,1350-ty).mm}
+}
+
+function pairMessage(f){
+ const cross=f.hit?'左凳撞柜角，重叠 '+(-f.dx)+' × '+(-f.dy)+'。':
+  (f.dx>=0?'左凳与厚柜横向余 '+f.dx+'。':'左凳向左越过厚柜前沿 '+(-f.dx)+'。')+
+  (f.dy===0?'凳后缘与转角齐平，纵向余 0。':f.dy>0?'凳后缘距转角纵向余 '+f.dy+'。':'凳后缘已越过转角 '+(-f.dy)+'，两者横向错开。')
+ return cross+(f.between<0?'两凳重叠 '+(-f.between)+'，右凳伸出吧台 '+(-f.between/2)+'。':'两凳间余 '+f.between+'。')+
+  (f.side<0?'左凳还压入薄柜 '+(-f.side)+'。':'')
+}
+
+function pairPlan(f){
+ const {length,depth,frame,step,face,end,start,left,right,each,back,foot,folded,chair}=f
+ let s=rect(4260,0,100,3180,ink)+rect(6558,-328,116,328,ink)
+ s+=rect(4360,0,end-4360,850,'#d8e2df',ink)+rect(end,0,frame,102,ink)
+ s+=line('M5758 0H6558',blue,16,'46 22')+dim(5758,-167,800,false,blue,108)
+ s+=label(6158,115,'右入口',111)+label((4360+end)/2,171,'不锈钢吧台',112)
+ s+=label((4360+end)/2,354,(end-4360)+' × 850',112)+line('M4360 650H'+end,ink,7,'25 16')
+ s+=rect(4360,850,depth,length,'#a5ccc1',ink)+label(4360+depth/2,850+length/2,'薄柜',104,ink,-90)
+ s+=rect(4360,step,400,1450-length,'#deb388',ink)+label(4560,(step+2300)/2,(1450-length)+' × 400',103,ink,-90)
+ s+=rect(4360,2330,600,850,'#a7c2c0',ink,22)+label(4660,2755,'冰箱',116)
+ s+=line('M'+face+' 850H'+end,blue,21)+dim(face,550,f.opening,false,blue,103)
+ s+=rect(...chair,'#d4e2da',ink,48)+label(chair[0]+250,1980,'西椅',106)
+ const a=Math.sqrt(600**2-450**2)
+ if(folded)s+='<path d="M5510 '+(1980-a)+'A600 600 0 0 1 6410 '+(1980-a)+'V'+(1980+a)+'A600 600 0 0 1 5510 '+(1980+a)+'Z" fill="#f1d7ae" stroke="#95603d" stroke-width="10"/>'
+ else s+='<circle cx="5960" cy="1980" r="600" fill="#f1d7ae" stroke="#95603d" stroke-width="10"/>'
+ s+=label(5960,1910,folded?'收桌':'圆桌',119)+label(5960,2090,folded?'宽 900':'Ø1200',107)
+ for(const [i,c] of [left,right].entries()){
+  const v=i?0:back
+  s+='<rect x="'+(start+each*i)+'" y="'+(850+v)+'" width="'+each+'" height="500" fill="#1171550e" stroke="'+blue+'" stroke-width="9" stroke-dasharray="23 15"/>'
+  s+=rect(c-foot/2,900+v,foot,400,'#d8a26f','#8e5730',15)+label(c,1100+v,i?'右':'左',105)
+ }
+ if(f.hit)s+=rect(f.x,step,-f.dx,-f.dy,red)
+ if(f.side<0)s+=rect(f.x,f.y,-f.side,Math.min(400,step-f.y),red)
+ if(f.between<0)s+=rect(right-foot/2,f.y,-f.between,400-back,red)
+ s+=line('M4760 2315H5030l80 104h100',red,9)+label(5220,2463,'余 30',93,red)
+ return '<svg class="pairFull" viewBox="4190 -390 2570 3660" role="img" aria-label="北侧吧台，左边两只成品柜，下接冰箱。正面开口 '+f.opening+'">'+s+'</svg>'
+}
+
+function pairCorner(f){
+ const {step,face,x,y,dx,dy,foot,back,hit,side}=f
+ const tone=hit||side<0?red:blue
+ let s=rect(4360,679,1000,171,'#d8e2df',ink)+label(4840,761,'吧台南沿',62)
+ s+=rect(4360,850,f.depth,f.length,'#a5ccc1',ink)+label(4360+f.depth/2,1034,'薄柜',55)
+ s+=label(4360+f.depth/2,1114,f.depth,59)
+ s+=rect(4360,step,400,1689-step,'#deb388',ink)+label(4560,1560,'厚柜 400',61)
+ s+=line('M4760 850V'+step,ink,5,'16 11')
+ if(back)s+=line('M'+x+' 900h'+foot+'v400h-'+foot+'Z','#976439',5,'16 11')
+ s+=rect(x,y,foot,400,'#f3c894','#945733')+label(f.left,y+140,'左凳',60)+label(f.left,y+217,foot+' × 400',49)
+ if(hit)s+=rect(x,step,-dx,-dy,red)
+ if(side<0)s+=rect(x,y,-side,Math.min(400,step-y),red)
+ s+=line('M'+x+' '+(y+400)+'V1544M4760 '+step+'V1544',tone,4,'10 8')
+ s+=line('M'+Math.min(4760,x)+' 1517h'+Math.abs(dx),tone,8)
+ s+=label(4995,1574,(dx<0?'向左超出 ':'横余 ')+Math.abs(dx),51,tone)
+ const rear=y+400
+ s+=line('M4760 '+step+'H5330M'+(x+foot)+' '+rear+'H5330M5300 '+step+'V'+rear,tone,5)
+ s+=label(5080,1452,(dy<0?'越过 ':'纵余 ')+Math.abs(dy),48,tone)
+ return '<svg class="pairDetail" viewBox="4330 669 1050 1035" role="img" aria-label="左凳与厚柜转角局部。'+pairMessage(f)+'">'+s+'</svg>'
+}
+
+function pairMarkup(){
+ const group=(name,title,items)=>'<div class="tabs" role="group" aria-label="'+title+'"><strong>'+title+'</strong>'+items.map(([n,t])=>'<button type="button" data-pair-'+name+'="'+n+'">'+t+'</button>').join('')+'</div>'
+ return '<h2>两只餐边柜拼成一排，左凳能往后退吗？</h2>'+
+ '<p>两只成品柜背面贴同一面墙，沿墙共长 1450。薄柜靠吧台，厚柜靠冰箱。保留直吧台和右入口 800，薄柜让出的空间留给左肘。这是吧台就座对照，圆桌沿用原桌心。<a href="#daily">日常四人用餐时收起两只吧凳 ↗</a></p>'+
+ '<div class="pairControls">'+group('length','薄柜沿墙长',[[450,450],[400,400],[500,500]])+group('depth','薄柜深',[[250,250],[300,300]])+
+ group('spread','摆凳',[[0,'沿用原座位'],[1,'均分新开口']])+group('back','左凳',[[0,'就座'],[100,'直退 100']])+
+ group('foot','脚踏外宽',[[400,400],[450,450],[500,500]])+
+ '<div class="tabs"><label>框扇占宽 <select id="pairFrame"><option>0</option><option>50</option><option>100</option></select></label><label><input type="checkbox" id="pairFold">收桌</label></div></div>'+
+ '<div id="pairResult" class="step" aria-live="polite"></div><div id="pairViews" class="pair"></div>'+
+ '<p class="fine">单位 mm，图上方为北。虚线框按每席分到的宽度和 500 占深试排，碰撞只核算凳脚及脚踏外廓。柜门、拉手、拼缝、踢脚线和实际起身动作还需复核。薄柜长 400 时，分席最后 100 已到厚柜旁。</p>'
+}
+
+function pairRender(frame=0,folded=false){
+ Object.assign(pairOptions,{frame:Number(frame),folded})
+ const f=pairFit(pairOptions)
+ $('pairFrame').value=String(f.frame)
+ $('pairFold').checked=folded
+ for(const b of $('pair').querySelectorAll('button')){
+  for(const k of ['length','depth','spread','back','foot'])if(b.hasAttribute('data-pair-'+k))
+   b.setAttribute('aria-pressed',Number(b.getAttribute('data-pair-'+k))===f[k])
+ }
+ $('pairResult').innerHTML='<strong>'+pairMessage(f)+'</strong> '+(f.spread?'新开口 '+f.opening+' 均分，每席 '+f.each+'。':'仍在原来的 '+(f.end-4760)+' 内分两席，每席 '+f.each+'，左肘多出 '+f.elbow+'。')
+ $('pairViews').innerHTML='<div class="box"><h3>沿墙 '+f.length+' × '+f.depth+' ＋ '+(1450-f.length)+' × 400</h3>'+pairPlan(f)+
+ '<p>右席分区到桌沿约 '+f.gap+'。西椅与厚柜只余 '+(f.chair[0]-4760)+'，开门、抽拉前先挪椅。厚柜与冰箱余 30。</p></div>'+
+ '<div class="box"><h3>左凳放大 · '+(f.back?'后退 100':'就座')+'</h3>'+pairCorner(f)+
+ '<p>竖虚线标出厚柜前沿的延长线。'+(f.hit?'红色为凳脚与厚柜相撞的范围。':'横向和纵向都越线才会撞到厚柜。')+(f.back?'棕色虚线是起始凳位。':'')+'</p></div>'
+}
+
+function pairBind(){
+ $('pair').addEventListener('click',e=>{
+  for(const key of ['length','depth','spread','back','foot']){
+   const value=e.target.getAttribute('data-pair-'+key)
+   if(value!==null){pairOptions[key]=Number(value);pairRender(pairOptions.frame,pairOptions.folded);break}
+  }
+ })
+ $('pairFrame').onchange=()=>{$('frame').value=$('pairFrame').value;render()}
+ $('pairFold').onchange=()=>{$('fold').checked=$('pairFold').checked;render()}
+}
+
+function pairPrint(){
+ const a=pairFit(),b=pairFit({back:100}),c=pairFit({spread:1,back:100})
+ const card=(title,pic,note)=>'<div class="box"><h3>'+title+'</h3>'+pic+'<p>'+note+'</p></div>'
+ return '<p>北侧薄柜 450 × 250，南侧厚柜 1000 × 400。背面靠同一面墙，沿墙共长 1450。不锈钢直吧台 1398 × 850，右入口留 800。</p>'+
+ '<div class="pairSheet">'+card('两柜同墙 · 左凳就座',pairPlan(a),'开口 1148。仍按原 998 分两席，各 499。左肘多出 150，凳后缘与转角齐平。')+
+ card('沿用原座位 · 左凳退 100',pairCorner(b),pairMessage(b))+card('均分新开口 · 左凳退 100',pairCorner(c),'每席 574。'+pairMessage(c))+'</div>'+
+ '<p class="step">保留原座位，薄柜让出的 150 留给左肘。若薄柜长改成 400，厚柜角更靠前，均分新开口时左凳在就座位置就会与厚柜重叠 63 × 50。</p>'+
+ '<p class="fine">此图为吧台就座对照，日常四人用餐时收起吧凳。框扇未侵入。分席占深 500，凳脚含脚踏按 400 × 400。红色为重叠范围。西椅与厚柜余 100，厚柜与冰箱余 30。柜门、拉手、踢脚线及起身动作需实测。</p>'
+}
+
+function pairStyles(){
+ return '.pairDetail text{stroke-width:9;stroke-linejoin:round}.pairFull text{stroke-width:18;stroke-linejoin:round}#pair{scroll-margin-top:14px}.pairControls{display:flex;flex-wrap:wrap;gap:12px 24px;margin:14px 0;font-size:15px}.pairControls .tabs{gap:6px}.pairControls button{padding:5px 10px}#pairResult{margin-bottom:14px}#pairViews svg{height:clamp(310px,42vw,495px)}#pairViews p{border-top:1px solid #e1dbcc;padding-top:8px;font-size:15px}#pairViews h3{font-size:17px}.pairSheet{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0}.sheet .pairSheet svg{height:435px}.sheet .pairSheet h3{font-size:18px}.sheet .pairSheet p{font-size:16px;line-height:1.5}@media screen and (max-width:940px){.pairControls{display:grid;gap:8px;font-size:14px}.pairControls button{padding:6px 8px}#pairViews svg{height:auto;max-height:460px}#pairViews h3{font-size:16px}}'
+}
+
+// 纵向尺寸链横向展开。所有行共用 y −124 至 2400 的刻度，冰箱北沿固定。
+function alignPrint(){
+ const fridge=2330,lo=-124,hi=2400
+ const percent=n=>100*n/(hi-lo)+'%'
+ const span=(y,len)=>'left:'+percent(y-lo)+';width:'+percent(len)
+ const options=[
+  ['旧台北偏 124',-124,900,500,1000],
+  ['原尺寸整体南移',0,900,500,1000],
+  ['只改吧台',0,850,500,1000],
+  ['本轮试排',0,850,450,1000],
+  ['备选 · 缩短南柜',0,900,500,900]
+ ]
+ const rows=options.map(([title,start,bar,thin,deep],i)=>{
+  const corner=start+bar,step=corner+thin,end=step+deep,gap=fridge-end
+  const block=(key,y,size,label)=>'<span class="'+key+'" style="'+span(y,size)+'">'+label+' <em>'+size+'</em></span>'
+  const mark=gap>0?'余 '+gap:'超 '+(-gap)
+  return '<div class="al-row'+(i===3?' al-pick':'')+'" data-gap="'+gap+'">'+
+   '<div class="al-name"><b>'+title+'</b><span>腿位 '+(bar-650)+'</span></div>'+
+   '<div class="al-chain">'+block('al-bar',start,bar,'吧台')+block('al-thin',corner,thin,'北柜')+block('al-deep',step,deep,'南柜')+
+   '<i style="'+span(Math.min(fridge,end),Math.abs(gap))+'"></i></div><strong>'+mark+'</strong></div>'
+ }).join('')
+ return `<style>
+ .align15{--zero:${percent(-lo)};--fridge:${percent(fridge-lo)};background:#fffdf7;border:1px solid #d8d8ca;border-radius:16px;padding:20px;color:#203e37;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+ .align15 .al-intro{font-size:18px;margin-bottom:16px}
+ .align15 .al-intro b{color:#11624e}
+ .align15 .al-row,.align15 .al-head{display:grid;grid-template-columns:219px minmax(0,1fr) 86px;align-items:center;gap:12px;padding:12px}
+ .align15 .al-head{padding-top:0;padding-bottom:8px;font-size:14px;color:#4a6259}
+ .align15 .al-axis{display:flex;justify-content:space-between;padding-left:var(--zero);padding-right:calc(100% - var(--fridge));font-weight:650}
+ .align15 .al-row{border-top:1px solid #dedfd6}
+ .align15 .al-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ .align15 .al-name span{font-size:14px;color:#52645b}
+ .align15 .al-pick{background:#e2f1e9;border-radius:8px;box-shadow:inset 4px 0 #216c56}
+ .align15 .al-chain{position:relative;height:43px}
+ .align15 .al-chain:before,.align15 .al-chain:after{content:"";position:absolute;top:-5px;bottom:-5px;z-index:1;left:var(--zero);border-left:1px dashed #1f4f4a}
+ .align15 .al-chain:after{left:var(--fridge);border-left:2px solid #203e37}
+ .align15 .al-chain span,.align15 .al-chain i{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:.3em;font-weight:650;white-space:nowrap}
+ .align15 .al-chain em{font-style:normal}
+ .align15 .al-bar{background:#cbd7da}
+ .align15 .al-thin{background:#a5ccbe}
+ .align15 .al-deep{background:#ecc69d;color:#573a23}
+ .align15 .al-chain i{background:#37856d}
+ .align15 .al-row strong{font-size:18px;color:#155f4c;text-align:right}
+ .align15 [data-gap^="-"] strong{color:#ad3a1b}
+ .align15 [data-gap^="-"] i{background:#be4523}
+ .align15 .al-notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid #d8d8ca;padding-top:14px;margin-top:8px;color:#485b52}
+ .align15 .al-notes b{display:block;margin-bottom:4px;color:#203e37}
+ @media screen and (max-width:820px){
+  .align15{font-size:14px;padding:12px 9px}
+  .align15 .al-intro{font-size:15px;margin-bottom:12px}
+  .align15 .al-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:8px 5px}
+  .align15 .al-head{display:block;font-size:13px;padding:0 5px 6px}
+  .align15 .al-head>span{display:none}
+  .align15 .al-name{justify-content:flex-start}
+  .align15 .al-name span{font-size:12px}
+  .align15 .al-chain{grid-row:2;grid-column:1/-1;height:32px;font-size:clamp(12px,3.8vw,15px)}
+  .align15 .al-row strong{font-size:15px}
+  .align15 .al-notes{grid-template-columns:1fr;gap:10px}
+ }
+ @media screen and (max-width:440px){
+  .align15 .al-chain{height:38px}
+  .align15 .al-chain .al-thin{flex-direction:column;gap:0;line-height:1.1}
+ }
+ </style>
+ <div class="align15">
+  <div class="al-intro"><b>850 ＋ 450 ＋ 1000 ＝ 2300，距冰箱余 30。</b> 吧台北沿试与拟建墙面齐平。洗碗机预深 650，腿位余 200，北柜深 250、南柜深 400。</div>
+  <div class="al-head"><span>从北往南读　→　mm</span><div class="al-axis"><b>北 · 拟建墙 y 0</b><b>冰箱北沿 y 2330 · 南</b></div><span>到冰箱</span></div>
+  ${rows}
+  <div class="al-notes"><div><b>墙厚 120，旧吧台南移 124</b>原墙朝家政的一面在 y −120，旧吧台从 y −124 到 776。两者到拟建墙面 y 0 的距离差 4。拆改未定，原墙位洗烘柜前按 1454 − 650 ＝ 804 核算。</div>
+   <div><b>保留 1500 柜长会怎样？</b>吧台深 850 时，若向北偏 20，灶前从 924 缩至 904，柜端到冰箱余 0。建议北柜缩短 50，给安装留出 30，实际缝隙和开门仍需复尺。</div></div>
+ </div>`
+}
+
+function alignMarkup(){
+ return '<div class="cap">B　/　从北向南 · 同尺对照　·　mm</div><h2>吧台齐墙，餐边柜能留多长？</h2>'+alignPrint()
+}
+
+// B 直吧台。台面西北角为 (0, 0)，向东、向南为正。设备均按试摆外廓，非安装尺寸。
+function applianceFit(frame=0,folded=true){
+ const span=1398-Number(frame),bay=span-600-50
+ const cooker={x:70,y:80,w:300,d:360},fryer={x:450,y:80,w:350,d:400}
+ const each=(span-400)/2
+ return {frame:Number(frame),span,bay,extra:bay-600,cooker,fryer,
+  plates:[400+each/2,400+each*1.5],plateGap:660-130-fryer.y-fryer.d,
+  chair:folded?250:100,folded}
+}
+
+function appliancePlan(f,mode){
+ const {span,cooker,fryer,plates}=f
+ const ghost=(x,y,w,d)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+d+'" stroke="'+red+'" stroke-width="6" fill="#cd743e22" stroke-dasharray="18 11"/>'
+ const circle=(x,y,r,fill,border)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+border+'" stroke-width="6"/>'
+ let s=rect(0,-1053,span,129,'#dbccae',ink)+label(span/2,-990,'北排 · 灶面与切配区',63)
+ s+=dim(-85,0,924,true,blue,61)+dim(-85,850,850,true,ink,61)
+ s+=rect(0,0,span,850,'#dbe4e3','#647676')+line('M0 650H'+span,'#76948c',5,'18 12')
+ s+=line('M0 0H'+span,blue,12,'28 16')+rect(span,0,f.frame,60,'#36574d')
+ s+=label(1090,80,'隔断轨线 ↑',54,blue)
+ s+=line('M20 410V50H425V230H450M20 230H70','#a75929',9,'14 9')
+ for(const [m,title] of [[cooker,'电饭煲'],[fryer,'空气炸锅']]){
+  const cx=m.x+m.w/2
+  s+=rect(m.x,m.y,m.w,m.d,'#f9efd6','#806142',47)
+  s+=rect(cx-56,m.y+4,112,30,'#906845','none',10)
+  s+=label(cx,m.y+m.d/2-36,title,53)+label(cx,m.y+m.d/2+45,m.w+'×'+m.d,48)
+ }
+ s+=label(27,573,'西侧走线',46,'#944625',-90)
+ s+=label(1090,347,'暂放区',65)+label(1090,435,'宽 '+(span-800),58)
+ if(mode==='basket'){
+  s+=ghost(450,-270,350,350)+label(625,-147,'抽出 350',59,red)
+  s+=dim(916,-270,654,true,red,64)+label(626,-571,'炸篮',60,red)
+ }else if(mode==='door'){
+  s+=ghost(650,-450,600,450)+label(950,-250,'开门试占 450',65,red)
+  s+=dim(959,-450,474,true,red,60)+label(327,-350,'微波炉 ↓',64,red)
+ }else if(mode==='wash'){
+  s+=ghost(0,-600,600,600)+label(300,-325,'机门 600',68,red)+dim(300,-600,324,true,red,55)
+ }else s+=label(span/2,-493,'厨房过道 924',79)+label(span/2,-298,'操作面朝北 ↑',63,blue)
+ if(mode==='meal'){
+  for(const x of plates)s+=circle(x,660,130,'#fffefa','#a78251')+circle(x,660,87,'#f5ead8','#c5a97d')+label(x,660,'Ø260',54)
+  s+=dim(plates[0],530,f.plateGap,true,red,47)
+  s+=label(227,738,'停机用餐',54,blue)
+ }else s+=label(span/2,715,'操作时暂停吧台用餐',64,red)
+ s+=dim(0,964,span,false,ink,64)
+ return '<svg class="apSketch" viewBox="-170 -1100 1670 2160" role="img" aria-label="俯视图，饭煲与炸锅在台面西北侧，向厨房操作">'+s+'</svg>'
+}
+
+function applianceFace(f){
+ // 从厨房朝南看，东在左。竖向仅表示设备层次。
+ const {span,bay,extra}=f
+ let s=dim(0,-155,bay,false,blue,60)+dim(bay+50,-155,600,false,ink,60)
+ s+=label(bay/2,-280,'东 · 微波炉区',60)+label(bay+350,-280,'西 · 洗碗区',60)
+ s+=rect(0,-42,span,48,'#b9c7c8',ink)+rect(0,6,span,847,'#ecd1a9',ink)
+ s+=rect(0,6,extra,847,'#e9b58c','#8d5934')+rect(bay,6,50,847,'#95643c',ink)
+ s+=rect(extra,59,600,409,'#6d8485',ink,14)+rect(extra+34,98,410,325,'#314848',ink,18)
+ s+=label(extra+236,209,'嵌入微波炉',54)+label(extra+236,309,'试留 600',54)
+ s+=rect(extra+484,116,70,42,'#c0d7cf',ink,7)+line('M'+(extra+490)+' 241h60m-60 46h60m-60 46h60','#e5eae8',8)
+ s+=rect(extra,491,600,334,'#deb687','#936440')+line('M'+(extra+150)+' 550h300','#855733',11)
+ s+=label(extra+300,680,'余高再核抽屉',56)
+ s+=rect(bay+50,6,600,847,'#afc8c4',ink)+line('M'+(bay+50)+' 107h600m-430 37h260',ink,11)
+ s+=label(bay+350,413,'洗碗机',67)+label(bay+350,519,'预深 650',60)
+ s+=line('M0 862H'+span,ink,18)
+ s+=line('M'+extra/2+' 801V968H200','#97562e',6)+label(333,967,'余 '+extra,57,red)
+ s+=line('M'+(bay+25)+' 801V968h120','#97562e',6)+label(bay+322,967,'收口 50',56,red)
+ s+=label(span/2,1140,'沿墙两柜 · 北 → 南',63)
+ let x=0
+ for(const [w,t,color] of [[450,'杯豆酒','#acd0c7'],[350,'咖啡机','#ebc59c'],[250,'接杯','#f6e4bd'],[250,'即热机','#ebc59c'],[150,'余','#ece3d6']]){
+  s+=rect(x,1218,w,255,color,ink)+label(x+w/2,1302,t,51)+label(x+w/2,1396,w,51)
+  x+=w
+ }
+ s+=label(225,1560,'薄柜深 250',57)+label(950,1560,'厚柜深 400',57)
+ return '<svg class="apSketch" viewBox="-70 -394 1650 2056" role="img" aria-label="厨房朝南看，洗碗机在右，微波炉专用位在左，下图为两柜分配">'+s+'</svg>'
+}
+
+function appliancePanels(f,mode){
+ const tip={
+  meal:'机器留在原处，停机冷却后摆两只 Ø260 盘。左盘与炸锅背面图上只隔 '+f.plateGap+'，不把这段当作散热距离。',
+  basket:'从距台边 80 的机身前端试拉 350，向过道伸出 270，局部余 654。玻璃先收起，核轨道凸起、把手和热篮落位。',
+  door:'微波炉门向厨房试占 450，过道局部余 474。实际铰链、开门扫过范围和弯腰取物位置待核。',
+  wash:'洗碗机门向北试伸 600，过道局部余 324。与北排烤箱、微波炉、抽篮操作错开。'
+ }
+ return '<div class="apGrid"><div class="box"><h3>台面俯视 · 上北下南</h3>'+appliancePlan(f,mode)+'<p>'+tip[mode]+'</p></div>'+
+ '<div class="box"><h3>柜面示意 · 从厨房看向餐厅</h3>'+applianceFace(f)+
+ '<p>东段毛宽 '+f.bay+'，试留 600 后余 '+f.extra+'。微波炉占用部分抽屉位，柜深控制在 650 内，南侧腿位保留 200。高度仅示意。</p></div></div>'
+}
+
+function applianceNotes(f){
+ return '<div class="facts apFacts">'+
+ '<p><b>台面两台，先试开盖和抽篮</b>电饭煲暂按 300 × 360，炸锅 350 × 400。西侧留 70，两机间隔 80，前端离隔断线 80。操作时先收隔断，核上掀盖、蒸汽、背部排热与玻璃收扇。电源试沿西侧收口引入，线不跨轨。插座、负荷和散热按实机复核。</p>'+
+ '<p><b>框扇多占 100，只余 48</b>框扇占 0、50、100 时，东段分别宽 748、698、648，扣 600 后余 148、98、48。还要核板厚、开孔、承托、通风和接线。微波炉开门暂按伸出 450，过道余 474。北排仍左灶右槽，灶下独立烤箱、切配下消毒柜、槽下净水各自核机型。无吊柜。</p>'+
+ '<p><b>餐边柜留给咖啡和饮水</b>450 × 250 薄柜只收杯子、咖啡豆与酒。1000 × 400 厚柜按咖啡机 350、接杯 250、即热机 250、余 150 试排。'+(f.folded?'收桌':'展开')+'时西椅距柜 '+f.chair+'。机身含插头的实际进深、补水和接杯动作待核。</p></div>'
+}
+
+function applianceRender(frame=0,folded=true){
+ const root=$('appliances'),f=applianceFit(frame,folded)
+ const show=mode=>{
+  for(const btn of root.querySelectorAll('[data-appliance]'))btn.setAttribute('aria-pressed',btn.dataset.appliance===mode)
+  $('applianceViews').innerHTML=appliancePanels(f,mode)
+ }
+ const tabs=$('applianceModes')
+ tabs.onclick=e=>{if(e.target.dataset.appliance)show(e.target.dataset.appliance)}
+ show(tabs.querySelector('[aria-pressed=true]')?.dataset.appliance||'meal')
+ $('applianceFrame').value=String(f.frame)
+ $('applianceFrame').onchange=e=>{$('frame').value=e.target.value;render()}
+ $('applianceFacts').innerHTML=applianceNotes(f)
+}
+
+function applianceMarkup(){
+ const f=applianceFit()
+ return '<style>#appliances{scroll-margin-top:16px}.apGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.apGrid svg{max-height:510px}.apGrid svg text{stroke-linejoin:round;stroke-width:12}.apGrid .box p{border-top:1px solid #dedace;padding-top:8px;font-size:15px}.apGrid .box h3{font-size:17px}.sheet .apGrid svg{height:380px}.sheet .apGrid .box{padding:10px 15px}.sheet .apGrid h3{margin:0;font-size:17px}.sheet .apGrid p,.sheet .apFacts p{font-size:15px;line-height:1.45;margin:4px 0}.sheet .apFacts{gap:16px}@media screen and (max-width:780px){.apGrid{grid-template-columns:1fr}.apGrid h3{font-size:16px}.apGrid .box{padding:10px}}</style>'+
+ '<h2>三台电器常驻，取用时不用搬</h2><p>微波炉试嵌在吧台下，饭煲与空气炸锅留在台面西北侧。吧台北沿与拟建墙齐，深 850，灶前留 924，右入口留 800。三台都从厨房操作。用餐和加热分时，实际能否装下、能否同时运行要看机型与供电条件。</p>'+
+ '<div class="tools"><div class="tabs" id="applianceModes"><button type="button" data-appliance="meal" aria-pressed="true">停机摆两盘</button><button type="button" data-appliance="basket">拉出炸篮</button><button type="button" data-appliance="door">开微波炉</button><button type="button" data-appliance="wash">开洗碗机</button></div>'+
+ '<label>框扇占宽 <select id="applianceFrame"><option>0</option><option>50</option><option>100</option></select></label></div>'+
+ '<div id="applianceViews">'+appliancePanels(f,'meal')+'</div><div id="applianceFacts">'+applianceNotes(f)+'</div>'+
+ '<p class="fine">图中尺寸单位 mm。两台小电器以整机外廓试摆，前方玻璃轨道和机器间距都待核。炸篮拉出后还要留出人手操作与放热篮的位置。未确认可同时使用。</p>'
+}
+
+function appliancePrint(){
+ const f=applianceFit(0,true)
+ return '<p>吧台深 850，灶前 924，右入口 800。三台常驻试排，均从厨房使用。用餐和加热分时。尺寸为预留范围，实际能否安装、能否同时运行需核机型与供电。</p>'+
+  appliancePanels(f,'meal')+applianceNotes(f)+
+  '<p class="fine">炸篮从机身前端试拉 350，向过道伸出 270，局部余 654。洗碗机门试占 600，局部余 324。取物时错开开门，还需试站位、热篮落位与柜门开启。</p>'
+}
+
+// 同一组柜体坐标与同一投影，仅切换吧台面材。
+function finishView(steel,print){
+ const k='surface'+(print?'P':'W')+(steel?'S':'O')
+ const pt=(x,y,z)=>[.8*x-.6*y,.3*x+.4*y-.866*z]
+ const p=(x,y,z)=>pt(x,y,z).join(',')
+ const shade=(id,colors)=>'<linearGradient id="'+k+id+'" x2=".98" y2=".22">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+ const url=id=>'url(#'+k+id+')'
+ let s='<defs>'+shade('top',['#929b9c','#e1e3da','#fffdf7','#a0acb0','#c7cfcf','#f5f3ec','#a2adae'])+shade('door',['#a6a6a0','#d3d3c9','#bdbfb9'])+shade('oak',['#d8ab7a','#e9c596','#d7a370','#f3d5a6'])+shade('front',['#b77f50','#cf9563','#dbab79'])+'</defs>'
+ function face(a,c,l='#705742',w=5){s+='<polygon points="'+a.map(v=>p(...v)).join(' ')+'" fill="'+c+'" stroke="'+l+'" stroke-width="'+w+'" stroke-linejoin="round"/>'}
+ function seg(a,b,c,w=6){s+='<path d="M'+p(...a)+'L'+p(...b)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ function top(x,y,z,w,d,c,l){face([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,l)}
+ function box(x,y,z,w,d,h,t=url('oak'),f=url('front'),r='#ac774d',l='#705742'){
+  face([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],r,l)
+  face([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],f,l)
+  top(x,y,z+h,w,d,t,l)
+ }
+ function circle(x,y,z,r,c,h=0){
+  const [a,b]=pt(x,y,z)
+  if(h)s+='<path d="M'+(a-r)+' '+b+'a'+r+' '+r/2+' 0 0 0 '+r*2+' 0v-'+h+'h-'+r*2+'Z" fill="#805837"/>'
+  s+='<ellipse cx="'+a+'" cy="'+(b-h)+'" rx="'+r+'" ry="'+r/2+'" fill="'+c+'"/>'
+ }
+ function board(x,y,z,w,d,metal){
+  box(x,y,z-38,w,d,38,url(metal?'top':'oak'),metal?'#879493':'#c99052',metal?'#687372':'#9f6a3e',metal?'#637476':'#9f683c')
+  for(let n=10;n<d;n+=metal?15:53)seg([x+7,y+n,z+1],[x+w-7,y+n,z+1],metal?'#ffffff41':'#935c3444',metal?3:5)
+ }
+ top(-850,-1574,0,3170,4010,'#efe6d7','#e1d4c0')
+ for(let x=-750;x<=2250;x+=600)seg([x,-1574,0],[x,2436,0],'#dfd2bf',4)
+ for(let y=-1450;y<=2400;y+=600)seg([-850,y,0],[2320,y,0],'#dfd2bf',4)
+ face([[-800,-1574,0],[2198,-1574,0],[2198,-1574,1730],[-800,-1574,1730]],'#e6ddca','#d0bfa4')
+ box(-785,-1560,0,2968,565,782,'#503e32','#594133','#876148')
+ for(const [x,w] of [[-800,438],[-362,860],[498,800],[1298,750],[2048,150]]){
+  box(x+3,-1570,85,w-6,641,717)
+  seg([x+24,-928,764],[x+w-24,-928,764],'#775238',10)
+  if(x<1000)for(const h of [320,564])seg([x,-927,h],[x+w,-927,h],'#8a5f3d',6)
+ }
+ board(-800,-1574,840,2998,650,true)
+ top(-362,-1480,843,860,460,'#242e2e')
+ for(const x of [-144,274]){circle(x,-1250,850,147,'#58605c');circle(x,-1250,855,103,'#151f1d')}
+ top(1298,-1480,844,750,480,'#7a8687');top(1331,-1447,846,684,414,'#596466')
+ seg([1700,-1510,837],[1700,-1510,1150],'#526365',29);seg([1700,-1510,1150],[1700,-1270,1150],'#526365',29)
+ top(-42,-20,2,1515,965,'#75563022','none')
+ box(15,0,0,1368,625,176,'#6d4b34','#684d36','#49382a')
+ box(0,0,74,1398,650,788)
+ for(let x=45;x<1398;x+=82)seg([x,651,84],[x,651,858],'#8d4c2a35',7)
+ board(0,0,900,1398,850,steel)
+ for(const [x,w,d,c] of [[70,300,360,'#f1eee2'],[450,350,400,'#454946']]){
+  box(x,80,900,w,d,285,c,c,'#787b75','#5a5d54')
+  seg([x+50,81+d,1114],[x+w-50,81+d,1114],'#242f30',34)
+ }
+ for(const x of [649.5,1148.5]){
+  circle(x,660,903,130,'#faf6ec');circle(x,660,908,91,'#e6dfd1')
+ }
+ for(const [y,d,w] of [[850,450,250],[1300,1000,400]]){
+  box(10,y,0,w-40,d,155,'#68472c','#714b2e','#755037')
+  box(0,y,81,w,d,724,url('oak'),'#bf875d',url('front'));board(0,y,842,w,d,false)
+  seg([w,y+d/2,85],[w,y+d/2,800],'#86593c')
+  seg([w,y+26,758],[w,y+d-26,758],'#8d6040',12)
+ }
+ for(const x of [649.5,1148.5]){
+  circle(x,1100,0,232,'#6b56312c')
+  for(const u of [-1,1])for(const v of [-1,1])seg([x+u*174,1100+v*174,20],[x+u*110,1100+v*110,607],'#4b4033',31)
+  seg([x-148,1244,228],[x+148,1244,228],'#493d30',25)
+  circle(x,1100,597,185,'#d4a16b',42)
+ }
+ box(0,2330,0,600,850,1850,'#dddcd2','#9b9f99',url('door'),'#626a68')
+ seg([602,2755,645],[602,2755,1847],'#59605c',14)
+ seg([602,2330,639],[602,3180,639],'#565d5b',26)
+ return '<svg role="img" data-material="'+(steel?'steel':'wood')+'" aria-label="木柜、低光平门冰箱与'+(steel?'银灰钢面':'原木色')+'吧台" viewBox="-2020 -2440 4820 4090">'+s+'</svg>'
+}
+function finishMarkup(print){
+ return (print?'':'<div class="cap">B　/　从餐厅看 · 同一视角</div><h2>让两块不锈钢台面呼应，还是让吧台接着木柜走？</h2>')+
+ '<div class="pair finishPair">'+[true,false].map(v=>'<div class="box"><h3>'+(v?'优先试样 · 两边同款细拉丝':'对照 · 只换木色吧台面')+'</h3>'+finishView(v,print)+'<p>'+(v?'厨房和吧台同色、顺长边拉丝，边缘做法一致。两只成品柜与吧台柜身保留木色。':'从餐厅看木色连成一片。手臂接触木面时的触感和餐后清洁，可以一起试样。')+'</p></div>').join('')+'</div>'+
+ '<p class="step"><b>冰箱放这里，先看平门的浅暖灰或低光银。</b> 与厚柜背面齐，冰箱正面仍突出 200。靠餐厅的侧板也会露出来，先看侧面颜色和门缝，再选低凸拉手，复核 90° 拉出抽屉。</p>'+
+ '<p class="fine">材质示意，暂隐餐桌、隔断和部分设备。吧台高暂按 900，北排高 840。两块台面可一起选样，各自量尺。带块样板在餐厅灯下看反光、指纹和擦痕。</p>'
+}
+
+// B 客厅专项。固定四人桌、电视车与西墙组合，仅改变东墙两处留缝。
+function loungeFit(gap=30,decor=true){
+ const piano=2350+gap,sofa=piano+1550+gap,center=sofa+1200,bottom=sofa+2400
+ const bench=piano+775+400-277,tea=bottom+235
+ return {gap,decor,piano,sofa,center,bottom,bench,tea,door:7271-bottom,curtain:7071-bottom,
+  side:7071-tea-175,chair:Math.round(Math.hypot(7220-6910,piano-2175)),delta:Math.abs(5163-center),
+  spare:decor?(7071-6633-240)/2:7071-6633}
+}
+
+function loungePlan(f){
+ const {piano,sofa,center,bench,tea}=f
+ const circle=(x,y,r,fill,stroke=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="12"/>'
+ let s=rect(4294,0,3576,7271,'#fbf6e9')+rect(7870,0,100,7271,ink)
+ s+=rect(4160,0,200,3180,ink)+rect(3760,2980,600,200,ink)+rect(4030,4283,264,2988,ink)
+ s+=rect(4360,0,1398,850,'#c7d8d8',ink)+line('M5758 0H6558',blue,18,'44 21')
+ s+=label(5059,300,'直吧台',164)+label(6158,210,'入口',134)
+ for(const x of [5009.5,5508.5])s+=rect(x-200,670,400,400,'#d2a778',ink,48)
+ s+=rect(4360,850,250,450,'#92baac',ink)+rect(4360,1300,400,1000,'#dcb384',ink)
+ s+=rect(4360,2330,600,850,'#a3bfbc',ink,16)+label(4660,2755,'冰箱',158)
+ s+='<path d="M7700 0V140L7470 390V2350H7870V0Z" fill="#dfbc96" stroke="'+ink+'" stroke-width="12"/>'+label(7660,1300,'玄关柜',148,ink,-90)
+ s+=dailyDining(5960,1700)+label(5960,1700,'四席',127)
+ s+=rect(7220,piano,650,1550,'#825b41',ink,23)+rect(7250,piano+130,186,1290,'#fffdf8',ink)
+ for(let i=0;i<42;i++){
+  const y=piano+145+i*30
+  s+=line('M7250 '+y+'h186',ink,5)
+  if([1,2,4,5,6].includes(i%7))s+=line('M7334 '+y+'h102',ink,14)
+ }
+ s+=label(7660,piano+775,'钢琴',154,ink,-90)+rect(7070,bench,300,554,'#bc8254',ink,44)
+ s+=line('M6910 2175L7220 '+piano,red,22)+circle(6910,2175,17,red,red)+circle(7220,piano,17,red,red)
+ s+=label(6790,2460,f.chair,167,red)+dim(6910,1510,560,false,blue,133)
+ s+=rect(5570,sofa,1600,2400,'#dcc39d','#b39773',18)+rect(5630,sofa+60,1480,2280,'#efe1c9','#bda17a',18)
+ s+=rect(6870,sofa,1000,2400,'#3b4d48',ink,125)
+ for(const y of [sofa+105,center+15])s+=rect(6910,y,765,1080,'#627a6f','#41564a',104)
+ s+=label(7340,center,'沙发 2400',160,ink,-90)
+ s+=circle(7330,tea,175,'#c68150','#8d4e30')+circle(7360,tea-29,51,'#f7dec0','#94532c')
+ s+=rect(4324,4303,535,1720,'#cebca2',ink,26)+rect(4721,4321,115,1684,ink,ink,17)
+ for(const y of [4523,5803])s+=rect(4352,y,462,73,'#64736d',ink,18)
+ s+=label(4515,5163,'电视车',165,ink,-90)+rect(4324,6073,400,560,'#b98055','#744528')
+ s+=label(4518,6353,'斗柜',133,ink,-90)
+ s+=rect(4294,7071,3576,200,'#d8c6b2')+line('M4294 7071H7870','#9b7859',14,'37 23')+line('M4294 7271H7870',blue,26)
+ if(f.decor)s+='<g data-lounge-object="plan">'+circle(4524,6852,120,'#b5663f','#783d22')+circle(4524,6852,54,'#f8e6cb','#783d22')+'</g>'
+ s+=line('M4644 6852H5000',red,9)+label(5290,6852,f.decor?'Ø240':'留空',152,red)
+ s+=dim(3930,4283,1103,true,blue,155)+dim(4600,4303,1123,true,blue,155)+label(5600,3650,'过道口',149,blue)
+ s+=line('M4859 5163L6870 '+center,blue,13,'39 23')+label(5850,4940,'中心差 '+f.delta,154,blue)
+ s+=dim(4859,5670,2011,false,blue,149)+label(6090,6040,'地毯',149)
+ s+=dim(6810,7071,f.curtain,true,red,141)+label(6040,7183,'帘位 200',136)
+ return '<svg class="loungePlan" role="img" aria-label="四人收桌平面，东墙两缝各 '+f.gap+'，琴角斜距 '+f.chair+'，沙发至帘 '+f.curtain+'" viewBox="3710 -100 4350 7510">'+s+'</svg>'
+}
+
+function loungeWall(f){
+ // 坐在沙发面向西，屏幕左边朝南。横坐标从阳台门线向北量，各件按最大宽度。
+ let s=rect(0,0,2988,1680,'#f2eade')+rect(2988,0,242,1680,'#dfebe3')
+ s+=line('M0 1680H3230','#966c49',18)+line('M2988 0V1680',red,8,'30 18')
+ for(let j=0;j<4;j++)s+=rect(j*50,0,50,1660,j%2?'#cabbab':'#dfd0bf','none',14)
+ const wood='#855033'
+ for(const y of [580,1130]){
+  s+=rect(638,y,560,550,wood,'#533622',10)
+  for(const k of [0,1]){
+   const top=y+13+k*263
+   s+=rect(650,top,536,253,'#b47b4d','#694327',6)
+   for(let j=0;j<15;j++)s+=line('M'+(671+j*35)+' '+(top+9)+'v235','#855130',9)
+   s+=line('M850 '+(top+126)+'h135','#fee2b6',17)
+  }
+ }
+ s+=rect(1248,126,1720,1447,wood,'#563723',25)+rect(1276,170,1664,940,'#23393a','#161d1d',12)
+ s+='<path d="M1288 182H1920L1410 1098H1288Z M1990 182H2130L1620 1098H1480Z" fill="#ffffff10"/>'
+ s+=rect(1290,1160,1636,305,'#432e24',ink,8)+line('M1340 1387H2876','#ae7248',16)
+ for(const x of [1340,2754])s+=rect(x,1573,112,107,ink,ink,32)
+ if(f.decor){
+  s+='<g data-lounge-object="front"><path d="M374 454H464Q449 727 511 1010Q539 1144 539 1290L525 1658H313L299 1290Q299 1144 327 1010Q389 727 374 454Z" fill="#ac583b" stroke="#713f2e" stroke-width="8"/>'
+  s+=line('M397 491Q410 739 357 1008T344 1612','#de9265',16)+rect(307,1651,224,28,wood,wood,7)+'</g>'
+ }
+ s+=label(419,244,f.decor?'Ø240':'留空',100,red)+label(918,422,'叠高 1100',88)
+ s+=label(3108,842,'墙端内退 20',94,red,-90)
+ s+=dim(200,1819,438,false,blue,95)+dim(638,1819,560,false,ink,95)+dim(1248,1819,1720,false,ink,94)
+ return '<svg class="loungeWall" role="img" aria-label="从沙发看西墙，左侧靠阳台。'+(f.decor?'摆件两侧各余 99':'斗柜至帘线留空 438')+'" viewBox="-15 -26 3275 1950">'+s+'</svg>'
+}
+
+function loungeReadout(f){
+ const rows=[30,0,150].map(gap=>{
+  const q=loungeFit(gap)
+  return '<tr'+(gap===f.gap?' class="loungeChosen"':'')+'><td>'+gap+'</td><td>'+q.chair+'</td><td>'+q.door+'</td><td>'+q.curtain+'</td><td>'+q.side+'</td></tr>'
+ }).join('')
+ return '<table aria-label="两处留缝的比较"><thead><tr><th>每处<wbr>留缝</th><th>椅至<wbr>琴角</th><th>沙发<wbr>至门</th><th>沙发<wbr>至帘</th><th>边几<wbr>至帘</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<p>'+(f.gap===150?'钢琴、琴凳、沙发、地毯和 Ø350 边几回到原位。':'钢琴、琴凳比原位北移 '+(2500-f.piano)+'，沙发、地毯和 Ø350 边几北移 '+(4200-f.sofa)+'。')+'沙发中心与电视车中心沿墙相差 '+f.delta+'。'+(f.gap===0?'零缝仅看极限，不能按此下单。':f.gap===30?'两处各留 30，先按这档放样。':'保留原缝，边几离帘最近。')+'</p>'+
+ '<h3>从沙发看电视墙 · 左边靠阳台</h3>'+loungeWall(f)+
+ '<p>斗柜至帘线共 438。'+(f.decor?'试放最宽处 Ø240 的细高摆件，居中后两侧各余 <b>99</b>。':'移开摆件，帘边完整留出 <b>438</b>。')+'摆件和电视高度仅示意。</p>'
+}
+
+function loungeNotes(){
+ return '<div class="facts loungeNotes"><p><b>建议两处各留 30，先试走餐桌旁</b>比原位多出 240 的沙发南侧空间。收桌坐满四人时，东椅背至玄关柜 560，东南椅角至琴角斜距从 449 降到 372，少了 77。琴凳仍向南错开 400 收好。满座、拉椅与弹琴需错开，斜距不代表通行宽度。</p>'+
+ '<p><b>电视车退回墙端内 20</b>车向南退 280，柱到车的过道口从 843 增至 1123，柱到墙端仍为 1103。沙发前沿到车 2011。地毯 1600 × 2400 随沙发走，复核脚托伸展和车轮过毯。</p>'+
+ '<p><b>先量帘布收拢后的厚度</b>西墙 2988，帘位暂留 200。单列两层斗柜宽 560、深 400，离电视车 50。核对抽屉、叠放固定、摆件底座、帘布摆幅与阳台门开启。边几与沙发间隔 60。</p></div>'
+}
+
+function loungeContent(f){
+ return '<div class="loungeGrid box"><div>'+loungePlan(f)+'</div><div class="loungeText">'+loungeReadout(f)+'</div></div>'+loungeNotes()
+}
+
+function loungeMarkup(){
+ const btn=(key,v,t)=>'<button type="button" data-lounge-'+key+'="'+v+'">'+t+'</button>'
+ return '<style>#livingB{scroll-margin-top:16px}.loungeGrid{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:20px}.loungeGrid svg text{stroke-linejoin:round}.loungePlan{max-height:790px}.loungeWall{max-height:345px}.loungeWall text{stroke-width:17}.loungeChosen{background:#e3eee3;color:#134d46;font-weight:700}.loungeGrid table{text-align:center;font-size:15px}.loungeGrid td,.loungeGrid th{width:20%;padding:6px 2px}.loungeText h3{margin:14px 0 6px}.loungeNotes{margin-top:10px}'+
+ '@media screen and (max-width:820px){.loungeGrid{grid-template-columns:1fr;gap:10px}.loungeGrid table{font-size:13px}.loungePlan{max-height:625px}.loungeGrid th:first-child,.loungeGrid td:first-child{width:20%}}'+
+ '@media print{.sheet .loungeGrid{grid-template-columns:0.8fr 1.4fr;padding:10px 18px;gap:18px}.sheet .loungePlan{height:602px}.sheet .loungeWall{height:281px}.sheet .loungeGrid td,.sheet .loungeGrid th{padding:3px}.sheet .loungeGrid p,.sheet .loungeNotes p{font-size:15px;line-height:1.42;margin:5px 0}.sheet .loungeGrid h3{font-size:17px;margin:6px 0}.sheet .loungeNotes{margin-top:6px}}</style>'+
+ '<h2>钢琴、沙发北移，电视车退过墙端</h2><p>玄关柜位置固定。切换玄关柜到钢琴、钢琴到沙发的两处间距，平面比例不变。上北下南，单位 mm。<a href="#daily">核对四人餐桌 ↗</a></p>'+
+ '<div class="tools"><div class="tabs" role="group" aria-label="两处留缝">'+btn('gap',30,'各留 30')+btn('gap',0,'零缝极限')+btn('gap',150,'原缝 150')+'</div>'+
+ '<div class="tabs" role="group" aria-label="斗柜左侧">'+btn('decor',1,'放 Ø240 摆件')+btn('decor',0,'帘边留空')+'</div></div><div id="loungeResult" aria-live="polite"></div>'
+}
+
+function loungeBind(){
+ const root=$('livingB')
+ let gap=30,decor=true
+ function draw(){
+  for(const b of root.querySelectorAll('[data-lounge-gap]'))b.setAttribute('aria-pressed',Number(b.dataset.loungeGap)===gap)
+  for(const b of root.querySelectorAll('[data-lounge-decor]'))b.setAttribute('aria-pressed',Boolean(Number(b.dataset.loungeDecor))===decor)
+  $('loungeResult').innerHTML=loungeContent(loungeFit(gap,decor))
+ }
+ root.querySelector('.tools').onclick=e=>{
+  const t=e.target.dataset
+  if(t.loungeGap!==undefined)gap=Number(t.loungeGap)
+  if(t.loungeDecor!==undefined)decor=Boolean(Number(t.loungeDecor))
+  draw()
+ }
+ draw()
+}
+function loungePrint(){return loungeContent(loungeFit())}
+
 const tea='#93b6ad'
 const $=id=>document.getElementById(id)
 const ink='#183b33',red='#ac451d',blue='#006e78'
@@ -262,9 +911,17 @@ const frames={kitchen:[1940,-2290,6160,6420],public:[3180,-410,4950,7710],home:[
 let view=new URLSearchParams(location.search).get('view'),active='B',seq=0
 if(!Object.hasOwn(frames,view))view='kitchen'
 const cuts=[[3560,438],[3998,860],[4858,800],[5658,750],[6408,150]]
-function north(){
- let s=rect(3560,-1574,2998,650,'#d4d6cb',ink)
- s+=rect(3560,-1574,438,650,'#eac392')+rect(4858,-1574,800,650,'#f3d89e')
+// 每个视图独立命名，放大、打印时仍引用自己的拉丝纹理。
+function steelFinish(id){
+ const shades=['#adb8bb','#e0e5e4','#c1cbce','#f1f3f2','#bac4c7','#d7dedd']
+ return '<defs><linearGradient id="'+id+'-steel" x2="1" y2=".22">'+shades.map((color,i)=>'<stop offset="'+i/(shades.length-1)+'" stop-color="'+color+'"/>').join('')+'</linearGradient>'+
+  '<pattern id="'+id+'-grain" patternUnits="userSpaceOnUse" width="240" height="29">'+line('M0 3H240M15 15h187M133 24h107','#ffffff60',2)+line('M51 8h161M0 21h102','#52666d31',2)+'</pattern></defs>'
+}
+function steelTop(id,x,y,w,h){
+ return '<g data-surface="steel">'+rect(x,y,w,h,'url(#'+id+'-steel)','#54636a')+rect(x,y,w,h,'url(#'+id+'-grain)')+line('M'+x+' '+(y+h-9)+'h'+w,'#99613c',17)+'</g>'
+}
+function north(id){
+ let s=steelTop(id,3560,-1574,2998,650)
  s+=rect(3998,-1479,860,460,'#263f39',ink,20)
  for(const x of [4213,4643])s+='<circle cx="'+x+'" cy="-1249" r="131" fill="none" stroke="#aac2b6" stroke-width="13"/>'
  s+=rect(5658,-1489,750,480,'#dff2ee','#537d72',34)+line('M6033 -1574v163',ink,24)
@@ -279,8 +936,23 @@ function pegMark(home,d){
  }
  return s
 }
-function island(frame=0,total=800){
- return rect(4360,0,1398-frame,total,'#e4b37e','#9c633e')+rect(4360,total,400,1500,'#cd9367','#855535')+line('M4760 '+total+'h'+(998-frame),'#08775e',35)+(total>800?line('M4360 800h'+(1398-frame),'#93592a',10,'27 17'):'')
+function island(frame,total,id){
+ if(total!==850)return rect(4360,0,1398-frame,total,'#e4b37e','#9c633e')+rect(4360,total,400,1500,'#cd9367','#855535')+line('M4760 '+total+'h'+(998-frame),'#08775e',35)
+ return steelTop(id,4360,0,1398-frame,total)+
+  '<g data-buffet="north">'+rect(4360,total,250,450,'#dfb082','#855535')+'</g>'+
+  '<g data-buffet="south">'+rect(4360,total+450,400,1000,'#cd9367','#855535')+'</g>'+
+  '<g data-elbow="150">'+rect(4610,total,150,450,'#8fc8b975')+line('M4760 '+total+'v450','#287f6b',9,'22 17')+'</g>'+
+  line('M4610 '+total+'h'+(1148-frame),'#08775e',28)
+}
+function planStools(frame,total,parked=false){
+ // 两席沿用整柜时的中心。左边额外的 150 只留给手肘。
+ const each=(998-frame)/2
+ return ['left','right'].map((side,i)=>{
+  const x=4760+each*(i+.5),y=parked?870:total+250
+  return '<g data-stool="'+side+'">'+rect(x-200,y-200,400,400,'#ecc393','#855535',64)+
+   rect(x-158,y-158,316,316,'#bf8153','#945c38',85)+
+   line('M'+(x-102)+' '+(y-50)+'h204m-204 100h204','#efc297',13)+'</g>'
+ }).join('')
 }
 // 两个端点均量到独厕隔墙的家政侧。原图墙位与 65S 拟建墙位互为对照。
 const laundryFront=-1574+650,oldFace=-120,trialFace=0
@@ -292,17 +964,38 @@ function laundryGlass(){
 }
 function plan(k,v,o){
  const b=k==='B',kit=v==='kitchen',home=v==='home',d=o.dims&&!home
- const shift=924-o.aisle,total=o.total||800,extension=total-800
+ const shift=924-o.aisle,total=o.total||800,extension=total-800,split=b&&total===850,four=split&&o.daily,id='s'+(++seq)
  const translated=content=>'<g transform="translate(0 '+(-shift)+')">'+content+'</g>'
- let block=b?rect(2190,-1574,4368,1574,'#f1ebde')+rect(2190,-1574,650,650,tea,ink)+rect(2840,-1574,650,650,tea,ink)+rect(3490,-1574,70,650,ink)+north()+translated(island(o.frame,total))+rect(4360,2300-shift+extension,400,30+shift-extension,'#eee2d0'):null
- let s=drawCurrentPlan({alt:'65S',atlas:true,tileId:'s'+(++seq),northTrial:block,tableFold:o.fold})
+ const block=b?steelFinish(id)+rect(2190,-1574,4368,1574,'#f1ebde')+rect(2190,-1574,650,650,tea,ink)+rect(2840,-1574,650,650,tea,ink)+rect(3490,-1574,70,650,ink)+north(id)+translated(island(o.frame,total,id))+rect(4360,split?2300:2300-shift+extension,400,split?30:30+shift-extension,'#eee2d0'):null
+ let s=drawCurrentPlan({alt:'65S',atlas:true,tileId:id,northTrial:block,tableFold:o.fold,bar:'clear',tvshift:split?0:280})
  s=s.replace(/viewBox="[^"]+"/,'viewBox="'+frames[v].join(' ')+'"').replace('</svg>','').replace('<g data-key="dinner">','<g data-key="dinner" transform="translate(100 '+(b?-900:0)+')">')
- const fy=b?2330:606,cy=b?1980:2880,bar=b?total-shift:1680
+ if(four){
+  // Replace only the dining group. Nested SVG groups for table leaves and chairs share this layer.
+  const target=s.indexOf('<g data-key="dinner"')
+  if(target===-1)throw new Error('缺少餐桌图层')
+  const tags=/<g[ >]|<\/g>/g
+  tags.lastIndex=target
+  let nesting=0,tag
+  do{tag=tags.exec(s);if(!tag)throw new Error('餐桌图层未闭合');nesting+=tag[0]==='</g>'?-1:1}while(nesting)
+  s=s.slice(0,target)+dailyDining()+s.slice(tags.lastIndex)
+ }
+ if(split){
+  // 主图的电视、地毯和东墙家具与客厅局部保持同一组坐标。
+  const dy=loungeFit().sofa-4200
+  s=s.replace(/<g data-key="(rug|tea-side)">/g,'<g data-key="$1" transform="translate(0 '+dy+')">')
+  const bench=s.indexOf('<rect x="7070" y="3398"'),couch=s.indexOf('<rect x="6870" y="4200"'),tv=s.indexOf('<g data-key="tv-cart"')
+  if(bench>=0&&couch>bench&&tv>couch)s=s.slice(0,bench)+'<g data-furniture="piano" transform="translate(0 -120)">'+s.slice(bench,couch)+'</g><g data-furniture="sofa" transform="translate(0 -240)">'+s.slice(couch,tv)+'</g>'+s.slice(tv)
+  s+='<circle data-furniture="object" cx="4524" cy="6852" r="120" fill="#b97d4d" stroke="#71462c" stroke-width="11"/>'
+ }
+ const fy=b?2330:606,cy=four?1700:b?1980:2880,bar=b?total-shift:1680
  if(b)s+=wash()+laundryGlass()+glass('M2190 0H3090')+translated(line('M4360 0H'+(5758-o.frame),blue,24)+glass('M5758 0H6558')+rect(5758-o.frame,-48,o.frame,96,ink))
- else s+=glass('M4360 -924V-124')+glass('M2190 0H3090')+glass('M5040 1556H5908V1456H6558V0')
+ else s+=rect(4360,bar,400,1500,'#bd8357','#a97b50',9)+glass('M4360 -924V-124')+glass('M2190 0H3090')+glass('M5040 1556H5908V1456H6558V0')
  if(b){
-  s+=translated('<g transform="translate(4360 0)">'+seating(o.frame,o.state,o.depth,total,o.inset)+'</g>')
-  if(total===900&&o.depth===650){
+  if(split){
+   s+=translated(planStools(o.frame,total,four))
+   if(!four&&o.state==='drawer')s+=translated(rect(5010,-350,748-o.frame,350,'#eca98280',red)+label(5384-o.frame/2,-170,d?'拉出 350':'抽屉',94,red))
+  }else s+=translated('<g transform="translate(4360 0)">'+seating(o.frame,o.state,o.depth,total,o.inset)+'</g>')
+  if((split||total===900)&&o.depth===650){
    s+=translated(line('M4960 0V650M5010 0V650',ink,9,'30 25')+line('M4360 650h'+(1398-o.frame),blue,14,'30 18'))
   }else s+=translated(line('M4960 0V'+total,ink,9,'30 25'))
  }
@@ -329,31 +1022,35 @@ function plan(k,v,o){
    }else if(d)s+=dim(6350,-shift,o.aisle,true,blue,132)+dim(5758,263-shift,800,false,blue,136)
   }
   tag(4660,fy+425,b?'嵌入冰箱':'冰箱',142,-90)
-  tag(4560,bar+750,d?(b?'成品柜 1500 × 400':'柜 1500 × 400'):'餐边柜',120,-90)
+  if(split){
+   tag(4485,bar+225,d?'450×250':'薄柜',86,-90)
+   tag(4560,bar+950,d?'1000 × 400':'餐边柜',115,-90)
+   if(d)s+=label(4685,bar+225,'150',94,'#126b55',-90)
+  }else tag(4560,bar+750,d?(b?'成品柜 1500 × 400':'柜 1500 × 400'):'餐边柜',120,-90)
   if(b){
    tag(4660,258-shift,'洗碗机',112)
    tag(5350-o.frame/2,239-shift,d?(1398-o.frame)+' × '+total:'横台',105)
-   if(d)s+=dim(4760,545-shift,998-o.frame,false,blue,116)
+   if(d)s+='<g data-opening="'+((split?1148:998)-o.frame)+'">'+dim(split?4610:4760,510-shift,(split?1148:998)-o.frame,false,blue,116)+'</g>'
    if(kit)tag(3900,1580,'清洁柜',109)
    if(d&&kit){
-    const seam=bar+1500
+    const seam=bar+(split?1450:1500)
     s+=line('M4760 '+((seam+2330)/2)+'H5010l70 130h180',red,9)+label(5250,(seam+2330)/2+130,'余 '+(2330-seam),94,red)
    }
   }else tag(6233,941,d?'纵台 1030':'纵台',135,-90)
-  tag(5960,cy,o.fold?'收桌':'圆桌')
+  tag(5960,cy,four?'折桌四席':o.fold?'收桌':'圆桌',four?104:143)
   tag(7660,1350,'玄关',136,-90)
   if(kit)tag(7650,3300,'钢琴',128,-90)
   if(!kit){
-   tag(7650,3175,'钢琴',132,-90);tag(7370,5320,'沙发',144,-90);tag(4550,4910,'电视车',141,-90);tag(6100,4800,'客厅',154)
-   if(d)s+=dim(4500,4023,843,true,blue,130)+dim(4859,5650,2011,false,blue,149)
+   tag(7650,3175,'钢琴',132,-90);tag(7370,split?5160:5320,'沙发',144,-90);tag(4550,split?5163:4910,'电视车',141,-90);tag(6100,4800,'客厅',154)
+   if(d)s+=dim(4500,split?4303:4023,split?1123:843,true,blue,130)+dim(4859,5650,2011,false,blue,149)
   }
  }else{
-  for(const [x,y,t] of [[2750,-484,'家政'],[5400,-526,'厨房'],[7300,720,'玄关'],[5960,cy,'圆桌'],[5850,4980,'客厅'],[1380,4250,'次卧'],[1340,7330,'主卧'],[1010,470,'卫浴'],[5880,7820,'南阳台']])tag(x,y,t,225)
+  for(const [x,y,t] of [[2750,-484,'家政'],[5400,-526,'厨房'],[7300,720,'玄关'],[5960,cy,four?'四席':'圆桌'],[5850,4980,'客厅'],[1380,4250,'次卧'],[1340,7330,'主卧'],[1010,470,'卫浴'],[5880,7820,'南阳台']])tag(x,y,t,225)
   tag(4660,fy+425,b?'嵌入冰箱':'冰箱',178,-90)
  }
- if(o.route){
+ if(o.route&&!four){
   const p={sink:5658,cut:4858,prep:800,x:3998}
-  const points=b?[[5350,2755],[5500,2755],[5420,3370],[6050,3470],[6540,3210],[6790,2820],[6890,2140],[6740,1160],[6100,1030],[5700-o.frame,bar+100],[6150,595],[6140,-165],[p.sink+375,-360],[p.sink+375,-680],[p.cut+p.prep/2,-680],[p.x+430,-680],[3780,-680]]:[[5200,1040],[5610,1040],[5610,50],[5610,-497],[5240,-663],[4690,-657]]
+  const points=b?[[5350,2755],[5500,2755],[5420,3370],[6050,3470],[6540,3210],[6790,2820],[6890,2140],[6740,1160],[6100,1030],[5640-o.frame,bar-115],[5920,495],[5920,-165],[p.sink+375,-360],[p.sink+375,-680],[p.cut+p.prep/2,-680],[p.x+430,-680],[3780,-680]]:[[5200,1040],[5610,1040],[5610,50],[5610,-497],[5240,-663],[4690,-657]]
   s+=line('M'+points.map(q=>q.join(' ')).join('L'),'#b44624',30,'55 30')
   const stops=b?[0,9,13,14,15,16]:[0,1,2,3,4,5]
   stops.forEach((ix,i)=>{const [x,y]=points[ix];s+='<circle cx="'+x+'" cy="'+y+'" r="93" fill="#ad4227" stroke="#fff9f0" stroke-width="12"/><text x="'+x+'" y="'+(y+42)+'" font-size="124" fill="white" text-anchor="middle">'+(i+1)+'</text>'})
@@ -482,14 +1179,16 @@ function gear(){
  return '<svg role="img" aria-label="厨房地柜、餐边柜与横台分配试排" width="100%" viewBox="0 -10 3460 750">'+s+'</svg>'
 }
 $('gearDraw').innerHTML=gear()
-const standard={total:900,inset:0,depth:650,peg:true,dims:true,open:false,fold:false,route:false,frame:0,state:"push",seat:false,aisle:800}
+const standard={daily:true,total:850,inset:0,depth:650,peg:true,dims:true,open:false,fold:false,route:false,frame:0,state:"push",seat:false,aisle:924}
 function cards(v,o){
- return ['A','B'].map(k=>'<article data-id="'+k+'" class="'+(k===active?'active':'')+'"><div class="line"><h3>'+name[k]+'</h3><button data-zoom="'+k+'">放大 ↗</button></div><div class="drawing">'+plan(k,v,o)+'</div><div class="readout">'+(k==='A'?'厨房内过道 948　·　灶左出餐 619':'灶前 '+o.aisle+'　·　横台开放边 '+(998-o.frame))+'</div></article>').join('')
+ const openEdge=o.total===850?'开放边 '+(1148-o.frame)+'　·　左肘多留 150':'横台开放边 '+(998-o.frame)
+ return ['A','B'].map(k=>'<article data-id="'+k+'" class="'+(k===active?'active':'')+'"><div class="line"><h3>'+name[k]+'</h3><button data-zoom="'+k+'">放大 ↗</button></div><div class="drawing">'+plan(k,v,o)+'</div><div class="readout">'+(k==='A'?'厨房内过道 948　·　灶左出餐 619':'灶前 '+o.aisle+'　·　'+openEdge)+'</div></article>').join('')
 }
 function metrics(o){
- const m=mealFit({tableFold:o.fold}),p=(x,y)=>m.distance(x-100,y+900).mm
- const rows=[['水槽成品','750 × 480','750 × 480'],['连续切配',600,800],['灶左盛盘',619,438],['灶面宽',860,860],['灶右相邻','转角 719¹','切配 800'],['入口毛宽',868,800+o.frame],['台边至桌沿',m.distance(5860,1456).mm,p(5758-o.frame,o.aisle-124+(o.total||800)-800)],['洗烘柜前 · 拟建',trialFace-laundryFront,trialFace-laundryFront],['厨房内过道',948,o.aisle],['洗切 / 灶高','860 / 800','同高 · 暂 840'],['万能台','1030 × 650',(1398-o.frame)+' × '+(o.total||800)],['冰箱开门²','道内余 523','距桌 '+p(5385,2330)],['柜前至桌',o.fold?750:600,o.fold?750:600],['桌沿至琴身',o.fold?810:660,p(7220,2500)],['桌沿至玄关柜',m.distance(7370,2350).mm,o.fold?1060:910],['南座至沙发',220,1120],['转角至电视车',843,843]]
- return '<table><thead><tr><th>单位 mm</th><th>A · U 型</th><th>B · 一字型</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="fine">¹ A 灶右 719 包含 650 转角高台，低台只余 69。² 开到 90° 的局部几何距离，未扣门厚与拉手。B 西座与冰箱、餐桌的距离，需实测取物和抽屉。</p>'
+ const m=mealFit({tableFold:o.fold}),b=mealFit({tableFold:o.daily||o.fold}),p=(x,y)=>b.distance(x-5960+b.x,y-(o.daily?1700:1980)+b.y).mm
+ const rows=[['水槽成品','750 × 480','750 × 480'],['连续切配',600,800],['灶左盛盘',619,438],['灶面宽',860,860],['灶右相邻','转角 719¹','切配 800'],['入口毛宽',868,800+o.frame],['台边至桌沿',m.distance(5860,1456).mm,p(5758-o.frame,o.aisle-124+(o.total||800)-800)],['洗烘柜前 · 拟建',trialFace-laundryFront,trialFace-laundryFront],['厨房内过道',948,o.aisle],['洗切 / 灶高','860 / 800','同高 · 暂 840'],['万能台','1030 × 650',(1398-o.frame)+' × '+(o.total||800)],['冰箱开门²','道内余 523','距桌 '+p(5385,2330)],['柜前至桌',o.fold?750:600,o.daily||o.fold?750:600],['桌沿至琴身',o.fold?810:660,p(7220,o.total===850?2380:2500)],['桌沿至玄关柜',m.distance(7370,2350).mm,o.daily||o.fold?1060:910],['南座至沙发',220,o.daily?'无南座':o.total===850?880:1120],['转角至电视车',843,o.total===850?1123:843]]
+ const cabinet=o.total===850?'B 北柜 450 × 250，南柜 1000 × 400。开放边 '+(1148-o.frame)+'，两席平分 '+(998-o.frame)+'，左肘多留 150。':'B 旧案沿用整柜 1500 × 400。'
+ return '<table><thead><tr><th>单位 mm</th><th>A · U 型</th><th>B · 一字型</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="fine">¹ A 灶右 719 包含高台转角 650，低台余 69。² 冰箱开至 90°，未扣门厚与拉手。'+cabinet+'</p>'
 }
 // 桌心、墙角沿用 B 的全屋坐标。仅对照，主图不随试摆变化。
 function flareFit(frame=0,straight=false){
@@ -571,8 +1270,12 @@ function render(){
  $('twinPair').innerHTML=twinPair(o.frame,twinState)
  $('twinStatus').textContent='横台长 '+duo.span+'，餐边柜原位时每人分到 '+duo.each+'。两把 400 宽的凳子合计余 '+duo.free+'，居中排放时凳间余 '+duo.between+'。'
  for(const el of $('twins').querySelectorAll('button'))el.setAttribute('aria-pressed',el.dataset.twin===twinState)
- $('cards').innerHTML=cards(view,o)
- $('matrix').innerHTML=metrics(o)
+ const aligned=$('layoutB').value!=='previous',four=$('layoutB').value==='four'
+ const current=aligned?{...o,aisle:924,total:850,daily:four,depth:650,state:'push'}:o
+ $('cards').innerHTML=cards(view,current)
+ $('matrix').innerHTML=metrics(current)
+ pairRender(o.frame,o.fold)
+ applianceRender(o.frame,four||o.fold)
  const f=barFit(o.frame,o.aisle)
  $('storagePair').innerHTML=storePair(o.frame,storeState,o.aisle,shownDepth,total,inset)
  for(const t of document.querySelectorAll('[data-extra]'))t.setAttribute('aria-pressed',wide&&Number(t.dataset.cabinet)===shownDepth)
@@ -582,7 +1285,7 @@ function render(){
  $('fullNotes').hidden=!wide||shownDepth!==650
  $('emptyChair').hidden=!wide||shownDepth!==650
  $('previousNotes').hidden=wide
- $('dishes').innerHTML=plated(total)
+ $('dishes').innerHTML=plated(current.total)
 
  for(const t of $('depthModes').querySelectorAll('button'))t.setAttribute('aria-pressed',!wide&&storeState!=='sit'&&Number(t.dataset.depth)===shownDepth)
  for(const t of $('drawerModes').querySelectorAll('button'))t.setAttribute('aria-pressed',t.dataset.store===storeState)
@@ -598,6 +1301,12 @@ function render(){
  const m=mealFit({tableFold:o.fold})
  $('barStatus').textContent='B 横台 '+(1398-o.frame)+' × '+total+'，台面高 900。右侧毛宽 '+(800+o.frame)+'，扣框扇 '+o.frame+' 后净 800。灶前 '+o.aisle+'，玻璃线北移 '+(924-o.aisle)+'，台角至桌 '+m.distance(5658-o.frame,total-24+o.aisle).mm+'。'+(o.state==='push'?parkNote:o.state==='stow'?'折叠凳试收在台下，未计外露。':['sit','drawer','closed'].includes(o.state)?'南侧就座按 500 × 500 占位，至桌沿最近约 '+m.distance(seatX,total+476+o.aisle).mm+'，这里不能兼作过道。':'图面移走吧凳，机门与支撑待核。')
  $('status').innerHTML=o.route?'<b>① 取菜　② 暂放　③ 洗　④ 切　⑤ 炒　⑥ 盛盘或传菜</b><br>A 取菜后转身即可。B 图示两人已坐时绕桌东侧入厨的大致顺序。日常可先在西座无人时备菜，或一人在餐厅递、一人在厨房接。红线只表示先后顺序。':o.open?'<b>冰箱开至 90°</b>　A 门尖到对面柜余 523。B 门尖到桌沿约 '+mealFit({tableFold:o.fold}).distance(5285,3230).mm+'，门扇理想轮廓未撞桌。实机与站位待核。':'<b>客厅多出的 900 从哪里来？</b>　B 把桌椅整体北移 900，南座和沙发之间的纵向差从 220 增到 1120。沙发、钢琴、电视车都没有移动，客厅开间不变。'
+ if(aligned){
+  $('sizeNote').textContent='B 按拟建墙试排。吧台北边与墙面齐平，灶前 924，入口目标净 800。两柜到冰箱余 30，安装缝待核。'
+  $('barStatus').textContent='B 横台 '+(1398-o.frame)+' × 850，机位预深 650，腿位 200。右侧毛宽 '+(800+o.frame)+'，扣框扇 '+o.frame+' 后净 800。'+(four?'两凳收起外露 220，餐桌保持折叠。':'两凳就座，餐桌回到原 B 两席位置。')
+  if(four)$('status').innerHTML=o.open?'<b>同时看两扇冰箱门。</b> 北扇扫区离西南椅 155，离桌沿约 253。未计门厚、手柄和取物的人。':'<b>四席常驻试摆。</b> 由 B 两席桌位向北移 280。东椅背到玄关柜 560，东南椅角到钢琴角约 372。<a href="#daily">看东移与西移的取舍 ↓</a>'
+  else if(!o.route&&!o.open)$('status').innerHTML='<b>坐吧台时的对照。</b> 这张图把桌子向南退回 280，吧台两人并排。四席常驻时，右凳拉出会挤到桌沿。<a href="#pair">看左凳与柜角 ↓</a>'
+ }
  for(const b of document.querySelectorAll('[data-view],[data-case]'))b.setAttribute('aria-pressed',b.dataset.view===view||b.dataset.case===active)
 }
 function wideSummary(frame=0,folded=false){
@@ -609,28 +1318,28 @@ function wideSummary(frame=0,folded=false){
  return '<table><thead><tr><th>台深 / 腿深</th><th>露出</th><th>收凳</th><th>台角</th><th>坐人</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><p class="fine">末行凳心向西移 125，对准可坐开口的中心。最后三列分别为收凳、台角、坐人外廓至桌沿的最短距离，未扣餐椅。按灶前 800，框扇占 '+frame+'，餐桌'+(folded?'收起':'展开')+'。座后不计通道。</p>'
 }
 for(const t of document.querySelectorAll('[data-extra]'))t.onclick=()=>{
- wideInset=0;storeDepth=Number(t.dataset.cabinet);showStorage=true;active='B'
+ $('layoutB').value='previous';wideInset=0;storeDepth=Number(t.dataset.cabinet);showStorage=true;active='B'
  if(storeState==='sit'||storeState==='empty')storeState='push'
  $('aisle').value='800';$('seat').checked=false;$('route').checked=false;render()
 }
 $('depthModes').onclick=e=>{
  if(!e.target.dataset.depth)return
- wideInset=null
+ $('layoutB').value='previous';wideInset=null
  storeDepth=Number(e.target.dataset.depth)
  if(storeState==='sit'||storeState==='empty')storeState='push'
  $('seat').checked=false;$('route').checked=false;active='B';showStorage=true;render()
 }
 $('drawerModes').onclick=e=>{
  if(!e.target.dataset.store)return
- storeState=e.target.dataset.store;showStorage=true;$('seat').checked=storeState==='sit';$('route').checked=false;active='B';render()
+ $('layoutB').value='previous';storeState=e.target.dataset.store;showStorage=true;$('seat').checked=storeState==='sit';$('route').checked=false;active='B';render()
 }
 $('barModes').onclick=e=>{
  if(!e.target.dataset.bar)return
- showStorage=false;storeState='push';barState=e.target.dataset.bar
+ $('layoutB').value='previous';showStorage=false;storeState='push';barState=e.target.dataset.bar
  $('seat').checked=barState==='sit';active='B';$('route').checked=false;render()
 }
-$('size').onchange=e=>{if(e.target.id==='aisle'&&e.target.value==='924'){wideInset=null;storeDepth=600;storeState='push'}if(e.target.id==='seat'){showStorage=!e.target.checked;storeState='push';barState=e.target.checked?'sit':'idle';$('route').checked=false}active='B';render()}
-$('tools').onchange=e=>{if(e.target.id==='route'&&e.target.checked){if(wideInset!==null){showStorage=true;storeState='push'}else{showStorage=false;barState='idle'}$('seat').checked=false}if(e.target.id==='pegCheck'&&e.target.checked&&view==='public')view='kitchen';if(e.target.checked&&e.target.id==='route')$('open').checked=false;if(e.target.checked&&e.target.id==='open')$('route').checked=false;render()}
+$('size').onchange=e=>{if(e.target.id==='layoutB'){$('seat').checked=false;$('route').checked=false;active='B';render();return}if(e.target.id!=='frame')$('layoutB').value='previous';if(e.target.id==='aisle'&&e.target.value==='924'){wideInset=null;storeDepth=600;storeState='push'}if(e.target.id==='seat'){showStorage=!e.target.checked;storeState='push';barState=e.target.checked?'sit':'idle';$('route').checked=false}active='B';render()}
+$('tools').onchange=e=>{if(e.target.id==='route'&&e.target.checked&&$('layoutB').value==='four')$('layoutB').value='two';if(e.target.id==='route'&&e.target.checked){if(wideInset!==null){showStorage=true;storeState='push'}else{showStorage=false;barState='idle'}$('seat').checked=false}if(e.target.id==='pegCheck'&&e.target.checked&&view==='public')view='kitchen';if(e.target.checked&&e.target.id==='route')$('open').checked=false;if(e.target.checked&&e.target.id==='open')$('route').checked=false;render()}
 $('views').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;render()}}
 $('choose').onclick=e=>{if(e.target.dataset.case){active=e.target.dataset.case;render()}}
 $('cards').onclick=e=>{
@@ -651,7 +1360,7 @@ function clearance(folded){
  const cx=t.x+100,cy=t.y-900,r=t.r,half=folded?450:600,arc=Math.sqrt(r*r-half*half)
  const edge=folded?'<path d="M'+(cx-half)+' '+(cy-arc)+'a600 600 0 0 1 900 0v'+2*arc+'a600 600 0 0 1 -900 0Z" fill="#e9bb85" stroke="#956a45" stroke-width="9"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="600" fill="#e9bb85" stroke="#956a45" stroke-width="9"/>'
  const [l,u,ex,ey]=t.seats[0]
- let s=rect(4360,1410,400,866,'#d6a273',ink)+label(4560,1780,'餐柜',87,ink,-90)
+ let s=rect(4360,1300,400,1000,'#d6a273',ink)+label(4560,1780,'餐柜',87,ink,-90)
  s+=fridge({body:[4360,2330,600,850]},true)+label(4660,2755,'嵌入冰箱',92,ink,-90)+edge
  s+=rect(l+100,u-900,ex-l,ey-u,'#e5efde','none',30)+line('M'+(l+100)+' '+(u-900)+'h500v450h-500Z',blue,10,'25 16')+label(l+350,cy,'西座',85,blue)
  s+=label(cx,cy,folded?'1200 × 900':'Ø1200',98)+label(5240,2710,'90°',98,red)
@@ -663,26 +1372,44 @@ function clearance(folded){
 }
 $('fridgePair').innerHTML=clearance(false)+clearance(true)
 function book(){
- const page=(i,t,h)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 15　　'+i+' / 16　　北 ↑　　mm　　·　　尺寸试排</div><h1>'+t+'</h1>'+h+'</div>'
+ const page=(i,t,h)=>'<div class="sheet"><div class="cap">居所志　 /　厨房 15　　'+i+' / 22　　mm　　·　　尺寸试排</div><h1>'+t+'</h1>'+h+'</div>'
  const pair=(v,opts={})=>'<div class="cards">'+cards(v,{...standard,...opts})+'</div>'
  $('print').innerHTML=page(1,'A　U 型　 /　 B　一字型',pair('kitchen')+'<p>同一比例。A 入厨后转身取菜，灶左 619。B 灶具向右移 138，左侧出餐 438。整排同高，暂定左灶右槽，紫色和蓝色线为两端满铺的洞洞板。两案均保留北侧洄游和两道隔断。</p><div class="laundryNote">'+$('laundry').innerHTML+'</div>')+
  page(2,'同尺俯视 · 两盘菜怎么放？',plated()+'<p>同范围俯视。B 冰箱在餐厅，见第 5 页。图上盘子仅表示占地，盛盘应避开火源和锅柄。</p>')+
  page(3,'B　北排 2998 · 灶面和台面齐平',worktop()+$('benchText').outerHTML)+
  page(4,'B　两端满铺 · 北墙留空',mural('busy')+$('boardText').outerHTML)+
- page(5,'餐桌北移后，客厅多出多少？',pair('public',{open:true})+'<p>桌椅北移 900，南座到沙发纵向差从 220 增至 1120。B 嵌入式冰箱门尖到桌沿约 73，收桌后约 125，见第 7 页。A 机门打开后局部余 523。两案均按直径 1200 圆桌展开。</p>')+
+ page(5,'两席桌位对照 · 餐桌与客厅',pair('public',{open:true,daily:false})+'<p>桌椅北移 900，B 两席对照南座到北移后的沙发余 880。B 嵌入式冰箱门尖到桌沿约 73，收桌后约 125，见第 7 页。A 机门打开后局部余 523。两案均按直径 1200 圆桌展开。</p>')+
  page(6,'两套布局的取舍','<div class="pair"><div id="matrixPrint">'+metrics(standard)+'</div><div>'+$('decision').innerHTML+$('notes').innerHTML+'</div></div>')
- $('print').innerHTML+=page(7,'B　嵌入式冰箱 · 靠柜开门与桌沿距离','<div class="pair">'+$('fridgePair').innerHTML+'</div>'+$('fridgeNote').innerHTML)
+ $('print').innerHTML+=page(7,'两席桌位　嵌入式冰箱 · 靠柜开门与桌沿距离','<div class="pair">'+$('fridgePair').innerHTML+'</div>'+$('fridgeNote').innerHTML)
  $('print').innerHTML+=page(8,'原深 800　B　无吊柜 · 西端洗碗与双侧腿位','<div class="pair barPair">'+barPair(0,'sit',800)+'</div><div class="gearStrip">'+gear()+'</div><div class="facts barFacts">'+$('barCopy').innerHTML+'</div><p class="fine">北凳坐人身后余 300，洗碗机门向北伸出 600 时局部余 200。双侧就座、做饭与装卸分时。具体机位按安装图复核。</p>')
  $('print').innerHTML+=page(9,'原深 800　B　厨房侧抽屉 · 腿深 300 试排','<div class="pair barPair">'+storePair(0,'drawer',800)+'</div><div class="facts barFacts">'+$('storageNotes').innerHTML+'</div><p>与第 8 页对坐方案二选一。关闭抽屉时过道 800，抽屉拉出 350 时局部余 450。门框占 50 或 100 时，柜位毛宽相应变为 698 或 648。</p>')
  $('print').innerHTML+=page(10,'原深 800　B　吧凳收纳 · 直接推入，折叠可选','<div class="pair barPair">'+storePair(0,'push',800)+'</div><div class="facts barFacts">'+$('stowNotes').innerHTML+'</div><p>按右侧无框扇侵入、厨房过道 800、圆桌展开试算。台角至桌沿约 720，普通凳推入后距桌沿约 '+parked(0,800,false).stool+'。坐下按 500 × 500 试算，座位至桌沿约 '+mealFit().distance(4360+barFit().mid+150,2076).mm+'，均未扣餐椅。</p>')
  const variants=[600,550,500,450].map(d=>{const p=parked(0,800,false,d);return d+' ＋ '+(800-d)+'　露 '+p.over+'　距桌 '+p.stool}).join('　 /　')
  $('print').innerHTML+=page(11,'原深 800　B　600 深柜 ＋ 200 腿位 · 试排','<div class="pair barPair">'+storePair(0,'push',800,600)+'</div><p>'+variants+'</p><div class="facts barFacts">'+$('deepNotes').innerHTML+'</div><p>凳子外廓按 400 × 400，离柜背 20。圆桌展开，框扇不侵入，灶前 800。坐下按 500 × 500 估算，距桌沿 268，若后移 100 则余 176。未扣餐椅，座后不计通道。</p>')
  $('print').innerHTML+=page(12,'对照　向餐厅加深 100 · 柜深 600 ＋ 腿位 300','<div class="pair barPair">'+storePair(0,'push',800,600,900,0)+'</div><div class="facts barFacts">'+$('wideNotes').innerHTML+'</div>'+wideSummary())
- $('print').innerHTML+=page(13,'B　洗碗机预留深度 650 · 通长腿位 250','<div class="pair barPair">'+storePair(0,'empty',800,650,900,0)+'</div><div class="facts barFacts">'+$('fullNotes').innerHTML+'</div>'+wideSummary())
- $('print').innerHTML+=page(14,'B　两人并排 · 西端 400 × 250 留空','<div class="pair barPair">'+twinPair(0,'use')+'</div><p>两把 400 宽的凳子按两席中心摆放，凳间余 99，两侧各余约 50。框扇占 50 或 100 时，原位人均宽度降至 474 或 449。</p><div class="facts barFacts">'+$('twinNotes').innerHTML+'</div>')
- $('print').innerHTML+=page(15,'B　双人吧台直边 1200 · 入口对照（试排）','<div class="pair barPair">'+flarePair(0,'use')+'</div><p>上北下南，框扇未扣。左图保留原入口，右图整块加长作对照。主图仍用 998。</p><div class="facts barFacts">'+$('flareNotes').innerHTML+'</div>')
- $('print').innerHTML+=page(16,'B　双人短坐与用餐 · 右席起身试验','<p>两人各放一个 Ø260 盘。左席坐着不动，右席连凳直退 100。细虚线标出起始后缘，红线标出退后余量。</p><div class="pair sittingPrint">'+sittingPair({mode:'back'})+'</div><div class="facts">'+$('trialNotes').innerHTML+'</div><p class="step">两图均按入口 800、框扇未侵入、凳脚含脚踏 400 × 400 试排。分席区按每人分到的宽度、进深 500 绘制。西、南两把餐椅均按宽 450、深 500。实际起身与端盘转弯需试走。</p>')
+ $('print').innerHTML+=page(13,'旧案　洗碗机预留深度 650 · 通长腿位 250','<div class="pair barPair">'+storePair(0,'empty',800,650,900,0)+'</div><div class="facts barFacts">'+$('fullNotes').innerHTML+'</div>'+wideSummary())
+ $('print').innerHTML+=page(14,'旧案　两人并排 · 西端 400 × 250 留空','<div class="pair barPair">'+twinPair(0,'use')+'</div><p>两把 400 宽的凳子按两席中心摆放，凳间余 99，两侧各余约 50。框扇占 50 或 100 时，原位人均宽度降至 474 或 449。</p><div class="facts barFacts">'+$('twinNotes').innerHTML+'</div>')
+ $('print').innerHTML+=page(15,'旧案　双人吧台直边 1200 · 入口对照（试排）','<div class="pair barPair">'+flarePair(0,'use')+'</div><p>上北下南，框扇未扣。左图保留原入口，右图整块加长作对照。旧整柜前直边 998。</p><div class="facts barFacts">'+$('flareNotes').innerHTML+'</div>')
+ $('print').innerHTML+=page(16,'旧案　双人短坐与用餐 · 右席起身试验','<p>两人各放一个 Ø260 盘。左席坐着不动，右席连凳直退 100。细虚线标出起始后缘，红线标出退后余量。</p><div class="pair sittingPrint">'+sittingPair({mode:'back'})+'</div><div class="facts">'+$('trialNotes').innerHTML+'</div><p class="step">两图均按入口 800、框扇未侵入、凳脚含脚踏 400 × 400 试排。分席区按每人分到的宽度、进深 500 绘制。西、南两把餐椅均按宽 450、深 500。实际起身与端盘转弯需试走。</p>')
+ $('print').innerHTML+=page(17,'齐平之后，850 深的吧台放得下吗？',alignPrint())+
+ page(18,'折桌四席 · 冰箱开门与玄关转角',dailyPrint())+
+ page(19,'两只成品柜 · 留出左边的手肘空间',pairPrint())+
+ page(20,'从餐厅看 · 钢面与木面',finishMarkup(true))+
+ page(21,'微波炉、饭煲和空气炸锅都留在原位',appliancePrint())+
+ page(22,'沿墙收紧 · 沙发南侧与电视墙',loungePrint())
 }
+$('align').innerHTML=alignMarkup()
+$('livingB').innerHTML=loungeMarkup()
+loungeBind()
+$('daily').innerHTML=dailyMarkup()
+dailyBind()
+$('finish').innerHTML=finishMarkup(false)
+const cornerStyle=document.createElement('style')
+cornerStyle.textContent=pairStyles()
+document.head.appendChild(cornerStyle)
+$('pair').innerHTML=pairMarkup()
+pairBind()
+$('appliances').innerHTML=applianceMarkup()
 bindSitting()
 window.addEventListener('beforeprint',book)
 render()
@@ -748,7 +1475,8 @@ function sceneView(state){
 }
 $('scenesNav').onclick=e=>{if(e.target.dataset.scene)sceneView(e.target.dataset.scene)}
 function worktop(){
- let s=rect(0,0,2998,650,'#cfd6d0',ink)+rect(0,0,438,650,'#ebc28d')+rect(1298,0,800,650,'#f5e1b5')
+ const id='s15top'+(++seq)
+ let s=steelFinish(id)+steelTop(id,0,0,2998,650)
  s+=rect(438,95,860,460,'#253e39',ink,20)+rect(2098,85,750,480,'#e3eeeb','#658880',28)
  s+=line('M2473 0v177',ink,19)+line('M0 0V650','#953852',26)+line('M2998 0V650',blue,26)
  for(const x of [653,1083])s+='<circle cx="'+x+'" cy="325" r="147" stroke="#9fbeb3" stroke-width="10" fill="none"/>'
@@ -765,7 +1493,7 @@ function worktop(){
 sceneView('busy')
 $('rowArt').innerHTML=worktop()
 // Same 3.4 m square crop in both drawings. The local origin is B's north-west corner.
-function station(k,total=900){
+function station(k,total=850){
  const b=k==='B',id='s15'+(++seq),base='url(#'+id+'brushed)',wood='url(#'+id+'wood)'
  const tile=(x,y,w,h,f,a=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+a+'" fill="'+f+'"/>'
  const cir=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>'
@@ -790,10 +1518,18 @@ function station(k,total=900){
  for(let i=0;i<6;i++)s+=stroke('M-150 '+i*600+'h3400M'+i*600+' -200v3580','#ded6c9',5)
  s+=tile(-120,-95,3238,95,'#52473a')+tile(2998,-95,96,1669,'#52473a')
  if(b){
-  s+=counter(0,0,2998,650)+stove(438,95)+sceneSink(2098,85)+board(1324,175)+cir(1930,325,130,"#fffaf0")+plate(247,172,0)+plate(247,479,1)
-  s+=tile(-75,0,75,650,'#51433a')+tile(0,0,80,650,'#78525255')+tile(2908,0,90,650,'#52696250')+glass('M-30 650V1450 M800 1450H2998')
-  s+=counter(800,1450+total,400,1800-total,wood)+counter(800,1450,1398,total,wood)+txt(1499,1850,'横台 1398 × '+total,118,'#fff9ea')
-  s+=txt(1499,840,'←　炒　　切　　洗',104)+dim(850,1450,800,true,blue,98)+dim(2198,1850,800,false,blue,92)+txt(1500,2070,'西端洗碗 · 东端吧凳',77,'#fff9ea')
+  s+=steelFinish(id)+steelTop(id,0,0,2998,650)+stove(438,95)+sceneSink(2098,85)+board(1324,175)+cir(1930,325,130,"#fffaf0")+plate(247,172,0)+plate(247,479,1)
+  const aligned=total===850,Y=aligned?1574:1450
+  s+=tile(-75,0,75,650,'#51433a')+tile(0,0,80,650,'#78525255')+tile(2908,0,90,650,'#52696250')+glass('M-30 650V'+Y+' M800 '+Y+'H2998')
+  if(aligned){
+   s+='<g data-buffet="north">'+counter(800,2424,250,450,wood)+'</g><g data-buffet="south">'+counter(800,2874,400,1000,wood)+'</g>'
+   s+=steelTop(id,800,Y,1398,total)+'<g transform="translate(-3560 1574)">'+planStools(0,total,true)+'</g>'
+   s+=txt(299,2630,'450 × 250',97)+stroke('M582 2630H800',ink,7)
+   s+=txt(299,3050,'1000 × 400',97)+stroke('M631 3050H800',ink,7)
+  }else s+=counter(800,Y+total,400,1800-total,wood)+counter(800,Y,1398,total,wood)
+  const caption=aligned?ink:'#fff9ea'
+  s+=txt(1499,Y+320,'横台 1398 × '+total,118,caption)+txt(1499,840,'←　炒　　切　　洗',104)
+  s+=dim(850,Y,Y-650,true,blue,98)+dim(2198,1850,800,false,blue,92)+txt(1500,Y+531,aligned?'西端洗碗 · 东端微波':'西端洗碗 · 东端吧凳',77,caption)
   s+=txt(2230,2920,'冰箱在餐厅 ↓',112)
  }else{
   s+=counter(-130,0,930,650,wood)+txt(345,320,'家政侧',112,'#fff8ed')+counter(800,0,2198,650)+stove(1419,70)+plate(959,320,0)+plate(1254,320,1)
@@ -803,6 +1539,6 @@ function station(k,total=900){
  }
  return '<svg role="img" aria-label="'+k+' 俯视双盘比较" width="100%" viewBox="-150 -160 3300 3450">'+s+'</svg>'
 }
-function plated(total=900){return '<div class="pair platePair">'+['A','B'].map((k,i)=>'<div><h3>'+(i?'B　一字型 · 前后放':'A　U 型 · 左右放')+'</h3>'+station(k,total)+'<p>'+(i?'438 × 650。沿进深放两盘，先端前排，再拿后排。切配直段 800。':'619 × 650。两只盘子同排，横向余 99。右转角可暂放备好的食材。')+'</p></div>').join('')+'</div>'}
+function plated(total=850){return '<div class="pair platePair">'+['A','B'].map((k,i)=>'<div><h3>'+(i?'B　一字型 · 前后放':'A　U 型 · 左右放')+'</h3>'+station(k,total)+'<p>'+(i?'438 × 650。沿进深放两盘，先端前排，再拿后排。切配直段 800。':'619 × 650。两只盘子同排，横向余 99。右转角可暂放备好的食材。')+'</p></div>').join('')+'</div>'}
 $('dishes').innerHTML=plated()
 </script></body></html>
