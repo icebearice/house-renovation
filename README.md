@@ -6,6 +6,9 @@
 - [全屋 B · 一字型厨房与横台](current.html?scheme=B&view=plan#all)
 - [全屋同尺对照](current.html?scheme=compare&view=plan#all) · [全屋对照图册](schemes.pdf)
 - [四人坐餐桌](current.html?scheme=B&view=plan&dims=1#dining) · [两人坐吧台](current.html?scheme=B&scene=bar&view=plan&dims=1#dining)
+- [北窗下放缸与南侧单淋](shower-desk.html#wash) · [浴室换位图册](shower-desk.pdf) · [生活柜与两件浴袍](current.html?view=plan&dims=1#change)
+- [台前 1090 和柱边 1240](current.html?scheme=compare&view=plan&dims=1#basin) · [门前 810 和支脚 680](shower-desk.html#overview)
+- [两张整桌放进全屋](current.html?scheme=B&desks=1&view=plan&dims=1#all) · [次卧开柜](desks.html#chair) · [客厅脚托](desks.html#living) · [一室一桌图册](desks.pdf)
 - [设计专题](index.html#topics)
 - [全部更新](index.html#updates)
 - [历轮方案](index.html#archive)
@@ -17,15 +20,17 @@
 
 ## 全屋方案维护
 
-两案共用 65S 底图。A 沿用厨房 06 A，仍是现行主图。B 按厨房 15 扩展到全屋，暂作对照。没有方案参数的旧网址默认打开 A。两案共用的区域只画一次。
+两案从 65S 底图出发，卫浴与次卧共用北缸南单淋试排。A 沿用厨房 06 A，仍是现行主图。B 按厨房 15 扩展到全屋，暂作对照。没有方案参数的旧网址默认打开 A。两案共用的区域只画一次。
 
 - `house-schemes.js` 管理方案、分区差异、待核项目、尺寸对比和专题出处。共用房间沿用原数据，只有确定要区分时才加入差异表。
 - `current-plan.js` 提供共用平面，`scheme-drawings.js` 绘制变动区域，`atlas.js` 统一视野、标注和点选尺寸。用相同取景对照 A 和 B，保留旧专题独立的试排。
+- `home-trials.js` 在当前全屋图上切换卫浴、衣柜和桌椅。默认试北缸单淋，`bath=65S` 保留南缸旧图。隔墙与衣柜移 240 只是整桌试排的条件。双花洒已取消，挂袍方式待选。
+- `desks=1` 在全屋和分区叠加两张移动桌，`ward=step` 试西柜减深 50，`rest=leg` 试南脚托，`rest=park` 在 B 四人档移椅、开两只脚托。切换到吧台时移椅位不可用。
 - `reader.js` 保存网址和看图状态，`scheme-view.js` 切换方案和对照图。房间写入锚点，`scene=bar` 表示 B 使用吧台。四人用餐时折叠桌与吧凳位置固定。讨论时可用“复制此图链接”保留当前视图。
 
 首页与全屋图共用 `current-data.js`。发布新一轮或专题时，对照已确认的决定更新摘要、对应房间的需求、试排、待核问题、来源和最近变化，再更新复核轮次。保留历轮图纸作为当时的记录。
 
-布局改变时同步修改 `current-plan.js` 中的墙线、家具和切换状态，对照有缸、无缸及放床、收床检查手机与桌面显示。公开内容只保留脱敏的设计信息和必要尺寸。
+布局改变时同步修改 `current-plan.js` 中的墙线、家具和切换状态，对照两种浴缸朝向及放床、收床检查手机与桌面显示。公开内容只保留脱敏的设计信息和必要尺寸。
 
 
 ## 站点目录维护

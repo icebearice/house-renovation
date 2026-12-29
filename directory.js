@@ -5,7 +5,7 @@ window.designDirectory = (() => {
     ['entry','玄关','鞋柜与换鞋凳'], ['kitchen','厨房','洗切炒与电器'], ['utility','家政','洗烘与清洁柜'], ['hall','过道','转角与净宽'],
     ['living','客厅','沙发与电视墙'], ['dining','餐厅','圆桌与钢琴'], ['balcony','南阳台','晾晒与活动'],
     ['main','主卧','床尾与衣柜'], ['guest','次卧','墨菲床与门位'], ['wash','卫浴','四区总览'],
-    ['basin','洗漱','双龙头与镜面'], ['toilet','独厕','门位与净空'], ['change','更衣','生活柜与推车'], ['shower','洗浴','泡缸与双淋浴']
+    ['basin','洗漱','双龙头与镜面'], ['toilet','独厕','门位与净空'], ['change','更衣','生活柜与推车'], ['shower','洗浴','北缸与单淋浴']
   ]
   const rooms = Object.fromEntries(spaces.map(([id,name])=>[id,name]))
   const plan = key => 'current.html?view=plan&dims=1#'+(key==='all'?'plan':key)
@@ -54,7 +54,10 @@ window.designDirectory = (() => {
     ['按实物找家具比例','index.html#market']
   ])
   group('desk','电竞桌','guest','先看常驻位，再查桌面尺寸和转弯余量。放床和收床要分开看。',[
-    ['一室一桌 · 次卧保留电脑位','desk-pair.html',true,'一房一桌 双桌 客厅 次卧 电脑桌 常驻位 1200×700'],
+    ['两张 1200 整桌 · 收床与脚托','/desks.html#bedroom',true,'电竞桌 一室一桌 常驻 桌位 电脑桌 柜门 两张桌 北移 240 1200 700 711 600 25','条件试排'],
+    ['客厅桌 · 脚托和移椅','/desks.html#living',null,'沙发 南脚托 700 椅 暂存 直行带'],
+    ['全屋 B · 同时看两张桌','/current.html?scheme=B&view=plan&dims=1&desks=1#all',null,'两张整桌 客厅 次卧'],
+    ['旧图 · 次卧保留电脑位','desk-pair.html',true,'一房一桌 双桌 客厅 次卧 电脑桌 常驻位 1200×700'],
     ['放下墨菲床，次卧还能留桌吗？','bed-desk.html',true,'电脑桌 书桌 常驻位 衣柜'],
     ['两张桌子都放客厅','two-desks.html',true,'双桌 电脑桌 常驻位'],
     ['整桌从客厅推入次卧','desk-route.html',null,'移动 搬运 转角 过道']
@@ -68,13 +71,19 @@ window.designDirectory = (() => {
     ['早期五案 · 分列对照','foyer-01.html',true]
   ])
   group('wash','卫浴与更衣','wash','从四区总图看洗漱和更衣，再查屏风、浴袍和推车的局部图。',[
-    ['南缸北淋 · 独立屏风与挂架','/robe65.html',true,'浴室 浴袍 挂衣架 65S','主图采用'],
+    ['浴室换位 · 北缸与南侧单淋','/shower-desk.html#wash',true,'单花洒 北缸 三路互斥 恒温花洒 顶喷 手持 960 次卧 240','换位试排'],
+    ['浴门与两件浴袍','/shower-desk.html#robe',null,'临挂 挂架 开门 450 290'],
+    ['生活柜与挂袍 · 取物和移车','/current.html?view=plan&dims=1#change',null,'浴袍 生活柜 取物 脏衣篮 推车 1170 1300 车位','待定'],
+    ['次卧门前 · 屏风 810 与支脚 680','/shower-desk.html#overview',null,'门前净距 四区'],
+    ['从次卧东墙到洗漱台前沿','/shower-desk.html#basin',null,'台前 1090 柱边 1240 过道 净距 洗漱台'],
+    ['南缸北淋 · 独立屏风与挂架','/robe65.html',true,'浴室 浴袍 挂衣架 65S','旧图'],
     ['双龙头盆与洗漱台嵌柜','kitchen-11.html?view=north&hob=1#recess',null,'镜柜 马桶 独厕'],
     ['生活柜与洗衣推车','/cabinet40.html',null,'毛巾 浴巾 清洁'],
     ['墙装挂架对照','/robe65-wall.html',true,'浴袍'],
     ['E3 · 浴室向东开门','/e3.html','e3-compare.pdf']
   ])
   group('guest','次卧与门位','guest','看墨菲床展开后的通行、门扇和取衣空间。',[
+    ['次卧整桌 · 从放床到取衣','/desks.html#chair',null,'开门 取衣 柜格 椅子 600 700'],
     ['北枕与 900 门洞','/north41.html',true,'次卧 墨菲床 开门'],
     ['180° 外开门专项','/round43.html#door',null,'合页 铰链 次卧'],
     ['第 54 轮补图 · 衣柜与门位','/round54-more.html',null,'次卧 衣柜'],

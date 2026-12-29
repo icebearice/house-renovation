@@ -32,7 +32,7 @@ window.planBeams=(()=>{
       return lo<hi
     })
   }
-  function layer(key,clip,em,dims){
+  function layer(key,clip,em,dims,options={}){
     const list=refs.filter(b=>hits(b.points,clip))
     const unit=key==='all'?200:Math.min(em,145)
     let lines='',tags=''
@@ -46,8 +46,10 @@ window.planBeams=(()=>{
         line+' stroke="'+color+'" stroke-width="'+unit*.23+'" stroke-dasharray="'+dash+'"/></g>'
       // Keep the local drawings free of labels over door arcs and dimension chains.
       if(key!=='all')continue
-      const [x,y,angle=0]=b.mark
-      if(b.leaderTo)tags+='<path d="M'+x+' '+y+'V'+b.leaderTo+'" stroke="'+color+'" stroke-width="18" fill="none"/>'
+      const shiftDining=b.key==='centre'&&options.scheme==='A'
+      const [x,y,angle=0]=shiftDining?[6880,3740]:b.key==='guest'&&options.desks?[1650,2962]:b.mark
+      const leader=shiftDining?b.mark[1]:b.leaderTo
+      if(leader)tags+='<path d="M'+x+' '+y+'V'+leader+'" stroke="'+color+'" stroke-width="18" fill="none"/>'
       const height=dims?(b.height?' '+b.height:' 待量'):''
       const width=unit*(b.short.length+(height?3.15:.75))
       tags+='<g transform="translate('+x+' '+y+')rotate('+angle+')"><rect x="'+(-width/2)+'" y="'+(-unit*.71)+'" width="'+width+'" height="'+(unit*1.42)+'" rx="'+(unit*.3)+'" fill="'+color+'" stroke="#fffaf1" stroke-width="12"/><text text-anchor="middle" dy=".34em" font-weight="660" font-size="'+unit+'" fill="#fff">'+b.short+height+'</text></g>'

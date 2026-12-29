@@ -75,7 +75,7 @@ window.schemeDrawings = (() => {
   }
   // Aligned details use the union of both footprints, incl. the fridge outside the kitchen.
   function detail(key,tools){
-    const {opt,view,word,tag,H,V,item,group,zone,meal,piano,west,couch,dims}=tools
+    const {opt,view,basinFrame,word,tag,H,V,item,group,zone,meal,piano,west,couch,dims}=tools
     const b=opt.scheme==='B'
     if(b&&['kitchen','entry','dining'].includes(key)){
       item(slim,'北段成品柜','450 × 250')
@@ -219,11 +219,10 @@ window.schemeDrawings = (() => {
       group('东侧家具',['钢琴外廓',piano.body],['桌沿至玄关柜角 · 斜距约',meal.distance(7470,2350).mm],['桌沿至琴身北角 · 斜距约',meal.distance(piano.front,piano.top).mm],['桌沿至凳角 · '+piano.name,piano.clearance])
     }
     if(key==='basin'){
-      view([3125,1410,4160,2960],[255,245,460,255],76,205)
-      H(3610,4160,2960,3105)
+      basinFrame()
       H(3610,4260,1410,1250,650)
       V(1410,1760,4260,4540,350);V(1760,2960,4160,4540,1200)
-      V(1760,2060,3400);V(2060,2660,3400);V(2660,2960,3400)
+      V(1760,2060,3465);V(2060,2660,3465);V(2660,2960,3465)
       word(3935,1585,'清洁柜',86);word(3860,2360,'双龙头盆',84,ink,-90)
       word(4260,2760,'柱',80)
       item(cleaner,'清洁柜 · 占长 × 深','350 × 650');item(sink,'双龙头盆主体','1200 × 550')

@@ -24,7 +24,7 @@ window.houseSchemes = (() => {
     living:study+'?v=pair500#livingB', balcony:study+'?v=pair500#livingB', basin:cabinet, wash:cabinet
   }
   // Keep the room, its discussion and the two sides of each comparison together.
-  // An absent override means the room still follows the shared 65S drawing.
+  // An absent override means the room uses the shared layout with the selected bath trial.
   const differences = {
     all:{
       title:'从厨房到客厅，哪一段变宽了？',
@@ -105,11 +105,11 @@ window.houseSchemes = (() => {
     wash:{
       title:'四区保留，变化集中在洗漱台',
       A:'清洁柜留在家政区。洗漱台整段长 1550，双龙头中心距 750。',
-      B:'清洁柜嵌在洗漱台北端，长盆段留 1200。更衣、独厕和洗浴沿用 65S。',
-      trial:'保留南缸北淋、四区分离、北侧生活柜、独立屏风与挂架。洗漱台北侧让出 350，给从家政移来的清洁柜。',
+      B:'清洁柜嵌在洗漱台北端，长盆段留 1200。更衣、独厕和洗浴两案共用。',
+      trial:'保留四区分离、北侧生活柜和独立屏风。洗漱台北侧让出 350，给从家政移来的清洁柜。',
       next:'先核实清洁工具尺寸、开门和墙后余量，再核对双人洗漱肩宽、龙头与长盆选型。',
       rows:[['洗漱台可用长度','1550','1200'],['清洁收纳位置','北侧家政','洗漱台北端'],['独厕','1030 × 1150','1030 × 1150']],
-      note:'点击洗漱台查看柜体和龙头分布。其余三处沿用共用图。'
+      note:'次卧门正前方从屏风量 810，从支脚量 680。洗漱台前另量，次卧东墙外侧到台前 1090，到 L 柱 1240。'
     },
     basin:{
       title:'洗漱台要让多少给清洁柜？',
@@ -156,6 +156,7 @@ window.houseSchemes = (() => {
       if(row[0]==='桌南沿至沙发 · 纵向')row[2]=layout.sofaY-(bar?layout.table:layout.daily)[1]-600
     }
     const a={...opt,scheme:'A'}, b={...opt,scheme:'B'}
+    if(['wash','basin','hall'].includes(id))rows.push(['东墙至洗漱台前沿',1090,1090],['东墙至 L 柱',1240,1240])
     if(id==='dining'||id==='entry')rows.push(['桌沿到玄关柜角',...[a,b].map(s=>window.mealFit(s).distance(7470,2350).mm)])
     if(id==='dining'){
       if(bar)rows.push(['右席外角至桌沿','无吧台',barFit(opt).right],['北扇门尖至桌沿','不相邻',doorGap(opt)])

@@ -136,3 +136,26 @@ body[data-scheme=compare] .layout{min-width:0}
 /* Native #plan links scroll after the initial render. Keep layer toggles below the sticky picker. */
 #plan,:is(a,button,input,select):focus-visible{scroll-margin-top:82px}
 @media(max-width:780px){#plan,:is(a,button,input,select):focus-visible{scroll-margin-top:67px}}
+#trials{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-bottom:9px}
+#trials .trialLine{display:flex;align-items:center;gap:8px;min-width:min(238px,100%);font-size:14px}
+#trials :is(button,.outline){padding:6px 10px;min-height:34px;font-size:14px}
+#trials .outline{background:#fffdf6}
+#trials :is(.outline,button)[aria-pressed=true]{background:var(--tone);color:#fffdf7}
+#trials button:disabled{opacity:.45;cursor:not-allowed}
+#trials p,#clearances{font-size:14px;line-height:1.65;color:#4e5e56}
+#trials p{flex-basis:100%}
+#trials #deskResult{font-weight:550;color:#8a3e21}
+#clearances{margin-bottom:10px;background:#fffdf5;padding:7px 11px;border-left:2px solid var(--tone)}
+#clearances b{color:#973c1c}
+#clearances strong{color:#156351}
+#trials[hidden],#trials [hidden],#clearances[hidden]{display:none}
+@media(max-width:780px){
+ #trials{gap:4px 7px}
+ #trials .trialLine{min-width:auto;font-size:13px;gap:4px}
+ #trials :is(button,.outline){font-size:12px;padding:5px 7px;min-height:32px}
+ #trials p,#clearances{font-size:13px}
+}
+.robeNotes{margin-top:14px;padding:12px 14px;background:#f3efe4;border-radius:8px}
+.robeNotes summary{cursor:pointer;color:#245749;font-size:15px;font-weight:650}
+.robeNotes p{font-size:14px;line-height:1.75;margin:12px 0 3px;color:#3b5248}
+.robeNotes b{color:#214f43}

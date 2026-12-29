@@ -39,7 +39,7 @@
     ['全屋横梁与净高','current.html?v=sf65&view=plan&beams=1&dims=1#plan','横梁 梁底 吊顶 梁位 主卧 次卧 客厅 过道 家政 纵梁'],
     ['卫浴到家政 · 过道净宽','current.html?v=wall120&view=plan&dims=1#utility','过道 家政 洄游 帘堆 净宽 独厕 转角 804 924 洗烘柜 原墙 1454'],
     ['全屋梁位与过道图册','beam-guide.pdf?v=wall120','横梁 梁底 梁位 家政 过道 PDF'],
-    ['当前保留 · 南缸北淋','robe65.html?v=sf65#rail','第65轮补充 65S 当前 厨卫 卫浴 生活柜 独立屏风 410 372 更衣 挂架 挂袍 浴袍 底座 450 500'],
+    ['旧图 · 南缸北淋','robe65.html?v=sf65#rail','第65轮补充 65S 旧图 厨卫 卫浴 生活柜 独立屏风 410 372 更衣 挂架 挂袍 浴袍 底座 450 500'],
     ['南缸北淋 · 墙装折架备选','robe65-wall.html#rail','厨卫 备选 浴袍 生活柜 翻折'],
     ['浴室门 · 开到多宽','robe65.html?v=sf65#door','门洞 开口 浴门 净宽 800'],
     ['屏风与帘 · 客厅走近','round65.html?v=rack65#hall','次卧 客厅 屏风 生活柜 落地 旋转 折叠 纯帘 效果图'],
@@ -161,8 +161,8 @@
     links.replaceChildren()
     if (scheme && ['全部','次卧','厨卫','全屋'].includes(topic)) {
       const a = document.createElement('a')
-      a.href = code===window.homeStatus.preview ? 'current.html?view=plan#plan' : get('r'+scheme.round).querySelector('.item').href
-      a.textContent = code===window.homeStatus.preview ? '当前全屋图 · '+code+' ↗' : '历史方案 '+code+' · 第 '+scheme.round+' 轮 ↗'
+      a.href = code===window.homeStatus.preview ? 'current.html?bath=65S&view=plan#plan' : get('r'+scheme.round).querySelector('.item').href
+      a.textContent = code===window.homeStatus.preview ? '旧图 · '+code+' ↗' : '历史方案 '+code+' · 第 '+scheme.round+' 轮 ↗'
       links.append(a)
     }
     if (raw && !number && topic !== '已收藏') {
@@ -226,7 +226,7 @@
   for(const row of destinations)record(...row)
   for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+(rooms[id]||'全屋'))
   // The homepage is intentionally a summary. The full update log lives at #updates.
-  get('version').textContent='平面设计　/　'+preview
+  get('version').textContent='平面设计　/　北缸单淋试排'
   get('now-summary').textContent=baseline
   get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
   get('lastChange').href=changes[0][3] || plan(changes[0][0])
@@ -248,7 +248,7 @@
     a.href=home.route(scheme)
     const target=a.querySelector('.planPreview')
     if(!target)continue
-    target.innerHTML=window.drawCurrentPlan({alt:preview,scheme,atlas:true,mini:true,tileId:'preview'+scheme})
+    target.innerHTML=window.drawCurrentPlan({alt:preview,bath:'single',scheme,atlas:true,mini:true,tileId:'preview'+scheme})
     target.firstElementChild.setAttribute('viewBox','2070 -1790 4860 5880')
     target.firstElementChild.setAttribute('focusable','false')
   }
@@ -310,7 +310,7 @@
     const data=groups.find(g=>g.id===key)
     if(key==='files') {
       books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
-        ['schemes.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+        ['schemes.pdf','shower-desk.pdf','desks.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
           const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
           return item?line(item,true):''
         }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'

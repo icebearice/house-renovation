@@ -7,6 +7,10 @@ function planReader(preview, redraw) {
     const scheme=window.houseSchemes.parse(query.get('scheme'))
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
+      bath:query.get('bath')==='65S'?'65S':'single',
+      desks:query.get('desks')==='1',
+      ward:query.get('ward')==='step'?'step':'full',
+      rest:['leg','park'].includes(query.get('rest'))?query.get('rest'):'use',
       scene:query.get('scene')==='bar'?'bar':'daily',
       scheme,focus:scheme==='compare'&&query.get('focus')==='B'?'B':'A',
       tableFold:query.get('table')==='fold',
@@ -21,6 +25,7 @@ function planReader(preview, redraw) {
       valetOpen:query.get('leaf') === '1',
       entryState:['closed','wardrobe'].includes(query.get('entry')) ? query.get('entry') : 'open'
     })
+    homeTrials.normalize(options)
   }
   restore()
 
@@ -36,6 +41,9 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
+      bath:options.bath==='65S'?'65S':'',
+      desks:options.desks&&'1',ward:options.desks&&options.ward==='step'&&'step',
+      rest:options.desks&&options.rest!=='use'&&options.rest,
       scene:options.scene==='bar'?'bar':'',
       scheme,focus:scheme==='compare' && (options.scheme==='B'||options.focus==='B') && 'B',
       wall:'',table:options.tableFold?'fold':'',sofa:options.sofa||'',
@@ -79,10 +87,10 @@ function planReader(preview, redraw) {
 
   function update(room) {
     const name=preview
-    byId('viewLabel').textContent='南缸与挂架详图 ↗'
-    byId('viewLabel').href='robe65.html?v=sf65'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
+    byId('viewLabel').textContent='65S 旧图与挂架 ↗'
+    byId('viewLabel').href='robe65.html?v=ab02'+(room.id==='change'?'#rail':room.id==='shower'?'#door':'')
     byId('zoomLabel').textContent = zoomCaption()
-    byId('zoomTitle').textContent = name+' · 北 ↑'
+    byId('zoomTitle').textContent = (options.bath==='single'?'北缸试排':name+' 旧图')+' · 北 ↑'
     byId('fit').textContent = '适应'
     byId('fit').title = '显示完整选区'
     if (!room.wet && !['all','wash','guest'].includes(room.id)) {

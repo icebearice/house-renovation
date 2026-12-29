@@ -154,7 +154,7 @@
           target.searchParams.set('scheme',scheme)
         }else if(target.pathname===root.pathname+'current.html'&&!origin.searchParams.has('scheme')){
           target.searchParams.set('scheme',scheme)
-          for(const key of ['focus','scene','table','sofa','tvshift','drape','seat','fold','beams','route','dims']){
+          for(const key of ['focus','bath','desks','rest','ward','scene','table','sofa','tvshift','drape','seat','fold','beams','route','dims']){
             if(incoming.has(key))target.searchParams.set(key,incoming.get(key))
           }
         }else continue

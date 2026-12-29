@@ -155,7 +155,8 @@ window.northPassage=Object.freeze({
 })
 window.currentGeometry = function(options={}){
  const {tub=true,thin=false,legacy=false,alt=''}=options
- const d=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
+ const original=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
+ const d=options.bath==='single'&&alt==='65S'?window.homeTrials.wet(original):original
  if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:window.bathGain(d,window.diningWall(options))}
  const id=legacy?'第 56 轮后':!tub?'E1':thin?'A1':'A0'
  const wet=tub?1230:1150, bottom=tub?1900:legacy?1550:1830
@@ -281,7 +282,15 @@ window.drawCurrentPlan = function(options={}){
    if(alt.hook)rect(alt.hook,'#315f84',9)
    if(alt.cloth)rect(alt.cloth,paper,7)
    for(const z of alt.hangs)box(z[0],z[1],z[2]-z[0],z[3]-z[1],'#e6cfe3',15,'#72426f',8)
-   for(const p of [.24,.76])oval(pool?115:water[2]*p,pool?water[1]+(water[3]-water[1])*p:water[3]-106,69,paper,teal,18)
+   if(alt.single){
+     s+='<g data-key="single-shower">'
+     box(539,1616,252,44,teal,10)
+     path('M665 1630V1495',ink,19)
+     oval(665,1480,85,paper,teal,14)
+     box(1330,1400,120,100,'#a36239',9)
+     path('M1330 1400l60 90 60 -90',paper,10)
+     s+='</g>'
+   }else for(const p of [.24,.76])oval(pool?115:water[2]*p,pool?water[1]+(water[3]-water[1])*p:water[3]-106,69,paper,teal,18)
   }else if(alt.source===61){
    const [towel,shelf,clothes]={"D2":[[0,1350,75,1870],[0,1880,150,2140],[[280,2000,740,2160],[760,2000,1220,2160]]],"C":[[0,290,75,810],[0,20,150,280],[[280,0,740,160],[760,0,1220,160]]],"E1":[[715,0,1235,70],[1320,900,1520,1050],[[1250,0,1490,160]]],"A":[[1490,0,2010,75],[1430,850,1810,970],[[1830,710,2070,850]]],"D1":[[0,1350,75,1870],[0,1880,150,2140],[[280,2000,740,2160],[760,2000,1220,2160]]],"E2":[[715,0,1235,70],[1320,900,1640,1050],[[1300,0,1540,160]]],"B":[[1490,0,2010,75],[1350,850,1720,1000],[[1830,710,2070,850]]]}[alt.id]
    rect(towel,'#315f84',9)
@@ -311,18 +320,20 @@ window.drawCurrentPlan = function(options={}){
    else{
     rect(window.northPassage.stack,'#9d3c5a',6)
     if(id==='65B')for(const x of [1530,2090])rect([x-24,1350,x+24,1650],'#895833')
-    if(alt.rack){
+    if(alt.screen&&alt.feet){
       for(const foot of alt.feet)rect(foot,'#895833')
       rect(alt.screen,'#6b3518')
+      if(alt.rack){
       rect(alt.rack,'#fae2bd',12)
-      for(const [y,c] of [[1290,'#af5833'],[1410,'#396881']]){
+      for(const [y,c] of [[alt.rack[1]+90,'#af5833'],[alt.rack[1]+210,'#396881']]){
         box(1580,y-48,460,96,c,24)
         path('M1595 '+y+'l215 -20 215 20','#fff6e6',10)
       }
-      path('M1810 1230V1470','#60482c',15)
+      path('M1810 '+(alt.rack[1]+30)+'v240','#60482c',15)
+      }
     }else rect([1455,1532,2165,1568],'#6b3518')
     if(id==='65D')oval(1810,1550,30,'#e2a264',ink,8)
-    if(id!=='65B'&&!alt.rack)oval(1460,1550,30,'#e2a264',ink,8)
+    if(id!=='65B'&&!alt.rack&&!alt.single)oval(1460,1550,30,'#e2a264',ink,8)
    }
   }else if(alt.source===64){
    path('M2170 0V1570H1450','#9d3c5a',id==='64O'?13:36,'none',id==='64O'?'27 46':'')
@@ -333,7 +344,7 @@ window.drawCurrentPlan = function(options={}){
    let a=(z[0]+z[2])/2,b=(z[1]+z[3])/2
    path(z[2]-z[0]>z[3]-z[1]?'M'+z[0]+' '+b+'H'+z[2]:'M'+a+' '+z[1]+'V'+z[3],z===rail?'#994565':teal,23,'none','45 27')
   }
-  mid(water,'双淋浴',192);if(pool)mid(pool,alt.source>=63?'缸 '+(pool[2]-pool[0]):'缸',alt.source>=63?174:210)
+  mid(water,alt.single?'单淋浴':'双淋浴',192);if(pool)mid(pool,alt.source>=63?'缸 '+(pool[2]-pool[0]):'缸',alt.source>=63?174:210)
   if(id!=='64O'&&id!=='65A')mid(alt.rack?[1450,460,2170,1160]:dry,'更衣');if(alt.source===62||alt.source>=63)mid(cab,alt.dock?'柜车':'柜',149);else if(alt.source===61)mid(cab,alt.dock?'柜车':'干柜',143);else if(!alt.flat&&!alt.hand)mid(cab,alt.cart&&alt.dir==='E'?'柜':'生活柜',162);mid(sink,'盆',190)
   if(alt.cart&&!alt.dock){
    const [x1,y1,x2,y2]=alt.cart
@@ -370,9 +381,11 @@ window.drawCurrentPlan = function(options={}){
  // 两卧与门洞
  if(alt?.source>=63){
   const {ward,panels,west,east}=alt
+  if(!(alt.single&&options.desks&&options.ward==='step')){
   box(ward[0],ward[1],ward[2]-ward[0],ward[3]-ward[1],wood,14)
   let at=ward[0]
   for(const w of panels){box(at+13,ward[1]+13,w-26,524,"#d6a477",6);at+=w}
+  }
   text((ward[2]+ward[0])/2,ward[1]+275,'衣柜 '+(ward[2]-ward[0]),169,ink)
   guestBed()
   path('M'+west+' 2500A900 900 0 0 0 '+east+' 3400',line,19,'none','44 33')
@@ -479,6 +492,10 @@ window.drawCurrentPlan = function(options={}){
  box(4324,4303,535,1720,'#bbad9280',30);box(4721,4321,115,1684,W,20)
  for(const y of [4523,5803])box(4352,y,462,73,'#6c756c',21)
  s+='</g>'
+ }
+ if(options.atlas&&options.desks&&!study){
+   const layer=name=>{s+=name?'<g data-desk="'+name+'">':'</g>'}
+   window.homeTrials.drawWork(options,{box,oval,path,layer})
  }
  if(!study && options.room==='hall'){
    const track='M'+westPack.turn.map(p=>p.join(' ')).join('L')
