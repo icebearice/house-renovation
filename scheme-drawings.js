@@ -4,7 +4,7 @@ window.schemeDrawings = (() => {
   const {north,cuts,counter,dishwasher,slim,buffet,fridge,cleaner,sink} = layout
   const ink='#263f39', green='#106c5c', rust='#9b482a'
   const rect = (box,[x,y,x2,y2],fill,r=0,stroke='none')=>box(x,y,x2-x,y2-y,fill,r,stroke)
-  function kitchen({box,oval,path},opt){
+  function kitchen({box,oval,path,layer},opt){
     const {stowed:daily,sy}=window.fixedDiningB.use(opt.scene)
     for(const x of [2190,2840]){
       box(x,-1574,650,650,'#ebc59f',9,'#a97b50')
@@ -49,12 +49,14 @@ window.schemeDrawings = (() => {
     if(!daily){
       stools()
       for(const x of layout.stools){
+        layer('<g data-bar-person="'+x+'">')
         const pull=sy-1100
         path('M'+(x-130)+' '+(1110+pull)+'q-61 -80 -30 -226M'+(x+130)+' '+(1110+pull)+'q61 -80 30 -226',green,53)
         box(x-168,978+pull,336,248,green,117)
         oval(x,sy,111,'#ffecd5')
         oval(x,sy,97,ink)
         for(const offset of [-160,160])oval(x+offset,879+pull,31,'#eab78a')
+        layer('</g>')
       }
       if(opt.dims!==false&&opt.room==='dining'){
         const y=sy-250
@@ -160,9 +162,12 @@ window.schemeDrawings = (() => {
       else{word(6233,941,'纵台',126,ink,-90);H(6558,7470,900,900)}
       tag(meal.x,meal.y,'餐桌',meal.folded?'1200×900':'Ø 1200',125)
       const corner=meal.distance(7470,2350)
-      if(b)H(meal.seats[2][2],7470,1860,1860,window.fixedDiningB.gaps.entry,123)
+      if(b){
+        H(meal.seats[2][2],7470,meal.seats[2][1]+120,meal.seats[2][1]+120,window.fixedDiningB.gaps.entry,123)
+        H(meal.east,7470,meal.y,meal.y,window.fixedDiningB.gaps.toEntry,121)
+      }
       else if(dims)word(6970,2190,'柜角 '+corner.mm,112,rust)
-      group('入户至餐桌',['入户门洞暂估',850],['玄关柜长 × 深','2350 × 400'],['桌心距入户线',meal.y],b&&['东北椅至玄关柜',window.fixedDiningB.gaps.entry],['桌沿至玄关柜角 · 斜距约',corner.mm])
+      group('入户至餐桌',['入户门洞暂估',850],['玄关柜长 × 深','2350 × 400'],['桌心距入户线',meal.y],b&&['东北椅至玄关柜',window.fixedDiningB.gaps.entry],b&&['桌东沿至玄关柜 · 水平',window.fixedDiningB.gaps.toEntry],['桌沿至玄关柜角 · 斜距约',corner.mm])
       group('玄关柜沿墙分段',['门边含镜槽',750],['侧抽镜槽',90],['随手台外宽 / 内净','900 / 864'],['挂袋格',200],['长挂区',500])
     }
     if(key==='dining'){
@@ -184,20 +189,21 @@ window.schemeDrawings = (() => {
         item(fridge,'嵌入冰箱','850 × 600');item(counter,'横台','1398 × 850')
         const f=window.houseSchemes.barFit(opt),g=window.fixedDiningB.gaps
         if(dims){
-          V(meal.end,meal.seats[0][1],5580,5580,meal.chair,100)
-          word(6400,1254,meal.label,112,green)
-          word(5110,2170,'北扇至桌 '+g.north.mm,98,rust)
-          word(5120,3345,'南扇至椅 '+g.southChair,97,rust)
-          H(meal.east,7220,meal.y,meal.y,g.piano,122)
-          H(4960,meal.west,2600,2660,g.fridge,110)
-          if(piano.toBench<0)word(6860,3080,'相碰 '+(-piano.toBench),107,rust)
-          if(piano.lane&&!opt.paired)word(6870,900,'试走 600',111,green)
+          word(5940,(meal.end+meal.seats[0][1])/2,meal.chair,116,green)
+          word(6300,756,meal.label,115,green)
+          word(5140,2148,'北扇至桌 '+g.north.mm,96,rust)
+          word(5040,3350,'南扇至椅 '+meal.nearSouth.mm,98,rust)
+          word(6915,2320,g.piano,122,rust)
+          word(5160,2290,g.fridge,109,rust)
+          if(piano.lane&&!opt.paired)word(6970,900,'试走 600',105,green)
         }
-        group('固定桌位 · 只动吧凳',['吧凳含脚踏','400 × 400'],['两凳脚踏间距',f.between],['左凳至厚柜侧边',f.left],['每席坐人占深',layout.seatDepth],
-          f.stowed&&['推入后外露',220],[f.label+'至西北椅',f.chair],['凳脚至西北椅',f.foot],['连人带凳退 100 后至西北椅',window.fixedDiningB.use('pull').chair])
+        group('桌位放样 · 两处错开用',['吧台南沿到桌北直边',g.span],['桌东弧顶到玄关柜面',g.toEntry],['台沿到'+(f.stowed?'凳脚':'人背'),f.barDepth],['两者之间余量',f.chair],['餐椅外露',f.exposed])
+        group('用餐 · '+f.label,['餐桌 / 吧台人数',f.dining?'4 / 0':f.stowed?'0 / 0':'0 / 2'],['餐椅推入桌下 · 试算',f.tuck],
+          ['吧凳含脚踏','400 × 400'],['两凳脚踏间距',f.between],['左凳至厚柜侧边',f.left],['每席坐人占深',layout.seatDepth],
+          f.stowed&&['推入后外露',220],[f.stowed?'收凳至西北椅':'人背至西北椅',f.chair],!f.stowed&&['凳脚至西北椅',f.foot],['空椅推 300 · 人凳退 100 后余',window.fixedDiningB.use('pull').chair])
         group('冰箱扫区 · 两扇各 425',['机身外廓','850 × 600'],['柜与冰箱之间',30],
-          ['北扇至桌沿 · 约 75° 最近',g.north.mm],['北扇至桌沿 · 开 90°',g.fully.mm],['北扇至西北椅',g.northChair],
-          ['南扇至桌沿 · 最近',g.south.mm],['南扇至西南椅',g.southChair],['关门后机身至桌沿',g.fridge])
+          ['北扇至桌沿 · 开 90° 最近',g.north.mm],['北扇至西南椅 · 最近',f.nearNorth.mm],
+          ['南扇至桌沿 · 最近',g.south.mm],['南扇至西南椅 · 最近',f.nearSouth.mm],['关门后机身北角至桌沿',g.fridge])
       }else{
         word(6230,941,'纵台',124,ink,-90);word(4660,250,'电器柜',115)
         V(1556,meal.north,5380,5380,724,119)
@@ -210,11 +216,11 @@ window.schemeDrawings = (() => {
         }
       }
       word(couch.front+485,4490,'沙发',126);word(4570,4480,'电视车',123,ink,-90)
-      V(b?meal.seats[1][3]:meal.south,couch.top,meal.x,6470)
-      group(b?'餐桌 · 南北各两人':'餐桌 · 西南各一人',['桌面',meal.folded?'1200 × 900':'Ø 1200'],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌南沿至沙发 · 纵向',couch.top-meal.south],
-        b&&['四椅向西偏坐',70],b&&['椅宽 × 占深','450 × 500'],b&&['东西椅间隔',50],b&&['桌沿至琴身',piano.toBody],
+      V(b?meal.seats[1][3]:meal.south,couch.top,meal.x,b&&!piano.parked?6130:6470)
+      group(b?meal.dining?'餐桌 · 南北各两人':'餐桌 · 四把空椅':'餐桌 · 西南各一人',['桌面',meal.folded?'1200 × 900':'Ø 1200'],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌南沿至沙发 · 纵向',couch.top-meal.south],
+        b&&['南排较北排向西错开',120],b&&['椅宽 × 占深','450 × 500'],b&&['东西椅间隔',50],
         !b&&['西座 · 柜面至桌沿',meal.west-4760],!b&&['椅背至柜面 · 不通行',meal.west-5260],['南座至沙发 · 纵向',couch.top-meal.seats[1][3]])
-      group('东侧家具',['钢琴外廓',piano.body],['桌沿至玄关柜角 · 斜距约',meal.distance(7470,2350).mm],['桌沿至琴身北角 · 斜距约',meal.distance(piano.front,piano.top).mm],['桌沿至凳角 · '+piano.name,piano.clearance],b&&['东南椅侧至琴凳',piano.left-meal.seats[3][2]],b&&['东侧 600 宽试走',piano.lane?'南移收凳 · 余量小':'受限或待核'])
+      group('东侧家具',['钢琴外廓',piano.body],['桌沿至玄关柜角 · 斜距约',meal.distance(7470,2350).mm],['桌沿至琴身北角 · 斜距约',meal.distance(piano.front,piano.top).mm],['桌沿至凳角 · '+piano.name,piano.clearance],b&&['东南椅至琴凳 · 最近',meal.benchGap(piano.left,piano.north)],b&&['东侧 600 宽试走',piano.lane?'南移收凳 · 余量小':'受限或待核'])
     }
     if(key==='basin'){
       basinFrame()

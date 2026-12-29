@@ -74,6 +74,12 @@ body[data-scheme=compare] #useControls .outline{background:#fffdf6}
   body[data-scheme=compare] .options .switch{flex:1;max-width:220px}
   body[data-scheme=compare] .options .switch button{flex:1}
 }
+@media(max-width:374px){
+  #useControls #mealMode .switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  #drawing .actions:has(#viewLabel:not([hidden])){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px 10px}
+  #drawing .actions #viewLabel{grid-column:1/-1}
+  #drawing .actions :is(#copyView,#enlarge){justify-self:stretch;text-align:center}
+}
 @media(max-width:959px){
   .schemeBar{gap:9px}
   #switchPlan a{padding:5px 12px}

@@ -14,7 +14,7 @@ function planReader(preview, redraw) {
       desks:query.get('desks')==='1',
       ward:query.get('ward')==='step'?'step':'full',
       rest:['leg','park'].includes(query.get('rest'))?query.get('rest'):'use',
-      scene:['bar','pull'].includes(query.get('scene'))?query.get('scene'):'daily',
+      scene:['bar','pull','empty'].includes(query.get('scene'))?query.get('scene'):'daily',
       scheme,focus:scheme==='compare'&&query.get('focus')==='B'?'B':'A',
       tableFold:query.get('table')==='fold',
       tvshift:parking.shift,drape:parking.curtain,

@@ -372,7 +372,7 @@ window.planAtlas = (() => {
       wallGroup()
       if(b){
         group('北排和横台',['北排','2998 × 650'],['灶前走道',924],['右侧入口目标 · 未扣框',800],['横台','1398 × 850'],['露出直边',1148],['双人分席 × 腿位','998 × 200'],['清洁柜移至洗漱台','350 × 650'])
-        group('餐厅与客厅',['嵌入冰箱 · 门外','850 × 600'],['北段成品柜','450 × 250'],['南段成品柜',bar.size],['桌心距入户线',meal.y],['桌面',meal.folded?'1200 × 900':'Ø 1200'],['冰箱北扇扫区至桌沿',window.fixedDiningB.gaps.north.mm],['冰箱南扇扫区至西南椅',window.fixedDiningB.gaps.southChair],[meal.label+'至西北椅',meal.chair],['桌南沿至沙发 · 纵向',couch.top-meal.south],['南座至沙发 · 纵向',couch.top-meal.seats[1][3]],['电视车到沙发',couch.clear])
+        group('餐厅与客厅',['嵌入冰箱 · 门外','850 × 600'],['北段成品柜','450 × 250'],['南段成品柜',bar.size],['桌心距入户线',meal.y],['桌面',meal.folded?'1200 × 900':'Ø 1200'],['冰箱北扇扫区至桌沿',window.fixedDiningB.gaps.north.mm],['冰箱北扇扫区至西南椅',meal.nearNorth.mm],['冰箱南扇扫区至西南椅',meal.nearSouth.mm],[meal.stowed?'脚踏至西北椅':'人背至西北椅',meal.chair],['餐椅推入',meal.tuck],['桌南沿至沙发 · 纵向',couch.top-meal.south],['南座至沙发 · 纵向',couch.top-meal.seats[1][3]],['电视车到沙发',couch.clear])
         group('卧室和卫浴',['主卧入口柜前',1054],['次卧柜前',gap],['独厕宽度',w(wc)],['双龙头盆可用长度',1200])
       }else group('通行',['冰箱位置',k.outside?'门外试排':'门内优先'],['万能台',k.bench+' × 650'],['餐厅 · '+bar.label,bar.size],meal.folded?['折叠桌面','1200 × 900']:['圆桌直径',1200],['西座 · 柜前留深',bar.gap],['钢琴位置','贴东墙'],['桌边至琴身',piano.toBody],['桌边至琴凳 · '+piano.name,piano.clearance],['沙发 · 宽 × 深',couch.size],['沙发南端至阳台线',couch.balcony],['电视车到沙发',couch.clear],['独厕宽度',w(wc)],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
       notes=b?window.houseSchemes.differences.all.note+(!piano.lane&&opt.route?'当前组合尚未验证东侧转弯，洄游线画到厨房口为止。':''):(dims?'绿线量家具前沿。餐桌西侧留给一人坐，第二人坐南侧。':'点图中区域查看细节。')+(!piano.lane&&opt.route?'当前琴凳占道，洄游线画到厨房口为止。':'')+'北侧 4368 与早期量线 4261 的端点待复核。'
@@ -568,7 +568,7 @@ window.planAtlas = (() => {
         word(b?5240:5253,(west.start+sy)/2,'约 '+west.corner,125,red)
         word(5580,4640,'试走 700',120,pine)
       }
-      if(b)word(5680,3300,'西南椅',105)
+      if(b&&!opt.desks)word(5650,meal.seats[1][3]+110,'西南椅',102)
       else{
         word(meal.x,meal.south+138,'南座',116)
         word(meal.west-280,meal.y+20,'西座',110)
@@ -586,7 +586,7 @@ window.planAtlas = (() => {
       zone('guest',[1370,2500,2400,4200]);zone('main',[2520,4150,4174,4600])
       group('门口与柱边',['两卧门洞','各 900'],['柱南面至主卧门墙',m.north-3180],!dw.enabled&&['次卧东墙至柱西端','1240'],['主卧入口柜前',m.east-m.west],front!=null&&['次卧门前试排',front])
       group('L 柱与入口',['柱肢图示','600 × 200'],['主卧门洞西侧',m.hinge-m.west],['门洞东侧至柜面',m.east-m.hinge-m.span])
-      notes='柱南面到卧室墙 1103。过道东口从'+northEnd+'量到电视车北端为 '+west.neck+'，转弯处车角到'+chairName+'约 '+west.corner+'。浅绿带按餐椅占深 500、单人试走宽 700 检查，拉椅、搬物另核。'
+      notes='柱南面到卧室墙 1103。过道东口从'+northEnd+'量到电视车北端为 '+west.neck+'，转弯处车角到'+chairName+'约 '+west.corner+'。浅绿带按当前椅位、单人试走宽 700 检查，拉椅、搬物另核。'
     }
     if(key==='guest'){
       view([0,d.entry?0:dw.enabled?1210:Math.min(ward[1],2380)-60,2400,5380],[300,370,370,355],115,65)
@@ -808,7 +808,7 @@ window.planAtlas = (() => {
       if(dw.enabled)item([dw.west,1556,dw.x,2580],'餐边柜后墙厚',dw.thickness)
       if(!bar.clear)item([bar.back,bar.top,bar.edge,bar.bottom],b?'南段成品柜':bar.label+' · 不通顶',bar.size)
       item([meal.west,meal.north,meal.east,meal.south],meal.folded?'折叠桌面':'圆桌直径',meal.folded?'1200 × 900':1200)
-      if(b)meal.seats.forEach((r,i)=>item(r,['西北','西南','东北','东南'][i]+'席 · 宽 × 深','450 × 500'))
+      if(b)meal.seats.forEach((r,i)=>item(r,['西北','西南','东北','东南'][i]+(meal.dining?'席 · 就座':'空椅 · 推入 300'),'450 × 500'))
       else{
         item(meal.seats[0],'西座 · 专用进深',bar.gap)
         item(meal.seats[1],'南座 · 已入座','450 × 500')

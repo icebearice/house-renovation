@@ -69,10 +69,11 @@ window.homeTrials=(()=>{
     const north=[south[0],sofa.center-1000,sofa.front,sofa.center]
     const leg=opt.rest==='leg'||opt.rest==='park'
     const conflict=leg&&overlap(south,chair),hitsDesk=leg&&overlap(south,desk)
-    const fixed=window.fixedDiningB.room
-    const occupied=park?[overlap(chair,[fixed.west, fixed.north, fixed.east, fixed.south]),overlap(chair,fixed.seats[1]),overlap(chair,fixed.seats[3])]:[]
+    const fixed=window.mealFit(opt)
+    const occupied=park?[overlap(chair,fixed.seats[1]),overlap(chair,fixed.seats[3])]:[]
+    const spare=chair[1]-fixed.seats[1][3]
     const strip=desk[0]-4859
-    return {desk,chair,leg,park,occupied,south,north,conflict,hitsDesk,strip,step,shift,
+    return {desk,chair,leg,park,occupied,spare,south,north,conflict,hitsDesk,strip,step,shift,
       side:sofa.front-desk[2],curtain:west.line-desk[3],foot:desk[1]-south[3],
       guest:[70,2330-shift,770,3530-shift],seat:[820,2630,1420,3230],
       wardrobe:step?[[15,1780,815,2280],[815,1780,1315,2330]]:null}
@@ -116,7 +117,8 @@ window.homeTrials=(()=>{
     if(opt.room==='guest')path('M1440 2500A920 920 0 0 0 2360 3420',green,8,'none','22 19')
     desk('living',v.desk)
     if(v.park){
-      rect(v.chair,'#fef5ec33',6,'#af3d19',13)
+      if(v.spare<0)rect(v.chair,'#fef5ec33',6,'#af3d19',13)
+      else chair(v.chair,blue)
       for(const area of v.occupied)if(area)rect(area,'#de693659',0,'#9f3e24',9)
     }else{
       chair(v.chair,blue)
@@ -146,17 +148,18 @@ window.homeTrials=(()=>{
       if(!v.park&&key!=='balcony')word(v.leg?5943:6170,5860,v.leg?'椅':'座椅',all?140:109)
       if(v.conflict&&!all&&key==='living')word(6300,5840,'碰椅',114,'#8c331e')
       if(v.hitsDesk&&!all)word(6420,6350,'压桌',104,'#8c331e')
-      if(v.park)group('旧暂存位 · 已冲突',['旧暂存位侵入桌面投影',v.occupied[0][3]-v.occupied[0][1]],['与西南椅重叠',dims(v.occupied[1])],['与东南椅重叠',dims(v.occupied[2])])
+      if(v.park)group(v.spare<0?'餐椅未收 · 暂存冲突':'收椅后试停电脑椅',['距桌面南边',300],v.spare>=0&&['距南排椅背',v.spare],
+        v.occupied[0]&&['与西南椅重叠',dims(v.occupied[0])],v.occupied[1]&&['与东南椅重叠',dims(v.occupied[1])])
       if(!all){
         H(4859,5570,6500,6500,v.strip,137)
         item(v.desk,'客厅整桌','1200 × 700')
-        if(key==='living')item(v.chair,v.park?'旧暂存位 · 冲突':'使用中座椅','700 × 700')
+        if(key==='living')item(v.chair,v.park?(v.spare<0?'暂放电脑椅 · 冲突':'暂放电脑椅'):'使用中座椅','700 × 700')
       }
       group('客厅整桌 · 阳台侧',['桌面长 × 深','1200 × 700'],['桌西侧直行带',v.strip],['距帘位',v.curtain],['距沙发',v.side],['椅子占位','700 × 700'],v.conflict&&['南脚托压椅',dims(v.conflict)],v.hitsDesk&&['南脚托压桌',dims(v.hitsDesk)],v.leg&&!v.hitsDesk&&['南脚托距桌',v.foot])
     }
     if(v.park&&(all||['living','dining','hall'].includes(key))){
-      word(6140,3350,'冲突',all?130:120,'#893218')
-      if(key==='dining'||key==='hall')item(v.chair,'旧暂存位 · 冲突','700 × 700')
+      word(6020,3350,v.spare<0?'冲突':'暂放',all?130:120,v.spare<0?'#893218':'#136657')
+      if(key==='dining'||key==='hall')item(v.chair,v.spare<0?'暂存冲突':'暂放电脑椅','700 × 700')
     }
   }
   function describe(p){
@@ -200,7 +203,7 @@ window.homeTrials=(()=>{
     if(desks&&living){
       for(const s of scheme==='compare'?['A','B']:[scheme]){
         const v=workFit({...opt,scheme:s})
-        const notes=v.leg?[v.conflict?'脚托压椅 '+dims(v.conflict):'旧暂存位与固定四席冲突，压住桌沿 100，不可停椅',v.hitsDesk?'压桌 '+dims(v.hitsDesk):'脚托距桌 '+v.foot]:
+        const notes=v.leg?[v.conflict?'脚托压椅 '+dims(v.conflict):v.spare<0?'与南排餐椅重叠 '+(-v.spare)+'，先收餐椅':'餐椅收好后余 '+v.spare+'。先移椅再开脚托',v.hitsDesk?'压桌 '+dims(v.hitsDesk):'脚托距桌 '+v.foot]:
           ['脚托收好','桌西侧直行带 '+v.strip,'距帘 '+v.curtain,'距沙发 '+v.side]
         if(v.side===0)notes.push('沙发与桌侧没有余量')
         results.push(s+'　'+notes.join('，')+'。')
