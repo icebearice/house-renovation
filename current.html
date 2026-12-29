@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=bar11"></script><script defer src="reading.js?v=hub1"></script>
+<script defer src="directory.js?v=wall120"></script><script defer src="reading.js?v=hub1"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,12 +67,22 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=1">
-<script src="current-data.js?v=bar11"></script><script data-buffet400 src="current-plan.js?v=k13d"></script>
+<script src="current-data.js?v=wall120"></script><script data-buffet400 src="current-plan.js?v=wall120"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
 #mealSwitch button{flex:1;white-space:nowrap;padding:9px;font-size:14px}
 #tableInfo{font-size:14px;line-height:1.45;color:#235548;width:100%}
+#wallDepth{margin:12px 0;padding:12px 14px;background:#faf8f2;border:1px solid #d9dbce;border-radius:10px;font-size:14px;line-height:1.6;color:#274c40;font-variant-numeric:tabular-nums}
+#wallDepth header{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;margin:0;padding:0;border:0}
+#wallDepth small{font-size:12px;color:#576b60}
+#wallDepth .depthRow{display:grid;grid-template-columns:650fr 804fr 120fr 120fr;text-align:center;margin:6px 0;line-height:2.1}
+#wallDepth .moved{grid-template-columns:650fr 924fr 120fr}
+#wallDepth .depthRow span{background:#f1dfbc}
+#wallDepth .depthRow b{background:#d4e9df}
+#wallDepth .depthRow i{background:#31594f;color:white;font-size:12px;font-style:normal;display:grid;place-items:center}
+#wallDepth p{margin:6px 0 0;line-height:1.6;font-size:14px}
+@media(max-width:440px){#wallDepth{padding:10px;font-size:13px}#wallDepth .depthRow i{font-size:11px}}
 </style><link rel="stylesheet" href="atlas.css?v=beam02"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style></head>
 <body id="top">
 <style>
@@ -126,11 +136,17 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p>弹奏时凳子居中，近边距琴前 350，起身再退 150。量到凳角，未扣人体。图中的 600 宽浅绿带用来试走，西座不留身后通道，南座不用让位。</p>
 <p>钢琴位置固定，切换上方按钮只移动琴凳。实摆前按琴型和踢脚线复核安装条件。</p></details>
 <a href="topics/living/fold.html?v=fd2">试摆 · 折叠桌与 400 深柜 ↗</a>　<a href="topics/living/tables.html?v=pf24">历史桌形对比 ↗</a>　<a href="topics/living/piano.pdf?v=sf65">卫浴与客餐厅 · 图册 ↓</a></div>
+<section id="wallDepth" hidden aria-label="洗烘柜前两种墙位">
+<header><b>洗烘柜前留多宽？</b><small>北 → 南 · 同比例 · mm</small></header>
+<div class="depthRow"><span>洗烘柜 650</span><b>原墙位 804</b><i>墙</i></div>
+<div class="depthRow moved"><span>洗烘柜 650</span><b>拟建墙位 924</b><i>墙</i></div>
+<p>原图净深 1454 已经量到隔墙靠家政的一面，减去柜深 650，剩 <b>804</b>。图中细虚线标原墙面。只有把墙往独厕方向移 120，才有 924。移墙未定。</p>
+</section>
 <div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
 <div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
 <input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
 <section class="beamInfo" id="beamInfo" aria-live="polite" hidden></section>
-<div class="planRefs"><a hidden id="alignLink" href="topics/living/kitchen.html?v=sofa2p6#align">北移对照 ↗</a><a hidden id="towerLink" href="topics/living/kitchen.html?v=sofa2p6#tower">电器柜三案 ↗</a><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=beam02">梁位与过道图册 ↓</a></div>
+<div class="planRefs"><a hidden id="alignLink" href="topics/living/kitchen.html?v=sofa2p6#align">北移对照 ↗</a><a hidden id="towerLink" href="topics/living/kitchen.html?v=sofa2p6#tower">电器柜三案 ↗</a><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=wall120">梁位与过道图册 ↓</a></div>
 <section id="frontWall" hidden style="margin:12px 0 16px;padding:14px 0 2px;border-top:1px solid #d8cdbb;color:#28473d">
 <div class="line"><strong>坐在沙发看西墙</strong><small>左为阳台 · 右为过道</small></div>
 <div class="coldOptions" style="margin:8px 0">
@@ -174,7 +190,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p><strong>主卧门位</strong>保留原电视墙，主卧门靠墙北端。靠门段和床尾段连续排柜。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看挂衣车、开门与取衣 ↗</a></p>
 <p><strong>卫浴 · 65S</strong>当前保留南缸北淋、北侧生活柜、独立落地屏风和挂架。<a href="robe65.html?v=cl1">卫浴详图 ↗</a></p>
 <p><strong>梁位补图</strong>西纵梁从家政经次卧门边至主卧北侧横梁。次卧横梁经过道接到 L 柱附近，再往东是客餐厅段。净高从现状地面起算。客餐厅中央梁底 2368，原顶 2753，差 385。主卧北侧梁底 2458，原顶 2758，差 300。南阳台口梁底 2376。次卧段与过道段梁底待量。梁宽、梁边、纵梁分段与走廊 2255 的位置仍待复尺。</p>
-<p><strong>北侧洄游</strong>图上独厕北边的橙色虚线表示两份图纸不同的墙边。厨房图从洗烘柜到墙边留 924，卫浴图的墙边再往北 120，按后者只余 804。这里和南北向的 900 宽入口是两处。先复核同一条墙的两面，再判断通行。</p>
+<p><strong>北侧洄游</strong>原图净深 1454，扣除洗烘柜深 650，柜前余 804。65S 试排将独厕北墙向南移 120，柜前才有 924，移墙未定。家政入口宽 900，另量。</p>
 <p><strong>餐厅试摆</strong>　餐边柜深 400。圆桌可原位收展，折下两侧后直边相距 900。<a href="topics/living/fold.html?v=fd2">比较 1200 × 900 折叠桌和 400 深柜 ↗</a></p>
 <p><strong>客餐厅</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。电视侧一列叠放两只。沙发旁试放直径 350 圆几，地毯试铺 1600 × 2400。叠放条件和折叠门活动范围待核。按圆桌定位和东墙琴位试排。圆桌直径 1200，桌心距入户北墙 2880，距东墙 1910。柜门关闭，西、南两侧各计一人就座。图上的洄游线只表示路径。</p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
@@ -185,7 +201,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=beam02"></script>
 <script src="topics/living/west-view.js?v=sf65"></script>
-<script src="atlas.js?v=hub1"></script>
+<script src="atlas.js?v=wall120"></script>
 <script src="reader.js?v=sf65"></script>
 <script>
 const {preview,changes}=window.homeStatus
@@ -221,6 +237,7 @@ document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+
 function readingList(r) {
  const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
  const links=[['相关专题','index.html#topics/'+area]]
+ if(['kitchen','utility','toilet'].includes(r.id))links.push(['柜前 804 与 924','topics/living/kitchen-15.html?v=wall120#laundry'])
  if(['all','kitchen','living','dining','entry','utility','hall'].includes(r.id)){
    const anchor=r.id==='all'?'home':r.id==='kitchen'||r.id==='utility'?'kitchen':'public'
    if(['kitchen','dining','living'].includes(r.id))links.push(['双人吧台 · 短坐与用餐','topics/living/kitchen-15.html?v=bar11#sit'])

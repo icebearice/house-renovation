@@ -12,9 +12,9 @@ window.planAtlas = (() => {
     title:'洗烘、清洁柜和北侧洄游',
     keep:'洗烘设备、两台迷你洗衣机和清洁工具集中排柜。保留西侧通风窗、燃气表检修空间和通往厨房的路线。',
     trial:'图上从西向东分成三列。前两列各宽 650，清洁柜宽 800，共深 650。家政柜不动。厨房侧开口 800，暂不装翻板，保留隔断。',
-    next:'复测西窗、表位与帘堆厚度。柜前东西向走道的两条墙线差 120，需与机器开门一起核。',
-    note:'橙色区域是两份图纸相差的 120。柜前按两条墙线分别量，不能把家政口宽当作整段净宽。',
-    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=sofa2p6#check'],['通顶电器柜','topics/living/kitchen.html?v=sofa2p6#tower'],['梁位与通道图册','beam-guide.pdf?v=beam02'],['厨房尺寸表','topics/living/kitchen.html?v=sofa2p6#list']]
+    next:'复测西窗、表位与帘堆厚度。先按原墙位的 804 试开机器门，向南移墙 120 尚未确认。',
+    note:'细虚线标原墙朝家政的一面。原图净深 1454，扣掉柜深 650，剩 804。图上实墙南移 120 后才有 924。',
+    links:[['厨房','#kitchen'],['卫浴','#wash'],['灶左出餐与翻板','topics/living/kitchen.html?v=sofa2p6#check'],['通顶电器柜','topics/living/kitchen.html?v=sofa2p6#tower'],['梁位与通道图册','beam-guide.pdf?v=wall120'],['厨房尺寸表','topics/living/kitchen.html?v=sofa2p6#list']]
   })
   add('hall','过道',{
     title:'两卧门前与 L 柱转角',
@@ -290,7 +290,7 @@ window.planAtlas = (() => {
       group('西面 · 出餐与家政',['灶左出餐 · 计入北台','619 × 650'],['电器高柜','730 × 600'],['冰箱试摆','850 × 600'],['移门收纳预留','680 × 100'],['家政开口','800'],['冰箱位置',k.outside?'移门外':'移门内'],k.outside&&['高柜南侧过渡段',k.west],k.outside&&['门槽外沿至冰箱 · 暂留',k.reserve],['门槽外沿至圆桌北沿',k.back])
       group('电器柜 · 暂定高度分区',['通顶柜宽 × 深','730 × 600'],['设备列宽','600'],['下层消毒柜','100 – 750'],['中层微烤一体机','800 – 1300'],['柜顶净高','待复尺'])
       group('开门试排 · 各伸出 600',['高柜下层消毒柜位','600 × 600'],['切配台下洗碗机净宽','600'],['万能台下可分柜',k.storage],['两门投影南北错开','265'],['高柜拉出后局部余','348'])
-      notes=k.outside?'试排冰箱在门外。家政口仍留 800，切配台下洗碗机不动。门槽 100，至冰箱另试留 54。先复核冰箱转轴、移门联动和上折窗收口。':'家政排柜和墙不动。厨房北台与洗烘柜前沿对齐，高柜、冰箱、门槽北移 124。万能台止于冰箱南端，门槽在外侧再占 100。家政口 800 待核隔断净宽，仍保留两处隔断。灶面暂左移 50，右侧至高低交界余 69。冰箱位宽 850，要留 900 走道，含门把与背隙总深最多 648。洗碗机在切配台下，转角须核净开口与拉手，开门占炒菜位。东墙暂按 1574，旧量 1454 待核。'
+      notes=k.outside?'试排冰箱在门外。家政口仍留 800，切配台下洗碗机不动。门槽 100，至冰箱另试留 54。先复核冰箱转轴、移门联动和上折窗收口。':'家政排柜和墙不动。厨房北台与洗烘柜前沿对齐，高柜、冰箱、门槽北移 124。万能台止于冰箱南端，门槽在外侧再占 100。家政口 800 待核隔断净宽，仍保留两处隔断。灶面暂左移 50，右侧至高低交界余 69。冰箱位宽 850，要留 900 走道，含门把与背隙总深最多 648。洗碗机在切配台下，转角须核净开口与拉手，开门占炒菜位。原图净深 1454。量到原隔墙背面才是 1574，墙厚暂按 120。'
     }
     if(key==='utility'){
       view([showCurtain?1330:1840,-1574,4570,showCurtain?1510:450],[310,400,300,260],103,48)
@@ -308,15 +308,16 @@ window.planAtlas = (() => {
       passageGroup()
       H(2190,4290,-1574,-1870)
       H(2190,2840,-1574,-1710);H(2840,3490,-1574,-1710);H(3490,4290,-1574,-1710)
-      V(-1574,-924,2190,1960);V(-924,0,2190,1960)
-      V(-924,-124,4570,4700);V(-924,-120,3890)
+      V(-1574,-924,2190,1960)
+      V(-924,-120,3420,3420,'原墙 804',108);V(-924,0,3970,3970,'拟建 924',108)
+      V(-924,-124,4570,4700)
       tag(2515,-1249,'洗衣列','650',103);tag(3165,-1249,'烘干列','650',103)
       tag(3890,-1249,'清洁柜','800',105)
-      word(2990,-515,'柜前通道',115);word(4490,-475,'厨房口',89,ink,-90)
+      word(2730,-515,'柜前通道',115);word(4490,-475,'厨房口',89,ink,-90)
       if(!showCurtain)word(2640,226,'通往过道 ↓',108)
       zone('kitchen',[4200,-924,4570,-124])
       group('家政排柜 · 西至东',['排柜合计','2100 × 650'],['洗衣机列','650 × 650'],['烘干机列','650 × 650'],['清洁收纳列','800 × 650'])
-      group('转向厨房 · 洗烘柜前两条量线',['柜前至厨房图墙线','924'],['柜前至卫浴图墙线','804'],['两条墙线相差','120'],['西窗跨度','待复尺'])
+      group('洗烘柜前 · 两种墙位',['原图南北净深','1454'],['原墙保留 · 1454 − 650','804'],['拟建墙南移 · 待确认','120'],['拟建墙位 · 1574 − 650','924'],['西窗跨度','待复尺'])
       group('厨房侧调整 · 家政区不动',['通往厨房的开口','800'],['旧案开口','974'],['高柜北移','124'],['灶台加深','50'])
       notes='柜列数值是预留位。两台迷你机、扫地机、表位与西窗另核，不能据此确定设备型号。'
     }
@@ -594,7 +595,7 @@ window.planAtlas = (() => {
       item([2190,-1574,2840,-924],'洗衣列')
       item([2840,-1574,3490,-924],'烘干列')
       item([3490,-1574,4290,-924],'清洁柜')
-      item([2190,-924,4140,-305],'柜前两条量线','924 / 804')
+      item([2190,-924,4140,-305],'洗烘柜前','原墙 804，拟建墙 924')
       item([returnX,-305,rightX,0],'墙端开口',mouth)
       if(isStack)item([stack[2],0,rightX,200],'帘堆处试余',rightX-stack[2])
       if(showCurtain)item([curtainX,200,rightX,520],'帘线至独厕',rightX-curtainX)
@@ -710,6 +711,7 @@ window.planAtlas = (() => {
     id('towerLink').hidden=room.id!=='kitchen'
     id('passageLink').href=opt.room==='utility'?'#wash':'#utility'
     id('passageLink').textContent=opt.room==='utility'?'回看卫浴过道 ↗':'卫浴到家政 · 看净宽 ↗'
+    id('wallDepth').hidden=!(on&&opt.alt==='65S'&&['utility','toilet'].includes(room.id))
     id('map').innerHTML=data.svg
     id('feature').hidden=id('bigFeature').hidden=true
     id('plan').querySelector('.mm').hidden=!on
@@ -722,8 +724,8 @@ window.planAtlas = (() => {
     if (!showCases) {
       const [name,href]=room.links.find(([,url])=>!url.startsWith('#'))||['主卧门位','master-entry.png?v=k6flat']
       routeLink.href=href
-      routeLink.textContent=({entry:'玄关专题',utility:'家政口对照',kitchen:'厨房 A · 平面与动线',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
-      if(room.id==='utility')routeLink.href='topics/living/kitchen.html?v=sofa2p6#tools'
+      routeLink.textContent=({entry:'玄关专题',utility:'洗烘柜前两种墙位',kitchen:'厨房 A · 平面与动线',main:'主卧门位',balcony:'阳台视线',dining:'餐厅专题',living:'客厅试摆'}[room.id]||name)+' ↗'
+      if(room.id==='utility')routeLink.href='topics/living/kitchen-15.html?v=wall120#laundry'
       if(room.id==='dining')routeLink.href='topics/living/fold.html'
       if(room.id==='kitchen')routeLink.href='topics/living/kitchen.html'
       if(room.id==='entry')routeLink.href='topics/living/foyer.html?v=f3'
@@ -747,7 +749,7 @@ window.planAtlas = (() => {
       id('caseName').textContent=id('caseName').textContent.split(' · ')[0]+' · 柜前 '+data.gap
     }
     if(on&&['all','utility','wash'].includes(room.id)&&opt.alt==='65S'){
-      const tip='北行先经过帘边和收帘处，再过墙口。向东转后，洗烘柜前按两条墙线分别为 924 / 804，待复尺。'
+      const tip='向东转到洗烘柜前，按原墙位先看 804。独厕北墙向南移 120 才有 924，移墙未定。'
       if(room.id==='utility')id('readout').textContent='按当前试排，帘堆到独厕侧边约 892。'+tip
       else id('readout').append(' '+tip)
     }
