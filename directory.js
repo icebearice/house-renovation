@@ -70,11 +70,20 @@ window.designDirectory = (() => {
     ['玄关五案 · 分列与尺寸','foyer-02.html',true],
     ['早期五案 · 分列对照','foyer-01.html',true]
   ])
-  group('wash','卫浴与更衣','wash','从四区总图看洗漱和更衣，再查屏风、浴袍和推车的局部图。',[
-    ['生活柜与浴袍 · 柜前停车六张图','/robe-cart.html',true,'薄柜 更衣 浴袍 生活柜 推车 正立面 取袍剖面 三个车位 出车 门洞 750 300 330 350 460 650 620 490 长挂','条件试排'],
+  group('wash','卫浴与更衣','wash','先看北缸单淋与单幅帘，再试进门、取袍和推车。原屏风方案保留作旧图。',[
+    ['生活柜与浴袍 · 13 页图册','/robe-cart.html',true,'卫浴 生活柜 面南柜 680 柜前停车 更衣 立面 剖面 出车 脏净篮 自然长挂','条件试排'],
+    ['浴门向南加宽与柜深','/robe-cart.html#door',null,'门洞 910 750 直行 710 810 400 460 650 折门 折扇','图 03'],
+    ['单幅隐私帘 · 顶装 L 形轨','/robe-cart.html#track',null,'次卧门前 轨道 弯轨 搭墙 40 收帘 680 1530 1980 替代屏风','图 07'],
+    ['窄衣架与侧格 · 两袍并排挂','/robe-cart.html#hang',null,'挂衣 400 衣架 浴袍 转向 侧格 460','图 08'],
+    ['推车在南帘旁临停','/robe-cart.html#parking',null,'临时 靠帘 停车 衣物 转运','图 09'],
+    ['浴门 · 墙袋推拉与折门','/robe-cart.html#slider',null,'口袋门 移门 淋浴间 门洞 910 800 墙袋 860 120 内折','图 10'],
+    ['湿室与独厕从哪里开始降顶','/robe-cart.html#ceiling',null,'吊顶 走廊 过道 降顶 洗漱 更衣 梁','图 11'],
+    ['从走廊看更衣区','/robe-cart.html#view',null,'视线 次卧 过道 视角 帘','图 12'],
+    ['次卧门内退多少 · 现位不动','/robe-cart.html#setback',null,'门前 680 700 730 门扇 扫弧 920 内退 20 50 床 限制','图 13'],
+    ['两案切换合帘、开帘与移车','/current.html?scheme=compare&view=plan&dims=1#wash',null,'次卧门前 680 1530 1980 洗漱 1090 1240','互动平面'],
     ['浴室换位 · 北缸与南侧单淋','/shower-desk.html#wash',true,'单花洒 北缸 三路互斥 恒温花洒 顶喷 手持 960 次卧 240','换位试排'],
-    ['浴门与两件浴袍','/shower-desk.html#robe',null,'临挂 挂架 开门 450 290'],
-    ['次卧门前 · 屏风 810 与支脚 680','/shower-desk.html#overview',null,'门前净距 四区'],
+    ['旧图 · 浴门与两件浴袍','/shower-desk.html#robe',null,'临挂 挂架 开门 450 290'],
+    ['旧图 · 屏风 810 与支脚 680','/shower-desk.html#overview',null,'门前净距 四区'],
     ['从次卧东墙到洗漱台前沿','/shower-desk.html#basin',null,'台前 1090 柱边 1240 过道 净距 洗漱台'],
     ['南缸北淋 · 独立屏风与挂架','/robe65.html',true,'浴室 浴袍 挂衣架 65S','旧图'],
     ['双龙头盆与洗漱台嵌柜','kitchen-11.html?view=north&hob=1#recess',null,'镜柜 马桶 独厕'],

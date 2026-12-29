@@ -140,7 +140,7 @@ window.alternatives65 = Object.fromEntries(['纯帘','独立落地','单扇旋�
  const id='ABCD'[i]
  return ['65'+id,{...window.alternatives64['64O'],source:65,id,name,front:i?810:1920}]
 }))
-// 当前保留南缸，沿用原屏风坐标。
+// 65S 仅用于旧专题与对照，不对其原始对象做原位修改。
 window.alternatives65['65S'] = {
  ...window.alternatives65['65B'], id:'S', name:'南缸与落地挂架',
  wet:[0,0,1330,1200], tub:[15,1200,1315,1900],
@@ -156,7 +156,7 @@ window.northPassage=Object.freeze({
 window.currentGeometry = function(options={}){
  const {tub=true,thin=false,legacy=false,alt=''}=options
  const original=window.alternatives65[alt]||window.alternatives64[alt]||window.alternatives63[alt]||window.alternatives62[alt]||window.alternatives61[alt]||window.alternatives60[alt]||window.alternatives59[alt]||window.alternatives58[alt]
- const d=options.bath==='single'&&alt==='65S'?window.homeTrials.wet(original):original
+ const d=options.bath==='single'&&alt==='65S'?window.homeTrials.wet(original,options):original
  if(d)return {id:alt,wet:d.wet[2]-d.wet[0],bottom:d.wet[3],bay:d.edge||(d.hand?1230:1200),base:d.top,x:d.edge?d.edge+120:d.hand?1350:1320,wardrobe:550,cabinet:d.cw,front:d.gap,alt:window.bathGain(d,window.diningWall(options))}
  const id=legacy?'第 56 轮后':!tub?'E1':thin?'A1':'A0'
  const wet=tub?1230:1150, bottom=tub?1900:legacy?1550:1830
@@ -287,8 +287,15 @@ window.drawCurrentPlan = function(options={}){
      box(539,1616,252,44,teal,10)
      path('M665 1630V1495',ink,19)
      oval(665,1480,85,paper,teal,14)
-     box(1330,1400,120,100,'#a36239',9)
-     path('M1330 1400l60 90 60 -90',paper,10)
+     const p=alt.entry
+     if(!p.pocket){
+       // 两片等宽折扇向内收在南侧。图示为全开位置，不代替开门轨迹。
+       const leaf=p.opening/2
+       box(1330-leaf,p.end,leaf,p.fold,'#bc8a55',7)
+       box(1330,p.end,120,p.fold,'#a36239',9)
+       for(const dy of [28,70])path('M'+(1343-leaf)+' '+(p.end+dy)+'H1330',paper,8)
+       path('M1330 '+p.end+'l60 90 60 -90',paper,10)
+     }
      s+='</g>'
    }else for(const p of [.24,.76])oval(pool?115:water[2]*p,pool?water[1]+(water[3]-water[1])*p:water[3]-106,69,paper,teal,18)
   }else if(alt.source===61){
@@ -313,11 +320,21 @@ window.drawCurrentPlan = function(options={}){
   }
   for(const z of [...alt.parts,...alt.walls,...alt.room,...dw.parts])rect(z)
   if(alt.source===65){
-   path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')
+   if(alt.single){
+    s+=window.homeTrials.privacyArt(alt.entry)
+    if(alt.entry.pocket){
+     s+='<g data-key="bath-pocket">'
+     box(1347,0,86,alt.entry.doorNorth,'#e9f0e9')
+     box(1361,0,58,840,'#80bbb8',4,'#20576b',7)
+     path('M1390 600V275m-21 42 21-42 21 42','#20576b',11)
+     s+='</g>'
+    }
+   }
+   else path('M'+window.northPassage.curtainX+' 0V1570'+(id==='65A'?'H1450':''),'#9d3c5a',13,'none','27 46')
    if(branch)window.schemeDrawings.basin({box,oval,path})
    else path('M4145 1460V2760','#325c81',23)
    if(id==='65A')rect(alt.stack,'#9d3c5a',6)
-   else{
+   else if(!alt.single){
     rect(window.northPassage.stack,'#9d3c5a',6)
     if(id==='65B')for(const x of [1530,2090])rect([x-24,1350,x+24,1650],'#895833')
     if(alt.screen&&alt.feet){
@@ -342,11 +359,19 @@ window.drawCurrentPlan = function(options={}){
   }
   for(const z of (alt.source>=64?[door,wcDoor]:[door,wcDoor,rail])){
    let a=(z[0]+z[2])/2,b=(z[1]+z[3])/2
-   path(z[2]-z[0]>z[3]-z[1]?'M'+z[0]+' '+b+'H'+z[2]:'M'+a+' '+z[1]+'V'+z[3],z===rail?'#994565':teal,23,'none','45 27')
+   path(z[2]-z[0]>z[3]-z[1]?'M'+z[0]+' '+b+'H'+z[2]:'M'+a+' '+z[1]+'V'+(z===door&&alt.single?z[3]-alt.entry.fold:z[3]),z===rail?'#994565':teal,23,'none','45 27')
   }
   mid(water,alt.single?'单淋浴':'双淋浴',192);if(pool)mid(pool,alt.source>=63?'缸 '+(pool[2]-pool[0]):'缸',alt.source>=63?174:210)
   if(id!=='64O'&&id!=='65A')mid(alt.rack?[1450,460,2170,1160]:dry,'更衣');if(alt.source===62||alt.source>=63)mid(cab,alt.dock?'柜车':'柜',149);else if(alt.source===61)mid(cab,alt.dock?'柜车':'干柜',143);else if(!alt.flat&&!alt.hand)mid(cab,alt.cart&&alt.dir==='E'?'柜':'生活柜',162);mid(sink,'盆',190)
-  if(alt.cart&&!alt.dock){
+  if(alt.single&&alt.cart){
+   const [x,y,r,b]=alt.cart
+   s+='<g data-key="laundry-cart">'
+   rect(alt.cart,'#526963',30)
+   box(x+20,y+22,565,b-y-44,'#ebefdf',23)
+   box(x+46,y+48,513,b-y-96,'#cedbd2',19,'#719084',7)
+   path('M'+(r-39)+' '+(y+42)+'v346','#c8894c',35)
+   s+='</g>'
+  }else if(alt.cart&&!alt.dock){
    const [x1,y1,x2,y2]=alt.cart
    if(alt.hand||alt.source===62)rect(alt.bay,'#f7cf81',12)
    rect(alt.cart,'#ffda6b',20);mid(alt.cart,'车',160)

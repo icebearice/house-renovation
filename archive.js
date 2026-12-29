@@ -226,7 +226,7 @@
   for(const row of destinations)record(...row)
   for(const [id,title,detail,path] of changes)record(title,path||plan(id),detail+' '+(rooms[id]||'全屋'))
   // The homepage is intentionally a summary. The full update log lives at #updates.
-  get('version').textContent='平面设计　/　北缸单淋试排'
+  get('version').textContent='平面设计　/　北缸单淋与单幅帘'
   get('now-summary').textContent=baseline
   get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
   get('lastChange').href=changes[0][3] || plan(changes[0][0])

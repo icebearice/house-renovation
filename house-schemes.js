@@ -98,7 +98,7 @@ window.houseSchemes = (() => {
       A:'东口北边是餐边柜，南座靠近电视车。看车角与椅背之间的斜距。',
       B:'东口北边换成冰箱，餐桌西南席靠近冰箱。冰箱比餐边柜多突出 200。',
       trial:'柱和两卧门洞不动。冰箱南端仍与 L 柱南边齐平，车头退入墙端 20。过道东口至车头 1123，至墙端 1103。试走还要留意冰箱开门。',
-      next:'核对冰箱含门深度、车体转向、屏风支脚和拉椅后的占位。过道东口与车角斜距要分别看。',
+      next:'核对冰箱含门深度、车体转向、收帘厚度和拉椅后的占位。过道东口与车角斜距要分别看。',
       rows:[['东口北边','餐边柜','嵌入冰箱'],['柜体进深','400','600'],['柱至主卧门墙','1103','1103']],
       note:'A 默认车位北移 280，B 用原车位。图示斜距以靠近转角的餐椅占深 500 试算，不能当作整条过道的净宽。'
     },
@@ -106,10 +106,10 @@ window.houseSchemes = (() => {
       title:'四区保留，变化集中在洗漱台',
       A:'清洁柜留在家政区。洗漱台整段长 1550，双龙头中心距 750。',
       B:'清洁柜嵌在洗漱台北端，长盆段留 1200。更衣、独厕和洗浴两案共用。',
-      trial:'保留四区分离、北侧生活柜和独立屏风。洗漱台北侧让出 350，给从家政移来的清洁柜。',
-      next:'先核实清洁工具尺寸、开门和墙后余量，再核对双人洗漱肩宽、龙头与长盆选型。',
+      trial:'保留四区分离、北侧生活柜和单幅 L 形帘。洗漱台北侧让出 350，给从家政移来的清洁柜。',
+      next:'浴门优先核墙袋推拉，折扇仅作对照。再核对清洁柜、双人洗漱肩宽与龙头选型。',
       rows:[['洗漱台可用长度','1550','1200'],['清洁收纳位置','北侧家政','洗漱台北端'],['独厕','1030 × 1150','1030 × 1150']],
-      note:'次卧门正前方从屏风量 810，从支脚量 680。洗漱台前另量，次卧东墙外侧到台前 1090，到 L 柱 1240。'
+      note:'次卧门至帘线 680，开帘至车 1530，移车至柜前 1980。次卧东墙外侧到台前 1090，到 L 柱 1240。'
     },
     basin:{
       title:'洗漱台要让多少给清洁柜？',
@@ -123,6 +123,10 @@ window.houseSchemes = (() => {
   }
   function studyFor(id,opt){
     const diff=differences[id]
+    if(id==='wash'){
+      if(opt.bath==='65S')return {...diff,title:'65S 旧图 · 卫浴与洗漱台',note:'原屏风至次卧门 810，底脚处 680。独立屏风和双花洒已取消，旧图仅供回看。'}
+      return {...diff,note:window.homeTrials.describe(window.homeTrials.entry(opt))+' 一幅隐私帘沿顶装 L 形轨拉到浴室南墙，另核门框、叠帘和转弯半径。'}
+    }
     if(!diff||opt.scene!=='bar')return diff
     const change={
       all:{B:'沿北墙洗切炒，冰箱移到门外。吧台坐两人，餐桌回到原试排位置。'},
@@ -157,6 +161,17 @@ window.houseSchemes = (() => {
     }
     const a={...opt,scheme:'A'}, b={...opt,scheme:'B'}
     if(['wash','basin','hall'].includes(id))rows.push(['东墙至洗漱台前沿',1090,1090],['东墙至 L 柱',1240,1240])
+    if(['wash','hall','all'].includes(id)&&opt.bath==='single'){
+      const p=window.homeTrials.entry(opt)
+      const same=(key,value)=>rows.push([key,value,value])
+      same('次卧门线至'+p.to,p.front)
+      if(id==='wash'){
+        same('浴门洞',p.opening)
+        if(!p.pocket)same('折门对照 · 名义余宽',p.clear)
+        else same('墙袋长 · 待核',p.doorNorth)
+        same(p.parked?'停车后直行':'移车后直行',p.straight)
+      }
+    }
     if(id==='dining'||id==='entry')rows.push(['桌沿到玄关柜角',...[a,b].map(s=>window.mealFit(s).distance(7470,2350).mm)])
     if(id==='dining'){
       if(bar)rows.push(['右席外角至桌沿','无吧台',barFit(opt).right],['北扇门尖至桌沿','不相邻',doorGap(opt)])

@@ -8,6 +8,9 @@ function planReader(preview, redraw) {
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
       bath:query.get('bath')==='65S'?'65S':'single',
+      privacy:['open','away'].includes(query.get('privacy'))?query.get('privacy'):'closed',
+      opening:['750','800'].includes(query.get('opening'))?query.get('opening'):'910',
+      cabinet:query.get('cabinet')==='460'?'460':'400',
       desks:query.get('desks')==='1',
       ward:query.get('ward')==='step'?'step':'full',
       rest:['leg','park'].includes(query.get('rest'))?query.get('rest'):'use',
@@ -42,6 +45,9 @@ function planReader(preview, redraw) {
     const main = options.room === 'main'
     const values = {
       bath:options.bath==='65S'?'65S':'',
+      privacy:options.bath==='single'&&options.privacy!=='closed'&&options.privacy,
+      opening:options.bath==='single'&&options.opening!=='910'&&options.opening,
+      cabinet:options.bath==='single'&&options.cabinet==='460'&&'460',
       desks:options.desks&&'1',ward:options.desks&&options.ward==='step'&&'step',
       rest:options.desks&&options.rest!=='use'&&options.rest,
       scene:options.scene==='bar'?'bar':'',

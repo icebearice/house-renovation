@@ -30,7 +30,7 @@ function schemeView(reader,rooms,choose) {
       get('pairFeature').hidden=true
       reader.update(rooms.find(r=>r.id===state.room))
       document.dispatchEvent(new CustomEvent('house-view'))
-      get('viewLabel').href='schemes.pdf?v=ab03'
+      get('viewLabel').href='schemes.pdf?v=track12'
       get('viewLabel').textContent='下载全屋图册 ↓'
     }
   })
@@ -57,14 +57,14 @@ function schemeView(reader,rooms,choose) {
     get('story').innerHTML='<div class="comparisonStory"><div><span class="stamp">'+room.name+'　/　'+(shared?'两案共用':'同尺对照')+'</span>'+
       '<h2>'+(d?.title||room.title)+'</h2><p>'+(d?d.next:'保留已讨论的布局和待核项目。')+'</p></div><div>'+comparison+'</div></div>'+readingList(room)
     get('mapHint').textContent=room.id==='all'?'点图中房间，同步查看两案':shared?'共用一张图':'两图同一范围、同一比例'
-    get('viewLabel').href='schemes.pdf?v=ab03'
+    get('viewLabel').href='schemes.pdf?v=track12'
     get('viewLabel').textContent='下载全屋图册 ↓'
   }
   function display(room,readingList){
     const {scheme}=state, comparing=scheme==='compare'
     const info=plans[scheme], d=studyFor(room.id,state)
     document.body.dataset.scheme=scheme
-    get('revision').textContent=(comparing?'全屋 A / B':info.status+'　/　'+info.source)+'　·　'+(state.bath==='single'?'北缸单淋试排':'65S 旧图')
+    get('revision').textContent=(comparing?'全屋 A / B':info.status+'　/　'+info.source)+'　·　'+(state.bath==='single'?'北缸单淋 · 单幅帘':'65S 旧图')
     document.querySelector('.title h1').textContent=comparing?'全屋方案对照':'全屋 '+scheme+'　'+info.name
     get('roomPick').value=room.id
     for(const link of bar.querySelectorAll('a')){

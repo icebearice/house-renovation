@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=cart06"></script><script defer src="reading.js?v=ab02"></script>
+<script defer src="directory.js?v=track12"></script><script defer src="reading.js?v=track12"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -66,8 +66,8 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media(max-width:356px){#valetCard button{font-size:12px;padding:6px 5px}.valetFacts div{font-size:11px}}
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
-<link rel="stylesheet" href="reader.css?v=1">
-<script src="home-trials.js?v=cart06"></script><script src="current-data.js?v=cart06"></script><script data-buffet400 src="current-plan.js?v=ab02"></script>
+<link rel="stylesheet" href="reader.css?v=track12">
+<script src="home-trials.js?v=track12"></script><script src="current-data.js?v=track12"></script><script data-buffet400 src="current-plan.js?v=track12"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -83,7 +83,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 #wallDepth .depthRow i{background:#31594f;color:white;font-size:12px;font-style:normal;display:grid;place-items:center}
 #wallDepth p{margin:6px 0 0;line-height:1.6;font-size:14px}
 @media(max-width:440px){#wallDepth{padding:10px;font-size:13px}#wallDepth .depthRow i{font-size:11px}}
-</style><link rel="stylesheet" href="atlas.css?v=beam02"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style><link rel="stylesheet" href="schemes.css?v=ab02"></head>
+</style><link rel="stylesheet" href="atlas.css?v=track12"><style>.coldOptions{margin:9px 0}.coldOptions>div:first-child{margin-bottom:5px;color:#235548;font-size:13px;font-weight:600}.coldOptions>div+div{display:flex;gap:4px;flex-wrap:wrap}.coldOptions button{border:1px solid #d2d5cb;border-radius:7px;padding:6px;color:#22433c;background:#fffdf5;font:inherit;font-size:13px;flex:1;white-space:nowrap}.coldOptions button[aria-pressed=true]{background:#214a42;color:white}@media(max-width:399px){.coldOptions button{font-size:12px;padding:6px 3px}}</style><link rel="stylesheet" href="schemes.css?v=track12"></head>
 <body id="top">
 <style>
 #compareLink,.logLink,.sources{font-size:14px;color:#35574c;margin:10px 0}
@@ -104,7 +104,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
     <a data-scheme="compare" href="?scheme=compare"><svg aria-hidden="true" viewBox="0 0 22 20"><path d="M9 3H2V17H9ZM13 3H20V17H13Z"/></svg>同尺对照</a>
   </nav>
   <label class="roomSelect"><span>看空间</span><select id="roomPick" aria-label="切换空间"></select></label>
-  <a class="schemeBook" href="schemes.pdf?v=ab03">全屋对照图册 ↓</a>
+  <a class="schemeBook" href="schemes.pdf?v=track12">全屋对照图册 ↓</a>
 </div>
 <div class="layout">
 <div id="drawing">
@@ -119,7 +119,17 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
   <div id="bathSwitch" class="trialLine">
     <b>卫浴</b><div class="switch" role="group" aria-label="卫浴方案"><button data-bath="single">北缸单淋</button><button data-bath="65S">65S 旧图</button></div>
   </div>
+  <div id="privacySwitch" class="trialLine" hidden>
+    <b>门前</b><div class="switch" role="group" aria-label="次卧门前隐私帘和推车"><button data-privacy="closed">合帘</button><button data-privacy="open">开帘</button><button data-privacy="away">开帘移车</button></div>
+  </div>
+  <div id="openingSwitch" class="trialLine" hidden>
+    <b>浴门</b><div class="switch" role="group" aria-label="浴门型式及门洞宽度，单位毫米"><button data-opening="910">折门 910</button><button data-opening="800">墙袋 800</button><button data-opening="750">折门 750</button></div>
+  </div>
+  <div id="cabinetSwitch" class="trialLine" hidden>
+    <b>柜深</b><div class="switch" role="group" aria-label="面南生活柜深度，单位毫米"><button data-cabinet="400">400</button><button data-cabinet="460">460</button></div>
+  </div>
   <div id="deskSwitch"><button id="deskToggle" data-mode="desks" class="outline">试摆两张整桌</button></div>
+  <p id="entryNote" hidden aria-live="polite"></p>
   <p id="trialNote"></p>
   <div id="deskCab" class="trialLine">
     <b>西柜</b><div class="switch"><button data-ward="full">原深 550</button><button data-ward="step">试浅至 500</button></div>
@@ -220,7 +230,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <details class="audit"><summary>这张图按什么画的？查看尺寸依据和待复尺处</summary>
 <p><strong>主卧门位</strong>保留原电视墙，主卧门靠墙北端。靠门段和床尾段连续排柜。门洞试排 900，两段衣柜都在室内。历轮卫浴图仍保留当轮的卧室边界。<a href="#main">查看挂衣车、开门与取衣 ↗</a></p>
-<p><strong>浴室换位</strong>取消双花洒，改用一套恒温花洒，三路出水择一。先试北缸南单淋，屏风位置不动。挂架与移墙未定。<a href="shower-desk.html#wash">换位试排 ↗</a>　<a href="robe65.html?v=ab02">65S 旧图 ↗</a></p>
+<p><strong>浴室换位</strong>取消双花洒，改用一套恒温花洒，三路出水择一。试北缸南单淋，单幅帘沿顶装 L 轨遮挡。浴门向南开到尽端，优先核墙袋推拉。折门只用来比较余宽。<a href="robe-cart.html#track">帘轨与浴门 ↗</a>　<a href="shower-desk.html#wash">换位试排 ↗</a>　<a href="robe65.html?v=ab02">65S 旧图 ↗</a></p>
 <p><strong>两张移动桌</strong>客厅与次卧各试放一张 1200 × 700 整桌。衣柜、座椅与动墙都未定。<a href="desks.html#bedroom">看整桌与收床 ↗</a>　<a href="desks.html#living">看脚托和暂存位 ↗</a></p>
 <p><strong>梁位补图</strong>西纵梁从家政经次卧门边至主卧北侧横梁。次卧横梁经过道接到 L 柱附近，再往东是客餐厅段。净高从现状地面起算。客餐厅中央梁底 2368，原顶 2753，差 385。主卧北侧梁底 2458，原顶 2758，差 300。南阳台口梁底 2376。次卧段与过道段梁底待量。梁宽、梁边、纵梁分段与走廊 2255 的位置仍待复尺。</p>
 <p><strong>北侧洄游</strong>原图净深 1454，扣除洗烘柜深 650，柜前余 804。65S 试排将独厕北墙向南移 120，柜前才有 924，移墙未定。家政入口宽 900，另量。</p>
@@ -236,11 +246,11 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=ab02"></script>
 <script src="topics/living/west-view.js?v=ab02"></script>
-<script src="house-schemes.js?v=ab02"></script>
+<script src="house-schemes.js?v=track12"></script>
 <script src="scheme-drawings.js?v=ab02"></script>
-<script src="atlas.js?v=cart06"></script>
-<script src="reader.js?v=ab02"></script>
-<script src="scheme-view.js?v=ab03"></script>
+<script src="atlas.js?v=track12"></script>
+<script src="reader.js?v=track12"></script>
+<script src="scheme-view.js?v=track12"></script>
 <script>
 const {preview,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -268,7 +278,7 @@ for(const key of ['seat','sofa','tvshift','drape']){
  })
 }
 document.querySelectorAll('[data-cold]').forEach(b=>b.onclick=()=>{opts.cold=b.dataset.cold;if(opts.cold!=='inside')opts.bar='long';draw()})
-for(const k of ['ward','rest','bath']){
+for(const k of ['ward','rest','bath','privacy','opening','cabinet']){
  document.querySelectorAll('#trials [data-'+k+']').forEach(button=>button.onclick=()=>{
    opts[k]=button.dataset[k]
    choose(false)
@@ -287,13 +297,18 @@ function readingList(r) {
  const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
  const links=[]
  const cart='robe-cart.html?scheme='+(opts.scheme==='A'?'A':'B')
- if(['wash','change','shower','utility'].includes(r.id))links.push(['生活柜与浴袍六图',cart+(r.id==='shower'?'#door':r.id==='utility'?'#route':'#overview')])
- if(r.id==='change')links.push(['取袍剖面',cart+'#side'],['六页图册','robe-cart.pdf'])
+ if(['all','guest','wash','change','shower','hall','utility','toilet'].includes(r.id))links.push(['单幅 L 形帘与次卧门前',cart+'#track'])
+ if(['wash','change','shower','utility'].includes(r.id))links.push(['浴门与柜深',cart+'#door'],['生活柜与浴袍 13 图',cart+(r.id==='utility'?'#route':'#overview')])
+ if(['wash','change','shower'].includes(r.id))links.push(['墙袋推拉门',cart+'#slider'])
+ if(['wash','change','shower','hall','guest','toilet','basin'].includes(r.id))links.push(['从哪里开始降顶',cart+'#ceiling'])
+ if(['wash','change','guest','hall'].includes(r.id))links.push(['走廊视角',cart+'#view'],['次卧门内退试算',cart+'#setback'])
+ if(['wash','change','utility'].includes(r.id))links.push(['南帘旁临停',cart+'#parking'])
+ if(r.id==='change')links.push(['取袍剖面',cart+'#side'],['转向并排挂',cart+'#hang'],['生活柜 13 页图册','robe-cart.pdf'])
  const wet='shower-desk.html?scheme='+(opts.scheme==='A'?'A':'B')
  if(['all','guest','wash','shower','change','hall','basin','toilet'].includes(r.id)){
    if(['all','wash','shower','guest'].includes(r.id))links.push(['浴室换位 · 北缸南单淋',wet+'#wash'])
-   if(['wash','shower','change'].includes(r.id))links.push(['挂袍和开门',wet+'#robe'])
-   if(['wash','change','hall','guest','toilet'].includes(r.id))links.push(['门前 810 与支脚 680',wet+'#overview'])
+   if(['wash','shower','change'].includes(r.id))links.push(['旧图 · 挂架和开门',wet+'#robe'])
+   if(['wash','change','hall','guest','toilet'].includes(r.id))links.push(['旧图 · 屏风 810 与支脚 680',wet+'#overview'])
    if(['wash','basin','hall'].includes(r.id))links.push(['台前 1090 与柱边 1240',wet+'#basin'])
  }
  if(['all','guest','wash'].includes(r.id))links.push(['次卧整桌与开柜','desks.html#bedroom'])
@@ -425,8 +440,8 @@ function renderDrawing(){
   return
  }
  if(g.alt.single){
-   el('caseName').textContent='北缸单淋 · 试排'
-   el('readout').textContent='次卧门前从屏风南沿量 810，从支脚南端量 680。北缸南单淋，浴门名义余 650。'+(opts.fold?'床已收起。':'放床后原柜前余 1200。')
+   el('caseName').textContent='北缸单淋 · 单幅帘'
+   el('readout').textContent=homeTrials.describe(g.alt.entry)+(opts.fold?'床已收起。':'放床后原柜前余 1200。')
    return
  }
  el('caseName').textContent='65S 旧图 · 南缸北淋'

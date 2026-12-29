@@ -144,6 +144,7 @@ body[data-scheme=compare] .layout{min-width:0}
 #trials button:disabled{opacity:.45;cursor:not-allowed}
 #trials p,#clearances{font-size:14px;line-height:1.65;color:#4e5e56}
 #trials p{flex-basis:100%}
+#trials #entryNote{font-weight:600;color:#245749}
 #trials #deskResult{font-weight:550;color:#8a3e21}
 #clearances{margin-bottom:10px;background:#fffdf5;padding:7px 11px;border-left:2px solid var(--tone)}
 #clearances b{color:#973c1c}
