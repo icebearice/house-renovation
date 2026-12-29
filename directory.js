@@ -73,7 +73,7 @@ window.designDirectory = (() => {
   group('wash','卫浴与更衣','wash','从四区总图看洗漱和更衣，再查屏风、浴袍和推车的局部图。',[
     ['浴室换位 · 北缸与南侧单淋','/shower-desk.html#wash',true,'单花洒 北缸 三路互斥 恒温花洒 顶喷 手持 960 次卧 240','换位试排'],
     ['浴门与两件浴袍','/shower-desk.html#robe',null,'临挂 挂架 开门 450 290'],
-    ['生活柜与挂袍 · 取物和移车','/current.html?view=plan&dims=1#change',null,'浴袍 生活柜 取物 脏衣篮 推车 1170 1300 车位','待定'],
+    ['生活柜做薄 · 柜前停车和取袍','/current.html?view=plan&dims=1#change',null,'浴袍 生活柜 取物 脏衣篮 推车 1170 1300 车位 300 330 650 620 490 长挂','文字试排'],
     ['次卧门前 · 屏风 810 与支脚 680','/shower-desk.html#overview',null,'门前净距 四区'],
     ['从次卧东墙到洗漱台前沿','/shower-desk.html#basin',null,'台前 1090 柱边 1240 过道 净距 洗漱台'],
     ['南缸北淋 · 独立屏风与挂架','/robe65.html',true,'浴室 浴袍 挂衣架 65S','旧图'],

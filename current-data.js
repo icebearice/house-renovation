@@ -12,7 +12,7 @@ window.homeStatus = {
     ["living","客厅桌 · 同一桌位试脚托","B 桌西预留 711，桌到帘位 101。南脚托会碰椅，暂存椅只在 B 四人桌位试用。A 同位还会压桌。","desks.html#living"],
     ["wash","四条距离分开量","次卧门前从屏风和支脚分别量 810、680。从次卧东墙外侧往东量，台前 1090，柱边 1240。","current.html?scheme=compare&view=plan&dims=1#wash"],
     ["wash","浴门与挂袍","旧落地架与收起的门扇静态不碰，直行段只剩 450。柜前长挂影响投衣取物，暂不优先。屏风不南移。","shower-desk.html#robe"],
-    ["wash","生活柜与推车 · 备选做法","生活柜保留面南。仅移走推车，内高 1170 仍比挂袍需要的 1300 少 130。改柜与移车都未定。","current.html?view=plan&dims=1#change"],
+    ["wash","生活柜做薄，推车能停在柜前吗？","两袍自然长挂，推车保留。优先试柜深 300、柜前留 20 再横停车，到折扇余 650。深 330 时余 620，原深 460 时余 490。文字试算，仍待取袍和投衣实测。","current.html?view=plan&dims=1#change"],
     ["dining","B · 四人用餐和两人坐吧台","常驻先试四人收桌，吧凳推入。要用吧台时桌心南移 280，保留原位圆桌作对照。","topics/living/kitchen-15.html?v=pair500#daily"],
     ["living","B · 沙发与电视车重新对中","玄关到琴、琴到沙发各试留 30，电视车回到原车位。沙发南端距阳台线 911，斗柜旁试放细高摆件。","current.html?scheme=B&view=plan&dims=1#living"],
     ["kitchen","B · 灶前和吧台北沿","灶前按 924 试排。吧台北沿对齐拟建墙，入口目标 800，台深 850。实际墙位和框扇待核。","topics/living/kitchen-15.html?v=pair500#align"],
