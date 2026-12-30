@@ -42,9 +42,9 @@ window.designDirectory = (() => {
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
     ['B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=tv5163',true,'冰箱 靠吧台 错排 餐椅 通道 电视对中 沙发 钢琴归位'],
-    ['B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
-    ['B · 冰箱换边与餐桌位置','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
-    ['B · 钢琴和沙发南移 605','kitchen-15.html?v=west425#livingB',null,'摆件 斗柜 沙发 电视车'],
+    ['旧 B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
+    ['旧 B · 玄关旁冰箱','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
+    ['旧 B · 钢琴和沙发南移 605','kitchen-15.html?v=west425#livingB',null,'摆件 斗柜 沙发 电视车'],
     ['两只成品柜与双人横台','kitchen-15.html?v=west425#pair',null,'吧台 不锈钢 1148 998 450 250 400 1000'],
     ['起居与三餐 · 客餐厨试摆','index.html','topics/living/guide.pdf','客厅 钢琴 沙发 绿植 餐厅 家具'],
     ['电视墙 · 一列斗柜与沙发视角','index.html#wall',null,'电视车 电视柜 阳台'],
@@ -65,7 +65,7 @@ window.designDirectory = (() => {
     ['整桌从客厅推入次卧','desk-route.html',null,'移动 搬运 转角 过道']
   ])
   group('entry','玄关与收纳','entry','从门口的挂衣、换鞋和放包开始，比较柜体分列与东墙长度。',[
-    ['B · 玄关旁放冰箱','fridge-east.html',null,'入户 长挂 餐桌 东侧 过道 770 钢琴 沙发 窗帘 106 电视车 605 开门 345 645','全屋 B'],
+    ['旧 B · 玄关旁放冰箱','fridge-east.html',null,'入户 长挂 餐桌 东侧 过道 770 钢琴 沙发 窗帘 106 电视车 605 开门 345 645','旧案对照'],
     ['玄关柜 2075 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 柜尾 910 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
     ['玄关六案 · 背板与随手台','foyer.html',true,'衣架 挂包 雨伞 换鞋凳','旧案'],
     ['鞋柜容量与抽屉','shoes.html',true,'层板 靴子'],
@@ -110,7 +110,7 @@ window.designDirectory = (() => {
   group('whole','全屋与尺寸','all','核对原始户型、梁位、面积和动线。图纸尺寸使用毫米，施工前需复尺。',[
     ['全屋 A / B · 同尺对照','/current.html?scheme=compare&view=plan#all','schemes.pdf','双方案 全屋AB 同比例 方案对比 全屋对照图册','两案对比'],
     ['全屋 A · U 型厨房与门内冰箱','/current.html?scheme=A&view=plan#all',null,'方案A 全屋A 06A 65S 纵台','现行主图'],
-    ['全屋 B · 一字型厨房与横台','/current.html?scheme=B&view=plan#all',null,'方案B 全屋B 15B 玄关旁冰箱 成品柜 1148','对照试排'],
+    ['全屋 B · 一字型厨房与横台','/current.html?scheme=B&view=plan#all',null,'方案B 全屋B 15B 冰箱靠吧台 04 餐边柜 1200','对照试排'],
     ['原始户型图','/assets/original-floor-plan.png',null,'原始平面图'],
     ['横梁位置与净高','/current.html?view=plan&beams=1&dims=1#plan','beam-guide.pdf','梁底 承重柱 层高 独厕 家政 柜前 原墙 804 924'],
     ['全屋面积与家务动线','/study.html'],

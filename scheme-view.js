@@ -85,10 +85,10 @@ function schemeView(reader,rooms,choose) {
           const piano=window.pianoFit(state),f=window.fixedDiningB.use(state.scene)
           const side=f.benchGap(piano.left,piano.north)
           get('pianoResult').textContent='桌沿到琴角 '+piano.toBody+' · '+piano.name+'，桌沿到凳角'+piano.clearance+' mm'
-          const benchHint={south:piano.lane?'浅绿带宽 600。琴凳向南收、柜门关闭、脚托收好，椅背距冰箱 '+f.fridgeBack+'、距钢琴 '+f.pianoBack+'，开门时暂停通行。':'该组合未验证 600 宽的通道，请先收好脚托并检查沙发和椅位。',park:'图中量的是家具间距。请同时检查踏板、琴腿和人走过的空间。',play:'弹奏还需留出身体和手肘的位置。',rise:'四人就座时退 150 仅余 8。先收东侧餐椅再起身。'}
+          const benchHint={south:'南移 400 仅作对照。',park:'居中收凳，量两椅最近外角。',play:'还须留出弹奏时的身体空间。',rise:'先推入东侧餐椅。'}
           get('pianoNote').textContent='东南椅到琴凳最近约 '+side+'。'+benchHint[piano.state]
           get('viewLabel').href=window.houseSchemes.diningStudy(state)
-          get('viewLabel').textContent='推入空椅与冰箱扫区 ↗'
+          get('viewLabel').textContent='04 与其他桌位对比 ↗'
         }
         if(room.id==='balcony'){
           get('viewLabel').href=window.houseSchemes.sources.balcony

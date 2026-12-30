@@ -85,7 +85,7 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
 <header><a href="../../index.html">居所志</a><a href="../../current.html?v=extend16&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B</a><a href="fridge-east.pdf?v=extend16" download>图册 ↓</a></header>
 <main>
   <section class="hero" id="overview">
-    <div class="top"><div><small>客餐厅　/　全屋 B　 ·　当前试排</small>
+    <div class="top"><div><small>客餐厅　/　旧 B　 ·　历史对照</small>
     <h1>冰箱放得下，过道宽了多少？</h1></div>
     <nav><a href="#door">试开冰箱</a><a href="#living">核对沙发</a><a href="fridge-east.pdf?v=extend16">图册 ↓</a></nav></div>
     <p class="intro">钢琴、沙发一起往阳台移 605。默认 1200 × 800，可伸至 1600，四席时椅背到冰箱 770，到钢琴 720。</p>
@@ -123,7 +123,7 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
     </div>
     <div class="notes"><article><h3>柜边有一道 200 的错台</h3><p>玄关柜满深 400，冰箱含门先按 600，正面多出 200。钢琴深 650，再多 50。入户看得到冰箱侧面，若加端板，要从沿墙余量里再扣。</p></article>
     <article><h3>先核冰箱安装图</h3><p>两侧各 30 仅作试排。核对散热、插座、门铰外扩、超过 90° 取抽屉、把手和琴侧间距。冰箱背后的预留也会吃掉通道。</p></article>
-    <article><h3>全屋 B 采用东侧机位</h3><p>餐桌固定竖排，东西各两席。A 的冰箱仍在厨房内。</p>
+    <article><h3>旧 B 采用东侧机位</h3><p>现全屋 B 改为吧台旁冰箱，餐边柜留 1200。</p>
     <a href="../../current.html?v=extend16&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B ↗</a>　<a href="foyer-04.html?v=extend16">玄关立面 ↗</a>　<a href="kitchen-15.html?v=extend16#daily">原冰箱 ↗</a></article></div>
   </section>
 </main><dialog id="zoom"><form method="dialog"><button>关闭 ×</button></form><div id="large"></div></dialog>
@@ -315,11 +315,11 @@ for(const name of ['compare','south','detail']){
 }
 refresh()
 function page(id,title,lead,inside,foot,href){
- return '<div class="page"><div class="bar"><b>居所志　/　客餐厅</b><span>B 案试排　 ·　 玄关旁冰箱　 /　 0'+id+'　</span></div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+inside+'<div class="foot"><span>'+foot+'</span><a href="'+base+href+'">在线试排 ↗</a></div></div>'
+ return '<div class="page"><div class="bar"><b>居所志　/　客餐厅</b><span>旧 B 试排　 ·　 玄关旁冰箱　 /　 0'+id+'　</span></div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+inside+'<div class="foot"><span>'+foot+'</span><a href="'+base+href+'">在线试排 ↗</a></div></div>'
 }
 $('print').innerHTML=page(1,'冰箱移到玄关旁，钢琴和沙发南移 605','伸缩桌长边沿南北，桌心固定在（5600，2900），四人分坐东西两侧。','<div class="sheetBody">'+compare+'</div>','上北下南　 /　 单位 mm　 /　 平面试排，切换座位时不挪桌。','#overview')+
  page(2,'开门时，哪里最窄？','机身含门暂按深 600，两扇各 425。红线量北门到桌沿，竖排图另量南门到椅背。每个方案的桌位都固定。','<div class="sheetBody focus">'+
- fig('全屋 B · 当前竖排','桌心（5600，2900）',eastFit({angle:90}),'北扇到桌沿约 878，南扇至东北椅约 345。关门后至椅背 770。','north')+
+ fig('旧 B · 竖排对照','桌心（5600，2900）',eastFit({angle:90}),'北扇到桌沿约 878，南扇至东北椅约 345。关门后至椅背 770。','north')+
  fig('吧台两人 · 收椅','桌心（5600，2900）',eastFit({angle:90,bar:1}),'南扇至东北椅约 645，关门至椅背 1070。','north')+
  '</div><div class="bottomrow">'+note('西侧留给餐椅','竖排西椅距柱面 340、北椅到厚柜南端 225，需侧身进出。')+
  note('冰箱开门需实测','竖排时，南门到收好的东北餐椅约 645。开门后还要给人留位。机身突出、铰链、散热和把手都要按实物复核。')+

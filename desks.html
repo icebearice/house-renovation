@@ -81,7 +81,7 @@ dialog .bar{display:flex;align-items:center;justify-content:space-between;gap:8p
 <nav class="toc" aria-label="本页目录"><a href="#bedroom">01　柜前和床边</a><a href="#chair">02　开门与取衣</a><a href="#living">03　客厅和脚托</a><a href="current.html?view=plan&amp;scheme=B&amp;desks=1&amp;dims=1#all">全屋两张桌 ↗</a></nav>
 <article id="bedroom"></article>
 <article id="chair"></article>
-<article id="living"></article>
+<p>客厅为旧 B 对照。04 桌位与原电脑椅临停位重叠。<a href="current.html?scheme=B&amp;desks=1&amp;view=plan#living">查看新位置冲突 ↗</a></p><article id="living"></article>
 <div class="tail">尺寸单位 mm，上北下南。图示只比较平面外廓。脚轮、床体翻转、线缆、把手、人体与安装偏差需实物复核。<div class="links"><a href="shower-desk.html#wash">浴室换位 ↗</a><a href="topics/living/desk-pair.html">早期桌位对照 ↗</a><a href="index.html#topics/desk">全部桌位专题 ↗</a></div></div>
 </div>
 <dialog id="zoom"><div class="bar"><b id="zoomTitle"></b><button onclick="document.getElementById('zoom').close()">关闭 ×</button></div><div id="detail"></div></dialog>
@@ -486,7 +486,7 @@ function livingArt(mode='B'){
     ['chair','right','up','收床与取衣　/　打开左右两格衣柜','关房门 · 椅子东移 790','收床移桌 · 开柜后余 625'],
     ['chair','cross','fit','横桌与床型　/　保留原柜深的两种尝试','整桌横放 · 还差 180','参考床深 1710 · 两端各余 70'],
     ['living','A','B','客厅 A 与 B　/　同一个书桌位置','A · 南脚托压桌 700 × 130','B · 收脚托，西侧留 711'],
-    ['living','leg','park','客厅 B　/　先收餐椅，再放电脑椅','南脚托压椅 450 × 455','空椅推入 300 · 推行余 100']
+    ['living','leg','park','旧 B　/　先收餐椅，再放电脑椅','南脚托压椅 450 × 455','空椅推入 300 · 推行余 100']
   ]
   function printBook(){
     if($('print').childElementCount)return
