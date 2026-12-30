@@ -30,7 +30,7 @@ function schemeView(reader,rooms,choose) {
       get('pairFeature').hidden=true
       reader.update(rooms.find(r=>r.id===state.room))
       document.dispatchEvent(new CustomEvent('house-view'))
-      get('viewLabel').href='schemes.pdf?v=split02'
+      get('viewLabel').href='schemes.pdf?v=shoe275'
       get('viewLabel').textContent='下载全屋图册 ↓'
     }
   })
@@ -57,7 +57,7 @@ function schemeView(reader,rooms,choose) {
     get('story').innerHTML='<div class="comparisonStory"><div><span class="stamp">'+room.name+'　/　'+(shared?'两案共用':'同尺对照')+'</span>'+
       '<h2>'+(d?.title||room.title)+'</h2><p>'+(d?d.next:'保留已讨论的布局和待核项目。')+'</p></div><div>'+comparison+'</div></div>'+readingList(room)
     get('mapHint').textContent=room.id==='all'?'点图中房间，同步查看两案':shared?'共用一张图':'两图同一范围、同一比例'
-    get('viewLabel').href='schemes.pdf?v=split02'
+    get('viewLabel').href='schemes.pdf?v=shoe275'
     get('viewLabel').textContent='下载全屋图册 ↓'
   }
   function display(room,readingList){
@@ -98,6 +98,10 @@ function schemeView(reader,rooms,choose) {
       }else if(state.cold!=='inside'&&['all','entry','dining','kitchen','living','hall'].includes(room.id)){
         get('compareLink').textContent='正在试摆 A 的门外冰箱，餐边柜长 '+state.cold+'。切换到同尺对照可回看 A 原图。'
       }
+    }
+    if(room.id==='entry'&&!comparing){
+      get('viewLabel').href=window.houseSchemes.sources.entry+'&scheme='+scheme
+      get('viewLabel').textContent='玄关柜立面与鞋宽试排 ↗'
     }
     homeTrials.controls(state)
     document.dispatchEvent(new CustomEvent('house-view',{detail:{scheme}}))

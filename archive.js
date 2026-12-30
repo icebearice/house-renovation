@@ -196,7 +196,7 @@
     get('rows').append(...(asc ? [...rows].reverse() : rows))
   }
   const {spaces,rooms,plan,groups,media,url} = window.designDirectory
-  const {preview,baseline,changes,comparison} = window.homeStatus
+  const {preview,baseline,changes} = window.homeStatus
   const rounds = rows.map(row=>({
     title:'第 '+Number(row.id.slice(1))+' 轮 · '+row.querySelector('.item span').textContent,
     pdf:row.querySelector('.pdf')?.getAttribute('href')
@@ -230,7 +230,7 @@
   get('now-summary').textContent=baseline
   get('roundCount').textContent='共 '+rows.length+' 轮，按时间回看图纸'
   get('lastChange').href=changes[0][3] || plan(changes[0][0])
-  get('lastChange').innerHTML='<span class="tag">最新试排</span><b>'+ (comparison||changes[0][1])+'</b><span class="jump">看方案 ↗</span>'
+  get('lastChange').innerHTML='<span class="tag">最新试排</span><b>'+ changes[0][1]+'</b><span class="jump">看方案 ↗</span>'
   const areas = [
     ['入户与家务',['entry','kitchen','utility','hall'],'M5 21h14M7 21V3h10v18M14 12h1'],
     ['客餐厅与阳台',['living','dining','balcony'],'M5 11V7q0-2 2-2h10q2 0 2 2v4M6 19v2m12-2v2M5 19h14q2 0 2-2v-5a2 2 0 0 0-4 0v3H7v-3a2 2 0 0 0-4 0v5q0 2 2 2Z'],
@@ -280,7 +280,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>/^(?:schemes|desks|topics\/living\/kitchen-15)\.pdf$/.test(p)?p+'?v=split02':p
+    const link = p=>/^(?:schemes|desks|topics\/living\/(?:kitchen-15|foyer-04))\.pdf$/.test(p)?p+'?v=shoe275':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+

@@ -79,7 +79,7 @@ window.fixedDiningB=(()=>{
    return {angle:Math.atan2(dx,Math.abs(dy))*180/Math.PI,from,tip:[4960+425*dx/len,hy+425*dy/len],mm:Math.round(len-425)}
  }
  const room={x,y,r,west,east,north,south,folded:true,fixed:true,distance}
- const gaps={span:north-850,toEntry:7470-east,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
+ const gaps={span:north-850,toEntry:distance(7470,2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
    fridge:distance(4960,2330).mm,entry:7470-chairs(0)[2][2],piano:distance(7220,2380).mm,
    straight:Math.round(2*flat),overNorth:Math.round(475-flat),overSouth:Math.round(475+120-flat)}
  const scenes={daily:[870,'餐桌四人'],bar:[1100,'吧台两人'],pull:[1200,'后退 100'],empty:[870,'全部收好']}
@@ -156,7 +156,7 @@ window.drinkStation = (cold,variant,wall,opt={}) => {
 // Both spans measure projected furniture faces, before accounting for dining chairs.
 // Endpoints must fall on both faces, including with the alternate fridge or the short cabinet.
 window.diningSpans=(bar,piano,opt={})=>{
- const entryX=7470,entryEnd=2350
+ const entryX=7470,entryEnd=currentBuffet400||opt.entry4?2075:2350
  const cut=(x,start,end,y)=>{
    const lo=Math.max(start,bar.top),hi=Math.min(end,bar.bottom)
    if(bar.clear||lo>hi)return null
@@ -311,14 +311,16 @@ window.drawCurrentPlan = function(options={}){
  path('M3090 -120H4360','#957050',10,'none','42 26')
  if(study)s+=study.entry
  else{
- // 玄关第三版暂画 A。共用背板 660、镜槽 90、台面 900、挂袋 200、长挂 500。下柜从 750 延伸至 1850。
- path("M7700 0V140L7470 390V2350H7870V0Z",line,12,wood)
+ // 全屋与厨房现行图采用第四版，旧专题保留原分段。
+ const entry4=currentBuffet400||options.entry4
+ path("M7700 0V140L7470 390V"+(entry4?2075:2350)+"H7870V0Z",line,12,wood)
  path("M7700 0V140L7470 390V660H7870V0Z",line,8,pale)
  box(7670,185,80,390,wood,0,line,6)
  box(7715,12,130,106,wood,0,line,5)
- box(7470,1650,400,200,pale,0,line,8)
+ if(entry4)box(7470,1300,400,275,teal,0,line,8)
+ else box(7470,1650,400,200,pale,0,line,8)
  box(7470,660,400,90,teal,0,line,8)
- box(7470,1850,400,500,pale,0,line,8)
+ box(7470,entry4?1575:1850,400,500,pale,0,line,8)
  }
  // 卫浴与柜前
  if(alt){
