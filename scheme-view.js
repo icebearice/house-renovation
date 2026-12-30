@@ -30,7 +30,7 @@ function schemeView(reader,rooms,choose) {
       get('pairFeature').hidden=true
       reader.update(rooms.find(r=>r.id===state.room))
       document.dispatchEvent(new CustomEvent('house-view'))
-      get('viewLabel').href='schemes.pdf?v=bEast'
+      get('viewLabel').href='schemes.pdf?v=ns5550'
       get('viewLabel').textContent='下载全屋图册 ↓'
     }
   })
@@ -57,7 +57,7 @@ function schemeView(reader,rooms,choose) {
     get('story').innerHTML='<div class="comparisonStory"><div><span class="stamp">'+room.name+'　/　'+(shared?'两案共用':'同尺对照')+'</span>'+
       '<h2>'+(d?.title||room.title)+'</h2><p>'+(d?d.next:'保留已讨论的布局和待核项目。')+'</p></div><div>'+comparison+'</div></div>'+readingList(room)
     get('mapHint').textContent=room.id==='all'?'点图中房间，同步查看两案':shared?'共用一张图':'两图同一范围、同一比例'
-    get('viewLabel').href='schemes.pdf?v=bEast'
+    get('viewLabel').href='schemes.pdf?v=ns5550'
     get('viewLabel').textContent='下载全屋图册 ↓'
   }
   function display(room,readingList){
@@ -85,7 +85,7 @@ function schemeView(reader,rooms,choose) {
           const piano=window.pianoFit(state),f=window.fixedDiningB.use(state.scene)
           const side=f.benchGap(piano.left,piano.north)
           get('pianoResult').textContent='桌沿到琴角 '+piano.toBody+' · '+piano.name+'，桌沿到凳角'+piano.clearance+' mm'
-          const benchHint={south:piano.lane?'浅绿带宽 600。琴凳向南收、柜门关闭、脚托收好，冰箱正面到桌沿 650，开门时暂停通行。':'该组合未验证 600 宽的通道，请先收好脚托并检查沙发和椅位。',park:'图中量的是家具间距。请同时检查踏板、琴腿和人走过的空间。',play:'弹奏还需留出身体和手肘的位置。',rise:'试退 150 后桌沿已让开，起身还要避开东南椅。'}
+          const benchHint={south:piano.lane?'浅绿带宽 600。琴凳向南收、柜门关闭、脚托收好，椅背距冰箱 '+f.fridgeBack+'、距钢琴 '+f.pianoBack+'，开门时暂停通行。':'该组合未验证 600 宽的通道，请先收好脚托并检查沙发和椅位。',park:'图中量的是家具间距。请同时检查踏板、琴腿和人走过的空间。',play:'弹奏还需留出身体和手肘的位置。',rise:'四人就座时退 150 仅余 8。先收东侧餐椅再起身。'}
           get('pianoNote').textContent='东南椅到琴凳最近约 '+side+'。'+benchHint[piano.state]
           get('viewLabel').href=window.houseSchemes.diningStudy(state)
           get('viewLabel').textContent='推入空椅与冰箱扫区 ↗'
@@ -94,7 +94,7 @@ function schemeView(reader,rooms,choose) {
           get('viewLabel').href=window.houseSchemes.sources.balcony
           get('viewLabel').textContent='B · 琴与沙发间距 ↗'
         }
-        get('tableInfo').textContent='桌心固定（6020，2200）'
+        get('tableInfo').textContent='桌心固定（5550，3000）'
       }else if(state.cold!=='inside'&&['all','entry','dining','kitchen','living','hall'].includes(room.id)){
         get('compareLink').textContent='正在试摆 A 的门外冰箱，餐边柜长 '+state.cold+'。切换到同尺对照可回看 A 原图。'
       }
