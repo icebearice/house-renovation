@@ -248,7 +248,7 @@
     a.href=home.route(scheme)
     const target=a.querySelector('.planPreview')
     if(!target)continue
-    target.innerHTML=window.drawCurrentPlan({alt:preview,bath:'single',scheme,atlas:true,mini:true,tileId:'preview'+scheme})
+    target.innerHTML=window.drawCurrentPlan({alt:preview,bath:'single',scheme,scene:'both',atlas:true,mini:true,tileId:'preview'+scheme})
     target.firstElementChild.setAttribute('viewBox','2070 -1790 5980 7235')
     target.firstElementChild.setAttribute('focusable','false')
   }
@@ -280,7 +280,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>/^(?:schemes|desks|topics\/living\/(?:kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=side12':p
+    const link = p=>/^(?:schemes|desks|topics\/living\/(?:kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=east6':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+

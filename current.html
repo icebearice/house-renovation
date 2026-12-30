@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=s300"></script><script defer src="reading.js?v=s300"></script>
+<script defer src="directory.js?v=east6"></script><script defer src="reading.js?v=east6"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=meter43">
-<script src="home-trials.js?v=s300"></script><script src="current-data.js?v=s300"></script><script data-buffet400 src="current-plan.js?v=s300"></script>
+<script src="home-trials.js?v=east6"></script><script src="current-data.js?v=east6"></script><script data-buffet400 src="current-plan.js?v=east6"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -104,7 +104,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
     <a data-scheme="compare" href="?scheme=compare"><svg aria-hidden="true" viewBox="0 0 22 20"><path d="M9 3H2V17H9ZM13 3H20V17H13Z"/></svg>同尺对照</a>
   </nav>
   <label class="roomSelect"><span>看空间</span><select id="roomPick" aria-label="切换空间"></select></label>
-  <a class="schemeBook" href="schemes.pdf?v=s300">全屋对照图册 ↓</a>
+  <a class="schemeBook" href="schemes.pdf?v=east6">全屋对照图册 ↓</a>
 </div>
 <div class="layout">
 <div id="drawing">
@@ -141,9 +141,9 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </section>
 <div id="clearances" hidden>从次卧东墙外侧量到<b>洗漱台前沿 1090</b>，南侧同样向东量到<strong>L 柱 1240</strong>。单位 mm。</div>
 <div id="useControls">
-<div id="sizeB" hidden style="margin:10px 0"><strong>B 伸缩桌</strong> <span class="switch"><button data-length-b="1200">1200 × 800</button><button data-length-b="1600">1600 × 800</button></span><div id="sizeBNote" style="font-size:14px;margin-top:6px"></div><p><a href="topics/living/table-five.html?v=s300">餐边柜留 1200 · 餐桌五案与居中琴凳 ↗</a>　<a href="topics/living/table-five.pdf?v=s300">六页图册 ↓</a></p><p>04 试排 · 吧台 850 ＋ 间隔 280 ＋ 冰箱 850 ＋ 餐边柜 1200。北门收凳余 60，坐人时受挡。南门至西北椅仅 45。</p></div>
+<div id="sizeB" hidden style="margin:10px 0"><strong>B 伸缩桌</strong> <span class="switch"><button data-length-b="1200">1200 × 800</button><button data-length-b="1600">1600 × 800</button></span><div id="sizeBNote" style="font-size:14px;margin-top:6px"></div><div class="switch" style="margin-top:7px" role="group" aria-label="安装总深试算"><strong>冰箱深度</strong><button data-ice="600">600</button><button data-ice="650">650</button><button data-ice="700">700 试排</button></div><p id="iceread" style="margin:6px 0;font-size:14px;line-height:1.55"></p></div>
 <div id="eastRead" style="margin:6px 0;font-size:14px;line-height:1.55" aria-live="polite" hidden></div>
-<div id="mealMode" hidden><strong>B 用餐</strong><div class="switch" role="group" aria-label="方案 B 的用餐场景"><button data-scene="daily">餐桌四人</button><button data-scene="bar">吧台一人</button><button data-scene="pull">后退 100</button><button data-scene="empty">全部收好</button></div></div>
+<div id="mealMode" hidden><strong>B 用餐</strong><div class="switch" role="group" aria-label="方案 B 的用餐场景"><button data-scene="both">吧二＋桌四</button><button data-scene="daily">餐桌四人</button><button data-scene="bar">吧台两人</button><button data-scene="pull">吧位退 100</button><button data-scene="empty">全部收好</button></div></div>
 <div id="mealSwitch" hidden><strong>餐桌</strong><div class="switch" role="group" aria-label="餐桌收展"><button data-table-state="open">展开 Ø1200</button><button data-table-state="fold">折叠 1200 × 900</button></div><span id="tableInfo" aria-live="polite"></span></div>
 <div class="options"><span id="caseName"></span>
 <div class="switch" role="group" aria-label="次卧床"><button data-mode="fold" data-val="0">放床</button><button data-mode="fold" data-val="1">收床</button></div>
@@ -248,10 +248,10 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p><strong>北侧洄游</strong>原图净深 1454，扣除洗烘柜深 650，柜前余 804。65S 试排将独厕北墙向南移 120，柜前才有 924，移墙未定。家政入口宽 900，另量。</p>
 <p class="auditA"><strong>餐厅试摆 · A</strong>　餐边柜深 400。圆桌可原位收展，折下两侧后直边相距 900。<a href="topics/living/fold.html?v=fd2">比较 1200 × 900 折叠桌和 400 深柜 ↗</a></p>
 <p class="auditA"><strong>客餐厅 · A</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。电视侧一列叠放两只。沙发旁试放直径 350 圆几，地毯试铺 1600 × 2400。叠放条件和折叠门活动范围待核。按圆桌定位和东墙琴位试排。圆桌直径 1200，桌心距入户北墙 2880，距东墙 1910。柜门关闭，西、南两侧各计一人就座。图上的洄游线只表示路径。</p>
-<p class="auditB"><strong>厨房与餐厅 · B</strong>横台 1398 × 850，西侧依次留 280、冰箱 850、餐边柜 1200。右吧位一人，北门需收凳。04 桌宽 800，常用长 1200，向北加长至 1600。<a href="topics/living/table-five.html?p=4">比较五种桌位 ↗</a></p>
-<p><strong>玄关 · A / B</strong>柜长 2075，随手台 550，通高鞋柜 275。柜尾到琴 A 留 425，B 留 608。<a href="topics/living/foyer-04.html?v=s300">看立面与层板 ↗</a></p>
-<p class="auditB"><strong>玄关 · B</strong>柜长 2075，柜至钢琴留 608。<a href="topics/living/fridge-east.html">旧案 · 玄关旁冰箱 ↗</a></p>
-<p class="auditB"><strong>客厅 · B</strong>琴与沙发留 30。沙发宽 2600，中心比原电视位偏南 400。帘前净空 208，加窗帘盒 200 到门线共 408。<a href="topics/living/table-five.html?p=4#lounge">位置对照 ↗</a></p>
+<p class="auditB"><strong>厨房与餐厅 · B</strong>横台 1398 × 850，向南接满 2330 × 400 餐边柜。北沿固定距横台 650，常用 1200 × 800，试向南延至 1600。餐桌东西各两席，吧台两席。<a href="schemes.pdf?v=east6#page=7">看坐人和收椅 ↗</a></p>
+<p><strong>玄关 · A / B</strong>随手台 550，通高鞋柜 275。A 柜长 2075，B 缩到 1925，从挂衣段试借 150。<a href="topics/living/foyer-04.html?v=east6">看立面与层板 ↗</a></p>
+<p class="auditB"><strong>玄关 · B</strong>柜与琴之间 916，冰箱靠玄关放在钢琴北侧。柜到冰箱留 30，冰箱到琴留 36。深度含安装暂按 700，需实测。</p>
+<p class="auditB"><strong>客厅 · B</strong>琴与沙发留 30。沙发宽 2600，中心比原电视位偏南 558。帘前净空 50，加窗帘盒 200 到门线共 250。<a href="topics/living/table-five.html?p=4#lounge">旧位对照 ↗</a></p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
 <p class="logLink"><a href="index.html#updates">查看全部设计进展 →</a></p>
 </main><footer><span>历轮保留当时的方案。本页汇总已确认需求与待选试排。</span><button id="up">回到全屋图 ↑</button><a href="index.html?v=sf65#archive">全部方案 ↗</a></footer>
@@ -260,11 +260,11 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=ab02"></script>
 <script src="topics/living/west-view.js?v=ab02"></script>
-<script src="house-schemes.js?v=s300"></script>
-<script src="scheme-drawings.js?v=s300"></script>
-<script src="atlas.js?v=s300"></script>
-<script src="reader.js?v=s300"></script>
-<script src="scheme-view.js?v=s300"></script>
+<script src="house-schemes.js?v=east6"></script>
+<script src="scheme-drawings.js?v=east6"></script>
+<script src="atlas.js?v=east6"></script>
+<script src="reader.js?v=east6"></script>
+<script src="scheme-view.js?v=east6"></script>
 <script>
 const {preview,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -301,7 +301,11 @@ for(const k of ['ward','rest','bath','privacy','opening','cabinet']){
 const list=Object.fromEntries(rooms.map(x=>[x.id,x]))
 const plans=schemeView(reader,rooms,()=>choose(false))
 document.querySelectorAll('[data-length-b]').forEach(b=>b.onclick=()=>{
- window.fixedDiningB=window.diningSizeB(b.dataset.lengthB)
+ window.fixedDiningB=window.diningSizeB(b.dataset.lengthB,window.fixedDiningB.depth)
+ choose(false)
+})
+document.querySelectorAll('[data-ice]').forEach(b=>b.onclick=()=>{
+ window.fixedDiningB=window.diningSizeB(window.fixedDiningB.room.length,b.dataset.ice)
  choose(false)
 })
 document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{
@@ -314,10 +318,10 @@ document.querySelector('.tabs').innerHTML=rooms.map(x=>'<a class="tab" href="#'+
 function readingList(r) {
  const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
  const links=[]
- if(['entry','all','dining','living'].includes(r.id))links.push(['玄关柜 2075 · 立面与鞋层',houseSchemes.sources.entry+'&scheme='+(opts.scheme==='A'?'A':'B')])
+ if(['entry','all','dining','living'].includes(r.id))links.push(['玄关 A 2075 / B 1925 · 立面与鞋层',houseSchemes.sources.entry+'&scheme='+(opts.scheme==='A'?'A':'B')])
  if(['all','kitchen','entry','dining','living','balcony'].includes(r.id)&&opts.scheme!=='A'){
    const east='topics/living/fridge-east.html?v=meter43'
-   links.push(['B · 餐桌 04 与居中琴凳','topics/living/table-five.html?p=4'],['旧案 · 玄关旁冰箱',east+(['living','balcony'].includes(r.id)?'#living':['dining','kitchen'].includes(r.id)?'#door':'#overview')])
+   links.push(['旧 B · 餐桌 04 与居中琴凳','topics/living/table-five.html?p=4'],['旧案 · 玄关旁冰箱',east+(['living','balcony'].includes(r.id)?'#living':['dining','kitchen'].includes(r.id)?'#door':'#overview')])
  }
  if(r.id==='entry')links.push(['试放一双鞋',houseSchemes.sources.entry+'#fit'],['玄关两页图册','topics/living/foyer-04.pdf?v=b04'])
  const cart='robe-cart.html?scheme='+(opts.scheme==='A'?'A':'B')
@@ -336,8 +340,8 @@ function readingList(r) {
    if(['wash','basin','hall'].includes(r.id))links.push(['台前 1090 与柱边 1240',wet+'#basin'])
  }
  if(['all','guest','wash'].includes(r.id))links.push(['次卧整桌与开柜','desks.html#bedroom'])
- if(['all','living'].includes(r.id))links.push(['B 选型 · 沙发与电视墙的比例','topics/living/index.html?v=s300#sofa-width'])
- if(['all','living','balcony'].includes(r.id))links.push(['南阳台 · 全屋图册第 11 页','schemes.pdf?v=s300#page=11'])
+ if(['all','living'].includes(r.id))links.push(['B 选型 · 沙发与电视墙的比例','topics/living/index.html?v=east6#sofa-width'])
+ if(['all','living','balcony'].includes(r.id))links.push(['南阳台 · 全屋图册第 11 页','schemes.pdf?v=east6#page=11'])
  if(['all','living','balcony','dining'].includes(r.id))links.push(['旧桌位与脚托','desks.html#living'])
  links.push(['相关专题','index.html#topics/'+area])
  if(['kitchen','dining','all'].includes(r.id)){
@@ -345,7 +349,7 @@ function readingList(r) {
  }
  if(['all','kitchen','dining','entry'].includes(r.id))links.push(['B · 分时用餐与开门',houseSchemes.diningStudy(opts)])
  if(['kitchen','utility'].includes(r.id))links.push(['旧案 · 吧台齐墙','topics/living/kitchen-15.html?v=meter43#align'],['横台电器','topics/living/kitchen-15.html?v=meter43#appliances'],['台面材质','topics/living/kitchen-15.html?v=meter43#finish'])
- if(['living','balcony','hall'].includes(r.id))links.push(['钢琴南移 · 沙发与电视中心','topics/living/table-five.html?v=s300#lounge'],['旧案 · 琴、沙发和电视车','topics/living/kitchen-15.html?v=meter43#livingB'])
+ if(['living','balcony','hall'].includes(r.id))links.push(['旧 B · 钢琴南移与电视中心','topics/living/table-five.html?v=east6#lounge'],['旧案 · 琴、沙发和电视车','topics/living/kitchen-15.html?v=meter43#livingB'])
  if(['wash','basin','utility'].includes(r.id))links.push(['B · 洗漱台嵌柜',houseSchemes.sources.basin])
  if(['kitchen','utility','toilet'].includes(r.id))links.push(['柜前 804 与 924','topics/living/kitchen-15.html?v=wall120#laundry'])
  if(['all','kitchen','living','dining','entry','utility','hall'].includes(r.id)){
@@ -389,7 +393,7 @@ function draw(){
  el('eastRead').hidden=opts.scheme!=='B'||!['dining','entry'].includes(opts.room)
  if(!el('eastRead').hidden){
    const f=window.mealFit(opts),bench=window.pianoFit(opts)
-   el('eastRead').textContent=(f.tuck?'收椅 '+f.tuck+'，桌外余 '+f.exposed:'就座时椅深 500')+'。柜前 '+f.entryBack+'（横量），琴侧 '+f.pianoBack+'（横量），琴凳 '+f.benchGap(bench.left,bench.north)+'（斜量）。柜前宽度仅对应 250 长的一段。'
+   el('eastRead').textContent='东椅背到冰箱 '+f.fridgeBack+'，西椅背到柜 '+f.westBack+'。'+(f.stowed?'吧凳':'吧位人背')+'到桌北端 '+f.chair+'。东南椅到琴凳斜距 '+f.benchGap(bench.left,bench.north)+'。'
  }
  el('sofaCases').hidden=!['living','balcony'].includes(opts.room)
  const deskHere=opts.desks&&!opts.fold
@@ -415,7 +419,10 @@ function draw(){
  el('sizeB').hidden=el('mealMode').hidden
  const diningB=window.fixedDiningB
  document.querySelectorAll('[data-length-b]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lengthB===diningB.room.length))
- el('sizeBNote').textContent=(diningB.room.extended?'北端试伸 400，南端不动。':'默认四席，长边南北向。')+'桌北端到吧台 '+diningB.gaps.span+' mm。'+(diningB.room.extended?'勿同时使用吧台，电脑椅不能停桌北。':'')
+ const seating=diningB.use(opts.scene)
+ document.querySelectorAll('[data-ice]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ice===diningB.depth))
+ el('sizeBNote').textContent=(diningB.room.extended?'向南试伸 400，需单端延伸桌。':'南北向，北端不坐人。')+'北沿距横台 650，'+(seating.stowed?'收凳':'吧位人背')+'距桌 '+seating.chair+'。'
+ el('iceread').textContent=(diningB.depth===650?'冰箱与琴齐平':diningB.depth>650?'冰箱比琴凸出 50':'琴比冰箱凸出 50')+'。两扇各 425，试开 90°，扫区到餐椅北扇余 '+seating.northClear+'，南扇余 '+seating.southClear+'。未扣门厚、把手与取物站位。'
  el('mealSwitch').hidden=!(opts.scheme!=='B'&&['all','dining'].includes(opts.room))
  el('mealSwitch').querySelector('strong').textContent=opts.scheme==='compare'?'A 餐桌':'餐桌'
  el('mealMode').querySelector('strong').textContent=opts.scheme==='compare'?'B 用餐':'用餐'
@@ -433,7 +440,7 @@ function draw(){
  const wB=window.westFit({...opts,scheme:'B'})
  el('cartB').hidden=opts.scheme==='A'||!['living','balcony','all','hall'].includes(opts.room)
  document.querySelectorAll('[data-south]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.south)===opts.south))
- el('cartDetail').textContent=(wB.clear?(wB.deskHere?'临时放桌，电视车从试位向北退 102，桌边余 50，斗柜不动。':'试排 · 车与柜一起向南移 350，间隔 50。'):'保留原车位和 240 摆件。')+'电视中心比沙发偏北 '+(5563-wB.center)+'，斗柜至帘位 '+wB.spare+'。'
+ el('cartDetail').textContent=(wB.clear?(wB.deskHere?'临时放桌，电视车从试位向北退 102，桌边余 50，斗柜不动。':'试排 · 车与柜一起向南移 350，间隔 50。'):'保留原车位和 240 摆件。')+'电视中心比沙发偏北 '+(5721-wB.center)+'，斗柜至帘位 '+wB.spare+'。'
  el('southDepth').hidden=!['living','balcony'].includes(opts.room)
  if(west.curtain!==200)el('oldDrape').open=true
  el('southRoom').textContent=(west.curtain===200?'沙发至预留线 ':'旧对照 · 沙发至帘位 ' )+(opts.scheme==='compare'?['A','B'].map(s=>s+' '+(window.sofaFit({...opts,scheme:s}).balcony-west.curtain)).join(' / '):couch.balcony-west.curtain)+' mm'+(opts.scheme==='B'?' ＋ 帘盒 '+west.curtain+' mm ＝ 到门线 '+couch.balcony+' mm':'')+' · '+(west.curtain===200?'帘褶和把手待核':'按 '+west.curtain+' mm 试算')

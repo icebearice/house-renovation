@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#203f39;font:15px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:20px}nav,.line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#126758}h1,h2{font-family:serif;margin:.5em 0;font-weight:600}h1{font-size:clamp(24px,4vw,36px)}p{margin:8px 0 15px}button{font:inherit;border:1px solid #c6cfbf;color:inherit;border-radius:7px;background:#fffdf7;cursor:pointer;padding:6px 10px}button[aria-pressed=true],button:hover{background:#174e45;color:white}#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px 0}#tabs b{display:block;font:600 18px Georgia}section{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}svg{width:100%;display:block;background:#fffcf5;border-radius:10px}small,nav{font-size:13px}strong,.hot{color:#a0421f}.controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.line{border-bottom:1px solid #dedbd0;padding:6px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 4px;border-bottom:1px solid #d5dacf;text-align:center}tr.sel{background:#d8e9df}#book{display:none}aside{background:#fffcf6;padding:16px;margin:18px 0} @media(max-width:700px){main{padding:12px}section{display:block}#tabs button{padding:6px 0;font-size:13px}table{font-size:13px}#plot{max-width:440px;margin:auto}.controls button{font-size:14px;padding:5px 8px}}@page{size:A4 landscape;margin:11mm}@media print{main{display:none}#book{display:block}article{break-after:page}article:last-child{break-after:auto}.pair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}body{background:#fff;font-size:14px;print-color-adjust:exact}svg{height:395px}h1{font-size:26px}}
 </style>
-<main><nav><a href="../../current.html?scheme=B&view=plan&dims=1#dining">← 全屋 B 主图</a><span>居所志　/　客餐厅试排</span><a href="table-five.pdf?v=s300">1200 柜 · 六页图册 ↓</a></nav>
-<h1>餐边柜留 1.2 米，冰箱往南挪</h1><div class="controls"><a href="?p=4">当前 · 1200 柜</a>　<a href="?old=1&p=4">对照 · 原 1380 柜</a></div><b id="run"></b>
+<main><nav><a href="../../current.html?v=east6&scheme=B&view=plan&dims=1#dining">← 当前 B · 六席同坐</a><span>居所志　/　客餐厅试排</span><a href="table-five.pdf?v=s300">1200 柜 · 六页图册 ↓</a></nav>
+<h1>旧 B · 餐边柜 1.2 米，冰箱靠吧台</h1><div class="controls"><a href="?p=4">旧版 · 1200 柜</a>　<a href="?old=1&p=4">对照 · 原 1380 柜</a></div><b id="run"></b>
 <p>餐桌南北向，琴凳居中。默认保留电视原位，钢琴和沙发南移 300，沙发按 2600，电视车不动。04、05 收椅后到琴凳不足一米。</p>
 <div id="sofaMode" class="controls"><a href="?p=4#lounge">看沙发与电视 ↓</a></div><div id="tabs"></div><div class="controls" id="modes"></div>
 <section><div id="plot"></div><div id="facts" aria-live="polite"></div></section>
@@ -78,7 +78,7 @@ function draw(i,m){
  txt(5500,4330,'虚线为冰箱门扫区',ink,110)
  return out+'</svg>'
 }
-const notes='<b>全屋 B 暂用 04 · 待实摆</b><p>从讨论桌心（5910，2500）量位移。冰箱 850 × 600，离吧台 '+(north-850)+'，南侧餐边柜 '+(3180-south)+' × 400。琴凳居中。'+(old?'沿用旧琴位。':fixed?'电视原位，保留 2075 玄关柜。琴北端 y2683，柜与琴之间留 608。':'电视车南移 652，沙发和钢琴各南移 50。')+'餐椅 450 × 500，收进桌下 350。先核实椅背、桌腿、伸缩导轨和错位后能否独立起身。</p><p>橙色斜线量两椅最近外角，通道还要看琴身。冰箱双门各 425，按零厚、开 90° 估算，未扣把手、站位及散热。'+(old?'右吧凳会挡北扇，开北扇前先移凳。':'冰箱南移 180。北门与收起的凳子错开 60；吧台坐人时，北门仍无法开足。')+'原左席与冰箱重叠，先画一凳，双人未通过。展开时不坐吧台。</p>'
+const notes='<b>旧 B · 04 桌位对照</b><p>从讨论桌心（5910，2500）量位移。冰箱 850 × 600，离吧台 '+(north-850)+'，南侧餐边柜 '+(3180-south)+' × 400。琴凳居中。'+(old?'沿用旧琴位。':fixed?'电视原位，保留 2075 玄关柜。琴北端 y2683，柜与琴之间留 608。':'电视车南移 652，沙发和钢琴各南移 50。')+'餐椅 450 × 500，收进桌下 350。先核实椅背、桌腿、伸缩导轨和错位后能否独立起身。</p><p>橙色斜线量两椅最近外角，通道还要看琴身。冰箱双门各 425，按零厚、开 90° 估算，未扣把手、站位及散热。'+(old?'右吧凳会挡北扇，开北扇前先移凳。':'冰箱南移 180。北门与收起的凳子错开 60；吧台坐人时，北门仍无法开足。')+'原左席与冰箱重叠，先画一凳，双人未通过。展开时不坐吧台。</p>'
 $('foot').innerHTML=notes
 let q=new URLSearchParams(location.search),i=[1,2,3,4,5].includes(+q.get('p'))?+q.get('p')-1:3,m=[0,1,2,3,4].includes(+q.get('m'))?+q.get('m'):0
 function lounge(lock){

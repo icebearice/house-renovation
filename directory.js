@@ -41,12 +41,13 @@ window.designDirectory = (() => {
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
-    ['B · 收椅后的三处间距','/current.html?v=s300&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1110 860 818 玄关柜 琴凳 桌椅'],
-    ['B · 撤摆件，车柜南移试排','/current.html?v=s300&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],
-    ['B · 2600 沙发与移动茶几','/current.html?v=s300&scheme=B&view=plan&dims=1#living',null,'钢琴南移 300 移动茶几 608 208'],
-    ['客厅 B · 沙发宽度与电视墙','index.html?v=s300#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],
-    ['南阳台 · 窗帘盒预留 200','/current.html?v=s300&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 208 471','A / B'],
-    ['B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=s300',true,'冰箱 靠吧台 错排 餐椅 通道 电视沙发 钢琴南移'],
+    ['B · 六席同坐，冰箱试开双门','/current.html?v=east6&scheme=B&scene=both&view=plan&dims=1#dining',null,'玄关冰箱 餐边柜 2330 650 吧台 餐桌 椅背'],
+    ['B · 空椅收好与冰箱前通行','/current.html?v=east6&scheme=B&scene=empty&view=plan&dims=1#dining',null,'860 450 冰箱 琴凳 350'],
+    ['B · 撤摆件，车柜南移试排','/current.html?v=east6&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],
+    ['B · 2600 沙发与移动茶几','/current.html?v=east6&scheme=B&view=plan&dims=1#living',null,'钢琴 移动茶几 916 帘位 50'],
+    ['客厅 B · 沙发宽度与电视墙','index.html?v=east6#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],
+    ['南阳台 · 窗帘盒预留 200','/current.html?v=east6&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 50 471','A / B'],
+    ['旧 B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=east6',true,'冰箱 靠吧台 错排 餐椅 通道 电视沙发 钢琴南移'],
     ['旧 B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
     ['旧 B · 玄关旁冰箱','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
     ['旧 B · 钢琴和沙发南移 605','kitchen-15.html?v=west425#livingB',null,'摆件 斗柜 沙发 电视车'],
@@ -61,8 +62,8 @@ window.designDirectory = (() => {
     ['按实物找家具比例','index.html#market']
   ])
   group('desk','电竞桌','guest','先看常驻位，再查桌面尺寸和转弯余量。放床和收床要分开看。',[
-    ['B · 日常收床双桌试排','/current.html?v=s300&scheme=B&view=plan&dims=1&desks=1&fold=1#guest',null,'电竞桌 西墙 常驻 双桌'],
-    ['B · 斗柜前临时桌','/current.html?v=s300&scheme=B&view=plan&dims=1&desks=1#living',null,'电竞桌 移动茶几 桌位 896 收椅'],
+    ['B · 日常收床双桌试排','/current.html?v=east6&scheme=B&view=plan&dims=1&desks=1&fold=1#guest',null,'电竞桌 西墙 常驻 双桌'],
+    ['B · 斗柜前临时桌','/current.html?v=east6&scheme=B&view=plan&dims=1&desks=1#living',null,'电竞桌 移动茶几 桌位 896 收椅'],
     ['两张 1200 整桌 · 收床与脚托','/desks.html#bedroom',true,'电竞桌 一室一桌 常驻 桌位 电脑桌 柜门 两张桌 北移 240 1200 700 711 600 25','条件试排'],
     ['旧图 · 次卧保留电脑位','desk-pair.html',true,'一房一桌 双桌 客厅 次卧 电脑桌 常驻位 1200×700'],
     ['全屋 B · 同时看两张桌','/current.html?scheme=B&view=plan&dims=1&desks=1#all',null,'两张整桌 客厅 次卧'],
@@ -73,7 +74,7 @@ window.designDirectory = (() => {
   ])
   group('entry','玄关与收纳','entry','从门口的挂衣、换鞋和放包开始，比较柜体分列与东墙长度。',[
     ['旧 B · 玄关旁放冰箱','fridge-east.html',null,'入户 长挂 餐桌 东侧 过道 770 钢琴 沙发 窗帘 106 电视车 605 开门 345 645','旧案对照'],
-    ['玄关柜 2075 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 柜尾 910 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
+    ['玄关 A 2075 / B 1925 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 柜尾 916 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
     ['玄关六案 · 背板与随手台','foyer.html',true,'衣架 挂包 雨伞 换鞋凳','旧案'],
     ['鞋柜容量与抽屉','shoes.html',true,'层板 靴子'],
     ['全身镜的开合方式','entry.html',true,'镜子'],
@@ -117,7 +118,7 @@ window.designDirectory = (() => {
   group('whole','全屋与尺寸','all','核对原始户型、梁位、面积和动线。图纸尺寸使用毫米，施工前需复尺。',[
     ['全屋 A / B · 同尺对照','/current.html?scheme=compare&view=plan#all','schemes.pdf','双方案 全屋AB 同比例 方案对比 全屋对照图册','两案对比'],
     ['全屋 A · U 型厨房与门内冰箱','/current.html?scheme=A&view=plan#all',null,'方案A 全屋A 06A 65S 纵台','现行主图'],
-    ['全屋 B · 一字型厨房与横台','/current.html?scheme=B&view=plan#all',null,'方案B 全屋B 15B 冰箱靠吧台 04 餐边柜 1200','对照试排'],
+    ['全屋 B · 一字型厨房与横台','/current.html?scheme=B&view=plan#all',null,'方案B 全屋B 15B 冰箱靠玄关 六席 餐边柜 2330','对照试排'],
     ['原始户型图','/assets/original-floor-plan.png',null,'原始平面图'],
     ['横梁位置与净高','/current.html?view=plan&beams=1&dims=1#plan','beam-guide.pdf','梁底 承重柱 层高 独厕 家政 柜前 原墙 804 924'],
     ['全屋面积与家务动线','/study.html'],

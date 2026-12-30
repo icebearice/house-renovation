@@ -88,13 +88,13 @@ function schemeView(reader,rooms,choose) {
           const benchHint={south:'南移 400 仅作对照。',park:'居中收凳，量两椅最近外角。',play:'还须留出弹奏时的身体空间。',rise:'先推入东侧餐椅。'}
           get('pianoNote').textContent='东南椅到琴凳最近约 '+side+'。'+benchHint[piano.state]
           get('viewLabel').href=window.houseSchemes.diningStudy(state)
-          get('viewLabel').textContent='04 与其他桌位对比 ↗'
+          get('viewLabel').textContent='旧案 · 餐桌五案 ↗'
         }
         if(room.id==='balcony'){
           get('viewLabel').href=window.houseSchemes.sources.balcony
           get('viewLabel').textContent='南阳台 · 图册第 11 页 ↗'
         }
-        get('tableInfo').textContent='伸缩桌 '+window.fixedDiningB.room.length+' × 800 · 南沿固定'
+        get('tableInfo').textContent='伸缩桌 '+window.fixedDiningB.room.length+' × 800 · 北沿固定'
       }else if(state.cold!=='inside'&&['all','entry','dining','kitchen','living','hall'].includes(room.id)){
         get('compareLink').textContent='正在试摆 A 的门外冰箱，餐边柜长 '+state.cold+'。切换到同尺对照可回看 A 原图。'
       }

@@ -4,7 +4,7 @@ function planReader(preview, redraw) {
   const options = {alt:preview, legacy:false, thin:false, tub:true, wall:'bath'}
   function restore() {
     const query = new URLSearchParams(location.search)
-    window.fixedDiningB=window.diningSizeB(query.get('length'))
+    window.fixedDiningB=window.diningSizeB(query.get('length'),query.get('depth'))
     const scheme=window.houseSchemes.parse(query.get('scheme'))
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
@@ -17,7 +17,7 @@ function planReader(preview, redraw) {
       desks:query.get('desks')==='1',
       ward:query.get('ward')==='step'?'step':'full',
       rest:['leg','park'].includes(query.get('rest'))?query.get('rest'):'use',
-      scene:['bar','pull','empty'].includes(query.get('scene'))?query.get('scene'):'daily',
+      scene:['both','daily','bar','pull','empty'].includes(query.get('scene'))?query.get('scene'):'both',
       scheme,focus:scheme==='compare'&&query.get('focus')==='B'?'B':'A',
       tableFold:query.get('table')==='fold',
       tvshift:parking.shift,drape:parking.curtain,
@@ -56,7 +56,8 @@ function planReader(preview, redraw) {
       desks:options.desks&&'1',ward:options.desks&&options.ward==='step'&&'step',
       rest:options.desks&&options.rest!=='use'&&options.rest,
       length:window.fixedDiningB.room.extended?'1600':'',
-      scene:options.scene!=='daily'?options.scene:'',
+      depth:window.fixedDiningB.depth===700?'':String(window.fixedDiningB.depth),
+      scene:options.scene!=='both'?options.scene:'',
       scheme,focus:scheme==='compare' && (options.scheme==='B'||options.focus==='B') && 'B',
       wall:'',table:options.tableFold?'fold':'',sofa:options.sofa||'',
       tvshift:options.tvshift===280?'':String(options.tvshift),
