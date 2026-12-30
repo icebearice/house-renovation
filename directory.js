@@ -2,7 +2,7 @@
 // A topic without a status is a comparison. It does not replace the plan.
 window.designDirectory = (() => {
   const spaces = [
-    ['entry','玄关','鞋柜与换鞋凳'], ['kitchen','厨房','洗切炒与电器'], ['utility','家政','洗烘与清洁柜'], ['hall','过道','转角与净宽'],
+    ['entry','玄关','鞋柜与换鞋凳'], ['kitchen','厨房','洗切炒与电器'], ['utility','家政','燃气表、洗烘与清洁柜'], ['hall','过道','转角与净宽'],
     ['living','客厅','沙发与电视墙'], ['dining','餐厅','圆桌与钢琴'], ['balcony','南阳台','晾晒与活动'],
     ['main','主卧','床尾与衣柜'], ['guest','次卧','墨菲床与门位'], ['wash','卫浴','四区总览'],
     ['basin','洗漱','双龙头与镜面'], ['toilet','独厕','门位与净空'], ['change','更衣','生活柜与推车'], ['shower','洗浴','北缸与单淋浴']

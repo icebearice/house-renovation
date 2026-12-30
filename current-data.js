@@ -6,6 +6,7 @@ window.homeStatus = {
   focus: "living",
   preview: "65S",
   changes: [
+    ["utility","家政 · 燃气表与右侧管线","从北墙西侧内角向东量，表壳左缘约 200，表中心约 300～350，右侧管线约 450～500。照片估算，需现场复尺。","current.html?v=meter43&scheme=B&view=plan&dims=1#utility"],
     ["dining","B · 南北竖排伸缩桌，1200 到 1600","桌宽 800，常用长 1200，试向北伸至 1600。椅背至冰箱 770、至琴身 720，西侧距柱面 340。","current.html?v=extend16&scheme=B&view=plan&dims=1#dining"],
     ["living","B · 玄关旁冰箱已放入全屋图","冰箱夹在柜尾和钢琴之间。琴、沙发南移 605，沙发到帘线 106。","current.html?v=extend16&scheme=B&view=plan&dims=1#all"],
     ["entry","冰箱放到玄关旁，琴和沙发南移 605","竖排桌心固定。试开冰箱，比较四人用餐和收起空椅时的距离。","topics/living/fridge-east.html?v=extend16"],

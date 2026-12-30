@@ -454,6 +454,28 @@ window.planAtlas = (() => {
       group('厨房侧调整 · 家政区不动',['通往厨房的开口','800'],['旧案开口','974'],['高柜北移','124'],['灶台加深','50'])
       notes='柜列数值是预留位。两台迷你机、扫地机、表位与西窗另核，不能据此确定设备型号。'
     }
+    if(key==='utility'){
+      // Distances share the west inside corner. The marks use range midpoints.
+      const origin=2190, wall=-1574
+      if(dims){
+        frame[1]=-2780
+        lines+='<g data-meter="estimate" fill="none" stroke="'+red+'"><path d="M2190 -2580V-1574" stroke-width="9"/><circle cx="2190" cy="-1574" r="20" fill="'+red+'"/>'
+        word(1660,-2510,'北墙西内角',116,ink)
+        word(1660,-2310,'从 0 起量',115,ink)
+        word(1660,-2100,'照片估算',112,red)
+        for(const [offset,y,name] of [[475,-2550,'右侧管线 约 450–500'],[325,-2320,'燃气表中心 约 300–350'],[200,-2090,'表壳左缘 约 200']]){
+          const x=origin+offset
+          lines+='<path d="M'+origin+' '+y+'h'+offset+'" stroke-width="12"/><path d="M'+x+' '+y+'V'+wall+'M'+x+' '+y+'H2800" stroke-width="7" stroke-dasharray="20 14"/><circle cx="'+x+'" cy="'+y+'" r="20" fill="'+red+'"/><circle cx="'+x+'" cy="'+wall+'" r="18" fill="'+red+'"/>'
+          word(3520,y,name,127,red)
+        }
+        lines+='</g>'
+      }else{
+        lines+='<circle cx="2515" cy="-1574" r="28" fill="'+red+'"/>'
+        word(2515,-1750,'燃气表 · 估位',112,red)
+      }
+      group('燃气表 · 从北墙西内角向东估算',['表壳左缘','约 200'],['表中心','约 300～350'],['右侧管线','约 450～500'],['表位离地 · 旧记录','约 1300'])
+      notes='表位在西侧首列 650 范围内。虚线按照片估值示意，范围取中点落图。先实测表壳、阀门和管道外廓及离墙深度，再定柜体。'+notes
+    }
     if(!alternate && key==='entry'){
       view([6380,-880,7870,2710],[350,250,470,320],110,55)
       H(6850,7700,-75,-350);H(6558,7470,1230)
