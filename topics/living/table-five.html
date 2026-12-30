@@ -2,32 +2,41 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#203f39;font:15px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:20px}nav,.line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#126758}h1,h2{font-family:serif;margin:.5em 0;font-weight:600}h1{font-size:clamp(24px,4vw,36px)}p{margin:8px 0 15px}button{font:inherit;border:1px solid #c6cfbf;color:inherit;border-radius:7px;background:#fffdf7;cursor:pointer;padding:6px 10px}button[aria-pressed=true],button:hover{background:#174e45;color:white}#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px 0}#tabs b{display:block;font:600 18px Georgia}section{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}svg{width:100%;display:block;background:#fffcf5;border-radius:10px}small,nav{font-size:13px}strong,.hot{color:#a0421f}.controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.line{border-bottom:1px solid #dedbd0;padding:6px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 4px;border-bottom:1px solid #d5dacf;text-align:center}tr.sel{background:#d8e9df}#book{display:none}aside{background:#fffcf6;padding:16px;margin:18px 0} @media(max-width:700px){main{padding:12px}section{display:block}#tabs button{padding:6px 0;font-size:13px}table{font-size:13px}#plot{max-width:440px;margin:auto}.controls button{font-size:14px;padding:5px 8px}}@page{size:A4 landscape;margin:11mm}@media print{main{display:none}#book{display:block}article{break-after:page}article:last-child{break-after:auto}.pair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}body{background:#fff;font-size:14px;print-color-adjust:exact}svg{height:395px}h1{font-size:26px}}
 </style>
-<main><nav><a href="../../current.html?scheme=B&view=plan&dims=1#dining">← 全屋 B 主图</a><span>居所志　/　客餐厅试排</span><a href="table-five.pdf">五页图册 ↓</a></nav>
-<h1>冰箱靠吧台，餐桌放哪儿？</h1>
-<p>琴凳居中收好，餐桌南北向。先看 04 和 05，试试只错开两排椅子，能否既给冰箱留位置，又让餐椅离琴凳一米。</p>
-<div id="tabs"></div><div class="controls" id="modes"></div>
+<main><nav><a href="../../current.html?scheme=B&view=plan&dims=1#dining">← 全屋 B 主图</a><span>居所志　/　客餐厅试排</span><a href="table-five.pdf?v=side12">1200 柜 · 六页图册 ↓</a></nav>
+<h1>餐边柜留 1.2 米，冰箱往南挪</h1><div class="controls"><a href="?p=4">当前 · 1200 柜</a>　<a href="?old=1&p=4">对照 · 原 1380 柜</a></div><b id="run"></b>
+<p>琴凳居中收好，餐桌南北向。先看 04、05 的错排椅位。切换下方电视位置，比较餐椅到琴凳的距离。</p>
+<div id="sofaMode" class="controls"><a href="?p=4#lounge">看沙发与电视 ↓</a></div><div id="tabs"></div><div class="controls" id="modes"></div>
 <section><div id="plot"></div><div id="facts" aria-live="polite"></div></section>
-<h2>收椅后，还剩多少？</h2><small>单位 cm · 最后一列量四人就座时冰箱南门与西北椅的纵向间隔。负值表示重叠。</small><table id="summary"></table>
+<div id="lounge"></div><h2>收椅后，还剩多少？</h2><small>单位 cm · 最后一列量四人就座时冰箱南门与西北椅的纵向间隔。负值表示重叠。</small><table id="summary"></table>
 <aside id="foot"></aside><a href="kitchen-15.html#daily">回看厨房 15 的东侧冰箱方案 ↗</a></main><div id="book"></div>
 <script>
+const old=new URLSearchParams(location.search).get('old')==='1',north=old?950:1130,south=north+850
+document.getElementById('run').textContent=old?'旧试排 · 吧台 850 ＋ 留缝 100 ＋ 冰箱 850 ＋ 餐边柜 1380':'吧台 850 ＋ 留缝 280 ＋ 冰箱 850 ＋ 餐边柜 1200 ＝ 3180 mm'
+const fixed=!old&&new URLSearchParams(location.search).get('tv')==='fixed'
+const piano=old?2985:fixed?2383:3035, benchY=piano+498
 const plans=[
-['原桌位',5910,2500,0,0,'原讨论点。吧台侧较松，收椅后离居中琴凳还差约 21 cm。'],
-['北移 30',5910,2200,0,0,'只向北移 30 cm。琴凳距离达标，但冰箱南门会扫到西北椅，收椅后也有干涉。'],
+['原桌位',5910,2500,0,0,'原讨论桌位。吧台侧较松，收椅后仍未达到一米。'],
+['北移 30',5910,2200,0,0,'只向北移 30 cm。但冰箱南门会扫到西北椅，收椅后也有干涉。'],
 ['向西靠',5810,2300,0,0,'北移 20、西移 10 cm。两排椅子对齐，代价是西侧收椅后只有 50 cm，冰箱开门余量很小。'],
 ['错排 ①',5860,2325,75,-75,'北移 17.5、西移 5 cm。西侧两椅向南、东侧两椅向北各偏 7.5 cm。优先实摆，兼顾两侧取用。'],
 ['错排 ②',5910,2275,100,-75,'只北移 22.5 cm。西椅偏南 10、东椅偏北 7.5 cm。餐边柜前保留 60 cm，西南椅离桌端仅 2.5 cm。']]
+if(!old){
+ plans[2][5]='沿用上版向西靠的位置。四人坐时，西北椅与冰箱机身重叠 5 × 15.5 cm，淘汰。'
+ plans[3]=['错排 ①',5810,2400,100,-100,'北移 10、西移 10 cm。西椅偏南、东椅偏北各 10 cm。两端椅子离桌端仅 2.5 cm，须实试桌腿。']
+ plans[4]=['错排 ②',5860,2375,125,-125,'北移 12.5、西移 5 cm。两侧各错开 12.5 cm，最外两椅恰好齐桌端，零余量。']
+}
 const $=id=>document.getElementById(id),cm=n=>+(n/10).toFixed(1),num=i=>'0'+(i+1)
 const modes=['收椅','四人坐','吧台 1 人','展开四席','展开收椅']
 function calc(i,m){
  const [name,x,y,w,e,note]=plans[i],t=[0,2,4].includes(m)?350:0,top=y-600-(m>=3?400:0),left=x-900+t,right=x+900-t,s=y+e+475,n=y+w-475
  const dist=(a,b)=>Math.hypot(a-right,Math.max(0,b-s))
- return {name,x,y,w,e,note,t,top,left,right,s,n,bench:dist(7070,3483),body:dist(7220,2985),west:left-4760,east:7470-right,door:n-1800,gap:top-(m===2?1350:1070)}
+ return {name,x,y,w,e,note,t,top,left,right,s,n,bench:dist(7070,benchY),body:dist(7220,piano),west:left-4760,east:7470-right,door:n-south,gap:top-(m===2?1350:1070)}
 }
 const labels=['西侧椅背至餐边柜','东侧椅背至玄关柜','东南椅至琴身转角','东南椅至居中琴凳','南门开足至西北椅']
 const keys=['west','east','body','bench','door']
 function facts(i,m){
  const a=calc(i,m)
- return '<h2>'+num(i)+'　'+a.name+'</h2><p>'+a.note+'</p><small>桌心（'+a.x+'，'+a.y+'）mm · '+modes[m]+' · 以下为 cm</small>'+keys.concat('gap').map((k,j)=>'<div class="line"><span>'+(labels[j]||(m===2?'吧台人背至桌':'收凳后至桌'))+'</span><strong>'+(a[k]<0?'重叠 ':'')+cm(Math.abs(a[k]))+'</strong></div>').join('')+'<p>桌北端至吧台 '+cm(a.top-850)+' cm。'+(m>=3?'展开向北加 40 cm，四椅不动，吧台暂停坐人。':'切换用餐方式不搬桌。')+'</p>'
+ return '<h2>'+num(i)+'　'+a.name+'</h2><p>'+a.note+'</p><small>桌心（'+a.x+'，'+a.y+'）mm · '+modes[m]+' · 以下为 cm</small>'+keys.concat('gap').map((k,j)=>'<div class="line"><span>'+(labels[j]||(m===2?'吧台人背至桌':'收凳后至桌'))+'</span><strong>'+(a[k]<0?'重叠 ':'')+cm(Math.abs(a[k]))+'</strong></div>').join('')+'<p><strong>北门 · '+(m===2?'有人时不能开足':old?'收凳仍挡门':'收凳后余 6 cm')+'</strong></p><p>桌北端至吧台 '+cm(a.top-850)+' cm。'+(m>=3?'展开向北加 40 cm，四椅不动，吧台暂停坐人。':'切换用餐方式不搬桌。')+'</p>'
 }
 function draw(i,m){
  const {x,y,w,e,t,top,left,right,s,n,bench,west,east,door}=calc(i,m)
@@ -39,14 +48,16 @@ function draw(i,m){
  const dim=(a,b,c,d,z,color=teal)=>{path('M'+a+' '+b+'L'+c+' '+d,color,'', 'none',10);for(let [u,v] of [[a,b],[c,d]])rect(u-16,v-16,32,32,color,10,color);txt((a+c)/2,(b+d)/2,z,color)}
  rect(4360,0,3510,4400,'#f8eedf',0,'none');rect(7870,0,60,4400,ink);rect(4300,0,60,3180,ink)
  rect(4360,0,1398,850,wood);txt(5059,420,'吧台');txt(6158,160,'入口');txt(6200,-116,'北 ↑　单位 cm')
- rect(4360,950,600,850,mint);txt(4660,1360,'冰箱')
- rect(4360,1800,400,1380,wood);for(const [j,ch] of [...'餐边柜'].entries())txt(4560,2310+j*155,ch)
- rect(7470,140,400,2815,wood);for(const [j,ch] of [...'玄关柜'].entries())txt(7670,1200+j*158,ch)
- rect(7220,2985,650,1550,'#97aea4');rect(7220,3080,150,1360,'#fffaf0');for(let j=0;j<26;j++)path('M7220 '+(3100+j*51)+'h150',ink,'','none',6)
- txt(7590,3745,'钢琴');rect(7070,3483,300,554,'#dcc5b2',55);txt(7220,3760,'凳')
+ rect(4360,north,600,850,mint);txt(4660,north+425,'冰箱');if(!old)txt(4640,988,'28',teal)
+ rect(4360,south,400,3180-south,wood);txt(4560,2870,old?'138':'120');for(const [j,ch] of [...'餐边柜'].entries())txt(4560,2310+j*155,ch)
+ rect(7470,140,400,piano-170,wood);for(const [j,ch] of [...'玄关柜'].entries())txt(7670,1200+j*158,ch)
+ rect(7220,piano,650,1550,'#97aea4');rect(7220,piano+95,150,1360,'#fffaf0');for(let j=0;j<26;j++)path('M7220 '+(piano+115+j*51)+'h150',ink,'','none',6)
+ txt(7590,piano+760,'钢琴');rect(7070,benchY,300,554,'#dcc5b2',55);txt(7220,piano+775,'凳')
  const by=m===2?1100:870
  rect(5308.5,by-200,400,400,'#d9b699',115);if(m===2)rect(5259,850,499,500,'#558a78',112)
- path('M4960 950h425a425 425 0 0 1 -425 425M4960 1800h425a425 425 0 0 0 -425 -425',rust,'32 16','#cc79402b')
+ path('M4960 '+north+'h425a425 425 0 0 1 -425 425M4960 '+south+'h425a425 425 0 0 0 -425 -425',rust,'32 16','#cc79402b')
+ path('M4960 '+north+'h425',rust)
+ txt(6370,840,m===2?'北门受挡':old?'收凳挡门':'北门余 6',rust,115)
  for(let side of [0,1])for(let dy of [-250,250]){
  let cx=side?right-500:left,cy=y+(side?e:w)+dy
  rect(cx,cy-225,500,450,'#d79970',70);rect(side?cx+425:cx,cy-200,75,400,'#a4674c',34)
@@ -57,23 +68,37 @@ function draw(i,m){
  txt(x,y-80,m>=3?'160 × 80':'120 × 80')
  dim(4760,y+w+250,left,y+w+250,cm(west))
  dim(right,y+e-250,7470,y+e-250,cm(east))
- dim(right,s,7070,3483,cm(bench),rust)
+ dim(right,s,7070,benchY,cm(bench),rust)
  if(door<0)rect(left,n,5385-left,-door,'#c34428',0,rust)
- path('M4960 1800h425',rust)
+ path('M4960 '+south+'h425',rust)
  txt(5500,4120,door<0?'南门压椅 '+cm(-door):'南门至椅 '+cm(door),rust,134)
  txt(5500,4330,'虚线为冰箱门扫区',ink,110)
  return out+'</svg>'
 }
-const notes='<b>试排条件 · 尚未替换全屋 B</b><p>从讨论桌心（5910，2500）量位移。冰箱 850 × 600，离吧台 100，南侧餐边柜 1380 × 400。东侧按玄关柜延伸到琴前 30 试算，钢琴和琴凳不动。餐椅 450 × 500，收进桌下 350。先核实椅背、桌腿、伸缩导轨和错位后能否独立起身。</p><p>橙色斜线量两椅最近外角，通道还要看琴身。冰箱双门各 425，按零厚、开 90° 估算，未扣把手、站位及散热。右吧凳会挡北扇，开北扇前先移凳。原左席与冰箱重叠，先画一凳，双人未通过。展开时不坐吧台。</p>'
+const notes='<b>试排条件 · 尚未替换全屋 B</b><p>从讨论桌心（5910，2500）量位移。冰箱 850 × 600，离吧台 '+(north-850)+'，南侧餐边柜 '+(3180-south)+' × 400。玄关柜暂接至琴前 30，琴凳居中。'+(old?'沿用旧琴位。':fixed?'电视原位，钢琴北移 602。':'电视车南移 652，沙发和钢琴各南移 50。')+'餐椅 450 × 500，收进桌下 350。先核实椅背、桌腿、伸缩导轨和错位后能否独立起身。</p><p>橙色斜线量两椅最近外角，通道还要看琴身。冰箱双门各 425，按零厚、开 90° 估算，未扣把手、站位及散热。'+(old?'右吧凳会挡北扇，开北扇前先移凳。':'冰箱南移 180。北门与收起的凳子错开 60；吧台坐人时，北门仍无法开足。')+'原左席与冰箱重叠，先画一凳，双人未通过。展开时不坐吧台。</p>'
 $('foot').innerHTML=notes
 let q=new URLSearchParams(location.search),i=[1,2,3,4,5].includes(+q.get('p'))?+q.get('p')-1:3,m=[0,1,2,3,4].includes(+q.get('m'))?+q.get('m'):0
+function lounge(lock){
+ const mid=lock?5163:5815,sy=mid-1200,py=sy-1580,ty=mid-860
+ const block=(x,y,w,h,c,t)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="28" stroke="#25473e" stroke-width="9"/><text x="'+(x+w/2)+'" y="'+(y+h/2+40)+'" text-anchor="middle" font-size="121">'+t+'</text>'
+ return '<div><h2>'+(lock?'对照 · 电视原位':'主试 · 钢琴南移 5 cm')+'</h2><svg viewBox="4120 2070 3960 5320" role="img" aria-label="电视和沙发中心对齐">'+
+ block(4294,4283,3576,2988,'#f6ebdb','')+block(6870,sy,1000,2400,'#ebbd91','沙发')+block(7220,py,650,1550,'#9fb8ac','钢琴')+block(7070,py+498,300,554,'#f2dac3','凳')+block(4324,ty,535,1720,'#a2c4c0','电视')+block(4324,lock?6073:4303,400,560,'#efcd99','斗柜')+block(4404,6732,240,240,'#a9c59d','饰')+
+ '<path d="M4294 7071H7870M4859 '+mid+'H6870" stroke="#a54525" stroke-width="16" stroke-dasharray="36 22"/><g text-anchor="middle" font-size="140" fill="#8e3b21"><text x="5800" y="'+(mid-70)+'">同轴 y '+mid+'</text><text x="5780" y="7260">帘前余 '+(7071-sy-2400)+' mm</text><text x="5450" y="2960">北 ↑</text><text x="5670" y="3650">琴与沙发间隔 30</text></g></svg>'+
+ '<p>'+(lock?'电视车不动。沙发、钢琴均需北移 602 mm，保留南侧斗柜。':'电视车南移 652 mm，试把 560 宽斗柜换到电视北侧，距电视 92 mm。原南侧摆件距电视 57 mm。')+'</p></div>'
+}
 function render(){
  $('tabs').innerHTML=plans.map(([v],j)=>'<button aria-pressed="'+(i===j)+'" onclick="i='+j+';render()"><b>'+num(j)+'</b>'+v+'</button>').join('')
  $('modes').innerHTML=modes.map((v,j)=>'<button aria-pressed="'+(m===j)+'" onclick="m='+j+';render()">'+v+'</button>').join('')
+ if(!old){
+ const links='<a href="?p='+(i+1)+'&m='+m+'#lounge">琴南移 · 电视随移</a>　<a href="?tv=fixed&p='+(i+1)+'&m='+m+'#lounge">对照 · 电视不动</a>'
+ $('sofaMode').innerHTML=links
+ $('lounge').innerHTML='<h2>沙发对正电视 · '+(fixed?'电视原位':'钢琴南移')+'</h2><p>'+links+'</p><section>'+lounge(fixed)+'<div><h2>居中收凳</h2><p>当前餐椅至琴凳 '+cm(calc(i,m).bench)+' cm，至琴身 '+cm(calc(i,m).body)+' cm。</p><p>旧图琴与沙发仅隔 30 mm。为保留这条缝，二者等量移动。钢琴向南 50 为试算，沙发到帘线仅余 56，需复量帘褶。斗柜位置随电视方案试调，未叠加书桌分支。</p></div></section>'
+ }
  $('plot').innerHTML=draw(i,m);$('facts').innerHTML=facts(i,m)
  $('summary').innerHTML='<tr><th>方案</th><th>餐边柜</th><th>玄关柜</th><th>琴身</th><th>琴凳</th><th>南门</th></tr>'+plans.map((_,j)=>'<tr class="'+(j===i?'sel':'')+'"><td>'+num(j)+'</td>'+keys.map(k=>'<td>'+cm(calc(j,k==='door'?1:0)[k])+'</td>').join('')+'</tr>').join('')
- if(location.protocol!=='file:')history.replaceState(null,'','?p='+(i+1)+'&m='+m)
+ if(location.protocol!=='file:')history.replaceState(null,'',(old?'?old=1&p=':fixed?'?tv=fixed&p=':'?p=')+(i+1)+'&m='+m+location.hash)
 }
 render()
-$('book').innerHTML=plans.map((_,j)=>'<article><nav>居所志　/　B 案 · 餐桌五案　　北 ↑　尺寸 cm　　试排待复尺<span>'+num(j)+' / 05</span></nav><div class="pair"><div><h2>收椅 · 120 × 80</h2>'+draw(j,0)+'</div><div><h2>展开四席 · 160 × 80</h2>'+draw(j,3)+'</div><div>'+facts(j,0)+'</div></div>'+notes+'</article>').join('')
+$('book').innerHTML=plans.map((_,j)=>'<article><nav>居所志　/　B 案 · 餐桌五案　　北 ↑　尺寸 cm　　试排待复尺<span>'+num(j)+' / 06</span></nav><div class="pair"><div><h2>收椅 · 120 × 80</h2>'+draw(j,0)+'</div><div><h2>展开四席 · 160 × 80</h2>'+draw(j,3)+'</div><div>'+facts(j,0)+'</div></div>'+notes+'</article>').join('')
+$('book').innerHTML+='<article><nav>居所志　/　沙发与电视中心线 · 单位 mm<span>06 / 06</span></nav><section>'+lounge(false)+lounge(true)+'</section><p>两图均留琴与沙发间距 30，琴凳居中。左图为前五页条件，帘位和斗柜换边待实摆，未叠加书桌。右图保留电视位置，钢琴无法南移。</p></article>'
 </script></html>
