@@ -49,7 +49,7 @@
     return u.href
   }
   const primary = current ? index('#updates') :
-    path==='topics/living/kitchen-15.html' ? 'current.html?scheme=B&view=plan&dims=1#kitchen' : site.plan(room)
+    ['topics/living/kitchen-15.html','topics/living/kitchen-16.html'].includes(path) ? 'current.html?scheme=B&view=plan&dims=1#kitchen' : site.plan(room)
   taken.add(key(absolute(primary)))
   for(const a of tools.querySelectorAll('a'))taken.add(key(a.href))
   const local=replace?[...old.querySelectorAll('a[href]')]:[]

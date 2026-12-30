@@ -53,7 +53,7 @@ window.planAtlas = (() => {
   }
   for(const room of rooms){
     const view={all:'home',entry:'entry',utility:'north',kitchen:'north',hall:'hall',dining:'entry',living:'hall',wash:'north'}[room.id]
-    if(view && room.id!=='kitchen')room.links=[['厨房 15 · U 型与一字型','topics/living/kitchen-15.html?view='+(room.id==='all'?'home':room.id==='utility'?'kitchen':'public')],['厨房 13 · 水槽 750 与切配 700','topics/living/kitchen-13.html?v=prep700&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
+    if(view && room.id!=='kitchen')room.links=[['厨房 16 · 餐边柜南端冰箱与北排','topics/living/kitchen-16.html#'+(room.id==='utility'?'north':'bar')],['旧厨房 15 · U 型与一字型','topics/living/kitchen-15.html?view='+(room.id==='all'?'home':room.id==='utility'?'kitchen':'public')],['厨房 13 · 水槽 750 与切配 700','topics/living/kitchen-13.html?v=prep700&view='+(room.id==='all'?'home':'detail')],['厨房 12 · 餐桌北移对照','topics/living/kitchen-12.html?view='+(room.id==='living'||room.id==='hall'?'living':view)],['洗漱台嵌柜与厨房联看','topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess'],['厨房 11 B′ · 北侧一字灶','topics/living/kitchen-11.html?hob=1&view='+(view==='hall'?'entry':view)],...(room.links||[])]
   }
   const byId = Object.fromEntries(rooms.map(room=>[room.id,room]))
   const dimsOn = opt => opt.dims ?? opt.room !== 'all'
@@ -79,7 +79,7 @@ window.planAtlas = (() => {
     const key = opt.room, dims = dimsOn(opt)
     const b = opt.scheme==='B', paired = !!opt.paired
     const alternate = ((b || paired) && ['kitchen','utility','entry','dining'].includes(key)) || (b && key==='basin')
-    const northEnd = b?'L 柱南沿':'餐边柜南端'
+    const northEnd = b?'冰箱南沿':'餐边柜南端'
     const chairName = b?'西南椅':'南座'
     const k=window.coldLine(opt.cold || 'inside')
     const dw=window.diningWall(opt,k)
@@ -357,8 +357,8 @@ window.planAtlas = (() => {
       word(3874,6380,'衣柜',203);word(2070,8620,'飘窗',199)
       if(b){
         word(3752,-1220,'出餐',145);word(4428,-1249,'灶',175);word(5260,-1249,'切配',170);word(6030,-1249,'水槽',166)
-        tag(5060,340,'横台','1398×850',189)
-        word(4560,2580,'餐边柜',157,ink,-90);word(7560,2380,'冰箱',174,ink,-90)
+        tag(5060,244,'横台','1398×650',167)
+        word(4560,1500,'餐边柜',157,ink,-90);word(4660,2755,'冰箱',174,ink,-90)
       }else word(4678,-1274,'出餐',155)
       if(!b){word(4650,k.fridge+425,'冰箱',174);word(6230,127,'水槽',167);word(6233,426+k.bench/2,'万能台',145,ink,k.bench>=600?-90:0)}
       if(bar.short)word(bar.back+225,2130,'咖啡',145)
@@ -371,9 +371,9 @@ window.planAtlas = (() => {
       if(!work)H(4859,couch.front,b?4510:5660,b?4510:5660,couch.clear,231)
       if(!b)tableMeasures(true)
       else if(dims){
-        word(6140,-537,'924',196,red)
+        word(6140,-537,'900',196,red)
         word(6140,161,'口 800',176,red)
-        V(meal.south,couch.top,meal.x,6150,undefined,158)
+        V(meal.south,couch.top,meal.x,5750,undefined,158)
       }
       if(dw.enabled)H(wc[0],wc[2],1080,1080,w(wc),194)
       if(dims){
@@ -384,8 +384,8 @@ window.planAtlas = (() => {
       group('全屋主要量线',['北侧厨房与家政','4368'],['入户门洞 · 暂估','850'],['客餐厅开间','3576'],['客餐厅纵深','7271'],['主卧东西向','4174'],['次卧主体','2400 × 2880'])
       wallGroup()
       if(b){
-        group('北排和横台',['北排','2998 × 650'],['灶前走道',924],['右侧入口目标 · 未扣框',800],['横台','1398 × 850'],['吧位总长 / 腿深','998 / 200'],['清洁柜移至洗漱台','350 × 650'])
-        group('餐厅与客厅',['玄关旁冰箱 · 朝西','850 × '+meal.depth],['柜到冰箱 / 冰箱到琴','30 / 36'],['餐边柜',bar.size],['餐桌 · 北沿固定',meal.length+' × 800'],['桌心距入户线',meal.y],['玄关柜长度',1925],['柜至琴 · 含冰箱',piano.top-1925],['琴至沙发',couch.top-piano.bottom],['电视车 / 沙发中心',west.center+' / '+couch.center],['沙发外宽',couch.width],['东北椅至玄关柜',meal.entryBack],['东椅背至冰箱',meal.fridgeBack],['沙发至帘位 · 净空',couch.balcony-west.curtain],['窗帘盒预留',west.curtain],['至门线 · 含帘盒',couch.balcony],['东南椅至琴凳',meal.benchGap(piano.left,piano.north)],['电视车至沙发',couch.clear])
+        group('北排和横台',['北排','2998 × 650'],['台高暂按',860],['K10 灶面 / 切配','960 / 750'],['洗碗机','切配下'],['灶前走道',900],['右侧入口目标 · 未扣框',800],['横台','1398 × 650'],['吧位总长 / 腿深','998 / 200'],['清洁柜移至洗漱台','350 × 650'])
+        group('餐厅与客厅',['餐边柜南端冰箱 · 朝东','850 × '+meal.depth],['北门至桌南沿',meal.doorGap<0?'加长挡门':meal.doorGap],['餐边柜',bar.size],['餐桌 · 北沿固定',meal.length+' × 800'],['桌心距入户线',meal.y],['玄关柜长度',2075],['柜至琴',piano.top-2075],['琴至沙发',couch.top-piano.bottom],['电视车 / 沙发中心',west.center+' / '+couch.center],['沙发外宽',couch.width],['东北椅至玄关柜',meal.entryBack],['西南椅至冰箱北门',meal.northClear],['沙发至帘位 · 净空',couch.balcony-west.curtain],['窗帘盒预留',west.curtain],['至门线 · 含帘盒',couch.balcony],['东南椅至琴凳',meal.benchGap(piano.left,piano.north)],['电视车至沙发',couch.clear])
         group('卧室和卫浴',['主卧入口柜前',1054],['次卧柜前',gap],['独厕宽度',w(wc)],['双龙头盆可用长度',1200])
       }else group('通行',['冰箱位置',k.outside?'门外试排':'门内优先'],['万能台',k.bench+' × 650'],['餐厅 · '+bar.label,bar.size],meal.folded?['折叠桌面','1200 × 900']:['圆桌直径',1200],['西座 · 柜前留深',bar.gap],['钢琴位置','贴东墙'],['桌边至琴身',piano.toBody],['桌边至琴凳 · '+piano.name,piano.clearance],['沙发 · 宽 × 深',couch.size],['沙发南端至阳台线',couch.balcony],['电视车到沙发',couch.clear],['独厕宽度',w(wc)],['厨房两排柜间','948'],['厨房至家政开口','800'],['玄关满深段','912'],['主卧入口柜前','1054'],['次卧柜前',gap])
       notes=b?window.houseSchemes.differences.all.note+(!piano.lane&&opt.route?'当前组合尚未验证东侧转弯，洄游线画到厨房口为止。':''):(dims?'绿线量家具前沿。餐桌西侧留给一人坐，第二人坐南侧。':'点图中区域查看细节。')+(!piano.lane&&opt.route?'当前琴凳占道，洄游线画到厨房口为止。':'')+'北侧 4368 与早期量线 4261 的端点待复核。'
@@ -555,8 +555,8 @@ window.planAtlas = (() => {
         word(meal.x,meal.y,b?'伸缩桌':meal.folded?'折叠桌':'圆桌',162)
         if(!b)word(meal.x,meal.south+238,'南座',123)
         word(7650,b?3150:3210,'钢琴',144,ink,-90)
-        word(4560,b?2580:2430,'餐边柜',125,ink,-90)
-        if(b){word(7560,2380,'冰箱',141,ink,-90);item(window.fixedDiningB.fridge,'玄关旁冰箱','850 × '+meal.depth)}
+        word(4560,b?1510:2430,'餐边柜',125,ink,-90)
+        if(b){word(4660,2755,'冰箱',141,ink,-90);item(window.fixedDiningB.fridge,'餐边柜南端冰箱','850 × '+meal.depth)}
         group('餐椅与客厅',['桌南沿到沙发 · 纵向',couch.top-meal.south],[b?'南排椅边至沙发 · 纵向':'南座到沙发 · 纵向',couch.top-meal.seats[1][3]],['桌心距入户线',meal.y])
       }else{
         view([4294,3940,7870,7271],[615,375,410,220],150,65)
@@ -581,7 +581,7 @@ window.planAtlas = (() => {
       if(!work&&(!b||tea[1]<6000))word(6180,6880,'南阳台 ↓',134)
       furnitureSpans()
       group('观看与通行',['图上开间','3576'],['电视墙长度','2988'],['电视车图示','1720 × 535'],['车至沙发前沿',couch.clear],[!couch.offset?'电视与沙发中心差':couch.offset<0?'电视车中心偏南':'电视车中心偏北',Math.abs(couch.offset)],['沙发背距',String(couch.gap)],['斗柜面至沙发',couch.front-west.right])
-      group('东墙 · 北至南',['玄关',b?1925:2075],[b?'玄关至钢琴 · 含冰箱':'玄关至钢琴',piano.top-(b?1925:2075)],['钢琴',piano.body],['钢琴位置','贴东墙'],['琴至沙发',couch.top-piano.bottom],['沙发 · 沿墙宽 × 收起深',couch.size],['沙发至帘位 · 净空',couch.balcony-west.curtain],['窗帘盒预留',west.curtain],['至门线 · 含帘盒',couch.balcony])
+      group('东墙 · 北至南',['玄关',2075],['玄关至钢琴',piano.top-2075],['钢琴',piano.body],['钢琴位置','贴东墙'],['琴至沙发',couch.top-piano.bottom],['沙发 · 沿墙宽 × 收起深',couch.size],['沙发至帘位 · 净空',couch.balcony-west.curtain],['窗帘盒预留',west.curtain],['至门线 · 含帘盒',couch.balcony])
       notes=(west.clear?'撤摆件，电视车南移 '+(-west.shift)+'，斗柜南移 350。':west.shift?'车位北移 '+west.shift+'，车头超出墙端 '+west.over+'。':'原车位，柜端至帘位 '+west.spare+'。')+(b?'琴凳居中收好，沙发到帘位净空 '+(couch.balcony-west.curtain)+'，再加帘盒 '+west.curtain+'。':'斗柜只放一列。地毯与圆边几按试摆尺寸，电动脚托和地毯边缘需复核。')+'沙发南端到阳台线 '+couch.balcony+'，去阳台从沙发前走。电视车停好后，中心比沙发'+(couch.offset<0?'偏南 ':'偏北 ')+Math.abs(couch.offset)+'。车至沙发量外沿，实际观影距离取眼睛到屏幕。'+(work?'桌椅占位另量。脚托按外廓试算，机械行程和后仰待核。':'主图移开桌椅量距，电动靠背和脚托展开另核。')
     }
     if(key==='balcony'){
@@ -603,13 +603,13 @@ window.planAtlas = (() => {
       V(3180,m.north,4060)
       V(3180,west.start,4570,4610,west.neck,136)
       const sy=meal.seats[1][3],sx=b?Math.max(4859,meal.seats[1][0]):meal.seats[1][0]
-      if(dims){
+      if(dims&&!b){
         lines+='<path d="M4859 '+west.start+'L'+sx+' '+sy+'" fill="none" stroke="#9b4627" stroke-width="11"/>'
         for(const [x,y] of [[4859,west.start],[sx,sy]])lines+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#9b4627"/>'
         word(b?5240:5253,(west.start+sy)/2,'约 '+west.corner,125,red)
         word(5580,4640,'试走 700',120,pine)
       }
-      if(b&&!opt.desks)word(5130,meal.seats[1][3]+146,'西南椅',102)
+      if(b){if(dims)word(5580,4640,'试走 700',120,pine);word(4560,1580,'餐边柜',111,ink,-90)}
       else if(!b){
         word(meal.x,meal.south+138,'南座',116)
         word(meal.west-280,meal.y+20,'西座',110)
@@ -617,17 +617,17 @@ window.planAtlas = (() => {
       word(meal.x,meal.y-100,b?'伸缩桌':meal.folded?'折叠桌':'圆桌',138)
       if(dims)word(5160,west.clear?4500:west.start+224,west.over>0?'探出 '+west.over:'退入 '+(-west.over),103,red)
       word(4580,west.start+(west.clear?103:180),'电视车',112)
-      group('过道东口',[northEnd+'至车北端',west.neck],[west.over>0?'电视车超出墙端':'电视车退在墙内',Math.abs(west.over)],['车北角至'+chairName+' · 最近',west.corner],['浅绿转弯试走带',700])
+      group('过道东口',[northEnd+'至车北端',west.neck],[west.over>0?'电视车超出墙端':'电视车退在墙内',Math.abs(west.over)],b?['冰箱宽 × 安装总深','850 × '+meal.depth]:['车北角至'+chairName+' · 最近',west.corner],['浅绿转弯试走带',700])
       if(!dw.enabled)H(2520,3760,opt.beams?3270:3050)
       else word(3860,2560,'洗漱台',119,ink,-90)
       word(3085,3530,'过道',152);word(4010,3080,'L 柱',108)
       word(1850,2800,'次卧',119);word(3040,4200,'主卧',115)
-      if(b)word(4610,2755,'留空',117,ink,-90)
+      if(b)word(4650,2755,'冰箱',117,ink,-90)
       else if(!bar.clear)word(4500,bar.short?2365:2680,bar.label,104,ink,-90)
       zone('guest',[1370,2500,2400,4200]);zone('main',[2520,4150,4174,4600])
       group('门口与柱边',['两卧门洞','各 900'],['柱南面至主卧门墙',m.north-3180],!dw.enabled&&['次卧东墙至柱西端','1240'],['主卧入口柜前',m.east-m.west],front!=null&&['次卧门前试排',front])
       group('L 柱与入口',['柱肢图示','600 × 200'],['主卧门洞西侧',m.hinge-m.west],['门洞东侧至柜面',m.east-m.hinge-m.span])
-      notes='柱南面到卧室墙 1103。过道东口从'+northEnd+'量到电视车北端为 '+west.neck+'，转弯处车角到'+chairName+'约 '+west.corner+'。浅绿带按当前椅位、单人试走宽 700 检查，拉椅、搬物另核。'
+      notes=b?'冰箱南沿与 L 柱南沿齐平，至墙端 1103，至电视车北端 '+west.neck+'。试走带宽 700，按冰箱门关闭绘制。':'柱南面到卧室墙 1103。过道东口从'+northEnd+'量到电视车北端为 '+west.neck+'，转弯处车角到'+chairName+'约 '+west.corner+'。浅绿带按当前椅位、单人试走宽 700 检查，拉椅、搬物另核。'
     }
     if(key==='guest'){
       view([0,d.entry?0:dw.enabled?1210:Math.min(ward[1],2380)-60,2400,5380],[300,370,370,355],115,65)
@@ -838,16 +838,17 @@ window.planAtlas = (() => {
       item([7470,0,7870,750],'门边段长 750 · 镜槽','90')
       item([7470,750,7870,1300],'随手台外宽 550 · 净宽','514')
       item([7470,1300,7870,1575],'通高鞋柜外宽 275 · 柜内净宽','239')
-      item([7470,1575,7870,b?1925:2075],b?'挂衣区 · 挂法待核':'长挂区',b?'350 × 400':'500 × 400')
+      item([7470,1575,7870,2075],'长挂区','500 × 400')
       if(!b)item([6558,390,7470,k.end],'通道宽 912 · 相对段长',k.end-390)
     }
     if(key==='hall'){
       item([4324,west.start,4859,4800],'电视车北端至'+northEnd,west.neck)
-      item(meal.seats[1],chairName+'至电视车北角',west.corner)
+      if(b)item(meal.fridge,'冰箱南沿至电视车北端',west.neck)
+      else item(meal.seats[1],chairName+'至电视车北角',west.corner)
     }
     if(key==='dining'){
       if(dw.enabled)item([dw.west,1556,dw.x,2580],'餐边柜后墙厚',dw.thickness)
-      if(!bar.clear)item([bar.back,bar.top,bar.edge,bar.bottom],b?'餐边柜':bar.label+' · 不通顶',bar.size)
+      if(!b&&!bar.clear)item([bar.back,bar.top,bar.edge,bar.bottom],bar.label+' · 不通顶',bar.size)
       item([meal.west,meal.north,meal.east,meal.south],b?'伸缩桌面':meal.folded?'折叠桌面':'圆桌直径',b?meal.length+' × 800':meal.folded?'1200 × 900':1200)
       if(b)meal.seats.forEach((r,i)=>item(r,['西北','西南','东北','东南'][i]+(meal.dining?'席 · 就座':'空椅 · 推入 '+meal.tuck),'450 × 500'))
       else{
@@ -1001,7 +1002,7 @@ window.planAtlas = (() => {
     if(opt.scheme==='B' && window.houseSchemes.sources[room.id]){
       id('alignLink').hidden=id('towerLink').hidden=true
       routeLink.href=window.houseSchemes.sources[room.id]
-      routeLink.textContent=(['wash','basin'].includes(room.id)?'清洁柜与台盆试排':'厨房 15 · 联看')+' ↗'
+      routeLink.textContent=(['wash','basin'].includes(room.id)?'清洁柜与台盆试排':['all','kitchen'].includes(room.id)?'厨房 16 · 联看':room.id==='utility'?'厨房 15 · 原墙复核':'旧案 · 琴与餐桌')+' ↗'
       if(['all','wash','living','hall'].includes(room.id))id('readout').textContent=data.notes+(on&&['all','wash'].includes(room.id)?' 洗烘柜前原墙位余 804，拟建墙位 924。移墙未定。':'')
     }
     if(!on){

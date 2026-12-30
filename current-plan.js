@@ -54,21 +54,21 @@ const currentBuffet400=typeof document!=='undefined' && !!document.currentScript
 // 全屋 B 固定北端，旧专题按原记录展示。
 window.diningSizeB=(length=1200,model=700)=>{
  const live=!!window.liveDiningB, depth=live&&[600,650,700].includes(+model)?+model:live?700:600
- const extended=Number(length)===1600,x=live?5760:5600,r=extended?800:600,y=live?1500+r:3500-r,half=400,flat=r-50
+ const extended=Number(length)===1600,x=live?5760:5600,r=extended?800:600,y=live?1056+r:3500-r,half=400,flat=r-50
  const west=x-half,east=x+half,north=y-r,south=y+r
  const inset=live?350:300
- const chairs=t=>[west-500+t,east-t].flatMap((l,i)=>(live?[1850,2350]:[2750,3250]).map(c=>[l,c-225,l+500,c+225]))
+ const chairs=t=>[west-500+t,east-t].flatMap((l,i)=>(live?[north+350,north+850]:[2750,3250]).map(c=>[l,c-225,l+500,c+225]))
  function distance(a,b){
    const px=Math.min(east-50,Math.max(west+50,a)),py=Math.min(south-50,Math.max(north+50,b))
    const dx=a-px,dy=b-py,len=Math.hypot(dx,dy)||1
    return {mm:Math.round(len-50),from:[px+50*dx/len,py+50*dy/len],to:[a,b]}
  }
- const fridge=live?[7870-depth,1955,7870,2805]:[7270,2105,7870,2955],pianoY=live?2841:fridge[3]+30,sofaY=pianoY+1550+30
+ const fridge=live?[4360,2330,4360+depth,3180]:[7270,2105,7870,2955],pianoY=live?2841:fridge[3]+30,sofaY=pianoY+1550+30
  function door(side,degrees){
-   const top=side==='north',hy=fridge[top?1:3],hx=fridge[0]
+   const top=side==='north',hy=fridge[top?1:3],hx=fridge[live?2:0]
    const [tx,ty]=distance(hx,hy).from
    const at=degrees??Math.atan2(Math.abs(hx-tx),Math.max(0,(ty-hy)*(top?1:-1)))*180/Math.PI
-   const rad=at*Math.PI/180,vx=-Math.sin(rad),vy=(top?1:-1)*Math.cos(rad)
+   const rad=at*Math.PI/180,vx=(live?1:-1)*Math.sin(rad),vy=(top?1:-1)*Math.cos(rad)
    const tip=[hx+425*vx,hy+425*vy]
    // 离桌最近点可能在门扇中段，求门扇和折桌封闭凸外廓间的最短距离。
    const point=l=>distance(hx+l*vx,hy+l*vy)
@@ -87,20 +87,26 @@ window.diningSizeB=(length=1200,model=700)=>{
    return {...a,from,mm:Math.round(Math.hypot(a.tip[0]-from[0],a.tip[1]-from[1]))}
  }
  const room={x,y,r,extended,length:r*2,west,east,north,south,folded:true,fixed:true,distance}
- const gaps={span:north-850,toEntry:distance(7470,live?1925:2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
-   fridge:distance(fridge[0],Math.min(fridge[3],y)).mm,entry:live?810:Math.round(Math.hypot(7470-chairs(0)[2][2],chairs(0)[2][1]-2075)),piano:distance(7220,pianoY).mm,
+ const gaps={span:north-(live?626:850),toEntry:distance(7470,2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
+   fridge:distance(fridge[live?2:0],Math.max(fridge[1],Math.min(fridge[3],y))).mm,entry:live?810:Math.round(Math.hypot(7470-chairs(0)[2][2],chairs(0)[2][1]-2075)),piano:distance(7220,pianoY).mm,
    straight:Math.round(2*flat),overNorth:0,overSouth:0}
- const scenes={daily:[870,'餐桌四人'],bar:[1100,'吧台两人'],...(live?{both:[1100,'吧二＋桌四']}:{}),pull:[1200,'后退 100'],empty:[870,'全部收好']}
+ const scenes=live?{daily:[646,'餐桌四人'],bar:[831,'吧台两人'],both:[831,'吧二＋桌四'],pull:[931,'后退 100'],empty:[646,'全部收好']}:{daily:[870,'餐桌四人'],bar:[1100,'吧台两人'],pull:[1200,'后退 100'],empty:[870,'全部收好']}
  function use(scene=live?'both':'daily',insertion=inset){
    const mode=Object.hasOwn(scenes,scene)?scene:'daily'
-   const [sy,label]=scenes[mode],stowed=sy===870
+   const [sy,label]=scenes[mode],stowed=sy===(live?646:870)
    const dining=mode==='daily'||live&&(mode==='both'||mode==='pull'),tuck=dining?0:Math.min(350,Math.max(0,Number(insertion)||0))
-   const end=sy+(stowed?200:250),seats=chairs(tuck),[nw,,ne,se]=seats
+   const end=sy+(live||stowed?200:250),seats=chairs(tuck),[nw,,ne,se]=seats
    if(live){
      const benchGap=(a,b)=>Math.round(Math.hypot(Math.max(0,a-se[2]),Math.max(0,b-se[3])))
-     const northClear=sweepSeat('north',ne).mm,southClear=sweepSeat('south',se).mm
-     return {sy,label,stowed,dining,tuck,end,seats,benchGap,westBack:nw[0]-4760,fridgeBack:fridge[0]-se[2],entryBack:7470-ne[2],
-       barDepth:end-850,exposed:500-tuck,chair:north-end,foot:north-sy-200,table:north-end,sofa:sofaY-se[3],
+     // 西南椅始终在北铰点以北，桌南沿另算。南扇的最高点在合门中缝。
+     const sw=seats[1],dx=Math.max(0,sw[0]-fridge[2])
+     const northClear=Math.round(Math.hypot(Math.max(0,dx-425),fridge[1]-sw[3]))
+     const southClear=Math.round(Math.hypot(dx,fridge[3]-sw[3])-425)
+     const doorGap=fridge[1]-south
+     const barText=north<end?'吧位与桌重叠 '+(end-north):(stowed?'收凳':'人背')+'距桌 '+(north-end)
+     const doorText=doorGap<0?'加长后挡北门，桌南沿越过铰线 '+(-doorGap):'北门开到 90°，纵向距桌南沿 '+doorGap
+     return {sy,label,stowed,dining,tuck,end,seats,benchGap,westBack:nw[0]-4760,doorGap,barText,doorText,fridgeBack:fridge[1]-sw[3],entryBack:7470-ne[2],
+       barDepth:end-626,exposed:500-tuck,chair:north-end,foot:north-sy-200,table:north-end,sofa:sofaY-se[3],
        northClear,southClear,depth,fridge,pianoBack:Math.round(Math.hypot(7220-se[2],pianoY-se[3]))}
    }
    const nearNorth=sweepSeat('north',ne),nearSouth=sweepSeat('south',ne),southEast=sweepSeat('south',se)
@@ -162,7 +168,7 @@ window.pianoFit = (opt={}) => {
 window.drinkStation = (cold,variant,wall,opt={}) => {
   const key=!cold.outside && ['short','clear'].includes(variant) ? variant : 'long'
   const short=key==='short', clear=key==='clear'
-  const depth=short?450:clear?0:currentBuffet400?400:300, length=opt.scheme==='B'&&window.liveDiningB?2330:opt.scheme==='B'?1200:short?900:clear?0:cold.side
+  const depth=short?450:clear?0:currentBuffet400?400:300, length=opt.scheme==='B'&&window.liveDiningB?1704:opt.scheme==='B'?1200:short?900:clear?0:cold.side
   const top=opt.scheme==='B'?window.houseSchemes.layout.buffet[1]:cold.sideTop, bottom=top+length, back=short && wall ? wall.x:4360, edge=back+depth
   const t=window.mealFit(opt),near=t.distance(edge,Math.min(bottom,Math.max(t.y,top)))
   return {key,short,clear,top,bottom,edge,back,length,depth,chair:t.seats[0][0]-edge,gap:near.mm,
@@ -329,14 +335,14 @@ window.drawCurrentPlan = function(options={}){
  else{
  // 全屋与厨房现行图采用第四版，旧专题保留原分段。
  const entry4=currentBuffet400||options.entry4
- path("M7700 0V140L7470 390V"+(branch?1925:entry4?2075:2350)+"H7870V0Z",line,12,wood)
+ path("M7700 0V140L7470 390V"+(branch||entry4?2075:2350)+"H7870V0Z",line,12,wood)
  path("M7700 0V140L7470 390V660H7870V0Z",line,8,pale)
  box(7670,185,80,390,wood,0,line,6)
  box(7715,12,130,106,wood,0,line,5)
  if(entry4)box(7470,1300,400,275,teal,0,line,8)
  else box(7470,1650,400,200,pale,0,line,8)
  box(7470,660,400,90,teal,0,line,8)
- box(7470,entry4?1575:1850,400,branch?350:500,pale,0,line,8)
+ box(7470,entry4?1575:1850,400,500,pale,0,line,8)
  }
  // 卫浴与柜前
  if(alt){
@@ -552,10 +558,10 @@ window.drawCurrentPlan = function(options={}){
  }
  const meal=window.mealFit(options),piano=window.pianoFit(options)
  if(branch && ['dining','entry'].includes(options.room) && options.dims!==false){
-  const x=meal.fridge[0],tip=x-425
-  for(const [name,hinge,sense] of [['north',1955,1],['south',2805,0]]){
+  const x=meal.fridge[2],tip=x+425
+  for(const [name,hinge,sense] of [['north',meal.fridge[1],0],['south',meal.fridge[3],1]]){
     s+='<g data-sweep="'+name+'">'
-    path('M'+x+' 2380A425 425 0 0 '+sense+' '+tip+' '+hinge+'H'+x+'Z','#a64729',11,'#e59a592e','30 17')
+    path('M'+x+' 2755A425 425 0 0 '+sense+' '+tip+' '+hinge+'H'+x+'Z','#a64729',11,'#e59a592e','30 17')
     path('M'+x+' '+hinge+'H'+tip,'#a64729',17)
     s+='</g>'
   }
@@ -596,6 +602,13 @@ window.drawCurrentPlan = function(options={}){
    s+='<g transform="scale('+dir+' 1) translate(450 0)"><g class="table-leaf" transform="scale('+(meal.folded?0:1)+' 1)"><path d="M0 '+(-q)+' A600 600 0 0 1 0 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/></g></g>'
  }
  s+='</g></g>'
+ }
+ if(branch && options.dims!==false && ['dining','entry'].includes(options.room)){
+   if(meal.doorGap<0){
+     const x=meal.fridge[2],dy=Math.sqrt(425**2-(meal.west-x)**2)
+     path('M5360 2330H'+(x+425)+'A425 425 0 0 1 5360 '+(2330+dy)+'Z','#b74221',9,'#e36848ad')
+   }
+   if(meal.chair<0)box(5360,meal.north,349,-meal.chair,'#b74221')
  }
  if(meal.fixed&&!meal.dining){
    for(const [i,[l,t,r,b]] of meal.seats.entries()){
