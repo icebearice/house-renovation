@@ -6,6 +6,7 @@ window.homeStatus = {
   focus: "living",
   preview: "65S",
   changes: [
+    ["entry","冰箱放到玄关旁，琴和沙发南移 605","B 案分支。餐桌不动，东侧从约 613 增至 650，冰箱开门最近约 229，沙发到帘线余 106。另看固定桌位西移的取舍。","topics/living/fridge-east.html?v=east605"],
     ["entry","玄关柜缩至 2075，通高一列放鞋","门边留 750，随手台 550，通高鞋柜 275，长挂 500。钢琴原位不动，柜尾到琴 A 留 425，B 留 305。","topics/living/foyer-04.html?v=shoe275"],
     ["dining","B · 餐桌北移 400，吧台分时用","桌心固定在（6020，2200）。餐桌四人时收好吧凳，坐吧台前将四把空椅推入 300。人背到西北椅 200，后退 100 还余 100。","current.html?scheme=B&view=plan&dims=1&scene=bar#dining"],
     ["kitchen","空椅推多深，冰箱能开到哪？","推入 200 时，吧台退凳 100 就会贴椅。试拖动餐椅和冰箱北门。北扇到桌最近约 48，门厚、拉手与取物站位待核。","topics/living/kitchen-15.html?v=shoe275&scene=pull#daily"],
@@ -70,7 +71,7 @@ window.homeStatus = {
      trial:"总长从 2350 收至 2075，满深 400。去掉独立挂袋格。随手台外宽 550，台下仍放鞋。旁边 275 通高鞋柜从底到顶试排 12 层，每层一双。",
      next:"通高列扣两侧各 18 后净宽 239。带一双最宽的鞋试放，核鞋高、鞋底长度、铰链占位和取鞋高度。柜高 2400、台高 1050 仍是试排。",
      note:"钢琴和餐桌原位不动。柜尾到琴 A 留 425，B 留 305，桌边到琴身的通道宽度不变。旧专题保留原柜型对照。",
-     links:[["玄关新立面与鞋宽试排","topics/living/foyer-04.html?v=shoe275"],["玄关两页图册","topics/living/foyer-04.pdf?v=shoe275"],["南移 250 · 全屋对照","topics/living/east.html?v=rack65"],["玄关六案 · 分层试排","topics/living/foyer.html?v=f3"],["八页对比图册","topics/living/foyer.pdf?v=f3"],["第二版 · 同格换鞋","topics/living/foyer-02.html"],["前版分列五案","topics/living/foyer-01.html"],["早期柜底对照","topics/living/shoes.html"],["厨房动线","topics/living/kitchen.html?v=sofa2p6"]]},
+     links:[["B 分支 · 柜旁试放冰箱","topics/living/fridge-east.html?v=east605"],["玄关新立面与鞋宽试排","topics/living/foyer-04.html?v=shoe275"],["玄关两页图册","topics/living/foyer-04.pdf?v=shoe275"],["南移 250 · 全屋对照","topics/living/east.html?v=rack65"],["玄关六案 · 分层试排","topics/living/foyer.html?v=f3"],["八页对比图册","topics/living/foyer.pdf?v=f3"],["第二版 · 同格换鞋","topics/living/foyer-02.html"],["前版分列五案","topics/living/foyer-01.html"],["早期柜底对照","topics/living/shoes.html"],["厨房动线","topics/living/kitchen.html?v=sofa2p6"]]},
     {id:"kitchen",name:"厨房与家政",title:"冰箱暂留门内 · 保留整段万能台",
      keep:"保留北侧洄游和两道入口隔断，隔断位置待核。冰箱取菜后放到万能台，逆时针洗、切、炒，在灶左出餐。水槽允许露出一部分，入户墙不延长。",
      trial:"A 保留厨房 06 的东排、门内冰箱和纵台。高低台暂定东侧含东北角高 860，灶台与灶左出餐台高 800。东排深 650，切配 600、单槽含边框长 750、前后宽 480、万能台长 1030。台端和冰箱齐平，距入户线 1456。槽柜暂宽 850。家政口建议不装翻板，北台灶左 619 × 650 盛盘。860 灶面左移 50，两排柜间 948，入口预留 868。西侧 730 × 600 改通顶电器柜，试排下层消毒柜、中层微烤一体机。洗碗机试排在切配台下，冰箱暂留 850 × 600。餐边柜选成品，不通顶。门内版沿用 1500 × 400 餐边柜。",

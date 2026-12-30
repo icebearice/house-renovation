@@ -42,6 +42,7 @@ window.designDirectory = (() => {
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
     ['B · 分时用餐与冰箱开门','kitchen-15.html?v=shoe275#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 6020 2200 180 300 200 100 48 41 468 冰箱 门扇'],
+    ['B 分支 · 冰箱换边与餐桌位置','fridge-east.html?v=east605#door',true,'冰箱门 玄关 钢琴 沙发 650 900 过道 取物'],
     ['B · 柜尾到琴 305，琴到沙发 30','kitchen-15.html?v=shoe275#livingB',null,'摆件 斗柜 沙发 电视车'],
     ['两只成品柜与双人横台','kitchen-15.html?v=shoe275#pair',null,'吧台 不锈钢 1148 998 450 250 400 1000'],
     ['起居与三餐 · 客餐厨试摆','index.html','topics/living/guide.pdf','客厅 钢琴 沙发 绿植 餐厅 家具'],
@@ -63,6 +64,7 @@ window.designDirectory = (() => {
     ['整桌从客厅推入次卧','desk-route.html',null,'移动 搬运 转角 过道']
   ])
   group('entry','玄关与收纳','entry','从门口的挂衣、换鞋和放包开始，比较柜体分列与东墙长度。',[
+    ['B 分支 · 玄关旁放冰箱','fridge-east.html',null,'入户 长挂 餐桌 东侧 过道 650 钢琴 沙发 窗帘 106 电视车 605 开门 229 900','独立试排'],
     ['玄关柜 2075 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 柜尾 305 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
     ['玄关六案 · 背板与随手台','foyer.html',true,'衣架 挂包 雨伞 换鞋凳','旧案'],
     ['鞋柜容量与抽屉','shoes.html',true,'层板 靴子'],

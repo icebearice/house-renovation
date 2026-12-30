@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=shoe275"></script><script defer src="reading.js?v=shoe275"></script>
+<script defer src="directory.js?v=east605"></script><script defer src="reading.js?v=shoe275"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=shoe275">
-<script src="home-trials.js?v=shoe275"></script><script src="current-data.js?v=shoe275"></script><script data-buffet400 src="current-plan.js?v=shoe275"></script>
+<script src="home-trials.js?v=shoe275"></script><script src="current-data.js?v=east605"></script><script data-buffet400 src="current-plan.js?v=shoe275"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -104,7 +104,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
     <a data-scheme="compare" href="?scheme=compare"><svg aria-hidden="true" viewBox="0 0 22 20"><path d="M9 3H2V17H9ZM13 3H20V17H13Z"/></svg>同尺对照</a>
   </nav>
   <label class="roomSelect"><span>看空间</span><select id="roomPick" aria-label="切换空间"></select></label>
-  <a class="schemeBook" href="schemes.pdf?v=shoe275">全屋对照图册 ↓</a>
+  <a class="schemeBook" href="schemes.pdf?v=east605">全屋对照图册 ↓</a>
 </div>
 <div class="layout">
 <div id="drawing">
@@ -238,6 +238,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <p class="auditA"><strong>客餐厅 · A</strong>电视墙沿用原户型图的 2988，实际墙长及完成面待复尺。电视侧一列叠放两只。沙发旁试放直径 350 圆几，地毯试铺 1600 × 2400。叠放条件和折叠门活动范围待核。按圆桌定位和东墙琴位试排。圆桌直径 1200，桌心距入户北墙 2880，距东墙 1910。柜门关闭，西、南两侧各计一人就座。图上的洄游线只表示路径。</p>
 <p class="auditB"><strong>厨房与餐厅 · B</strong>北排 2998，横台 1398 × 850，北沿齐拟建墙。两只成品柜试拼，北段 450 × 250、南段 1000 × 400。露出 1148，两席按 998 分。桌心固定在（6020，2200），南北各两席。四人吃饭收吧凳，两人坐吧台先把空餐椅推入 300。冰箱北扇到桌最近约 48，门厚、拉手和桌下空间待核。<a href="topics/living/kitchen-15.html?v=shoe275#daily">试推餐椅和开冰箱 ↗</a></p>
 <p><strong>玄关 · A / B</strong>柜长 2075，随手台 550，通高鞋柜 275。柜尾到琴 A 留 425，B 留 305。<a href="topics/living/foyer-04.html?v=shoe275">看立面与层板 ↗</a></p>
+<p class="auditB"><strong>玄关旁冰箱 · B 分支</strong>试把冰箱放在玄关柜和钢琴之间，钢琴及沙发南移 605。原桌位关门余 650，沙发到帘线 106。全屋主图保留西侧冰箱。<a href="topics/living/fridge-east.html?v=east605">看同尺对照 ↗</a></p>
 <p class="auditB"><strong>客厅 · B</strong>琴到沙发留 30，沙发与地毯北移 240。电视车中心与沙发中心错开 3。帘位按 200 试算，斗柜南侧距帘位余 438，试放底座 240 的细高摆件。<a href="topics/living/kitchen-15.html?v=shoe275#livingB">联看东墙间隙 ↗</a></p>
 <p><strong>外轮廓</strong>北侧厨房连家政区在图上为 4368，旧实测 4261。南阳台暂用 1172，另有 1326 的记录。两处的量线端点都需复核。图中没有完整标注梁、管井和设备安装余量，不能据此下单施工。</p></details>
 <p class="logLink"><a href="index.html#updates">查看全部设计进展 →</a></p>
@@ -251,7 +252,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <script src="scheme-drawings.js?v=shoe275"></script>
 <script src="atlas.js?v=shoe275"></script>
 <script src="reader.js?v=shoe275"></script>
-<script src="scheme-view.js?v=shoe275"></script>
+<script src="scheme-view.js?v=east605"></script>
 <script>
 const {preview,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -298,6 +299,10 @@ function readingList(r) {
  const area=({all:'whole',entry:'entry',utility:'kitchen',kitchen:'kitchen',living:'living',balcony:'living',dining:'living',guest:'guest',hall:'whole',main:'main'})[r.id]||'wash'
  const links=[]
  if(['entry','all','dining','living'].includes(r.id))links.push(['玄关柜 2075 · 立面与鞋层',houseSchemes.sources.entry+'&scheme='+(opts.scheme==='A'?'A':'B')])
+ if(['all','kitchen','entry','dining','living','balcony'].includes(r.id)&&opts.scheme!=='A'){
+   const east='topics/living/fridge-east.html?v=east605'
+   links.push(['B 分支 · 玄关柜旁放冰箱',east+(['living','balcony'].includes(r.id)?'#living':['dining','kitchen'].includes(r.id)?'#door':'#overview')])
+ }
  if(r.id==='entry')links.push(['试放一双鞋',houseSchemes.sources.entry+'#fit'],['玄关两页图册','topics/living/foyer-04.pdf?v=shoe275'])
  const cart='robe-cart.html?scheme='+(opts.scheme==='A'?'A':'B')
  if(['all','guest','wash','change','shower','hall','utility','toilet'].includes(r.id))links.push(['单幅 L 形帘与次卧门前',cart+'#track'])
