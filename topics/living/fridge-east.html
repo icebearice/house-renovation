@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>冰箱放到玄关旁｜居所志</title>
 <meta name="description" content="B 案独立试排，沿墙排入 850 宽冰箱。对比钢琴、沙发、餐桌与窗帘，试开门扇。">
-<script defer src="../../directory.js?v=ns5550"></script><script defer src="../../reading.js?v=hub1"></script>
+<script defer src="../../directory.js?v=extend16"></script><script defer src="../../reading.js?v=hub1"></script>
 <style>*{box-sizing:border-box}
 :root{--paper:#f7f4ec;--line:#d9d5c8;--ink:#173e35;--accent:#a24323;--teal:#106450;--sheet:#fffcf5}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.63 system-ui,-apple-system,"PingFang SC",sans-serif}
@@ -82,20 +82,20 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
 .bottomrow p{margin:4px 0;font-size:17px}.bottomrow h3{font-size:19px;color:var(--accent)}
 </style></head>
 <body>
-<header><a href="../../index.html">居所志</a><a href="../../current.html?v=ns5550&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B</a><a href="fridge-east.pdf?v=ns5550" download>图册 ↓</a></header>
+<header><a href="../../index.html">居所志</a><a href="../../current.html?v=extend16&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B</a><a href="fridge-east.pdf?v=extend16" download>图册 ↓</a></header>
 <main>
   <section class="hero" id="overview">
     <div class="top"><div><small>客餐厅　/　全屋 B　 ·　当前试排</small>
     <h1>冰箱放得下，过道宽了多少？</h1></div>
-    <nav><a href="#door">试开冰箱</a><a href="#living">核对沙发</a><a href="fridge-east.pdf?v=ns5550">图册 ↓</a></nav></div>
-    <p class="intro">钢琴、沙发一起往阳台移 605。竖排桌心向西 470、向南 800，四席时椅背到冰箱 770，到钢琴 720。</p>
+    <nav><a href="#door">试开冰箱</a><a href="#living">核对沙发</a><a href="fridge-east.pdf?v=extend16">图册 ↓</a></nav></div>
+    <p class="intro">钢琴、沙发一起往阳台移 605。默认 1200 × 800，可伸至 1600，四席时椅背到冰箱 770，到钢琴 720。</p>
     <div class="sheetBody" id="compare"></div>
     <div class="foot"><span>上北下南　 /　 单位 mm　 /　 家具外廓试排</span><a href="#door">放大看冰箱与餐桌 ↓</a></div>
   </section>
   <section id="door">
     <small>01　/　餐桌固定，椅子收放</small>
     <h2>开门拿东西，身后还剩多少？</h2>
-    <p>折桌 900 × 1200，默认长边南北向，东西各坐两人。切换用餐和吧台时桌心始终不动。</p>
+    <p>伸缩桌 1200 × 800，可加长到 1600，默认长边南北向，东西各坐两人。切换用餐和吧台时桌心始终不动。</p>
     <div class="grid">
       <figure><div class="fighead"><b id="title">冰箱朝西</b><button type="button" id="enlarge">放大 ↗</button></div><div id="detail"></div><figcaption id="caption"></figcaption></figure>
       <div class="settings">
@@ -124,22 +124,21 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
     <div class="notes"><article><h3>柜边有一道 200 的错台</h3><p>玄关柜满深 400，冰箱含门先按 600，正面多出 200。钢琴深 650，再多 50。入户看得到冰箱侧面，若加端板，要从沿墙余量里再扣。</p></article>
     <article><h3>先核冰箱安装图</h3><p>两侧各 30 仅作试排。核对散热、插座、门铰外扩、超过 90° 取抽屉、把手和琴侧间距。冰箱背后的预留也会吃掉通道。</p></article>
     <article><h3>全屋 B 采用东侧机位</h3><p>餐桌固定竖排，东西各两席。A 的冰箱仍在厨房内。</p>
-    <a href="../../current.html?v=ns5550&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B ↗</a>　<a href="foyer-04.html?v=ns5550">玄关立面 ↗</a>　<a href="kitchen-15.html?v=ns5550#daily">原冰箱 ↗</a></article></div>
+    <a href="../../current.html?v=extend16&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B ↗</a>　<a href="foyer-04.html?v=extend16">玄关立面 ↗</a>　<a href="kitchen-15.html?v=extend16#daily">原冰箱 ↗</a></article></div>
   </section>
 </main><dialog id="zoom"><form method="dialog"><button>关闭 ×</button></form><div id="large"></div></dialog>
 <div id="print"></div>
 <script>// 毫米，左上为北，y0 在入户线。全屋 B 固定南北向桌位。
 const eastFit=(options={})=>{
  const {cos,sin,PI,atan2,hypot,round,min,max}=Math
- const moved=true,x=5550,y=3000,depth=options.depth||600
+ const moved=true,x=5600,y=2900,depth=options.depth||600
  const inset=options.seam??30,hinge=7870-depth,top=2075+inset,end=top+850
  const piano=end+inset,sofa=piano+1580,bottom=sofa+2400,mid=sofa+1200
  const tuck=options.bar?300:0
- const seats=[4600+tuck,6000-tuck].flatMap(l=>[2525,3025].map(t=>[l,t,l+500,t+450]))
+ const seats=[4700+tuck,6000-tuck].flatMap(l=>[2525,3025].map(t=>[l,t,l+500,t+450]))
  const edge=(a,b)=>{
-   const flat=Math.sqrt(600**2-450**2),dy=b-y
-   const u=6000,v=y+min(flat,max(-flat,dy))
-   return {from:[u,v],to:[a,b],mm:round(hypot(a-u,b-v))}
+   const px=5950,py=min(3450,max(2350,b)),l=hypot(a-px,b-py)
+   return {from:[px+50*(a-px)/l,py+50*(b-py)/l],to:[a,b],mm:round(l-50)}
  }
  const angle=options.angle||0
  const door=(north,at)=>{
@@ -209,9 +208,8 @@ const eastPlan=(f,detail='full')=>{
    s+=R(u,v,500,450,'#d0ddd5','#6c9487',73,10)+R(u+60,v+40,379,370,'#759a8b',ink,88)
    s+=R(u+(i<2?15:420),v+26,65,398,ink,ink,20,5)
  }
- const flat=Math.sqrt(600**2-450**2)
- s+=P('M5100 '+(y-flat)+'A600 600 0 0 1 6000 '+(y-flat)+'V'+(y+flat)+'A600 600 0 0 1 5100 '+(y+flat)+'Z','#985735',12,'','#efc99e')
- s+=T(x,y-90,bar?'收椅 300':'餐桌四人',143)+T(x,y+113,'900 × 1200',116)
+ s+=R(5200,2300,800,1200,'#efc99e','#985735',50,12)
+ s+=T(x,y-90,bar?'收椅 300':'餐桌四人',143)+T(x,y+113,'1200 × 800',116)
  {
    const back=seats[2][2]
    if(angle)s+=D(door,copper,110,0,-116)
@@ -255,7 +253,7 @@ const eastPlan=(f,detail='full')=>{
 const $=id=>document.getElementById(id)
 const url=new URL(location.href)
 const root='https://icebearice.github.io/house-renovation/'
-const base=root+'topics/living/fridge-east.html?v=ns5550'
+const base=root+'topics/living/fridge-east.html?v=extend16'
 const choice=(key,values,initial)=>url.searchParams.has(key)&&values.includes(Number(url.searchParams.get(key)))?Number(url.searchParams.get(key)):initial
 const state={depth:choice('depth',[600,650,700],600),bar:choice('bar',[0,1],0),seam:choice('seam',[0,30,50],30),work:choice('work',[0,1],0),angle:choice('angle',Array.from({length:91},(_,i)=>i),90)}
 const fig=(t,k,f,txt,view='full')=>'<figure'+(f.moved?' class="new"':'')+'><div class="fighead"><b>'+t+'</b><span>'+k+'</span></div>'+eastPlan(f,view)+'<figcaption>'+txt+'</figcaption></figure>'
@@ -274,7 +272,7 @@ function refresh(){
  $('degrees').textContent=state.angle+'°'
  $('title').textContent='南北竖排'+'　/　'+(state.angle?state.angle+'°':'关门')
  $('detail').innerHTML=eastPlan(f,'north')
- $('caption').textContent='桌心（'+f.x+'，'+f.y+'）　·　桌沿到琴身约 '+f.key.mm+'　·　桌北端到吧台 '+1550
+ $('caption').textContent='桌心（'+f.x+'，'+f.y+'）　·　桌沿到琴身约 '+f.key.mm+'　·　桌北端到吧台 '+1450
  const live=state.angle?f.door.mm:f.body.mm
  $('result').innerHTML=rows([[(state.angle?'此刻北门扇':'关门时冰箱正面')+'到桌沿','<strong>'+live+' mm</strong>'],['北门转动全程最近',f.near.mm+' mm'],['南门至东北椅',f.toSeat+' mm'],['椅背至冰箱 / 琴身',(f.hinge-f.seats[2][2])+' / '+(7220-f.seats[2][2])+' mm']])+
  '<p>北扇开至约 '+f.hit.toFixed(1)+'° 时最靠近桌沿。西侧椅背距柱面 '+(f.seats[0][0]-4360)+'。开门取物时暂停通行。</p>'
@@ -319,11 +317,11 @@ refresh()
 function page(id,title,lead,inside,foot,href){
  return '<div class="page"><div class="bar"><b>居所志　/　客餐厅</b><span>B 案试排　 ·　 玄关旁冰箱　 /　 0'+id+'　</span></div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+inside+'<div class="foot"><span>'+foot+'</span><a href="'+base+href+'">在线试排 ↗</a></div></div>'
 }
-$('print').innerHTML=page(1,'冰箱移到玄关旁，钢琴和沙发南移 605','折桌长边沿南北，桌心固定在（5550，3000），四人分坐东西两侧。','<div class="sheetBody">'+compare+'</div>','上北下南　 /　 单位 mm　 /　 平面试排，切换座位时不挪桌。','#overview')+
+$('print').innerHTML=page(1,'冰箱移到玄关旁，钢琴和沙发南移 605','伸缩桌长边沿南北，桌心固定在（5600，2900），四人分坐东西两侧。','<div class="sheetBody">'+compare+'</div>','上北下南　 /　 单位 mm　 /　 平面试排，切换座位时不挪桌。','#overview')+
  page(2,'开门时，哪里最窄？','机身含门暂按深 600，两扇各 425。红线量北门到桌沿，竖排图另量南门到椅背。每个方案的桌位都固定。','<div class="sheetBody focus">'+
- fig('全屋 B · 当前竖排','桌心（5550，3000）',eastFit({angle:90}),'北扇到桌沿约 981，南扇至东北椅约 345。关门后至椅背 770。','north')+
- fig('吧台两人 · 收椅','桌心（5550，3000）',eastFit({angle:90,bar:1}),'南扇至东北椅约 645，关门至椅背 1070。','north')+
- '</div><div class="bottomrow">'+note('西侧留给餐椅','竖排西椅距柱面 240、北椅到厚柜南端 225，需侧身进出。')+
+ fig('全屋 B · 当前竖排','桌心（5600，2900）',eastFit({angle:90}),'北扇到桌沿约 878，南扇至东北椅约 345。关门后至椅背 770。','north')+
+ fig('吧台两人 · 收椅','桌心（5600，2900）',eastFit({angle:90,bar:1}),'南扇至东北椅约 645，关门至椅背 1070。','north')+
+ '</div><div class="bottomrow">'+note('西侧留给餐椅','竖排西椅距柱面 340、北椅到厚柜南端 225，需侧身进出。')+
  note('冰箱开门需实测','竖排时，南门到收好的东北餐椅约 645。开门后还要给人留位。机身突出、铰链、散热和把手都要按实物复核。')+
  note('客厅桌位也有代价','试排书桌留原位时，南脚托伸出 800 会压桌 700 × 495。若将电视车和斗柜一起向南对齐沙发，斗柜会越过帘线 164。')+'</div>','上北下南　 /　 单位 mm　 /　 四人吃饭收吧凳。坐吧台时四把空椅推入 300。','#door')
 </script></body></html>

@@ -45,21 +45,15 @@ window.sofaFit=(opt={})=>{
 // Only enable the deeper buffet in the live overview. Keep archive coordinates intact.
 const currentBuffet400=typeof document!=='undefined' && !!document.currentScript?.hasAttribute('data-buffet400')
 // 厨房 15 与全屋 B 共用一个固定桌心。分时坐人，四把椅子只沿各自直线推拉。
-window.fixedDiningB=(()=>{
- const x=5550,y=3000,r=600,half=450,flat=Math.sqrt(r*r-half*half)
+window.diningSizeB=(length=1200)=>{
+ const extended=Number(length)===1600,x=5600,y=extended?2700:2900,r=extended?800:600,half=400,flat=r-50
  const west=x-half,east=x+half,north=y-r,south=y+r
  const inset=300
- // 西北、西南、东北、东南。椅背朝外，东西各二，桌心不随场景变化。
- const chairs=t=>[west-500+t,east-t].flatMap(l=>[y-250,y+250].map(c=>[l,c-225,l+500,c+225]))
+ const chairs=t=>[west-500+t,east-t].flatMap(l=>[2750,3250].map(c=>[l,c-225,l+500,c+225]))
  function distance(a,b){
-   const dx=a-x,dy=b-y,len=Math.hypot(dx,dy)
-   const inside=len<r&&Math.abs(dx)<half
-   let px=len?r*dx/len:half,py=len?r*dy/len:0
-   if(Math.abs(px)>half||inside&&half-Math.abs(dx)<r-len){
-     py=Math.min(flat,Math.max(-flat,dy))
-     px=(dx<0?-1:1)*half
-   }
-   return {mm:Math.round((inside?-1:1)*Math.hypot(dx-px,dy-py)),from:[x+px,y+py],to:[a,b]}
+   const px=Math.min(east-50,Math.max(west+50,a)),py=Math.min(south-50,Math.max(north+50,b))
+   const dx=a-px,dy=b-py,len=Math.hypot(dx,dy)||1
+   return {mm:Math.round(len-50),from:[px+50*dx/len,py+50*dy/len],to:[a,b]}
  }
  // 玄关柜南端接朝西冰箱，两侧各 30。与厨房 15 及全屋 B 共用。
  const fridge=[7270,2105,7870,2955],pianoY=fridge[3]+30,sofaY=pianoY+1550+30
@@ -85,10 +79,10 @@ window.fixedDiningB=(()=>{
    const a=door(side,Math.atan2(hx-from[0],Math.max(0,(from[1]-hy)*(top?1:-1)))*180/Math.PI)
    return {...a,from,mm:Math.round(Math.hypot(a.tip[0]-from[0],a.tip[1]-from[1]))}
  }
- const room={x,y,r,west,east,north,south,folded:true,fixed:true,distance}
+ const room={x,y,r,extended,length:r*2,west,east,north,south,folded:true,fixed:true,distance}
  const gaps={span:north-850,toEntry:distance(7470,2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
    fridge:distance(fridge[0],fridge[3]).mm,entry:Math.round(Math.hypot(7470-chairs(0)[2][2],chairs(0)[2][1]-2075)),piano:distance(7220,pianoY).mm,
-   straight:Math.round(2*flat),overNorth:Math.round(475-flat),overSouth:Math.round(475-flat)}
+   straight:Math.round(2*flat),overNorth:0,overSouth:0}
  const scenes={daily:[870,'餐桌四人'],bar:[1100,'吧台两人'],pull:[1200,'后退 100'],empty:[870,'全部收好']}
  function use(scene='daily',depth=inset){
    const mode=Object.hasOwn(scenes,scene)?scene:'daily'
@@ -102,7 +96,8 @@ window.fixedDiningB=(()=>{
      diagonal:Math.round(Math.hypot(6870-se[2],sofaY-se[3]))}
  }
  return {room,gaps,door,use,scenes,inset,fridge,pianoY,sofaY}
-})()
+}
+window.fixedDiningB=window.diningSizeB()
 // 早期专题及全屋 A 继续使用西、南两席和原收展逻辑。
 window.mealFit=(opt={})=>{
  if(opt.scheme==='B')return {...window.fixedDiningB.room,...window.fixedDiningB.use(opt.scene)}
@@ -565,7 +560,15 @@ window.drawCurrentPlan = function(options={}){
   }
  }
  // Two side leaves share the 600 mm radius of the central panel.
- {const q=Math.sqrt(600**2-450**2)
+ if(meal.fixed){
+  s+='<g data-length="'+meal.length+'" transform="translate('+meal.x+' '+meal.y+')">'
+  box(-400,-meal.r,800,meal.length,'#e6bb8c',50,wood,14)
+  if(meal.extended){
+   box(-390,-790,780,385,'#b5d4c5',42)
+   path('M-400 -400H400','#376c67',12,'none','26 16')
+  }
+  s+='</g>'
+ }else{const q=Math.sqrt(600**2-450**2)
  if(!meal.folded)oval(meal.x,meal.y,meal.r,wood)
  s+='<g transform="translate('+meal.x+' '+meal.y+')"><g transform="rotate(0)"><path d="M-450 '+(-q)+' A600 600 0 0 1 450 '+(-q)+' V'+q+' A600 600 0 0 1 -450 '+q+'Z" fill="#e6bb8c" stroke="'+wood+'" stroke-width="14"/>'
  for(const dir of [-1,1]){

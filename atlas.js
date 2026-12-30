@@ -336,7 +336,7 @@ window.planAtlas = (() => {
       caption('utility',b?2820:3170,-525,b?243:278)
       caption('kitchen',b?5030:5440,b?-545:400)
       caption('entry',7050,910)
-      caption('hall',3090,3650,222);caption('living',5730,5220,300);tag(meal.x,meal.y+80,'餐厅',meal.folded?'折叠':'Ø 1200',200)
+      caption('hall',3090,3650,222);caption('living',5730,5220,300);tag(meal.x,meal.y+80,'餐厅',b?meal.length+'×800':meal.folded?'折叠':'Ø 1200',b?152:200)
       caption('guest',1120,4210,300);caption('main',1460,6730,300)
       caption('balcony',6082,7810,275)
       caption('toilet',mx(wc),my(wc),215);caption('basin',mx(sink),b?2360:my(sink),203)
@@ -521,7 +521,7 @@ window.planAtlas = (() => {
         const rear=meal.south
         if(b)V(meal.south,couch.top,meal.x,6100)
         else V(rear,couch.top,meal.x,6430,couch.top-rear)
-        word(meal.x,meal.y,meal.folded?'折叠桌':'圆桌',162)
+        word(meal.x,meal.y,b?'伸缩桌':meal.folded?'折叠桌':'圆桌',162)
         if(!b)word(meal.x,meal.south+238,'南座',123)
         word(7650,b?3760:3210,'钢琴',144,ink,-90)
         word(4560,b?1776:2430,b?'深柜':'餐边柜',125,ink,-90)
@@ -579,7 +579,7 @@ window.planAtlas = (() => {
         word(meal.x,meal.south+138,'南座',116)
         word(meal.west-280,meal.y+20,'西座',110)
       }
-      word(meal.x,meal.y-100,meal.folded?'折叠桌':'圆桌',138)
+      word(meal.x,meal.y-100,b?'伸缩桌':meal.folded?'折叠桌':'圆桌',138)
       if(dims)word(5160,west.start+224,west.over>0?'探出 '+west.over:'退入 '+(-west.over),103,red)
       word(4580,west.start+180,'电视车',112)
       group('过道东口',[northEnd+'至车北端',west.neck],[west.over>0?'电视车超出墙端':'电视车退在墙内',Math.abs(west.over)],['车北角至'+chairName+' · 最近',west.corner],['浅绿转弯试走带',700])
@@ -813,7 +813,7 @@ window.planAtlas = (() => {
     if(key==='dining'){
       if(dw.enabled)item([dw.west,1556,dw.x,2580],'餐边柜后墙厚',dw.thickness)
       if(!bar.clear)item([bar.back,bar.top,bar.edge,bar.bottom],b?'南段成品柜':bar.label+' · 不通顶',bar.size)
-      item([meal.west,meal.north,meal.east,meal.south],meal.folded?'折叠桌面':'圆桌直径',meal.folded?'1200 × 900':1200)
+      item([meal.west,meal.north,meal.east,meal.south],b?'伸缩桌面':meal.folded?'折叠桌面':'圆桌直径',b?meal.length+' × 800':meal.folded?'1200 × 900':1200)
       if(b)meal.seats.forEach((r,i)=>item(r,['西北','西南','东北','东南'][i]+(meal.dining?'席 · 就座':'空椅 · 推入 300'),'450 × 500'))
       else{
         item(meal.seats[0],'西座 · 专用进深',bar.gap)

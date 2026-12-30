@@ -150,7 +150,7 @@ window.homeTrials=(()=>{
       if(!v.park&&key!=='balcony')word(v.leg?5943:6170,5860,v.leg?'椅':'座椅',all?140:109)
       if(v.conflict&&!all&&key==='living')word(6300,5840,'碰椅',114,'#8c331e')
       if(v.hitsDesk&&!all)word(6420,6350,'压桌',104,'#8c331e')
-      if(v.park)group(v.spare<0?'试推途中会碰椅':'餐桌北端暂放电脑椅',['距餐桌北端',150],v.spare>=0&&['推行时距东椅背',v.spare],
+      if(v.park)group(v.spare<0?'试推途中会碰椅':'餐桌北端暂放电脑椅',[window.fixedDiningB.room.extended?'延伸板压暂放椅':'距餐桌北端',window.fixedDiningB.room.extended?350:50],v.spare>=0&&['推行时距东椅背',v.spare],
         v.occupied[0]&&['途中与东北椅重叠',dims(v.occupied[0])],v.occupied[1]&&['途中与东南椅重叠',dims(v.occupied[1])])
       if(!all){
         H(4859,5570,6500,6500,v.strip,137)
@@ -160,7 +160,7 @@ window.homeTrials=(()=>{
       group('客厅整桌 · 阳台侧',['桌面长 × 深','1200 × 700'],['桌西侧直行带',v.strip],['距帘位',v.curtain],['距沙发',v.side],['椅子占位','700 × 700'],v.conflict&&['南脚托压椅',dims(v.conflict)],v.hitsDesk&&['南脚托压桌',dims(v.hitsDesk)],v.leg&&!v.hitsDesk&&['南脚托距桌',v.foot],opt.scheme==='B'&&!v.park&&overlap(v.north,v.chair)&&['若开北脚托 · 压椅',dims(overlap(v.north,v.chair))])
     }
     if(v.park&&(all||['living','dining','hall'].includes(key))){
-      word(5550,1900,v.spare<0?'先收椅':'暂放',all?130:120,v.spare<0?'#893218':'#136657')
+      word(5550,1900,window.fixedDiningB.room.extended?'先移椅':v.spare<0?'先收椅':'暂放',all?130:120,v.spare<0?'#893218':'#136657')
       if(key==='dining'||key==='hall')item(v.chair,v.spare<0?'推行冲突':'暂放电脑椅','700 × 700')
     }
   }

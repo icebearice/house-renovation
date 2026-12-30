@@ -162,7 +162,7 @@ window.schemeDrawings = (() => {
       word(b?7585:4660,b?2530:1030,'冰箱',117,ink,-90)
       if(b){word(5050,243,'横台',144);word(6160,118,'厨房口',111)}
       else{word(6233,941,'纵台',126,ink,-90);H(6558,7470,900,900)}
-      tag(meal.x,meal.y,'餐桌',meal.folded?'900×1200':'Ø 1200',125)
+      tag(meal.x,meal.y,'餐桌',b?meal.length+'×800':meal.folded?'1200×900':'Ø 1200',125)
       const corner=meal.distance(7470,2075)
       if(b){
         if(dims){diagonal(corner.from,corner.to);word(6555,2095,corner.mm,109,rust)}
@@ -176,7 +176,7 @@ window.schemeDrawings = (() => {
       view([3740,0,7870,4800],[275,275,340,130],140,48)
       H(4360,7870,0,-128,'墙到墙 3510')
       V(piano.top,piano.bottom,7870,8080)
-      tag(meal.x,meal.y,meal.folded?'折叠':'圆桌',meal.folded?'900×1200':'Ø 1200',142)
+      tag(meal.x,meal.y,b?'伸缩':meal.folded?'折叠':'圆桌',b?meal.length+'×800':meal.folded?'1200×900':'Ø 1200',142)
       word(4560,b?1776:2430,b?'深柜':'成品餐边柜',122,ink,-90)
       word(b?7585:4660,b?2530:1031,'冰箱',130,ink,-90)
       word(7670,1420,'玄关柜',122,ink,-90)
@@ -220,7 +220,7 @@ window.schemeDrawings = (() => {
       }
       word(couch.front+485,b?4680:4490,'沙发',126);word(4570,4480,'电视车',123,ink,-90)
       V(meal.south,couch.top,meal.x,b?5850:6470)
-      group(b?meal.dining?'餐桌 · 东西各两人':'餐桌 · 四把空椅':'餐桌 · 西南各一人',['桌面',meal.folded?'900 × 1200':'Ø 1200'],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌南沿至沙发 · 纵向',couch.top-meal.south],
+      group(b?meal.dining?'餐桌 · 东西各两人':'餐桌 · 四把空椅':'餐桌 · 西南各一人',['桌面',b?meal.length+' × 800':meal.folded?'1200 × 900':'Ø 1200'],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌南沿至沙发 · 纵向',couch.top-meal.south],
         b&&['西椅背距柱面',meal.westBack],b&&['椅宽 × 占深','450 × 500'],b&&['南北椅间隔',50],
         !b&&['西座 · 柜面至桌沿',meal.west-4760],!b&&['椅背至柜面 · 不通行',meal.west-5260],['南座至沙发 · 纵向',couch.top-meal.seats[1][3]])
       group('东侧家具',['钢琴外廓',piano.body],['桌沿至玄关柜角 · 斜距约',meal.distance(7470,2075).mm],['桌沿至琴身北角 · 斜距约',meal.distance(piano.front,piano.top).mm],['桌沿至凳角 · '+piano.name,piano.clearance],b&&['东南椅至琴凳 · 最近',meal.benchGap(piano.left,piano.north)],b&&['东侧 600 宽试走',piano.lane?'南移收凳 · 余量小':'受限或待核'])
