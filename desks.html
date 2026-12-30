@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一室一桌 · 两张整桌试排　|　居所志</title>
-<script defer src="directory.js?v=split02"></script>
-<script defer src="reading.js?v=split02"></script>
+<script defer src="directory.js?v=bEast"></script>
+<script defer src="reading.js?v=bEast"></script>
 <style>
 :root{--paper:#faf8f1;--card:#fffdf6;--line:#dbdacb;--ink:#203e35;--green:#245749;--rust:#9a411d;--serif:"Songti SC","STSong",serif}
 *{box-sizing:border-box}html{scroll-padding-top:20px}body,h1,h2,h3,p,figure,dl,dd{margin:0}
@@ -76,7 +76,7 @@ dialog .bar{display:flex;align-items:center;justify-content:space-between;gap:8p
 <body>
 <div class="wrap">
 <div class="intro"><div><div class="eyebrow">客厅与次卧　 /　 条件试排</div><h1>一室一桌，保留两张整桌</h1></div>
-<a href="desks.pdf?v=split02" download>下载六页图册 ↓</a>
+<a href="desks.pdf?v=bEast" download>下载六页图册 ↓</a>
 <p>两张移动桌的使用面都按 1200 × 700。次卧先看放床后能否坐下，再试开门和取衣。客厅先看沙发脚托，再看去阳台的路。桌位、床型、柜深与座椅均未确定。</p></div>
 <nav class="toc" aria-label="本页目录"><a href="#bedroom">01　柜前和床边</a><a href="#chair">02　开门与取衣</a><a href="#living">03　客厅和脚托</a><a href="current.html?view=plan&amp;scheme=B&amp;desks=1&amp;dims=1#all">全屋两张桌 ↗</a></nav>
 <article id="bedroom"></article>
@@ -222,7 +222,7 @@ function bedroom(mode,use=''){
 // 与 westFit、sofaFit 同一坐标系。H 只复用旧桌椅坐标，客厅家具仍取 B。
 function livingArt(mode='B'){
  const a=mode==='A',old=mode==='H',busy=mode==='busy',park=mode==='park'||busy,leg=a||park||mode==='leg'
- const top=a?4200:3960,cart=a?4023:4303,foot=top+1200
+ const top=a?4200:4565,cart=a?4023:4303,foot=top+1200
  const x=old?5410:5570,y=old?6335:6270,cx=x+250,cy=y-750
  const strip=x-4859,side=6870-x-1200,back=7071-y-700,free=y-foot-1000
  const ink='#224940',teal='#116b65',paper='#fffaf0',red='#b34525',wood='#986436',blue='#315779'
@@ -262,7 +262,7 @@ function livingArt(mode='B'){
   box(4404,6732,240,240,'#ce935d',wood,39)
   text(4524,6852,'竖件',143,ink,0,paper)
  }
- // 地毯向东压入沙发底 300，圆边几与沙发一起南北移动。
+ // 地毯向东压入沙发底 300，仅 A 保留圆边几。
  box(5570,top,1600,2400,'#ecdbc3','#b68f66',18)
  box(5630,top+60,1480,2280,'none','#bd9d75',10,9,'45 24')
  text(5805,top+615,'地毯',154,wood,-90)
@@ -271,8 +271,13 @@ function livingArt(mode='B'){
  text(7355,top+645,'沙发',184,paper)
  text(7355,top+1740,'2400',162,paper)
  text(7355,top+1980,'× 1000',149,paper)
- dot(7330,top+2635,175,'#a95838','#743f29')
- text(7330,top+2635,'边几',135,paper)
+ if(a)dot(7330,top+2635,175,'#a95838','#743f29')
+ if(a)text(7330,top+2635,'边几',135,paper)
+ if(!a&&!park){
+  box(7220,3890,650,645,'#754834',ink,22)
+  text(7580,4200,'钢琴',146,paper)
+  box(7070,3883,150,554,wood)
+ }
  // 脚托采用全展开矩形包络，椅子按 700 方外廓，离桌 50。
  const rest=(v)=>box(6070,v,800,1000,'#a7cbbd',teal,0,16,'42 21')
  if(park){
@@ -293,14 +298,14 @@ function livingArt(mode='B'){
    text(cx+350,cy+520,'700',160,blue)
   }
  }
- if(leg)text(park?6470:6690,foot+456,'南脚托',164,ink,park?0:-90)
+ if(leg)text(park?6470:6690,foot+(a?456:236),'南脚托',164,ink,park?0:-90)
  // 书桌画最大外廓，脚托压桌和压椅分开标出。
  box(x,y,1200,700,'#e3ba89',wood,0,15)
  if(leg&&free<0)box(6070,y,x+1200-6070,-free,'#ebaa91',red,0,15)
  if(leg&&free>0)path('M6580 '+(foot+1000)+'h116m-58 0V'+y+'m-58 0h116',teal,17)
  text(x+600,y+260,old?'H 桌  ↓ 朝南':'书桌  ↓ 朝南',167)
  text(x+600,y+512,leg?(free<0?'脚托压桌 '+(-free):'距脚托 '+free):'1200 × 700',164,leg&&free<0?'#882d15':ink)
- // 余量太窄，拉线到门外读数。H 与沙发南端仅纵向搭接 25。
+ // 余量太窄，拉线到门外读数。H 按南移后的沙发复算。
  const sx=(6870+x+1200)/2,sy=(y+top+2400)/2,dx=x+487
  path('M'+(x+1200)+' '+sy+'H6870M'+sx+' '+sy+'V7380l210 85',blue,15)
  dot(sx,sy,24,blue)
@@ -312,11 +317,13 @@ function livingArt(mode='B'){
   box(4174,1120,3831,2770,paper)
   box(4174,1120,186,2060,ink)
   box(4360,1300,400,1000,'#dbaf76',wood,15)
-  box(4360,2330,600,850,'#96aaa4',ink,14)
-  text(4660,2760,'冰箱',130,ink,-90)
-  box(7220,2380,650,1550,'#754834',ink,22)
-  text(7550,3040,'钢琴',152,paper,-90)
-  box(7070,3278,150,554,wood)
+  box(7470,1120,400,955,'#dbaf76',wood,15)
+  text(7670,1660,'玄关',130,ink,-90)
+  box(7270,2105,600,850,'#96aaa4',ink,14)
+  text(7570,2530,'冰箱',130,ink,-90)
+  box(7220,2985,650,1550,'#754834',ink,22)
+  text(7550,3680,'钢琴',152,paper,-90)
+  box(7070,3883,150,554,wood)
   const q=Math.sqrt(600**2-450**2),t=busy?0:300
   for(const [l,y,up] of [[5545,1250+t,true],[6045,1250+t,true],[5425,2650-t,false],[5925,2650-t,false]]){
    box(l,y,450,500,'#a2c8b8',teal,35)
@@ -394,23 +401,23 @@ function livingArt(mode='B'){
     }},
     living:{heading:'书桌和沙发脚托能一起用吗？',modes:{
       B:study('B · 坐用',()=>livingArt('B'),'711','mm · 桌西侧直行带','先收脚托，书桌朝南试坐',
-        '沙发贴东墙，电视车退回西墙。700 方椅离桌 50，平面上可向后退 400。桌子压地毯 90，脚轮过毯、帘堆和阳台门实际开口要实测。',
+        '沙发贴东墙，电视车退回西墙。700 方椅离桌 50，平面上可向后退 400。桌子压地毯 695，脚轮过毯、帘堆和阳台门实际开口要实测。',
         [['桌沿到帘位','101'],['桌侧到贴墙沙发','100'],['电视车东移 450 后直行带','261']],whole('living')),
-      leg:study('B · 开南脚托',()=>livingArt('leg'),'450 × 640','mm · 脚托与椅重叠','桌子没碰到，椅子先挡住了',
-        '南脚托完全展开，离桌边还有 110，已经占了椅子的大半位置。坐在书桌前时先收起南脚托。图中橘色块是两件家具同时使用时的冲突。',
-        [['脚托到桌边','110'],['椅子外廓','700 × 700'],['桌西侧直行带','711']],whole('living','&rest=leg')),
+      leg:study('B · 开南脚托',()=>livingArt('leg'),'450 × 455','mm · 脚托与椅重叠','南脚托同时碰桌和椅子',
+        '南脚托全开会压桌 700 × 495，挪走椅子也不够。北脚托单独展开也会占椅子 450 × 245。桌椅使用时先收好两只脚托。',
+        [['南脚托压桌','700 × 495'],['椅子外廓','700 × 700'],['桌西侧直行带','711']],whole('living','&rest=leg')),
       park:study('B · 收椅后暂放',()=>livingArt('park'),'100','mm · 距南排椅背','收起餐椅，电脑椅再移到餐桌南侧',
-        '先收脚托，四把餐椅推入 300。电脑椅向北推 2570，再向西 150，距南排椅背余 100。到位后再开脚托。四人用餐时会压住西南椅 205 × 200、东南椅 445 × 200。还要试推车站位、过毯和视线。',
-        [['距桌南沿','300'],['到收好琴凳','700'],['距北脚托','510']],whole('living','&rest=park&scene=empty')),
+        '先收脚托，四把餐椅推入 300。电脑椅向北推 2570，再向西 150，距南排椅背余 100。图中试开双脚托，南脚托仍压桌 700 × 495。四人用餐时会压住西南椅 205 × 200、东南椅 445 × 200。还要试推车站位、过毯和视线。',
+        [['距桌南沿','300'],['到收好琴凳','约 738'],['距北脚托','1115']],whole('living','&rest=park&scene=empty')),
       busy:study('B · 用餐时冲突',()=>livingArt('busy'),'200','mm · 压入南排椅','四人吃饭时，原位不能停电脑椅',
         '餐桌常驻不动。四人用餐时，南排餐椅与电脑椅沿南北方向重叠 200。此时先把电脑椅送回书桌，沙发收脚托。橙色为外廓相交的部分。',
         [['与西南椅重叠','205 × 200'],['与东南椅重叠','445 × 200'],['距桌南沿','300']],whole('living','&rest=park&scene=daily')),
-      A:study('A · 同位对照',()=>livingArt('A'),'700 × 130','mm · 脚托与桌重叠','A 的沙发更靠南，移走椅子还会碰桌',
+      A:study('A · 同位对照',()=>livingArt('A'),'700 × 130','mm · 脚托与桌重叠','A 移走椅子后仍会碰桌',
         '把整桌放在与 B 相同的坐标，南脚托同时压到椅子和桌子。若用这个桌位，A 也需先收脚托。沙发需要离墙时，还要重算桌边的空隙。',
         [['与椅子重叠','450 × 700'],['桌面压到地毯','330'],['桌西侧直行带','711']],'current.html?view=plan&dims=1&scheme=A&desks=1&rest=leg#living','看全屋 A 脚托'),
       H:study('旧 H 桌位',()=>livingArt('H'),'36','mm · 桌沿到帘位','旧桌位离沙发远一些，西侧路更窄',
         '把旧 H 的桌椅放进 B 客厅，帘位前只余 36。新试位向东 160、向北 65，直行带由 551 增至 711。比较时电视车位置不变。',
-        [['到贴墙沙发','260'],['桌西侧直行带','551'],['桌面压到地毯','25']],'topics/living/desk-pair.html','看早期桌位')
+        [['到贴墙沙发','260'],['桌西侧直行带','551'],['桌面压到地毯','630']],'topics/living/desk-pair.html','看早期桌位')
     }}
   }
   const ids=Object.keys(sections)
@@ -481,7 +488,7 @@ function livingArt(mode='B'){
     ['chair','right','up','收床与取衣　/　打开左右两格衣柜','关房门 · 椅子东移 790','收床移桌 · 开柜后余 625'],
     ['chair','cross','fit','横桌与床型　/　保留原柜深的两种尝试','整桌横放 · 还差 180','参考床深 1710 · 两端各余 70'],
     ['living','A','B','客厅 A 与 B　/　同一个书桌位置','A · 南脚托压桌 700 × 130','B · 收脚托，西侧留 711'],
-    ['living','leg','park','客厅 B　/　先收餐椅，再放电脑椅','南脚托压椅 450 × 640','空椅推入 300 · 试停后余 100']
+    ['living','leg','park','客厅 B　/　先收餐椅，再放电脑椅','南脚托压椅 450 × 455','空椅推入 300 · 试停后余 100']
   ]
   function printBook(){
     if($('print').childElementCount)return

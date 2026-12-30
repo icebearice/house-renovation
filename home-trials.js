@@ -155,7 +155,7 @@ window.homeTrials=(()=>{
         item(v.desk,'客厅整桌','1200 × 700')
         if(key==='living')item(v.chair,v.park?(v.spare<0?'暂放电脑椅 · 冲突':'暂放电脑椅'):'使用中座椅','700 × 700')
       }
-      group('客厅整桌 · 阳台侧',['桌面长 × 深','1200 × 700'],['桌西侧直行带',v.strip],['距帘位',v.curtain],['距沙发',v.side],['椅子占位','700 × 700'],v.conflict&&['南脚托压椅',dims(v.conflict)],v.hitsDesk&&['南脚托压桌',dims(v.hitsDesk)],v.leg&&!v.hitsDesk&&['南脚托距桌',v.foot])
+      group('客厅整桌 · 阳台侧',['桌面长 × 深','1200 × 700'],['桌西侧直行带',v.strip],['距帘位',v.curtain],['距沙发',v.side],['椅子占位','700 × 700'],v.conflict&&['南脚托压椅',dims(v.conflict)],v.hitsDesk&&['南脚托压桌',dims(v.hitsDesk)],v.leg&&!v.hitsDesk&&['南脚托距桌',v.foot],opt.scheme==='B'&&!v.park&&overlap(v.north,v.chair)&&['若开北脚托 · 压椅',dims(overlap(v.north,v.chair))])
     }
     if(v.park&&(all||['living','dining','hall'].includes(key))){
       word(6020,3350,v.spare<0?'冲突':'暂放',all?130:120,v.spare<0?'#893218':'#136657')
@@ -203,7 +203,7 @@ window.homeTrials=(()=>{
     if(desks&&living){
       for(const s of scheme==='compare'?['A','B']:[scheme]){
         const v=workFit({...opt,scheme:s})
-        const notes=v.leg?[v.conflict?'脚托压椅 '+dims(v.conflict):v.spare<0?'与南排餐椅重叠 '+(-v.spare)+'，先收餐椅':'餐椅收好后余 '+v.spare+'。先移椅再开脚托',v.hitsDesk?'压桌 '+dims(v.hitsDesk):'脚托距桌 '+v.foot]:
+        const notes=v.leg?[v.conflict?'脚托压椅 '+dims(v.conflict):v.spare<0?'与南排餐椅重叠 '+(-v.spare)+'，先收餐椅':'餐椅收好后余 '+v.spare+'。移椅后仍要核对桌面',v.hitsDesk?'压桌 '+dims(v.hitsDesk):'脚托距桌 '+v.foot]:
           ['脚托收好','桌西侧直行带 '+v.strip,'距帘 '+v.curtain,'距沙发 '+v.side]
         if(v.side===0)notes.push('沙发与桌侧没有余量')
         results.push(s+'　'+notes.join('，')+'。')

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>玄关柜 · 单列通高鞋柜｜居所志</title>
 <meta name="description" content="从门边到钢琴，分段看随手台、每层一双的通高鞋柜与长衣区。按鞋宽、侧板和五金试一层。">
-<script defer src="../../directory.js?v=east605"></script><script defer src="../../reading.js?v=hub1"></script>
+<script defer src="../../directory.js?v=bEast"></script><script defer src="../../reading.js?v=hub1"></script>
 <style>*{box-sizing:border-box}
 :root{--green:#184e42;--ink:#203e37;--sub:#596a60;--rust:#9a4120;--line:#d9d2c1;--paper:#fffcf5;--bg:#f6f3ea}
 html{scroll-padding-top:82px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -67,7 +67,7 @@ figure{padding:10px 12px}.figuretop{padding:0 0 6px}.eyebrow,small,figcaption,.t
 .page{width:1280px;height:960px;display:flex;flex-direction:column;padding:35px 46px;break-after:page}
 .page:last-child{break-after:auto}.bar{display:flex;justify-content:space-between;font-size:17px;color:var(--rust);border-bottom:1px solid var(--line);padding-bottom:10px}
 .page h1{margin:15px 0 8px;font-size:36px}.page p{font-size:17px}
-.draws{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin:14px 0;min-height:0}
+.draws{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin:10px 0;min-height:0}
 .page figure{padding:12px}.page figcaption{font-size:16px;margin:4px 0 0}
 .page .tall svg{height:606px}.page h3{margin-top:9px;margin-bottom:3px}.page .bottom{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
 .page .cut svg{height:212px}.page .wall svg{height:146px}
@@ -75,7 +75,7 @@ figure{padding:10px 12px}.figuretop{padding:0 0 6px}.eyebrow,small,figcaption,.t
 </style>
 </head>
 <body>
-<header><a href="../../index.html">居所志</a><a href="../../current.html?scheme=B&amp;view=plan&amp;dims=1#entry">全屋 B</a><a href="foyer-04.pdf?v=shoe275" download>图册 ↓</a></header>
+<header><a href="../../index.html">居所志</a><a href="../../current.html?v=bEast&amp;scheme=B&amp;view=plan&amp;dims=1#entry">全屋 B</a><a href="foyer-04.pdf?v=bEast" download>图册 ↓</a></header>
 <main>
   <div class="head">
     <div><div class="eyebrow">入户收纳　/　第四版　·　尺寸试排</div>
@@ -121,11 +121,11 @@ figure{padding:10px 12px}.figuretop{padding:0 0 6px}.eyebrow,small,figcaption,.t
     <div class="controls" id="options" role="group" aria-label="切换全屋方案"><button data-scheme="A">A　U 型厨房</button><button data-scheme="B">B　一字型厨房</button></div>
     <figure><div id="wallArt"></div><figcaption id="caption"></figcaption></figure>
     <div class="paired">
-      <article><h3 id="endLabel"></h3><p id="tail"></p><a id="whole">看全屋玄关与餐桌 ↗</a><p><a href="fridge-east.html?v=east605">B 分支 · 冰箱插在柜尾与钢琴之间 ↗</a></p></article>
-      <article><h3>对照上一版</h3><p>原台面宽 900，旁边 200 的挂袋格在下柜上方。新图取消独立挂袋格，保留门边的挂包钩。旧图的厨房与钢琴位置用于回看，当前间距以上方所选全屋图为准。</p><a href="foyer.html?v=shoe275&amp;plan=A&amp;m=1#tabs">打开旧版六案 ↗</a></article>
+      <article><h3 id="endLabel"></h3><p id="tail"></p><a id="whole">看全屋玄关与餐桌 ↗</a><p><a href="fridge-east.html?v=bEast">B 案 · 冰箱插在柜尾与钢琴之间 ↗</a></p></article>
+      <article><h3>对照上一版</h3><p>原台面宽 900，旁边 200 的挂袋格在下柜上方。新图取消独立挂袋格，保留门边的挂包钩。旧图的厨房与钢琴位置用于回看，当前间距以上方所选全屋图为准。</p><a href="foyer.html?v=bEast&amp;plan=A&amp;m=1#tabs">打开旧版六案 ↗</a></article>
     </div>
   </section>
-  <footer><a href="foyer-04.pdf?v=shoe275">下载两页图册 ↓</a><a href="../../schemes.pdf?v=east605#page=8">全屋图册第 8 页 ↗</a><a href="../../index.html#topics/entry">玄关专题目录 ↗</a></footer>
+  <footer><a href="foyer-04.pdf?v=bEast">下载两页图册 ↓</a><a href="../../schemes.pdf?v=bEast#page=8">全屋图册第 8 页 ↗</a><a href="../../index.html#topics/entry">玄关专题目录 ↗</a></footer>
 </main>
 <dialog id="big"><div class="figuretop"><strong>玄关立面　/　从门边看向钢琴</strong><button id="close">关闭 ×</button></div><div id="pan"></div></dialog>
 <div id="print"></div>
@@ -225,17 +225,23 @@ function slot(width,loss){
   return svg('-40 -4 355 200','一格可用 '+clear+'，一双鞋占宽 '+width,s)
 }
 function strip(scheme){
-  const piano=scheme==='A'?2500:2380,gap=piano-length4
-  let s=path('M0 0H2750V15M0 0V650H2750',dk,6)
+  const piano=scheme==='A'?2500:2985,gap=piano-length4
+  let s=path('M0 0H3350V15M0 0V650H3350',dk,6)
   s+=path('M0 0V170H140L390 400H2075V0Z',dk,5,'#ecd4b6')+R(660,0,90,400,ink)
   s+=R(750,0,550,400,'#f2cd92',dk,4)+R(1300,0,275,400,gr,dk,4)+R(1575,0,500,400,'#e8dbc5',dk,4)
   s+=T(434,144,'门边',68)+T(1025,200,'随手台',66)+T(1437,200,'鞋柜',64,white,90)+T(1825,200,'长衣',66)
-  s+=R(piano,0,2750-piano,650,ink)+T((piano+2750)/2,243,'钢琴',67,white,90)
-  for(let j=piano+20;j<2730;j+=46)s+=R(j,525,42,105,white)
-  s+=dim(0,-32,2075,'玄关柜 2075',76)+path('M2075 455V-20M'+piano+' 455V-20M2075 440H'+piano,orange,6)
-  s+=path('M'+(piano+2075)/2+' 443l-160 123h-222',orange,4)+T(piano-425,528,'余 '+gap,72,orange)
+  s+=R(piano,0,3350-piano,650,ink)+T((piano+3350)/2,243,'钢琴',67,white,90)
+  for(let j=piano+20;j<3330;j+=46)s+=R(j,525,42,105,white)
+  s+=dim(0,-32,2075,'玄关柜 2075',76)
+  if(scheme==='B'){
+    s+=R(2105,0,850,600,'#accaC6',dk,6)+path('M2105 540H2955M2530 540V600',dk,6)
+    s+=T(2530,230,'冰箱 850',86)+T(2530,370,'两侧各 30',68,gr)+dim(2075,-32,910,'占用 910',72)
+  }else{
+    s+=path('M2075 455V-20M'+piano+' 455V-20M2075 440H'+piano,orange,6)
+    s+=path('M'+(piano+2075)/2+' 443l-160 123h-222',orange,4)+T(piano-425,528,'余 '+gap,72,orange)
+  }
   s+=T(0,537,'门口 →',68,gr,0,'start')+T(1070,537,'满深 400',68,dk)
-  return svg('-38 -155 2830 852','方案 '+scheme+' 沿东墙，柜尾到琴 '+gap,s)
+  return svg('-38 -155 3430 852','方案 '+scheme+' 沿东墙，柜尾到琴 '+gap,s)
 }
 
 const el=id=>document.getElementById(id)
@@ -278,12 +284,12 @@ function show(){
  el('answer').className=remaining<=0?'short':''
  el('answer').innerHTML='<b>净可用 '+clear+'，'+(remaining<0?'差 '+(-remaining):remaining===0?'刚好占满':'余 '+remaining)+' mm</b><p>'+
    (remaining<=0?'仅容下鞋的外宽就需 '+minWidth+'。还要另留取放余量。':'余量是两侧合计值。试鞋时带上最宽的一双，核对手指能否伸入。')+'</p>'
- const a=scheme==='A',start=a?2500:2380
+ const a=scheme==='A',start=a?2500:2985
  el('wallArt').innerHTML=strip(scheme)
- el('caption').textContent='入户线到钢琴北端 '+start+' − 玄关柜 '+length4+' ＝ '+(start-length4)+' mm'
- el('endLabel').textContent=scheme+' 案 · 柜尾到琴从 '+(start-2350)+' 增至 '+(start-length4)
- el('tail').textContent='柜子缩短，琴和沙发保留原位置。这里量的是沿墙空隙。'+(a?'满深柜前到厨房纵台仍为 912。':'餐桌到琴角仍约 613，柜尾到桌沿约 855。')
- el('whole').href='../../current.html?v=shoe275&scheme='+scheme+'&view=plan&dims=1#entry'
+ el('caption').textContent='入户线到钢琴北端 '+start+' − 玄关柜 '+length4+' ＝ '+(start-length4)+' mm'+(a?'':'（含冰箱）')
+ el('endLabel').textContent=a?'A 案 · 柜尾到琴从 150 增至 425':'B 案 · 30 ＋ 冰箱 850 ＋ 30'
+ el('tail').textContent=a?'琴和沙发保留原位置。满深柜前到厨房纵台仍为 912。':'琴和沙发南移 605，沙发至帘线余 106。餐桌至冰箱正面 650，至琴角约 834，柜尾到桌沿约 855。'
+ el('whole').href='../../current.html?v=bEast&scheme='+scheme+'&view=plan&dims=1#entry'
  press()
 }
 document.querySelectorAll('.controls button').forEach(b=>b.onclick=()=>{
@@ -302,11 +308,11 @@ function printSheets(){
  const fig=(art,label,cls)=>'<figure class="'+cls+'">'+art+'<figcaption>'+label+'</figcaption></figure>'
  const page=(n,title,intro,content,foot,href)=>'<section class="page"><div class="bar"><b>居所志　 /　 玄关　·　第四版</b><span>沿墙 2075　 /　 单位 mm　 /　 0'+n+'　共 2 页</span></div><h1>'+title+'</h1><p>'+intro+'</p>'+content+'<div class="bottom"><span>'+foot+'</span><a href="'+siteRoot+href+'">打开交互图 ↗</a></div></section>'
  el('print').innerHTML=page(1,'随手台 550，旁边一列鞋柜 275','从左往右看，门边 750 ＋ 随手台 550 ＋ 通高鞋柜 275 ＋ 长衣区 500。取消独立挂袋格，门边挂包钩保留。柜深 400，柜高暂按 2400。',
-  '<div class="draws">'+fig(elevation(false),'关门立面　 /　左端靠入户，右端靠钢琴','tall')+fig(elevation(true),'内部试排　 /　随手台下五层，通高列每层一双','tall')+'</div>',
+  '<div class="draws">'+fig(elevation(false),'关门立面　 /　左端靠入户，右端为长衣区','tall')+fig(elevation(true),'内部试排　 /　随手台下五层，通高列每层一双','tall')+'</div>',
   '台高先试 1050，开口净高 650。长衣杆高 1750，衣架至下摆最多试到 1590。','topics/living/foyer-04.html')+
-  page(2,'留下多少空隙，一双鞋能否放下？','柜体比原来短 275，长衣区向门口平移。钢琴、餐桌和沙发不动。沿墙距离与餐桌到钢琴的通行宽度分开计算。',
+  page(2,'留下多少空隙，一双鞋能否放下？','柜体比原来短 275，长衣区向门口平移。B 在长衣区与钢琴之间加冰箱，钢琴与沙发南移 605。沿墙距离与餐桌到钢琴的通行宽度分开计算。',
   '<div class="draws"><div>'+fig(strip('A'),'A · 柜尾到琴沿墙余 425','wall')+'<h3>A　门内冰箱</h3><p>钢琴距入户线 2500。满深柜前到厨房纵台仍为 912。</p></div><div>'+
-  fig(strip('B'),'B · 柜尾到琴沿墙余 305','wall')+'<h3>B　门外冰箱</h3><p>钢琴距入户线 2380。餐桌到琴角仍约 613，柜尾到桌沿约 855。</p></div></div>'+
+  fig(strip('B'),'B · 柜尾到琴 910，含冰箱','wall')+'<h3>B　玄关旁冰箱</h3><p>钢琴距入户线 2985。餐桌到冰箱 650，到琴角约 834，柜尾到桌沿约 855。</p></div></div>'+
   '<div class="draws"><div>'+fig(slot(220,0),'避开铰链时，净宽 239，试放 220 余 19','cut')+'<h3>通高一列试排 12 层</h3><p>脚座 60，侧板和层板厚 18。下方两层净高 203，其余十层 170。量鞋宽、鞋长和鞋帮高度，再定层数。</p></div><div>'+
   fig(slot(220,24),'若五金占 24，可用 215，试放 220 差 5','cut')+'<h3>台下五层，每层试放两双</h3><p>台厚 30，悬空 180，每层净高 150。扣五金后宽 490，混放 220 和 260 共余 10。台下试放十双。</p></div></div>',
   '按示意鞋宽估算，不包含柜底悬空处。五金位置、层板支撑及现场尺寸待复核。','topics/living/foyer-04.html#fit')

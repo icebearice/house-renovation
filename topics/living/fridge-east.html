@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>冰箱放到玄关旁｜居所志</title>
 <meta name="description" content="B 案独立试排，沿墙排入 850 宽冰箱。对比钢琴、沙发、餐桌与窗帘，试开门扇。">
-<script defer src="../../directory.js?v=east605"></script><script defer src="../../reading.js?v=hub1"></script>
+<script defer src="../../directory.js?v=bEast"></script><script defer src="../../reading.js?v=hub1"></script>
 <style>*{box-sizing:border-box}
 :root{--paper:#f7f4ec;--line:#d9d5c8;--ink:#173e35;--accent:#a24323;--teal:#106450;--sheet:#fffcf5}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.63 system-ui,-apple-system,"PingFang SC",sans-serif}
@@ -82,12 +82,12 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
 .bottomrow p{margin:4px 0;font-size:17px}.bottomrow h3{font-size:19px;color:var(--accent)}
 </style></head>
 <body>
-<header><a href="../../index.html">居所志</a><a href="../../current.html?scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B</a><a href="fridge-east.pdf?v=east605" download>图册 ↓</a></header>
+<header><a href="../../index.html">居所志</a><a href="../../current.html?v=bEast&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B</a><a href="fridge-east.pdf?v=bEast" download>图册 ↓</a></header>
 <main>
   <section class="hero" id="overview">
-    <div class="top"><div><small>客餐厅　/　B 案分支　 ·　未定</small>
+    <div class="top"><div><small>客餐厅　/　全屋 B　 ·　当前试排</small>
     <h1>冰箱放得下，过道宽了多少？</h1></div>
-    <nav><a href="#door">试开冰箱</a><a href="#living">核对沙发</a><a href="fridge-east.pdf?v=east605">图册 ↓</a></nav></div>
+    <nav><a href="#door">试开冰箱</a><a href="#living">核对沙发</a><a href="fridge-east.pdf?v=bEast">图册 ↓</a></nav></div>
     <p class="intro">钢琴、沙发一起往阳台移 605。餐桌留在原位，东侧最窄处只宽了 37，沙发南侧放不下原来的圆几。</p>
     <div class="sheetBody" id="compare"></div>
     <div class="foot"><span>上北下南　 /　 单位 mm　 /　 家具外廓试排</span><a href="#door">放大看冰箱与餐桌 ↓</a></div>
@@ -125,12 +125,12 @@ table{font-size:13px}th,td{padding:7px 4px}button{font-size:14px;padding:8px 9px
     </div>
     <div class="notes"><article><h3>柜边有一道 200 的错台</h3><p>玄关柜满深 400，冰箱含门先按 600，正面多出 200。钢琴深 650，再多 50。入户看得到冰箱侧面，若加端板，要从沿墙余量里再扣。</p></article>
     <article><h3>先核冰箱安装图</h3><p>两侧各 30 仅作试排。核对散热、插座、门铰外扩、超过 90° 取抽屉、把手和琴侧间距。冰箱背后的预留也会吃掉通道。</p></article>
-    <article><h3>保留全屋原图</h3><p>只研究 B 案的这个摆法。A 的冰箱仍在厨房内，B 原图仍在西侧。未改家具规格、门洞或墙体。</p>
-    <a href="../../current.html?scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B ↗</a>　<a href="foyer-04.html?v=shoe275">玄关立面 ↗</a>　<a href="kitchen-15.html?v=shoe275#daily">原冰箱 ↗</a></article></div>
+    <article><h3>全屋 B 采用东侧机位</h3><p>西侧机位留作旧图对照。餐桌保持原位，西移仅供比较。A 的冰箱仍在厨房内。</p>
+    <a href="../../current.html?v=bEast&amp;scheme=B&amp;view=plan&amp;dims=1#dining">全屋 B ↗</a>　<a href="foyer-04.html?v=bEast">玄关立面 ↗</a>　<a href="kitchen-15.html?v=bEast#daily">原冰箱 ↗</a></article></div>
   </section>
 </main><dialog id="zoom"><form method="dialog"><button>关闭 ×</button></form><div id="large"></div></dialog>
 <div id="print"></div>
-<script>// 毫米，左上为北，y0 在入户线。只作 B 案分支，不改全屋餐桌。
+<script>// 毫米，左上为北，y0 在入户线。全屋 B 默认桌位不变，西移各档限本页对照。
 const eastFit=(options={})=>{
  const {cos,sin,PI,atan2,hypot,round,min,max}=Math
  const moved=options.moved!==false,west=moved?(options.west||0):0
@@ -149,7 +149,9 @@ const eastFit=(options={})=>{
  const angle=options.angle||0
  const door=(north,at)=>{
    const a=at*PI/180,hy=north?top:end,u=hinge-425*sin(a),v=hy+(north?1:-1)*425*cos(a)
-   return {hinge:[hinge,hy],tip:[u,v],...edge(u,v)}
+   // 转动初段，离桌最近的点可能位于门扇中段。门尖仅用于画扇长。
+   const dx=-sin(a),dy=(north?1:-1)*cos(a),l=min(425,max(0,(x-hinge)*dx+(y-hy)*dy))
+   return {hinge:[hinge,hy],tip:[u,v],...edge(hinge+l*dx,hy+l*dy)}
  }
  const hit=atan2(hinge-x,y-top)*180/PI
  const near=door(true,hit),south=door(false,atan2(hinge-x,end-y)*180/PI)
@@ -261,15 +263,15 @@ const eastPlan=(f,detail='full')=>{
 const $=id=>document.getElementById(id)
 const url=new URL(location.href)
 const root='https://icebearice.github.io/house-renovation/'
-const base=root+'topics/living/fridge-east.html?v=east605'
+const base=root+'topics/living/fridge-east.html?v=bEast'
 const choice=(key,values,initial)=>url.searchParams.has(key)&&values.includes(Number(url.searchParams.get(key)))?Number(url.searchParams.get(key)):initial
 const state={west:choice('west',[0,150,250,400],0),depth:choice('depth',[600,650,700],600),bar:choice('bar',[0,1],0),seam:choice('seam',[0,30,50],30),work:choice('work',[0,1],0),angle:choice('angle',Array.from({length:91},(_,i)=>i),90)}
 const fig=(t,k,f,txt,view='full')=>'<figure'+(f.moved?' class="new"':'')+'><div class="fighead"><b>'+t+'</b><span>'+k+'</span></div>'+eastPlan(f,view)+'<figcaption>'+txt+'</figcaption></figure>'
 const rows=arr=>'<dl>'+arr.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
 const note=(t,p)=>'<div><h3>'+t+'</h3><p>'+p+'</p></div>'
 const old=eastFit({moved:false}),trial=eastFit()
-const compare=fig('B　原布置','冰箱靠西',old,'桌沿到琴角约 613。沙发南端到帘线 711，留有圆几。')+
- fig('B　冰箱靠玄关','餐桌不移',trial,'冰箱朝西。柜、冰箱、琴、沙发之间各留 30。柜尾到琴由 305 增至 910，里面放冰箱。')+
+const compare=fig('B　旧布置','冰箱靠西',old,'桌沿到琴角约 613。沙发南端到帘线 711，留有圆几。')+
+ fig('B　当前 · 玄关旁','餐桌不移',trial,'冰箱朝西。柜、冰箱、琴、沙发之间各留 30。柜尾到琴由 305 增至 910，里面放冰箱。')+
  '<aside class="aside"><div><small>餐桌东侧最窄处</small><div class="big">613 → <strong>650</strong></div><p>离桌子最近的变成冰箱。钢琴北角退到更南边，距桌沿约 834。</p></div>'+
  rows([['玄关柜','2075'],['冰箱 · 沿墙 × 深','850 × 600'],['钢琴 / 沙发','1550 / 2400'],['三道缝','30 × 3'],['沿墙合计','6965'],['到阳台线 / 扣帘 200','306 / 106']])+
  note('沙发到帘线余 106','Ø350 边几即便贴着沙发也差 244。电视车不动，中心线从相差 3 变成 602。')+
@@ -283,7 +285,7 @@ function refresh(){
  $('detail').innerHTML=eastPlan(f,'north')
  $('caption').textContent='桌心（'+f.x+'，2200）　·　桌沿到琴角约 '+f.key.mm+'　·　桌北边到吧台 900'
  const live=state.angle?f.door.mm:f.body.mm
- $('result').innerHTML=rows([[(state.angle?'此刻北门尖':'关门时冰箱正面')+'到桌沿','<strong>'+live+' mm</strong>'],['北门转动全程最近',f.near.mm+' mm'],['南门扫过到东南椅最近',f.toSeat+' mm'],['西侧餐边柜到桌沿',f.side+' mm']])+
+ $('result').innerHTML=rows([[(state.angle?'此刻北门扇':'关门时冰箱正面')+'到桌沿','<strong>'+live+' mm</strong>'],['北门转动全程最近',f.near.mm+' mm'],['南门扫过到东南椅最近',f.toSeat+' mm'],['西侧餐边柜到桌沿',f.side+' mm']])+
  '<p>'+(state.angle?'门开到约 '+f.hit.toFixed(1)+'° 时最靠近桌沿。':'关门时最窄处在冰箱正前方。')+(state.west>=250?'西侧变窄，需试餐边柜的门扇和抽屉。':'桌位不跟用餐状态切换。')+(state.bar?'四把空椅推入 300，右侧吧位人背到空椅余 200。':'四人吃饭，两只吧凳收在台下。')+'</p>'
  $('table').innerHTML='<table aria-label="固定桌位的四档对照"><thead><tr><th>桌位</th><th>东侧<br>关门</th><th>北门<br>开足</th><th>开门<br>最近</th><th>西侧<br>柜前</th></tr></thead><tbody>'+[0,150,250,400].map(west=>{
    const s=eastFit({...state,west})
@@ -324,9 +326,9 @@ for(const name of ['compare','south','detail']){
 }
 refresh()
 function page(id,title,lead,inside,foot,href){
- return '<div class="page"><div class="bar"><b>居所志　/　客餐厅</b><span>B 案分支　 ·　 玄关旁冰箱　 /　 0'+id+'　</span></div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+inside+'<div class="foot"><span>'+foot+'</span><a href="'+base+href+'">在线试排 ↗</a></div></div>'
+ return '<div class="page"><div class="bar"><b>居所志　/　客餐厅</b><span>B 案试排　 ·　 玄关旁冰箱　 /　 0'+id+'　</span></div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+inside+'<div class="foot"><span>'+foot+'</span><a href="'+base+href+'">在线试排 ↗</a></div></div>'
 }
-$('print').innerHTML=page(1,'玄关旁加一台冰箱，钢琴和沙发南移 605','同一张折桌，桌心（6020，2200）。先不动桌子和电视车，比较冰箱、钢琴、沙发和窗帘之间的距离。','<div class="sheetBody">'+compare+'</div>','上北下南　 /　 单位 mm　 /　 平面试排，未改全屋 B 原图。','#overview')+
+$('print').innerHTML=page(1,'冰箱移到玄关旁，钢琴和沙发南移 605','同一张折桌，桌心（6020，2200）。先不动桌子和电视车，比较冰箱、钢琴、沙发和窗帘之间的距离。','<div class="sheetBody">'+compare+'</div>','上北下南　 /　 单位 mm　 /　 平面试排，全屋 B 采用右图。','#overview')+
  page(2,'开门时，哪里最窄？','机身含门暂按深 600，两扇各 425。红线量北门开至 90° 时门尖到桌沿的距离。每个方案的桌位都固定。','<div class="sheetBody focus">'+
  fig('保留原桌位','桌心（6020，2200）',eastFit({angle:90}),'门尖到桌沿约 230，开合全程最近约 229。关门后东侧 650。','north')+
  fig('整桌一次西移 250','桌心（5770，2200）',eastFit({west:250,angle:90}),'门尖到桌沿约 479，开合全程最近约 478。关门后东侧 900。','north')+
