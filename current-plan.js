@@ -18,11 +18,13 @@ window.bathGain=(d,wall)=>{
 // Original bedroom wall stays fixed. Positive shift moves the parked cart north.
 window.westFit=(opt={})=>{
  const other=opt.scheme==='B'
- const shift=other?window.houseSchemes.layout.tvShift:[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
+ const clear=other&&opt.south===350
+ const deskHere=clear&&opt.desks&&!opt.fold&&opt.bath!=='65S'
+ const shift=clear?(deskHere?-248:-350):other?window.houseSchemes.layout.tvShift:[0,150,200,262,280,300].includes(Number(opt.tvshift))?Number(opt.tvshift):280
  // The trial envelope includes folds and hardware measured from the door datum, not the ceiling pocket.
  const curtain=[120,160].includes(Number(opt.drape))?Number(opt.drape):200
  const wall=4283,door=7271,start=4303-shift,end=start+1720
- const w=560,d=400,h=550,gap=50,top=end+gap,bottom=top+w
+ const w=560,d=400,h=550,gap=50,top=end+gap+(deskHere?102:0),bottom=top+w
  const left=4324,right=left+d
  const line=door-curtain,spare=line-bottom
  // South to north, as viewed from the sofa.
@@ -30,13 +32,18 @@ window.westFit=(opt={})=>{
  const turn=other?[[3160,3700],[4150,3830],[4560,3870],[4880,3920],[5070,3970],[5190,4010],[5290,4210],[5510,4670]]:[[3160,3580],[4810,3580],[5060,3640],[5210,3880],[5260,4120],[5320,4400],[5510,4670]]
  const chair=window.mealFit(opt).seats[1]
  const corner=Math.round(Math.hypot(Math.max(0,chair[0]-4859),Math.max(0,start-chair[3])))
- return {ornament:other?window.houseSchemes.layout.ornament:null,turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap,top,bottom,left,right,
+ return {clear,deskHere,ornament:other&&!clear?window.houseSchemes.layout.ornament:null,turn,corner,shift,wall,door,curtain,line,stacks,start,end,center:start+860,w,d,h,gap:top-end,top,bottom,left,right,
    over:wall-start,neck:start-3180,tail:door-bottom,spare,
    unit:[w,d,h].join(' × '),size:[w,d,h*2].join(' × ')}
 }
+window.teaFit=opt=>{
+ if(opt.scheme!=='B'||!window.westDining04)return null
+ const side=opt.tea==='side'||(opt.desks&&!opt.fold)
+ return side?[6020,6620,6720,7020]:[5820,5363,6520,5763]
+}
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
- const width=2400,depth=1000
+ const width=opt.scheme==='B'&&window.westDining04?2600:2400,depth=1000
  const back=7870-gap,front=back-depth,top=opt.scheme==='B'?window.houseSchemes.layout.sofaY:4200,bottom=top+width
  const center=(top+bottom)/2,carCenter=window.westFit(opt).center
  return {sideY:bottom+235,gap,width,depth,top,bottom,center,back,front,seats:2,
@@ -56,8 +63,8 @@ window.diningSizeB=(length=1200)=>{
    const dx=a-px,dy=b-py,len=Math.hypot(dx,dy)||1
    return {mm:Math.round(len-50),from:[px+50*dx/len,py+50*dy/len],to:[a,b]}
  }
- // 玄关柜南端接朝西冰箱，两侧各 30。与厨房 15 及全屋 B 共用。
- const fridge=live?[4360,1130,4960,1980]:[7270,2105,7870,2955],pianoY=live?2383:fridge[3]+30,sofaY=pianoY+1550+30
+ // 主图西侧冰箱不动，琴与沙发南移 300。旧专题保留东侧机位。
+ const fridge=live?[4360,1130,4960,1980]:[7270,2105,7870,2955],pianoY=live?2683:fridge[3]+30,sofaY=pianoY+1550+30
  function door(side,degrees){
    const top=side==='north',hy=fridge[top?1:3],hx=fridge[live?2:0]
    const [tx,ty]=distance(hx,hy).from
@@ -532,6 +539,16 @@ window.drawCurrentPlan = function(options={}){
    oval(7370,couch.sideY-30,34,'#633924')
    s+='</g>'
    }
+ }
+ const tea=window.teaFit(options)
+ if(tea&&!study){
+   const [x,y]=tea
+   s+='<g data-key="tea-cart"><title>移动茶几 700 × 400，高 750</title>'
+   box(x,y,700,400,'#aa7043',45,'#76472d',10)
+   box(x+24,y+24,652,352,'#dbac75',34)
+   oval(x+146,y+201,79,'#526a5c','#f7ebd0',10)
+   for(const u of [500,609])oval(x+u,y+200,39,'#fff8de','#965e36',6)
+   s+='</g>'
  }
  const meal=window.mealFit(options),piano=window.pianoFit(options)
  if(branch && options.room==='dining' && options.dims!==false){

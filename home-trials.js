@@ -62,21 +62,19 @@ window.homeTrials=(()=>{
     if(!opt.desks||opt.bath!=='single')return null
     const step=opt.ward==='step', shift=step?25:0
     const sofa=window.sofaFit(opt), west=window.westFit(opt)
-    const desk=[5570,6270,6770,6970]
-    const park=opt.rest==='park'&&opt.scheme==='B'
-    const chair=park?[5200,1550,5900,2250]:[5820,5520,6520,6220]
+    const revised=opt.scheme==='B',both=revised&&opt.fold
+    const desk=revised?[4774,6321,5974,7021]:[5570,6270,6770,6970]
+    const park=opt.rest==='park'&&revised
+    const chair=revised?(park?[5024,6021,5724,6721]:[5024,5571,5724,6271]):[5820,5520,6520,6220]
     const south=[sofa.front-800,sofa.center,sofa.front,sofa.center+1000]
     const north=[south[0],sofa.center-1000,sofa.front,sofa.center]
-    const leg=opt.rest==='leg'||opt.rest==='park'
+    const leg=opt.rest==='leg'
     const conflict=leg&&overlap(south,chair),hitsDesk=leg&&overlap(south,desk)
-    const fixed=window.mealFit(opt)
-    // 电脑椅沿东侧向北推，再向西转。核查的是推行扫过的区域。
-    const lane=[6300,1550,7000,4450]
-    const occupied=park?[overlap(lane,fixed.seats[2]),overlap(lane,fixed.seats[3])]:[]
-    const spare=park?lane[0]-fixed.seats[2][2]:0
     const strip=desk[0]-4859
-    return {desk,chair,leg,park,occupied,spare,south,north,conflict,hitsDesk,strip,step,shift,
-      side:sofa.front-desk[2],curtain:west.line-desk[3],foot:desk[1]-south[3],
+    return {desk,chair,revised,both,leg,park,south,north,conflict,hitsDesk,strip,step,shift,
+      pair:[[70,2410,770,3610],[70,3650,770,4850]],
+      seats:[[820,2660,1520,3360],[820,3900,1520,4600]],
+      side:sofa.front-desk[2],curtain:west.line-desk[3],foot:revised?south[0]-desk[2]:desk[1]-south[3],
       guest:[70,2330-shift,770,3530-shift],seat:[820,2630,1420,3230],
       wardrobe:step?[[15,1780,815,2280],[815,1780,1315,2330]]:null}
   }
@@ -92,7 +90,7 @@ window.homeTrials=(()=>{
     const desk=(name,r)=>{
       layer(name)
       rect(r,'#abcebd',24,green,13)
-      if(name==='guest'){
+      if(name.startsWith('guest')){
         const y=(r[1]+r[3])/2
         box(134,y-350,52,700,'#244839',16)
         box(186,y-73,55,146,green,15)
@@ -114,24 +112,23 @@ window.homeTrials=(()=>{
         for(const offset of [0,w/2])box(x+offset+12,y+12,w/2-24,y2-y-24,'#d6a477',5)
       }
     }
+    if(v.both){
+      v.pair.forEach((r,i)=>{desk('guest'+i,r);chair(v.seats[i],blue)})
+      if(opt.room==='guest')path('M1440 2500A920 920 0 0 0 2360 3420','#ad4624',11,'none','20 14')
+      return
+    }
     desk('guest',v.guest);chair(v.seat,blue)
     path('M1362 2750v360',blue,37)
     if(opt.room==='guest')path('M1440 2500A920 920 0 0 0 2360 3420',green,8,'none','22 19')
+    chair(v.chair,blue)
+    box(v.chair[0]+80,v.chair[1]+35,540,95,blue,40)
     desk('living',v.desk)
-    if(v.park){
-      if(v.spare<0)rect(v.chair,'#fef5ec33',6,'#af3d19',13)
-      else chair(v.chair,blue)
-      for(const area of v.occupied)if(area)rect(area,'#de693659',0,'#9f3e24',9)
-    }else{
-      chair(v.chair,blue)
-      box(v.chair[0]+80,v.chair[1]+35,540,95,blue,40)
-    }
+    if(v.park)rect([5024,6321,5724,6721],'#315e7720',20,blue,7)
     if(v.leg){
       rect(v.south,'#94b6a9',20,green,12)
-      if(opt.rest==='park')rect(v.north,'#94b6a9',20,green,12)
       for(const r of [v.hitsDesk,v.conflict])if(r)rect(r,'#db906a',0,'#9f3e24',15)
     }
-    if(opt.room==='living'||opt.room==='balcony'){
+    if(!v.revised&&(opt.room==='living'||opt.room==='balcony')){
       path('M4859 5850V7071H5570V5850',green,11,'#35775916','40 30')
     }
   }
@@ -139,6 +136,17 @@ window.homeTrials=(()=>{
     const v=workFit(opt)
     if(!v)return
     const key=opt.room,all=key==='all'
+    if(v.both){
+      if(all||key==='guest'){
+        for(const [i,r] of v.pair.entries()){
+          word(420,r[1]+600,show?'桌 '+(i+1):'整桌',all?155:112,'#174d3c',-90)
+          item(r,'西墙桌 '+(i+1),'1200 × 700')
+          item(v.seats[i],'电脑椅 '+(i+1),'700 × 700')
+        }
+        group('收床 · 西墙双桌试排',['柜前至床柜',2600],['两桌间隔',40],['北桌距原柜 / 南桌距床柜','80 / 80'],['北椅进入开门扫弧','约 65'])
+      }
+      return
+    }
     if(all||key==='guest'){
       word(420,v.guest[1]+600,all?'整桌':'整桌'+(show?' 1200 × 700':''),all?176:99,'#174d3c',-90)
       if(!all)word(1100,2930,show?'椅 600':'座椅',98)
@@ -146,22 +154,27 @@ window.homeTrials=(()=>{
       if(!all){item(v.guest,'次卧整桌','1200 × 700');item(v.seat,'试坐方椅','600 × 600')}
     }
     if(all||['living','balcony'].includes(key)){
+      if(v.revised){
+        word(5374,6650,all||!show?'整桌':'1200 × 700',all?140:107)
+        word(5374,v.park?6200:5900,v.park?'收椅':'椅',107)
+        if(!all){
+          H(v.desk[2],v.desk[2]+v.side,6420,6420,v.side,111)
+          item(v.desk,'客厅整桌','1200 × 700')
+          item(v.chair,v.park?'收椅 · 外露 300':'使用中座椅','700 × 700')
+        }
+        group('临时桌 · 朝南',['桌面长 × 深','1200 × 700'],['桌到斗柜',50],['桌到帘位',v.curtain],['桌到沙发',v.side],['电脑椅','700 × 700'],v.park&&['推入 / 外露','400 / 300'],v.leg&&[v.hitsDesk?'脚托压桌':'脚托至桌侧',v.hitsDesk?dims(v.hitsDesk):v.foot])
+        return
+      }
       word(6170,6620,show&&!all?'整桌 1200 × 700':'整桌',all?175:122)
       if(!v.park&&key!=='balcony')word(v.leg?5943:6170,5860,v.leg?'椅':'座椅',all?140:109)
       if(v.conflict&&!all&&key==='living')word(6300,5840,'碰椅',114,'#8c331e')
       if(v.hitsDesk&&!all)word(6420,6350,'压桌',104,'#8c331e')
-      if(v.park)group(v.spare<0?'试推途中会碰椅':'餐桌北端暂放电脑椅',['旧椅位与餐桌重叠',dims(overlap(v.chair,window.fixedDiningB.room.extended?[5410,1400,6210,3000]:[5410,1800,6210,3000]))],v.spare>=0&&['推行时距东椅背',v.spare],
-        v.occupied[0]&&['途中与东北椅重叠',dims(v.occupied[0])],v.occupied[1]&&['途中与东南椅重叠',dims(v.occupied[1])])
       if(!all){
         H(4859,5570,6500,6500,v.strip,137)
         item(v.desk,'客厅整桌','1200 × 700')
         if(key==='living')item(v.chair,v.park?(v.spare<0?'暂放电脑椅 · 冲突':'暂放电脑椅'):'使用中座椅','700 × 700')
       }
       group('客厅整桌 · 阳台侧',['桌面长 × 深','1200 × 700'],['桌西侧直行带',v.strip],['距帘位',v.curtain],['距沙发',v.side],['椅子占位','700 × 700'],v.conflict&&['南脚托压椅',dims(v.conflict)],v.hitsDesk&&['南脚托压桌',dims(v.hitsDesk)],v.leg&&!v.hitsDesk&&['南脚托距桌',v.foot],opt.scheme==='B'&&!v.park&&overlap(v.north,v.chair)&&['若开北脚托 · 压椅',dims(overlap(v.north,v.chair))])
-    }
-    if(v.park&&(all||['living','dining','hall'].includes(key))){
-      word(5550,1900,'压餐桌',all?130:120,v.spare<0?'#893218':'#136657')
-      if(key==='dining'||key==='hall')item(v.chair,v.spare<0?'推行冲突':'暂放电脑椅','700 × 700')
     }
   }
   function describe(p){
@@ -181,7 +194,7 @@ window.homeTrials=(()=>{
     get('bathSwitch').hidden=!hasBath
     get('deskSwitch').hidden=!hasDesk
     get('deskCab').hidden=!desks||!guest
-    get('deskLeg').hidden=!desks||!living
+    get('deskLeg').hidden=!desks||!living||scheme==='B'&&opt.fold
     const p=entry(opt)
     const showEntry=hasBath&&single
     get('privacySwitch').hidden=!showEntry
@@ -199,14 +212,16 @@ window.homeTrials=(()=>{
     get('deskToggle').textContent=desks?'收起桌位试排':'试摆两张整桌'
     get('deskToggle').setAttribute('aria-pressed',String(desks))
     const results=[]
-    if(desks&&guest){
+    if(desks&&opt.fold&&scheme!=='A')results.push('B 收床后两桌沿西墙试排，总余量 200。北椅侵入门扇扫弧约 65，衣柜受挡。开门取衣前先挪椅桌。')
+    if(desks&&guest&&!(opt.fold&&scheme==='B')){
       results.push(opt.ward==='step'?'西柜试浅 50，桌两端各余 25。':'衣柜深 550，放床时整桌两端余量为零。')
     }
     if(desks&&living){
       for(const s of scheme==='compare'?['A','B']:[scheme]){
         const v=workFit({...opt,scheme:s})
-        const notes=v.leg?[v.conflict?'脚托压椅 '+dims(v.conflict):v.spare<0?'旧椅位压餐桌，推行与东侧餐椅重叠 '+(-v.spare):'收椅后试推余 '+v.spare+'。移椅后仍要核对桌面',v.hitsDesk?'压桌 '+dims(v.hitsDesk):'脚托距桌 '+v.foot]:
-          ['脚托收好','桌西侧直行带 '+v.strip,'距帘 '+v.curtain,'距沙发 '+v.side]
+        if(v.both)continue
+        const notes=v.revised?['临时桌朝南，距斗柜 50，挡部分抽屉','距帘 '+v.curtain+'，距沙发 '+v.side,v.park?'椅子试推入 400，外露 300。扶手和桌架待核':v.leg?(v.hitsDesk?'脚托压桌 '+dims(v.hitsDesk):'脚托至桌侧 '+v.foot+'，活动余量待核'):'椅子拉开时需核对观影视线']:
+          v.leg?['脚托压椅 '+dims(v.conflict),'压桌 '+dims(v.hitsDesk)]:['脚托收好','桌西侧直行带 '+v.strip,'距帘 '+v.curtain,'距沙发 '+v.side]
         if(v.side===0)notes.push('沙发与桌侧没有余量')
         results.push(s+'　'+notes.join('，')+'。')
       }
@@ -235,7 +250,7 @@ window.homeTrials=(()=>{
       }
       if(room==='guest'||desks&&living){
         label.href=room==='guest'?'desks.html#bedroom':'desks.html#living'
-        label.textContent=room==='guest'?'整桌与开柜 ↗':'桌位和脚托 ↗'
+        label.textContent=room==='guest'?'整桌与开柜 ↗':'旧案 · 桌位和脚托 ↗'
       }
     }
     get('clearances').hidden=!v||!(opt.dims??room!=='all')

@@ -41,9 +41,12 @@ window.designDirectory = (() => {
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
-    ['客厅 B · 沙发宽度与电视墙','index.html?v=seat22#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],
-    ['南阳台 · 窗帘盒预留 200','/current.html?v=beam377&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 708 471','A / B'],
-    ['B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=tv5163',true,'冰箱 靠吧台 错排 餐椅 通道 电视对中 沙发 钢琴归位'],
+    ['B · 收椅后的三处间距','/current.html?v=s300&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1110 860 818 玄关柜 琴凳 桌椅'],
+    ['B · 撤摆件，车柜南移试排','/current.html?v=s300&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],
+    ['B · 2600 沙发与移动茶几','/current.html?v=s300&scheme=B&view=plan&dims=1#living',null,'钢琴南移 300 移动茶几 608 208'],
+    ['客厅 B · 沙发宽度与电视墙','index.html?v=s300#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],
+    ['南阳台 · 窗帘盒预留 200','/current.html?v=s300&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 208 471','A / B'],
+    ['B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=s300',true,'冰箱 靠吧台 错排 餐椅 通道 电视沙发 钢琴南移'],
     ['旧 B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
     ['旧 B · 玄关旁冰箱','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
     ['旧 B · 钢琴和沙发南移 605','kitchen-15.html?v=west425#livingB',null,'摆件 斗柜 沙发 电视车'],
@@ -58,10 +61,12 @@ window.designDirectory = (() => {
     ['按实物找家具比例','index.html#market']
   ])
   group('desk','电竞桌','guest','先看常驻位，再查桌面尺寸和转弯余量。放床和收床要分开看。',[
+    ['B · 日常收床双桌试排','/current.html?v=s300&scheme=B&view=plan&dims=1&desks=1&fold=1#guest',null,'电竞桌 西墙 常驻 双桌'],
+    ['B · 斗柜前临时桌','/current.html?v=s300&scheme=B&view=plan&dims=1&desks=1#living',null,'电竞桌 移动茶几 桌位 896 收椅'],
     ['两张 1200 整桌 · 收床与脚托','/desks.html#bedroom',true,'电竞桌 一室一桌 常驻 桌位 电脑桌 柜门 两张桌 北移 240 1200 700 711 600 25','条件试排'],
-    ['客厅桌 · 脚托与桌面冲突','/desks.html#living',null,'沙发 南脚托 700 椅 暂存 固定餐桌 直行带'],
-    ['全屋 B · 同时看两张桌','/current.html?scheme=B&view=plan&dims=1&desks=1#all',null,'两张整桌 客厅 次卧'],
     ['旧图 · 次卧保留电脑位','desk-pair.html',true,'一房一桌 双桌 客厅 次卧 电脑桌 常驻位 1200×700'],
+    ['全屋 B · 同时看两张桌','/current.html?scheme=B&view=plan&dims=1&desks=1#all',null,'两张整桌 客厅 次卧'],
+    ['旧 B · 脚托与桌面冲突','/desks.html#living',null,'沙发 南脚托 700 椅 暂存 固定餐桌 直行带'],
     ['放下墨菲床，次卧还能留桌吗？','bed-desk.html',true,'电脑桌 书桌 常驻位 衣柜'],
     ['两张桌子都放客厅','two-desks.html',true,'双桌 电脑桌 常驻位'],
     ['整桌从客厅推入次卧','desk-route.html',null,'移动 搬运 转角 过道']
