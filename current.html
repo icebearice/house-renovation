@@ -141,7 +141,21 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </section>
 <div id="clearances" hidden>从次卧东墙外侧量到<b>洗漱台前沿 1090</b>，南侧同样向东量到<strong>L 柱 1240</strong>。单位 mm。</div>
 <div id="useControls">
-<div id="sizeB" hidden style="margin:10px 0"><strong>B 伸缩桌</strong> <span class="switch"><button data-length-b="1200">1200 × 800</button><button data-length-b="1600">1600 × 800</button></span><div id="sizeBNote" style="font-size:14px;margin-top:6px"></div><details id="westTrial" style="font-size:14px;line-height:1.7;margin-top:8px"><summary style="cursor:pointer"><b>西侧换放冰箱会挡桌吗？</b>　试算 · 未采用</summary><p>主图仍用东侧冰箱。若在吧台以南留 450 薄柜，再放 850 × 600 冰箱，朝东开门，墙边余 180。按双扇各 425、桌角 R50 计算，未扣把手和门厚。</p><p id="westGap"></p><p>左吧位按 499 × 500 计，与机身重叠 200 × 50，后退 100 后重叠 200 × 150。东移餐桌也解决不了吧位冲突。抽屉和实际门轴需按型号复核。</p></details></div>
+<div id="sizeB" hidden style="margin:10px 0"><strong>B 伸缩桌</strong> <span class="switch"><button data-length-b="1200">1200 × 800</button><button data-length-b="1600">1600 × 800</button></span><div id="sizeBNote" style="font-size:14px;margin-top:6px"></div><details id="nearBar" style="font-size:14px;line-height:1.65;margin-top:8px">
+<summary style="cursor:pointer"><b>冰箱靠吧台 · 餐边柜墙长 1380</b>　分支试算</summary>
+<p>按北到南横向展开，单位 mm。主图仍保留玄关旁冰箱。旧冰箱北沿 2330 不是墙端，原机位 850 也可计入。</p>
+<svg viewBox="0 0 372 166" style="width:100%;max-width:620px;display:block" role="img" aria-label="吧台850，留100，冰箱850，到柱南端剩1380，深400柜与两把西椅重叠60">
+<g font-size="12" text-anchor="middle" fill="#24473e">
+<path d="M18 30H336M18 25v10M336 25v10" stroke="#24473e"/><text x="177" y="20">北墙至 L 柱南端 3180</text>
+<rect x="18" y="38" width="85" height="40" fill="#f3cd9f"/><rect x="113" y="38" width="85" height="60" fill="#b1d3cb"/><rect x="198" y="38" width="138" height="40" fill="#f5ddb8"/>
+<text x="60" y="63">吧台 850</text><text x="155" y="71">冰箱 850</text><text x="267" y="63">沿墙余 1380</text>
+<path d="M108 43V105H81" stroke="#825333" fill="none"/><text x="54" y="109">留 100</text>
+<path d="M251 37V49M251 68V110H245" stroke="#825333" stroke-dasharray="3 2" fill="none"/><text x="193" y="118">旧机位起点 2330</text>
+<path d="M270.5 72h45v50h-45zM320.5 72h45v50h-45z" fill="#146d5e" fill-opacity=".18" stroke="#146d5e"/><path d="M270.5 75h45M320.5 75H336" stroke="#ae4225" stroke-width="6"/>
+<text x="177" y="149" fill="#983e23">红色为深 400 柜与两把西椅的重叠段</text></g></svg>
+<p>冰箱南端在 1800。到西北餐椅北沿 2525 余 725，做 700 长的深柜仅隔 25。继续往南，椅背到墙 340，深 400 会重叠 60，深 250 也仅余 90，未留拉椅和开柜空间。</p>
+<p>吧台下的 200 属于台内腿位，未增加墙长。左席占位仍与冰箱重叠，双人待试。图为长度核算，未扣冰箱安装、散热和收边。</p></details>
+<details id="westTrial" style="font-size:14px;line-height:1.7;margin-top:8px"><summary style="cursor:pointer"><b>西侧换放冰箱会挡桌吗？</b>　试算 · 未采用</summary><p>主图仍用东侧冰箱。若在吧台以南留 450 薄柜，再放 850 × 600 冰箱，朝东开门，到旧机位北沿余 180，到柱南端余 1030。按双扇各 425、桌角 R50 计算，未扣把手和门厚。</p><p id="westGap"></p><p>左吧位按 499 × 500 计，与机身重叠 200 × 50，后退 100 后重叠 200 × 150。东移餐桌也解决不了吧位冲突。抽屉和实际门轴需按型号复核。</p></details></div>
 <div id="mealMode" hidden><strong>B 用餐</strong><div class="switch" role="group" aria-label="方案 B 的用餐场景"><button data-scene="daily">餐桌四人</button><button data-scene="bar">吧台两人</button><button data-scene="pull">后退 100</button><button data-scene="empty">全部收好</button></div></div>
 <div id="mealSwitch" hidden><strong>餐桌</strong><div class="switch" role="group" aria-label="餐桌收展"><button data-table-state="open">展开 Ø1200</button><button data-table-state="fold">折叠 1200 × 900</button></div><span id="tableInfo" aria-live="polite"></span></div>
 <div class="options"><span id="caseName"></span>
@@ -390,6 +404,7 @@ function draw(){
  el('sizeB').hidden=el('mealMode').hidden
  const diningB=window.fixedDiningB
  document.querySelectorAll('[data-length-b]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lengthB===diningB.room.length))
+ if(new URLSearchParams(location.search).get('trial')==='near')el('nearBar').open=true
  if(new URLSearchParams(location.search).get('trial')==='west')el('westTrial').open=true
  el('westGap').textContent=diningB.room.extended?'1600 档 · 桌沿离冰箱正面仅 240。南扇约 47° 碰桌，开到 90° 会越过桌沿 185。桌椅向东移 185 仅够相切，琴旁过道从 720 缩至 535。':'1200 档 · 南扇开到 90° 时，离桌北沿 150，离西北餐椅 375。桌子可不动。切到 1600 档查看碰撞。'
  el('sizeBNote').textContent=(diningB.room.extended?'北端试伸 400，南端不动。':'默认四席，长边南北向。')+'桌北端到吧台 '+diningB.gaps.span+' mm。'+(diningB.room.extended?'展开前移开暂放的电脑椅。':'')

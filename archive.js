@@ -280,7 +280,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>/^(?:schemes|desks|topics\/living\/(?:kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=meter43':p
+    const link = p=>/^(?:schemes|desks|topics\/living\/(?:kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=near1380':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+
