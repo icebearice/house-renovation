@@ -7,6 +7,7 @@ window.homeStatus = {
   preview: "65S",
   changes: [
     ["balcony","南阳台 · 窗帘盒预留 200","按阳台门线向客厅留 200，A 沙发至预留线 471，B 为 708。门件和帘布最凸处待核。","current.html?v=beam377&scheme=B&view=plan&dims=1#balcony"],
+    ["living","B 选型 · 沙发与电视墙的比例","电视墙 2988，车柜组合 2330。比较 2200 双人位和 2400 三人位，主图不变。","topics/living/index.html?v=seat22#sofa-width"],
     ["dining","全屋 B · 冰箱靠吧台，餐边柜留 1200","04 桌位暂用，四把椅子错开。琴凳居中，沙发和电视对正。","current.html?v=b04&scheme=B&view=plan&dims=1#dining"],
     ["utility","家政 · 燃气表与右侧管线","从北墙西侧内角向东量，表壳左缘约 200，表中心约 300～350，右侧管线约 450～500。照片估算，需现场复尺。","current.html?v=meter43&scheme=B&view=plan&dims=1#utility"],
     ["living","B · 沙发对正电视","柜尾到琴留 308，帘前余 708。","current.html?v=b04&scheme=B&view=plan&dims=1#living"],
