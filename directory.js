@@ -41,6 +41,7 @@ window.designDirectory = (() => {
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
+    ['南阳台 · 窗帘盒预留 200','/current.html?v=beam377&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 708 471','A / B'],
     ['B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=tv5163',true,'冰箱 靠吧台 错排 餐椅 通道 电视对中 沙发 钢琴归位'],
     ['旧 B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
     ['旧 B · 玄关旁冰箱','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],

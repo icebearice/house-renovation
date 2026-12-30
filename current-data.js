@@ -6,6 +6,7 @@ window.homeStatus = {
   focus: "living",
   preview: "65S",
   changes: [
+    ["balcony","南阳台 · 窗帘盒预留 200","按阳台门线向客厅留 200，A 沙发至预留线 471，B 为 708。门件和帘布最凸处待核。","current.html?v=beam377&scheme=B&view=plan&dims=1#balcony"],
     ["dining","全屋 B · 冰箱靠吧台，餐边柜留 1200","04 桌位暂用，四把椅子错开。琴凳居中，沙发和电视对正。","current.html?v=b04&scheme=B&view=plan&dims=1#dining"],
     ["utility","家政 · 燃气表与右侧管线","从北墙西侧内角向东量，表壳左缘约 200，表中心约 300～350，右侧管线约 450～500。照片估算，需现场复尺。","current.html?v=meter43&scheme=B&view=plan&dims=1#utility"],
     ["living","B · 沙发对正电视","柜尾到琴留 308，帘前余 708。","current.html?v=b04&scheme=B&view=plan&dims=1#living"],
@@ -80,8 +81,8 @@ window.homeStatus = {
      note:"目前倾向冰箱在门内。按 850 × 600 试摆，门槽在冰箱南侧，至餐边柜余 124。门外对照另按 54 暂留。高度、容量和型号待定。家政口暂按无翻板展示，原案保留对照。水槽外框伸出原墙端 426，槽柜伸出 526。上折窗打开后可试从玄关侧洗手。钻石角仅作备选。",
      links:[["厨房 15 · U 型与一字型","topics/living/kitchen-15.html"],["早期试排 · 双人吧台","topics/living/kitchen-15.html?v=bar11#sit"],["早期对照 · 吧台加到 1200","topics/living/kitchen-15.html#flare"],["吧台 · 两人并排与转角留空","topics/living/kitchen-15.html#duo"],["横台 · 洗碗机与通长腿位","topics/living/kitchen-15.html#drawers"],["旧版 · 双面吧台","topics/living/kitchen-15.html#bar"],["电器与下柜","topics/living/kitchen-15.html#gear"],["旧案 · 嵌入冰箱与两种桌形","topics/living/kitchen-15.html#fridge"],["同高台面与装盘","topics/living/kitchen-15.html#bench"],["两面端墙 · 洞洞板","topics/living/kitchen-15.html#walls"],["厨房 15 · 十六页图册","topics/living/kitchen-15.pdf?v=bar11"],["历史 · 厨房 14","topics/living/kitchen-14.html"],["厨房 13 · 水槽 750 与切配 700","topics/living/kitchen-13.html?v=prep700&view=kitchen"],["冰箱对照图册","topics/living/kitchen-13.pdf?v=prep700"],["厨房 12 · 西移切配 600","topics/living/kitchen-12.html?view=north"],["厨房 12 图册","topics/living/kitchen-12.pdf"],["洗漱台嵌柜 · 厨房联看","topics/living/kitchen-11.html?view=north&hob=1&v=cl3#recess"],["B′ · 北侧一字灶","topics/living/kitchen-11.html?view=north&hob=1"],["厨房 11 · 横台试排","topics/living/kitchen-11.html?view=north"],["五页图册","topics/living/kitchen-11.pdf?v=cl3"],["厨房 A · 门内优先","topics/living/kitchen.html?v=sofa2p6"],["门外三案与开门","topics/living/kitchen-10.html?v=sofa2p6#try"],["冰箱外移图册","topics/living/kitchen-10.pdf?v=sofa2p6"],["北移前后","topics/living/kitchen.html?v=sofa2p6#align"],["洗碗机与切配台","topics/living/kitchen.html?v=sofa2p6&mode=base#tools"],["通顶电器柜 · 三种分配","topics/living/kitchen.html?v=sofa2p6#tower"],["灶左出餐与翻板","topics/living/kitchen.html?v=sofa2p6#tools"],["高低台试排","topics/living/kitchen.html?v=sofa2p6#levels"],["单槽外尺寸","topics/living/kitchen.html?v=sofa2p6#window"],["厨房空间分配","topics/living/kitchen.html?v=sofa2p6#balance"],["冰箱尺寸","topics/living/kitchen.html?v=sofa2p6#fridge"],["厨房图册","topics/living/kitchen.pdf?v=sofa2p6"],["历史 · 09 平面","topics/living/kitchen-09.html?v=k09"],["历史 · 09 图册","topics/living/kitchen-09.pdf?v=k09"],["N · 北槽西灶与小冰箱","topics/living/kitchen-n.html"],["N · 三页图册","topics/living/kitchen-n.pdf"],["厨房 08 · 冰箱换边","topics/living/kitchen-08.html"],["M · 试放四盘","topics/living/kitchen-08.html?p=M&s=plates&pair=0&crop=1#controls"],["M 与 J · 双人站位","topics/living/kitchen-08.html?p=M&q=J&pair=1&s=team&chair=1#controls"],["厨房 08 · 移动南台试算","topics/living/kitchen-08.html#tune"],["厨房 08 · 十页图册","topics/living/kitchen-08.pdf"],["厨房 07 · 七案与动线","topics/living/kitchen-07.html"],["B、D 冰箱开门","topics/living/kitchen-07.html?p=B&q=D&pair=1&s=cold#controls"],["九页对比图册","topics/living/kitchen-07.pdf?v=cold07"],["台面试摆","topics/living/kitchen.html?v=sofa2p6#bench"],["上一版 · 钻石角","topics/living/kitchen-05.html"]]},
     {id:"living",name:"客餐厅",title:"坐在沙发看电视墙",
-     keep:"圆桌直径 1200，原位折叠为 1200 × 900。西侧一人，南侧一人。东墙放立式钢琴。从沙发看向西墙，75 英寸移动电视左侧放一列两只斗柜，每只 560 × 400 × 550。两只叠放，阳台侧留空。阳台门上方做窗帘盒。",
-     trial:"餐边柜选成品，不做通顶柜。餐边柜 1500 × 400，展开时桌边余 600。柜前沿到玄关柜 2710，到琴身 2460。钢琴 1550 × 650，琴背固定贴东墙，展开时桌沿至琴身 660、至南移收好的琴凳约 625。餐椅从桌沿向外各占 450 × 500，西座背后不走人。桌北沿至厨房门槽 724。双人双电动沙发宽 2400，收起深度按 1000 贴东墙试排，离钢琴 150，南端距阳台线 671。收起时到电视车 2011。斗柜宽 560、深 400、高 1100。车柜北移 280，车心偏北 517。柜端距阳台线 918，扣帘位 200 余 718。圆几 Ø350 离帘线 61，地毯压进沙发下 300，距电视车 711。",
+     keep:"圆桌直径 1200，原位折叠为 1200 × 900。西侧一人，南侧一人。东墙放立式钢琴。从沙发看向西墙，75 英寸移动电视左侧放一列两只斗柜，每只 560 × 400 × 550。两只叠放，阳台侧留空。阳台门上方为窗帘盒预留 200。",
+     trial:"餐边柜选成品，不做通顶柜。餐边柜 1500 × 400，展开时桌边余 600。柜前沿到玄关柜 2710，到琴身 2460。钢琴 1550 × 650，琴背固定贴东墙，展开时桌沿至琴身 660、至南移收好的琴凳约 625。餐椅从桌沿向外各占 450 × 500，西座背后不走人。桌北沿至厨房门槽 724。双人双电动沙发宽 2400，收起深度按 1000 贴东墙试排，离钢琴 150，南端距阳台线 671。收起时到电视车 2011。斗柜宽 560、深 400、高 1100。车柜北移 280，车心偏北 517。柜端距阳台线 918，按原图占深 200 余 718。圆几 Ø350 离帘线 61，地毯压进沙发下 300，距电视车 711。",
      next:"车北端超墙 260，过道东口余 843，至南座角点约 877。实测帘位、折叠门与车体转角，叠放方式须核对厂家说明。一室一桌试摆保留。1200 × 700 桌面向阳台，在沙发前方，桌边至沙发 260。主图按移开桌椅看净距。脚托、窗帘、折叠门通行和视线待核。",
      links:[["北移与转弯 · 图册第六页","topics/living/piano.pdf?v=sf65#page=6"],["柜旁留空与帘位","topics/living/index.html?v=sf65#decor"],["单列斗柜与停车位","topics/living/piano.pdf?v=sf65#page=4"],["沙发视角","topics/living/index.html?v=sf65#wall"],["过道东口","#hall"],["旧图 · 客厅常驻桌","topics/living/desk-pair.html?v=sf65#H"],["历史 · 客厅双桌","topics/living/two-desks.html"],["双桌对照 PDF","topics/living/two-desks.pdf"],["早期单桌试摆","topics/living/east.html?v=rack65&desk=1"],["历史 · 看电视车对中","topics/living/east.html?v=rack65&tv=align&view=old"],["回家挂衣","#entry"],["早期客厅对比","topics/living/#room"],["电视车与墙面","topics/living/#wall"],["聚餐试排","topics/living/#meal"]]},
     {id:"wash",name:"卫浴与更衣",title:"北缸南单淋，帘线和浴门分开量",
@@ -101,9 +102,9 @@ window.homeStatus = {
      note:"合图暂算墙内长 3988，两段柜合计 3940，两端各留 24。原图与量房记录的端点有差异，需复尺后定收口。挂衣车按单套穿搭试排，裤子折搭。两人份和厚外套需另试。北侧床边原本只有 370，夜间通行先看南侧。",
      links:[["玄关或客厅的挂衣需求","#entry"],["洗浴时放衣物","#wash"],["全屋现状","#all"]]},
     {id:"balcony",name:"南阳台",title:"保留开放式阳台",
-     keep:"南阳台保持开放，兼顾晾晒、喝茶和活动。客厅通往阳台的路径保持畅通，做窗帘盒。",
-     trial:"晾衣设施优先利用上部空间。电视旁斗柜一列两层，柜旁留空。圆几位于沙发南端，试留 60。帘布和门件向室内暂留 200，窗帘盒截面待定。折叠门收拢位置、帘布和柜体之间的空隙需要现场复核。",
+     keep:"南阳台保持开放，兼顾晾晒、喝茶和活动。保留上梁和重型折叠门意向。从阳台门线往客厅预留 200 给窗帘盒。",
+     trial:"晾衣设施优先利用上部空间。电视旁斗柜一列两层，柜旁留空。圆几位于沙发南端，试留 60。沙发南端距门线 671，扣 200 后到预留线 471。折叠门收拢位置、帘布和柜体之间的空隙需要现场复核。",
      next:"进深按墙到墙 1172 暂画，另有 1326 的记录，需对齐测量起止点。阳台口暂画两侧齐平，梁位、门洞及栏杆待复核。",
-     links:[["阳台端的视线比较","round33.html"],["电视左侧斗柜","topics/living/index.html?v=sf65#wall"]]}
+     links:[["南阳台 · A / B 对照图册","schemes.pdf?v=beam377#page=11"],["阳台端的视线比较","round33.html"],["电视左侧斗柜","topics/living/index.html?v=sf65#wall"]]}
   ]
 }

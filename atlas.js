@@ -148,7 +148,7 @@ window.planAtlas = (() => {
     }
     function westGroup(){
       if(west.ornament)group('斗柜南侧 · 细高摆件试放',['底座占位',240],['斗柜至摆件',west.ornament[1]-west.bottom],['摆件至帘位',west.line-west.ornament[3]])
-      group('电视左侧 · 一列两层',['单只 · 宽 × 深 × 高',west.unit],['电视侧 · 叠放高度',west.h*2],['组合 · 宽 × 深 × 最高',west.size],['电视车至斗柜',west.gap],['柜端至阳台门线',west.tail],['帘布与门件 · 试占',west.curtain],[west.spare<0?'与帘位重叠':'柜端至帘线',Math.abs(west.spare)],[west.over>0?'车超出墙端':'车退在墙内',Math.abs(west.over)],[northEnd+'至车北端',west.neck],['车角到'+chairName+' · 最近',west.corner])
+      group('电视左侧 · 一列两层',['单只 · 宽 × 深 × 高',west.unit],['电视侧 · 叠放高度',west.h*2],['组合 · 宽 × 深 × 最高',west.size],['电视车至斗柜',west.gap],['柜端至阳台门线',west.tail],[west.curtain===200?'窗帘盒 · 预留':'旧占深对照',west.curtain],[west.spare<0?'与帘位重叠':'柜端至帘线',Math.abs(west.spare)],[west.over>0?'车超出墙端':'车退在墙内',Math.abs(west.over)],[northEnd+'至车北端',west.neck],['车角到'+chairName+' · 最近',west.corner])
     }
     function cabinetLabels(){
       if(!work){
@@ -171,7 +171,7 @@ window.planAtlas = (() => {
         const mid=(west.bottom+7271)/2
         lines+='<path d="M4724 '+west.bottom+'H4845V7271H4724M4845 '+mid+'L5130 7110H5340" fill="none" stroke="#9e5832" stroke-width="8"/>'
         word(5350,7110,'至门 '+west.tail,108,red)
-        word(6240,7171,'帘位 '+west.curtain,108,red)
+        word(6240,7171,(west.curtain===200?'帘盒 ':'旧帘位 ')+west.curtain,108,red)
       }
     }
     function passageGroup(){
@@ -582,10 +582,10 @@ window.planAtlas = (() => {
       V(couch.bottom,7271,couch.back,8110)
       word(couch.front+500,6140,'沙发',134)
       if(!work)word(5970,6660,'去阳台 ↓',142)
-      group('东墙 · 沙发南端',['沙发 · 沿墙宽 × 收起深',couch.size],['南端至阳台线',couch.balcony],['若东侧也预留 '+west.curtain+' · 余',couch.balcony-west.curtain],['沙发背距',String(couch.gap)])
+      group('东墙 · 沙发南端',['沙发 · 沿墙宽 × 收起深',couch.size],['南端至阳台线',couch.balcony],[west.curtain===200?'南端至窗帘盒预留线':'旧占深 '+west.curtain+' · 余',couch.balcony-west.curtain],['沙发背距',String(couch.gap)])
       word(6080,7820,'开放阳台',188);word(6080,7450,'客厅门线',130)
-      group('平面与高度',['合图宽 × 深','3576 × 1172'],['现场记录宽度','3570'],['另一进深记录','1326'],['栏杆长度记录','3416'],['门口梁底记录','2376'])
-      notes='西侧斗柜距门线 '+west.tail+'，'+(west.spare>=0?'扣帘位余 '+west.spare:'帘位差 '+(-west.spare))+'。东侧 '+couch.balcony+' 量到阳台门线。实际通行要看折叠门开向、帘堆和桌位。1172 与 1326 的端点待复测。'
+      group('平面与高度',['合图宽 × 深','3576 × 1172'],['现场记录宽度','3570'],['另一进深记录','1326'],['栏杆长度记录','3416'],['阳台口梁底 · 现状地面起','2376'],['客厅原顶','2753'],['同基准推算下挂','约 377'],['梁底南北进深','待量'])
+      notes='西侧斗柜距门线 '+west.tail+'，'+(west.spare>=0?'扣帘位余 '+west.spare:'帘位差 '+(-west.spare))+'。东侧 '+couch.balcony+' 量到阳台门线。窗帘盒预留 200，门件、帘堆超出预留线的部分另扣。1172 与 1326 的端点待复测。'
     }
     if(key==='hall'){
       view([1370,d.entry?0:b||paired?1050:dw.enabled?1300:2130,b||paired?7030:6150,4800],[310,310,180,225],124,40)

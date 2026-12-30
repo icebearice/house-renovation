@@ -22,7 +22,7 @@ window.houseSchemes = (() => {
   const sources={
     all:study+'?v=extend16#align', kitchen:study+'?v=extend16#align', utility:study+'?v=extend16#laundry',
     dining:'topics/living/table-five.html?p=4', entry:'topics/living/foyer-04.html?v=extend16', hall:'topics/living/table-five.html?p=4#lounge',
-    living:'topics/living/table-five.html?p=4#lounge', balcony:'topics/living/table-five.html?p=4#lounge', basin:cabinet, wash:cabinet
+    living:'topics/living/table-five.html?p=4#lounge', balcony:'schemes.pdf?v=beam377#page=11', basin:cabinet, wash:cabinet
   }
   // Keep the room, its discussion and the two sides of each comparison together.
   // An absent override means the room uses the shared layout with the selected bath trial.
@@ -85,12 +85,12 @@ window.houseSchemes = (() => {
       note:'琴凳居中，琴身到东南椅 510，推入后 860。'
     },
     balcony:{
-      title:'帘前留多少空间？',A:'沙发到阳台口 671。电视车北移，斗柜和窗帘之间留空。',
+      title:'窗帘盒预留 200',A:'沙发到阳台口 671。电视车北移，斗柜和窗帘之间留空。',
       B:'沙发到阳台口 908，扣 200 帘位后余 708，圆几暂撤。',
       trial:'斗柜到阳台线 638。按帘位 200 试算，摆件两边各余 99。',
-      next:'实摆核对帘堆、折叠门和清洁动线。阳台进深 1172 和 1326 的量线待核。',
+      next:'复尺梁底进深和门框位置，量把手、帘堆与折叠门开合范围。阳台进深 1172 与 1326 待核。',
       rows:[['沙发至门线','671','908'],['圆几直径','350','暂撤'],['斗柜南侧','留空','试放 240 底座']],
-      note:'B 保留电视车位置，沙发居中。'
+      note:'梁底 2376，按原顶 2753 推算下挂约 377。窗帘盒按门线向内预留 200，内净宽待核。'
     },
     hall:{
       title:'看西侧两席与过道的距离',
@@ -126,6 +126,13 @@ window.houseSchemes = (() => {
   }
   function studyFor(id,opt){
     const diff=differences[id]
+    if(id==='balcony'||id==='living'){
+      const spec={...opt,scheme:'B'},west=window.westFit(spec),couch=window.sofaFit(spec)
+      const depth=west.curtain,free=couch.balcony-depth
+      if(id==='living')return {...diff,trial:'琴身 y2383～3933，琴凳默认居中。沙发 y3963～6363，按占深 '+depth+' 余 '+free+'。'}
+      return {...diff,B:'沙发到阳台口 '+couch.balcony+(depth===200?'，距预留线 ':'，按旧占深 '+depth+' 余 ')+free+'。圆几暂撤。',
+        trial:'斗柜距门线 '+west.tail+'，距帘位 '+west.spare+'。摆件离柜 '+(west.ornament[1]-west.bottom)+'，离帘 '+(west.line-west.ornament[3])+'。'}
+    }
     if(id==='wash'){
       if(opt.bath==='65S')return {...diff,title:'65S 旧图 · 卫浴与洗漱台',note:'原屏风至次卧门 810，底脚处 680。独立屏风和双花洒已取消，旧图仅供回看。'}
       return {...diff,note:window.homeTrials.describe(window.homeTrials.entry(opt))+' 一幅隐私帘沿顶装 L 形轨拉到浴室南墙，另核门框、叠帘和转弯半径。'}
@@ -171,7 +178,7 @@ window.houseSchemes = (() => {
     }
     if(id==='balcony'){
       const wa=window.westFit(a),wb=window.westFit(b)
-      rows.push(['帘位试留',wa.curtain,wb.curtain],['斗柜到帘位',wa.spare,wb.spare],['沙发到帘位',wa.line-6600,wb.line-window.sofaFit(b).bottom])
+      rows.push([wa.curtain===200?'窗帘盒预留':'旧占深对照',wa.curtain,wb.curtain],['斗柜到帘位',wa.spare,wb.spare],['沙发到帘位',wa.line-6600,wb.line-window.sofaFit(b).bottom])
     }
     if(id==='hall'||id==='living'){
       const wa=window.westFit(a),wb=window.westFit(b)

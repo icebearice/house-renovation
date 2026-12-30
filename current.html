@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=b04"></script><script defer src="reading.js?v=b04"></script>
+<script defer src="directory.js?v=beam377"></script><script defer src="reading.js?v=b04"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -67,7 +67,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 @media print{#valetCard{break-inside:avoid}#valetCard .vcontrols{display:none}}
 </style>
 <link rel="stylesheet" href="reader.css?v=meter43">
-<script src="home-trials.js?v=b04"></script><script src="current-data.js?v=b04"></script><script data-buffet400 src="current-plan.js?v=b04"></script>
+<script src="home-trials.js?v=b04"></script><script src="current-data.js?v=beam377"></script><script data-buffet400 src="current-plan.js?v=b04"></script>
 <style>
 #mealSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
 #mealSwitch[hidden]{display:none}#mealSwitch strong{font-size:14px}#mealSwitch .switch{display:flex;flex:1;max-width:380px}
@@ -104,7 +104,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
     <a data-scheme="compare" href="?scheme=compare"><svg aria-hidden="true" viewBox="0 0 22 20"><path d="M9 3H2V17H9ZM13 3H20V17H13Z"/></svg>同尺对照</a>
   </nav>
   <label class="roomSelect"><span>看空间</span><select id="roomPick" aria-label="切换空间"></select></label>
-  <a class="schemeBook" href="schemes.pdf?v=b04">全屋对照图册 ↓</a>
+  <a class="schemeBook" href="schemes.pdf?v=beam377">全屋对照图册 ↓</a>
 </div>
 <div class="layout">
 <div id="drawing">
@@ -157,6 +157,12 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 </div>
 <div class="coldOptions" id="sofaCases" hidden><div id="sofaTitle" aria-live="polite"></div>
 <div><button data-sofa="0">贴墙试尺</button><button data-sofa="100">原留 100</button></div></div>
+<div class="coldOptions" id="southDepth" hidden>
+<div>南阳台窗帘盒 · 门线向客厅预留 200 mm</div>
+<div id="southRoom" aria-live="polite"></div>
+<details id="oldDrape"><summary style="cursor:pointer">早期帘布与门件占深对照</summary>
+<div role="group" aria-label="试算室内占深"><button data-drape="200">200 现行</button><button data-drape="160">160 旧</button><button data-drape="120">120 旧</button></div></details>
+</div>
 <div class="coldOptions" id="tvCases" hidden>
 <div>电视车与一列斗柜 · 从原车位向北移</div>
 <div role="group" aria-label="车柜北移试摆"><button data-tvshift="262">262 对比</button><button data-tvshift="280">280 试摆</button><button data-tvshift="300">300 对比</button></div>
@@ -192,10 +198,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="planRefs"><a hidden id="alignLink" href="topics/living/kitchen.html?v=sofa2p6#align">北移对照 ↗</a><a hidden id="towerLink" href="topics/living/kitchen.html?v=sofa2p6#tower">电器柜三案 ↗</a><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=wall120">梁位与过道图册 ↓</a></div>
 <section id="frontWall" hidden style="margin:12px 0 16px;padding:14px 0 2px;border-top:1px solid #d8cdbb;color:#28473d">
 <div class="line"><strong>坐在沙发看西墙</strong><small>左为阳台 · 右为过道</small></div>
-<div class="coldOptions" style="margin:8px 0">
-<div style="margin:8px 0 4px">帘布与门件从门线向内占深 · 试算</div>
-<div role="group" aria-label="试算室内占深"><button data-drape="200">200 暂留</button><button data-drape="160">160</button><button data-drape="120">120</button></div>
-</div>
 <div id="frontArt"  style="margin:10px 0"></div>
 <div id="decorNote" aria-live="polite" style="margin:8px 0;font-weight:650;line-height:1.6;font-size:15px"></div>
 <div id="westNote"  style="font-size:14px;line-height:1.68" aria-live="polite"></div>
@@ -249,11 +251,11 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <button id="close">关闭 ×</button></div><div class="zoomTools"><span id="zoomTitle"></span><div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="bigDimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="bigBeams">显示横梁</label></div></div><div id="zoom"></div><div id="bigBeamInfo" class="beamHint" hidden></div><output class="featureInfo" id="bigFeature" aria-live="polite" hidden></output></dialog>
 <script src="beams.js?v=ab02"></script>
 <script src="topics/living/west-view.js?v=ab02"></script>
-<script src="house-schemes.js?v=b04"></script>
+<script src="house-schemes.js?v=beam377"></script>
 <script src="scheme-drawings.js?v=b04"></script>
-<script src="atlas.js?v=b04"></script>
+<script src="atlas.js?v=beam377"></script>
 <script src="reader.js?v=b04"></script>
-<script src="scheme-view.js?v=b04"></script>
+<script src="scheme-view.js?v=beam377"></script>
 <script>
 const {preview,changes}=window.homeStatus
 const rooms=window.planAtlas.rooms
@@ -325,6 +327,7 @@ function readingList(r) {
    if(['wash','basin','hall'].includes(r.id))links.push(['台前 1090 与柱边 1240',wet+'#basin'])
  }
  if(['all','guest','wash'].includes(r.id))links.push(['次卧整桌与开柜','desks.html#bedroom'])
+ if(['all','living','balcony'].includes(r.id))links.push(['南阳台 · 全屋图册第 11 页','schemes.pdf?v=beam377#page=11'])
  if(['all','living','balcony','dining'].includes(r.id))links.push(['客厅整桌与脚托','desks.html#living'])
  links.push(['相关专题','index.html#topics/'+area])
  if(['kitchen','dining','all'].includes(r.id)){
@@ -405,6 +408,9 @@ function draw(){
  reader.update(list[opts.room])
  window.planAtlas.display(opts)
  const west=window.westFit(opts)
+ el('southDepth').hidden=!['living','balcony'].includes(opts.room)
+ if(west.curtain!==200)el('oldDrape').open=true
+ el('southRoom').textContent=(west.curtain===200?'沙发至预留线 ':'旧对照 · 沙发至帘位 ' )+(opts.scheme==='compare'?['A','B'].map(s=>s+' '+(window.sofaFit({...opts,scheme:s}).balcony-west.curtain)).join(' / '):couch.balcony-west.curtain)+' mm · '+(west.curtain===200?'帘褶和把手待核':'按 '+west.curtain+' mm 试算')
  el('goTurn').hidden=!['living','balcony'].includes(opts.room)
  el('tvCases').hidden=opts.scheme!=='A'||!['living','balcony','hall'].includes(opts.room)
  el('frontWall').hidden=opts.room!=='living'
