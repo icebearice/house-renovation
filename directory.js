@@ -41,10 +41,10 @@ window.designDirectory = (() => {
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
-    ['B · 分时用餐与冰箱开门','kitchen-15.html?v=extend16#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
-    ['B · 冰箱换边与餐桌位置','fridge-east.html?v=extend16#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
-    ['B · 钢琴和沙发南移 605','kitchen-15.html?v=extend16#livingB',null,'摆件 斗柜 沙发 电视车'],
-    ['两只成品柜与双人横台','kitchen-15.html?v=extend16#pair',null,'吧台 不锈钢 1148 998 450 250 400 1000'],
+    ['B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
+    ['B · 冰箱换边与餐桌位置','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
+    ['B · 钢琴和沙发南移 605','kitchen-15.html?v=west425#livingB',null,'摆件 斗柜 沙发 电视车'],
+    ['两只成品柜与双人横台','kitchen-15.html?v=west425#pair',null,'吧台 不锈钢 1148 998 450 250 400 1000'],
     ['起居与三餐 · 客餐厨试摆','index.html','topics/living/guide.pdf','客厅 钢琴 沙发 绿植 餐厅 家具'],
     ['电视墙 · 一列斗柜与沙发视角','index.html#wall',null,'电视车 电视柜 阳台'],
     ['圆桌收展与餐边柜','fold.html',true,'折叠 1200 钢琴 400'],
