@@ -23,7 +23,7 @@ window.designDirectory = (() => {
     ['厨房同尺对照 · 北排与横台','/current.html?scheme=compare&view=plan&dims=1#kitchen',null,'全屋AB 厨房对比','A / B'],
     ['厨房 06 A · 直角 U 形，冰箱在内','kitchen.html',true,'双人下厨 电器柜 家政 翻板','全屋 A'],
     ['厨房 16 · 北排电器与万能台','kitchen-16.html',true,'波曼登 K10 方太 X20 消毒柜 洗碗机 200L 860 865 870 机顶 125 开孔 900 450 200 餐边柜南端 冰箱 1704 小厨宝','全屋 B'],
-    ['冰箱选型 · 东芝大白梨 · 法式宽抽','toshiba-compare.html?v=french1',true,'TOSHIBA 法式 宽抽 冰箱 528 530 542 550 560 628 630 638 640 500 600 502 制冰 双系统 串味 雾化 变温 机位 价格 售后 保修 上市时间','选型中'],
+    ['冰箱选型 · 东芝大白梨 · 八款十三项','toshiba-compare.html?v=pear13',true,'TOSHIBA 三循环 双循环 冰鲜 质保 排名 法式 宽抽 冰箱 528 530 542 550 560 628 630 638 640 500 600 502 制冰 双系统 串味 雾化 变温 机位 价格 售后 保修 上市时间','选型中'],
     ['旧厨房 15 · U 型与一字型','kitchen-15.html',true,'固定餐桌 四席 吧凳 5600 2900 竖排 分时用餐 收椅 钢琴沙发 30 850 成品柜试拼 450 250 1000 400 1148 998 双人吧台 拉丝不锈钢 木柜身 洗烘柜 804 924 原墙 齐平 嵌入式 西式 下沉灶 整排同高 左灶右槽 两端墙 不锈钢 洞洞板 438 出餐 无吊柜 洗碗机 厨房侧抽屉 吧凳收纳 普通凳 折叠吧凳 腿位 200 250 300 350 柜深 600 洗碗机预深 650 通长腿位 250 两人并排 短坐 试坐 咖啡 并排用餐 右席 独立起身 端盘 后退 脚踏 收圆桌 998 1200 斜边 入口 598 成品餐边柜 转角留空 横台 900 餐厅侧外伸 一席 双侧腿位 吧凳 横台 微波炉 空气炸锅 烤箱 嵌入式冰箱 冰箱开门 90度 收桌 备菜 玻璃门 客餐厅','旧案对照'],
     ['厨房 14 · 旧台阶与纵台对照','kitchen-14.html',true,'洗切炒 高低台 门内冰箱 北排 横台 餐边柜 过道 800 选型 左灶 右灶 双人站位 洞洞板 挂板 四面墙 下沉灶 局部下沉 868 同高台 938 嵌入灶 出餐 咖啡','历史'],
     ['厨房 13 · 冰箱、深柜与桌位','kitchen-13.html',true,'水槽 750 切配 700'],
@@ -43,7 +43,8 @@ window.designDirectory = (() => {
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
-    ['冰箱与餐边柜 · 法式宽抽与桌角','toshiba-compare.html?v=french1#inroom',null,'东芝大白梨 800 900 1400 1500 过道 餐桌 桌角','选型中'],
+    ['东芝大白梨 · 九页选型手册','toshiba-compare.html?v=pear13#features','topics/living/toshiba-guide.pdf','冰箱 配置 保修 售后 排名 价格','选型中'],
+    ['冰箱与餐边柜 · 法式宽抽与桌角','toshiba-compare.html?v=pear13#inroom',null,'东芝大白梨 800 900 1400 1500 过道 餐桌 桌角','选型中'],
     ['B · 餐边柜南端冰箱，试开双门','/current.html?v=k16b&scheme=B&scene=both&view=plan&dims=1#dining',null,'餐边柜南端 冰箱 1704 650 吧台 餐桌 椅背'],
     ['B · 空椅收好与冰箱前通行','/current.html?v=k16b&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1160 450 冰箱 琴凳 350'],
     ['B · 撤摆件，车柜南移试排','/current.html?v=k16b&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],

@@ -283,7 +283,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>p.endsWith("toshiba-compare.pdf")?p+"?v=french1":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
+    const link = p=>p.endsWith("toshiba-compare.pdf")?p+"?v=pear13":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+
@@ -314,7 +314,7 @@
     const data=groups.find(g=>g.id===key)
     if(key==='files') {
       books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
-        ['schemes.pdf','topics/living/toshiba-compare.pdf','topics/living/kitchen-16.pdf','topics/living/foyer-04.pdf','robe-cart.pdf','shower-desk.pdf','desks.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+        ['schemes.pdf','topics/living/toshiba-compare.pdf','topics/living/toshiba-guide.pdf','topics/living/kitchen-16.pdf','topics/living/foyer-04.pdf','robe-cart.pdf','shower-desk.pdf','desks.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
           const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
           return item?line(item,true):''
         }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'
