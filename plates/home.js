@@ -1,10 +1,10 @@
 // 同一个毫米坐标系中组装两案，局部柜体沿用立面模型。
 import * as T from '../vendor/three.module.js?v=f2ae4cae9c20'
 import {OrbitControls} from '../vendor/OrbitControls.js?v=f2ae4cae9c20'
-import {views} from './catalog.js'
-import {stations,spot,family} from './stations.js'
-import {workshop,renderer,release} from './scene.js?v=walk1'
-import {furnish} from './rooms.js?v=walk1'
+import {views} from './catalog.js?v=room42'
+import {stations,spot,family} from './stations.js?v=room42'
+import {workshop,renderer,release} from './scene.js?v=room42'
+import {furnish} from './rooms.js?v=room42'
 
 const PI=Math.PI
 export function standard(scheme){
@@ -68,7 +68,7 @@ function makeHouse(o,top=false){
  }
  // 把相邻柜体放在同一场景，避免收纳柜或餐椅在切换镜头后消失。
  for(const v of views('all',opt.scheme)){
-  if(['stools','robe'].includes(v.id))continue
+  if(v.base||['stools','robe'].includes(v.id))continue
   const key=family(v),a=h.map[v.id]||h.map[key]
   const part=new T.Group()
   part.position.set(a[0],0,a[1]);part.rotation.y=a[2]*PI/2;root.add(part);q.into(part)
@@ -131,7 +131,7 @@ function makeHouse(o,top=false){
 function eye(v,opt,ratio){
  const [,,,x,z,tx,tz,ty]=spot(v,opt)
  const cam=new T.PerspectiveCamera(Math.min(100,2*Math.atan(Math.tan(69*PI/360)*Math.max(1,1.55/ratio))*180/PI),ratio,22,24500)
- cam.position.set(x,1550,z);cam.lookAt(tx,ty,tz)
+ cam.position.set(x,v.eyeHeight||1550,z);cam.lookAt(tx,ty,tz)
  return cam
 }
 function destroy(scene){
@@ -139,8 +139,9 @@ function destroy(scene){
 }
 export function photograph(canvas,scheme){
  const gl=renderer(canvas,true),opt=standard(scheme),scene=makeHouse(opt)
+ let tucked
  gl.setSize(1600,1000,false)
- return {shoot(v){gl.render(scene,eye(v,opt,1.6))},dispose(){destroy(scene);gl.dispose();gl.forceContextLoss()}}
+ return {shoot(v){gl.render(v.id==='arrival'?(tucked??=makeHouse({...opt,scene:'empty'})):scene,eye(v,opt,1.6))},dispose(){if(tucked)destroy(tucked);destroy(scene);gl.dispose();gl.forceContextLoss()}}
 }
 export function homeViewer(canvas,v,opt,top,onPick){
  const gl=renderer(canvas),scene=makeHouse(opt,top)
@@ -199,7 +200,7 @@ export function homeViewer(canvas,v,opt,top,onPick){
  return {move(target,state){
   v=target;opt=state
   const next=eye(v,opt,cam.aspect)
-  cam.position.copy(next.position);start.copy(next.quaternion)
+  cam.position.copy(next.position);cam.fov=next.fov;start.copy(next.quaternion)
   yaw=pitch=0;zoom=1;rotate()
  },reset(){yaw=pitch=0;zoom=cam.zoom=1;if(top)resize();else rotate()},
  dispose(){observer.disconnect();controls?.dispose();destroy(scene);gl.dispose();gl.forceContextLoss()}}

@@ -3,6 +3,10 @@ export function stations(opt){
  const B=opt.scheme==='B',p=window.pianoFit(opt),tv=window.westFit(opt),meal=window.mealFit(opt)
  const d=window.homeTrials.entry(opt),seated=B&&meal.dining
  const map={
+  arrival:[0,0,0,7275,85,6060,7271,1170,'门内向南'],
+  barSeat:[0,0,0,5508.5,981,4930,-1250,1040,'东侧高凳向北'],
+  barBack:[0,0,0,6580,2500,4730,545,1030,'餐桌旁向西北'],
+  sofaSeat:[0,0,0,7450-(opt.sofa===100?100:0),p.top+2880,4650,p.top+2880,1100,'沙发中心向正西'],
   cook:[3560,-1574,0,5170,-467,5080,-1240,933,'灶前走道向北'],
   island:[5758,576,2,5260,-492,5110,293,803,'灶前走道向南'],
   stools:[4360,0,0,7080,2140,5140,498,831,'从餐桌东侧看吧位'],
@@ -30,5 +34,5 @@ export function stations(opt){
  }
  return {map,piano:p,meal,bathEntry:d,tv,sy:meal.sy,step:opt.desks&&opt.ward==='step',seated}
 }
-export const family=v=>v.id.replace(/[AB]$/,'')
+export const family=v=>(v.base||v.id).replace(/[AB]$/,'')
 export function spot(v,opt){return stations(opt).map[v.id]||stations(opt).map[family(v)]}

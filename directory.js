@@ -42,7 +42,12 @@ window.designDirectory = (() => {
     ['北侧厨餐与洗护四案','/north.html']
   ])
   group('views','房间立面','all','进入全屋交互，点选家具或在房间间切换。可看立面与柜内、放大标位置、复制链接。',[
-    ['全屋立面图册 · 28 组视角','/current.html?scheme=B&view=plan&lens=front#all','views.pdf','站着看 整屋立面 全屋鸟瞰 室内环看 局部三维 3D 图册 标记','A / B'],
+    ['全屋立面图册 · 33 页 · 含 4 个生活视角','/current.html?scheme=B&view=plan&lens=front#all','views.pdf','站着看 整屋立面 全屋鸟瞰 室内环看 局部三维 3D 图册 标记','A / B'],
+    ['入户看向南阳台','/current.html?scheme=B&view=plan&lens=eye&piece=arrival&scene=empty#entry',null,'收椅 1050 玄关 1712 视野','B'],
+    ['坐在吧台看厨房','/current.html?scheme=B&view=plan&lens=eye&piece=barSeat#kitchen',null,'高凳 万能台 电器架','B'],
+    ['从餐桌看吧台背面','/current.html?scheme=B&view=plan&lens=eye&piece=barBack#dining',null,'杯架 餐边柜 墙架','B'],
+    ['坐在沙发看电视','/current.html?scheme=B&view=plan&lens=eye&piece=sofaSeat#living',null,'电视车 居中 358 350 撤摆件','B'],
+    ['万能台 · 炸篮拉出与台下预留','/current.html?scheme=B&view=plan&lens=front&piece=island&detail=use#kitchen',null,'空气炸锅 饭煲 微波炉 消毒柜 架子','B'],
     ...spaces.map(([key,name,info])=>[name+' · '+info,'/current.html?scheme=B&view=plan&lens=front#'+key,null,'立面 站立视角 尺寸 柜内 3D '+info,'可切 A / B'])
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
@@ -52,9 +57,9 @@ window.designDirectory = (() => {
     ['B · 600 L 法式机位与四把餐椅','/current.html?v=pear600&scheme=B&scene=both&view=plan&dims=1#dining',null,'餐边柜南端 冰箱 600L 1400 850 160L 消毒柜 吧台 餐桌 椅背'],
     ['B · 空椅收好与冰箱前通行','/current.html?v=pear600&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1050 700 冰箱 琴凳 350'],
     ['B · 撤摆件，车柜南移试排','/current.html?v=pear600&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],
-    ['B · 2600 沙发与移动茶几','/current.html?v=pear600&scheme=B&view=plan&dims=1#living',null,'钢琴 移动茶几 766 帘位 50'],
+    ['B · 2600 沙发与移动茶几','/current.html?v=pear600&scheme=B&view=plan&dims=1#living',null,'钢琴 移动茶几 41 帘位 250'],
     ['客厅 B · 沙发宽度与电视墙','index.html?v=k16b#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],
-    ['南阳台 · 窗帘盒预留 200','/current.html?v=pear600&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 50 471','A / B'],
+    ['南阳台 · 窗帘盒预留 200','/current.html?v=pear600&scheme=compare&view=plan&dims=1#balcony',null,'横梁 梁底 2376 窗帘盒 折叠门 沙发 377 250 471','A / B'],
     ['旧 B · 餐边柜留 1200 · 餐桌五案','table-five.html?v=k16b',true,'冰箱 靠吧台 错排 餐椅 通道 电视沙发 钢琴南移'],
     ['旧 B · 分时用餐与冰箱开门','kitchen-15.html?v=west425#daily',null,'固定餐桌 四人 两人 吧台 空椅 推入 退凳 5600 2900 竖排 300 720 770 345 701 冰箱 门扇'],
     ['旧 B · 玄关旁冰箱','fridge-east.html?v=west425#door',true,'冰箱门 玄关 钢琴 沙发 770 720 701 过道 取物'],
@@ -82,7 +87,7 @@ window.designDirectory = (() => {
   ])
   group('entry','玄关与收纳','entry','从门口的挂衣、换鞋和放包开始，比较柜体分列与东墙长度。',[
     ['旧 B · 玄关旁放冰箱','fridge-east.html',null,'入户 长挂 餐桌 东侧 过道 770 钢琴 沙发 窗帘 106 电视车 605 开门 345 645','旧案对照'],
-    ['玄关 A / B 2075 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 柜尾 766 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
+    ['玄关 A 2075 / B 2600 · 一列通高鞋柜','foyer-04.html',true,'随手台 550 275 琴旁 525 柜尾 41 425 立面 鞋宽 239 层板 铰链 长挂 换鞋凳','现行试排'],
     ['玄关六案 · 背板与随手台','foyer.html',true,'衣架 挂包 雨伞 换鞋凳','旧案'],
     ['鞋柜容量与抽屉','shoes.html',true,'层板 靴子'],
     ['全身镜的开合方式','entry.html',true,'镜子'],

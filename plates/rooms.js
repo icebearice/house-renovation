@@ -164,11 +164,21 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
   for(let i of [-1,1]){O(c+101*i,y+281,316,46,46,26,black);C(c+55*i,y+191,285,23,29,ink)}
   cup(c-35,y+26,291);cup(c+56,y+26,291,37,'green')
   C(c,y+350,145,86,78,'rubber');C(c,y+428,145,91,14,black)
-  art(x+width*.59,1220,12,520,655)
+  if(id==='coffee'){
+   // 两层齐左，错开常用机器的补水和取豆位置。
+   for(const [z,len] of [[1520,900],[1840,600]])B(x+175,z,0,len,24,180,wood,4)
+   for(let i=0;i<3;i++)cup(x+255+i*126,1544,86,42,[pale,sage,milk][i])
+   for(let i=0;i<2;i++){C(x+820+i*143,1544,89,61,164,i?'putty':nut);C(x+820+i*143,1708,89,64,15,wood)}
+   art(x+214,1864,35,194,235);cup(x+520,1864,100,49,'clay')
+   const u=x+554
+   B(u-77,y,63,154,248,203,metal,12)
+   C(u,y+247,161,51,85,'rubber',72);C(u,y+332,161,74,12,ink)
+   B(u-34,y+8,226,68,130,56,ink,7)
+  }else art(x+width*.59,1220,12,520,655)
   B(x+width-288,y,35,230,355,245,'white',30);B(x+width-260,y+60,277,175,216,14,'rubber',7)
   C(x+width-168,y+235,296,23,50,metal)
   pot(x+width*.59,y,143,80)
-  B(x+490,y+3,98,168,155,156,'putty',19);B(x+487,y+158,95,174,13,162,nut,4)
+  if(id!=='coffee'){B(x+490,y+3,98,168,155,156,'putty',19);B(x+487,y+158,95,174,13,162,nut,4)}
  }
  function stool(x,z){
   S(x,0,z,580,540)
@@ -195,7 +205,15 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
     for(const x of [249.5,748.5])stool(x,576-home.sy)
     for(let i=0;i<30;i++)B(i*33.26,68,-6,26,793,14,wood,3)
    }
-   low(600,0,0,w-600,870,600,wood,'drawer')
+   // 西段上格留空，选机以后再确定衬板、插座及开孔。
+   carcass(600,65,0,w-600,802,578,oak)
+   B(618,450,16,w-636,21,562,wood)
+   if(open){
+    dishes(780,83,290,430,2)
+    B(718,471,99,370,134,295,pale,19)
+    bowl(1260,471,290,86)
+   }else drawer(600,66,600,w-600,383,wood,use?295:0)
+   B(618,836,475,w-636,8,19,'light')
    carcass(0,45,0,600,825,565,nut)
    for(let i=0;i<2;i++)drawer(0,69+i*318,600,600,318,ink,use&&i?340:0)
    B(0,705,567,600,164,31,wood,4)
@@ -207,7 +225,33 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    for(let x of [649.5,1148.5])stool(x,use?1005:820)
   }
   B(0,867,stools?0:-250,w,33,850,metal,5)
-  for(const i of [0,1]){const x=stools?181+i*326:w-181-i*326;i?rice(x,900,stools?244:356):cooker(x,900,stools?230:370)}
+  // 从台面西北角量。立面与全屋用同一组外廓，厨房侧镜头反向。
+  const box=(x,y,z,L,h,D,k,r=0)=>B(stools?x:w-x-L,y,stools?z:600-z-D,L,h,D,k,r)
+  const dot=(x,y,z,L,h,D,k)=>O(stools?x:w-x,y,stools?z:600-z,L,h,D,k)
+  const [rx,rz]=houseSchemes.layout.rack,[cx,cz]=houseSchemes.layout.cups
+  const x=rx-4360,z=rz+24,cx0=cx-4360,cz0=cz+24
+  for(const a of [x,x+308])for(const b of [z,z+368])box(a,900,b,12,480,12,metal)
+  box(x,1380,z,320,20,380,wood,4)
+  const mid=x+160,out=use&&!stools?350:0
+  box(mid-132.95,900,z+39,265.9,394,289,pale,35)
+  box(mid-120,916,z+38,240,196,28,ink,14)
+  box(mid-113,923,z+41-out,226,179,247,black,19)
+  if(out)box(mid-98,1101,z+59-out,196,4,210,'rubber',3)
+  box(mid-129,914,z+26-out,258,194,31,milk,14)
+  box(mid-21,937,z-out,42,143,28,'gold',9)
+  dot(mid,1202,z+37,86,86,17,ink);dot(mid,1202,z+26,58,58,14,metal)
+  box(mid-132.5,1400,z+9,265,254,362,milk,51)
+  box(mid-132.5,1593,z+9,265,7,362,nut,3)
+  box(mid-61,1490,z+8,122,58,10,ink,5)
+  box(mid-28,1518,z+6,56,7,3,'light')
+  dot(mid,1653,z+275,42,3,48,'putty')
+  for(const a of [cx0+3,cx0+120])for(const b of [cz0+4,cz0+388])box(a,900,b,7,400,7,metal)
+  for(const y of [900,1094,1287]){
+   box(cx0,y,cz0,130,13,400,wood,3)
+   if(y>1100)continue
+   for(let i=0;i<3;i++)cup(stools?cx0+62:w-cx0-62,y+13,stools?cz0+73+i*126:600-cz0-73-i*126,37,[sage,pale,'clay'][i])
+   box(cx0+123,y+38,cz0+4,5,6,392,'gold')
+  }
   cup(stools?1080:310,900,stools?603:-3,43,'green')
  }
  switch(id){
@@ -241,10 +285,10 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    const fit=f.use(use?'daily':'empty'),table=f.room
    const off=4360
    if(!home){
-   B(0,0,0,400,900,1400,wood);B(0,0,1454,600,1910,900,'putty',9)
+   B(0,0,0,400,900,1400,wood);B(0,0,1454,600,1918,900,'putty',9)
    B(587,50,1454,13,1840,900,milk);B(0,720,1454,610,24,900,oak)
-   B(w-400,0,-826,400,2400,2075,oak)
-   B(0,0,-852,1398,864,600,nut);B(0,865,-850,1398,35,850,metal)
+   B(w-400,0,-826,400,2400,houseSchemes.layout.entryEnd,oak)
+   B(0,0,-850,1398,864,600,nut);B(0,865,-850,1398,35,850,metal)
    for(const x of [649.5,1148.5])stool(x,-30)
    }
    folding(table.west-off,table.north-826,800,home?table.length:1200)
@@ -258,7 +302,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    if(use)for(let x of [141,1041])B(x,562,255,18,155,795,wood)
    C(m,54,652,235,658,nut,133);C(m,0,652,288,55,nut);pot(m,750,611,65);cup(m-230,750,852);break
   }
-  case 'entry':{
+  case 'entryA':case 'entry':{
    B(0,0,0,750,H,29,oak)
    for(let i=0;i<13;i++)B(i*50+6,0,29,44,1792,13,wood,3)
    for(let x of [112,302,494]){P([x,1482,34],[x,1498,96],9,nut);C(x,1495,96,13,30,nut)}
@@ -266,13 +310,37 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    for(const x of [80,560])P([x,154,55],[x,use?404:373,use?378:79],8,metal)
    B(660,0,1,90,H,395,nut);panel(660,0,400,90,H,metal)
    B(690,860,400,14,242,34,ink)
-   high(0,1792,660,608,400)
-   high(750,0,550,1030,400);B(750,1030,0,550,20,400,oak)
+   if(use&&id==='entry'){
+    B(684,154,401,26,1620,357,nut,4)
+    B(681,176,411,5,1578,335,'mirror')
+   }
+   if(id==='entry'){
+    high(0,2050,660,350,400)
+    B(0,1792,0,660,258,35,oak)
+    B(750,180,0,550,840,16,oak)
+    for(const x of [750,1282])B(x,180,0,18,840,378,oak)
+    for(let j=0;j<5;j++){
+     const y=180+168*j
+     B(768,y,0,514,18,378,oak)
+     if(open)for(const x of [789,899,1035,1145]){
+      B(x,y+18,62,98,18,285,milk,8)
+      B(x,y+36,66,98,56,275,j%2?pale:sage,22)
+      B(x+4,y+67,207,90,66,136,j%2?'cloth':nut,17)
+     }
+    }
+    if(!open)for(const x of [750,1025])panel(x,180,400,275,840,pale,2)
+    B(750,1020,0,550,30,400,oak)
+   }else{
+    high(0,1792,660,608,400)
+    high(750,0,550,1030,400);B(750,1030,0,550,20,400,oak)
+   }
    B(750,1050,0,550,650,22,oak);pot(852,1050,157,62);bowl(1133,1050,224,85,nut)
    high(750,1700,550,700,400)
-   carcass(1300,0,0,275,H,378)
+   const toe=id==='entry'?60:0
+   if(toe)B(1300,0,0,275,toe,340,nut)
+   carcass(1300,toe,0,275,H-toe,378)
    if(open){
-    let y=18
+    let y=toe||18
     for(let i=0;i<12;i++){
      const h=i<2?203:170
      B(1318,y,13,239,18,347,oak)
@@ -282,8 +350,32 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
      }
      y+=h+18
     }
-   }else panel(1300,0,400,275,H,pale)
-   tall(1575,500,400,H);break
+   }else panel(1300,toe,400,275,H-toe,pale)
+   if(id==='entryA'){tall(1575,500,400,H);break}
+   high(1575,2050,500,350,400)
+   carcass(1575,0,0,500,2050,380)
+   P([1825,1750,42],[1825,1750,368],12,metal)
+   for(const [z,k] of [[113,nut],[223,pale],[317,sage]]){
+    P([1825,1750,z],[1825,1602,z],7,metal)
+    for(const a of [-1,1])P([1825,1602,z],[1825+a*205,1519,z],11,wood)
+    B(1630,406,z-36,390,1117,72,k,34)
+    B(1793,432,z+28,61,1083,10,k,4)
+   }
+   high(2075,1875,525,525,400)
+   carcass(2075,0,0,525,1875,378,oak)
+   if(open){
+    for(let i=0;i<6;i++){
+     const y=18+i*306
+     if(i)B(2093,y-18,15,489,18,356,oak)
+     for(const a of [0,1]){
+      const xx=2113+a*235
+      B(xx,y,60,214,164,264,i%2?'cloth':nut,16)
+      B(xx-3,y+163,57,220,16,271,pale,4)
+      B(xx+78,y+70,323,59,24,6,'gold')
+     }
+    }
+   }else for(const a of [0,1])panel(2075+262.5*a,0,400,262.5,1875,pale,2)
+   break
   }
   case 'laundryA':case 'laundryB':{
    for(const x of [0,650]){carcass(x,0,0,650,1740,645,pale);high(x,1740,650,660,650)}
@@ -311,7 +403,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    B(450,826,320,641,226,21,ink);B(563,840,342,420,276,13,pale);B(770,840,355,7,276,1,'putty')
    for(let i=-1;i<2;i++)B(757+68*i,80,339,38,18,157,'gold',8)
    const z=home?7870-home.piano.left-300:a&&use?781:397
-   if(home)bench(home.piano.north-home.piano.top,z,554,300,497,ink);else bench(475,z,600,365,497,ink);S(792,1,z+102,1084,861)
+   if(home)bench(home.piano.north-home.piano.top,z,554,300,497,ink);else if(a)bench(475,z,600,365,497,ink);else bench(498,500,554,300,497,ink);S(792,1,z+102,1084,861)
    B(x+44,67,66,s-88,295,865,sage,84)
    B(x,218,25,s,672,283,sage,106)
    for(const u of [x,x+s-175])B(u,114,51,175,512,927,sage,68)

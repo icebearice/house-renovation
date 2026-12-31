@@ -1,7 +1,7 @@
-import {frame} from './catalog.js'
+import {frame} from './catalog.js?v=room42'
 export const titles={eye:'站立视角',front:'正立面',inside:'内部',use:'使用时',size:'尺寸'}
 export const modes=v=>Object.keys(titles).filter(k=>k==='inside'?v.inside:k==='use'?v.action:true)
-export const path=(v,k)=>'plates/images/'+v.id+'-'+(k==='size'?'front':k)+'.webp'
+export const path=(v,k)=>'plates/images/'+(v.base||v.id)+'-'+(k==='size'?'front':k)+'.webp'
 export const segments=v=>v.parts.map(([n,k])=>k+' '+n).join('　')
 export function marks(v){
  const f=frame(v),sc=1600/f.width,l=800-v.w*sc/2,r=1600-l,y=905-v.height*sc

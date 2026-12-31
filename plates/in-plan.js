@@ -1,7 +1,7 @@
-import {catalog,names,views} from './catalog.js'
-import {image,modes,segments} from './image.js'
-import {bindPlan,near,nick} from './targets.js'
-import {spot,family} from './stations.js'
+import {catalog,names,views} from './catalog.js?v=room42'
+import {image,modes,segments} from './image.js?v=room42'
+import {bindPlan,near,nick} from './targets.js?v=room42'
+import {spot,family} from './stations.js?v=room42'
 const $=id=>document.getElementById(id)
 const buttons=(key,items,on)=>items.map(([value,title])=>'<button data-'+key+'="'+value+'" aria-pressed="'+(value===on)+'">'+title+'</button>').join('')
 const paired={cookA:'cook',cook:'cookA',prepA:'island',island:'prepA',stools:'prepA',coffee:'sideA',sideA:'coffee',table:'round',round:'table',tower:'cook'}
@@ -11,12 +11,12 @@ function chooseShot(items,id){
  const match=items.find(v=>v.id===paired[id]||family(v)===id.replace(/[AB]$/,''))
  return exact||match||items[0]
 }
-function png(v,s){return '<span class="plate"><img draggable="false" alt="'+v.title+' · 房间内站立视角" src="plates/images/'+s+'-'+v.id+'-stand.webp"></span>'}
+function png(v,s){return '<span class="plate"><img draggable="false" alt="'+v.title+' · 室内视角" src="plates/images/'+s+'-'+v.id+'-stand.webp"></span>'}
 const roomTitle=k=>names[k]||'全屋'
 const baseId=(r,items)=>r==='all'?'entry':items[0]?.id
 function currentState(v,o){
  const meal=window.fixedDiningB
- if(v.id==='table'||v.id==='stools'||v.id==='island'||v.id==='coffee'){
+ if(['arrival','barSeat','barBack','table','stools','island','coffee'].includes(v.id)){
   const f=meal.use(o.scene)
   return f.label+' · 桌长 '+meal.room.length+' · 机深 '+meal.depth+' · 东侧通道 '+(7470-f.seats[2][2])+' mm'
  }
@@ -32,7 +32,8 @@ function currentState(v,o){
 }
 function shortcuts(v,o){
  const ctrl=(name,group,val)=>buttons('try',group.map(([x,k])=>[name+'-'+x,k]),name+'-'+val)
- if(['table','stools','island','coffee'].includes(v.id))
+ if(family(v)==='tv'&&o.scheme==='B')return ctrl('south',[[0,'电视原位'],[350,'撤摆件 · 南移 350']],o.south||0)
+ if(['table','stools','island','coffee','arrival','barSeat','barBack'].includes(v.id))
   return ctrl('scene',[['empty','收椅'],['daily','四人吃饭'],['bar','坐吧台'],['both','同时坐']],o.scene)
  if(v.id==='fold'||v.id==='closet')return ctrl('fold',[[0,'放床'],[1,'收床']],+o.fold)
  if(v.id==='round')return ctrl('tableFold',[[0,'展开'],[1,'收窄']],+o.tableFold)
@@ -216,7 +217,7 @@ export function install(reader,choose,draw,showPlan){
   $('lensFocus').hidden=opt.scheme!=='compare'
   $('lensFocus').innerHTML=buttons('show',[['A','A 案'],['B','B 案']],scheme)
   $('shotModes').innerHTML=three?buttons('detail',[['around','室内环看'],['roof','全屋鸟瞰'],['local','局部旋转']],opt.detail||'around'):
-    buttons('detail',[[opt.lens,normalMode[opt.lens]],['draft','外观'],...v.inside?[['inside','内部']]:[],...v.action?[['use','使用']]:[],['size','尺寸']],state)
+    buttons('detail',[[opt.lens,opt.lens==='eye'&&v.eyeHeight<1550?'坐姿视角':normalMode[opt.lens]],['draft','外观'],...v.inside?[['inside','内部']]:[],...v.action?[['use','使用']]:[],['size','尺寸']],state)
   $('showCase').innerHTML=three&&v.inside&&state!=='roof'?buttons('reveal',[['closed','柜门关闭'],['inside','查看柜内']],opt.reveal||'closed'):''
   const same=['eye','front','draft','inside','use','size'].includes(state)
   $('locate').hidden=!same
@@ -226,8 +227,11 @@ export function install(reader,choose,draw,showPlan){
   data.replaceChildren()
   function line(text,k='p'){const el=document.createElement(k);el.textContent=text;data.append(el)}
   if(selection)line(selection,'strong')
+  if(v.base&&!stand&&(!three||state==='local'))line('关联家具 · '+nick[v.base],'strong')
   if(status)line((three&&state!=='local'?'当前试排　':'当前平面　')+status,'small')
-  if(three&&state!=='local'&&v.id==='table')line('桌北沿固定，桌长和推椅状态沿用平面。门厚、下抽与人站位仍需实测。')
+  if(v.base&&stand)line(v.point+' 图示眼高 '+v.eyeHeight+' mm。')
+  else if(three&&state!=='local'&&v.id==='sofaSeat')line('电视车相对沙发中心偏北 '+sofaFit(o).offset+' mm。'+(westFit(o).deskHere?'临时桌使用时电视车退回 102。':''))
+  else if(three&&state!=='local'&&v.id==='table')line('桌北沿固定，桌长和推椅状态沿用平面。门厚、下抽与人站位仍需实测。')
   else if(three&&state!=='local'&&v.id==='round')line('收展时桌心固定，西侧留意餐边柜，南侧留意琴凳。')
   else if(stand&&v.id==='table')line('图示基准为 1200 × 800，东西各两席就座。冰箱到桌沿横向 510，东侧通道 700。')
   else if(stand&&v.id==='fold')line('图中床已放下，柜前按 1200 查看。收床和双桌可在 3D 试摆。')
@@ -278,7 +282,7 @@ export function install(reader,choose,draw,showPlan){
  $('stepControls').onclick=e=>{
   if(!e.target.dataset.try)return
   const [key,val]=e.target.dataset.try.split('-')
-  opt[key]=['fold','tableFold'].includes(key)?!!Number(val):val
+  opt[key]=key==='south'?Number(val):['fold','tableFold'].includes(key)?!!Number(val):val
   draw()
  }
  async function paint(three,state,o,stand){
@@ -293,17 +297,17 @@ export function install(reader,choose,draw,showPlan){
   stage.className=three?'hasCanvas':''
   stage.innerHTML=stand||three?png(v,scheme):image(v,state==='draft'?'eye':state)
   if(!three){
-   hint(stand?spot(v,o)[8]+' · 眼高 1550 mm · 点图放大':v.face+' · 点图放大')
+   hint(stand?spot(v,o)[8]+' · 眼高 '+(v.eyeHeight||1550)+' mm · 点图放大':v.face+' · 点图放大')
    drawPin();transform();return
   }
   hint('正在加载模型…')
   try{
    const local=state==='local',top=state==='roof'
-   const api=await (local?import('./scene.js?v=walk1'):import('./home.js'))
+   const api=await (local?import('./scene.js?v=room42'):import('./home.js?v=room42'))
    if(id!==version)return
    const canvas=document.createElement('canvas')
    stage.replaceChildren(canvas)
-   viewer=local?api.orbit(canvas,v,opt.reveal==='inside'?'inside':'eye'):api.homeViewer(canvas,v,{...o,active:v.id,reveal:opt.reveal},top,piece=>{
+   viewer=local?api.orbit(canvas,v.base?catalog.find(t=>t.id===v.base):v,opt.reveal==='inside'?'inside':'eye'):api.homeViewer(canvas,v,{...o,active:v.base||v.id,reveal:opt.reveal},top,piece=>{
     if(!top&&v.id===piece&&v.inside){opt.reveal=opt.reveal==='inside'?'closed':'inside';refresh();return}
     const to=catalog.find(t=>t.id===piece)
     if(to)jump(to.room,piece)

@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.module.js?v=f2ae4cae9c20'
 import {OrbitControls} from '../vendor/OrbitControls.js?v=f2ae4cae9c20'
-import {frame} from './catalog.js'
-import {furnish} from './rooms.js?v=walk1'
+import {frame} from './catalog.js?v=room42'
+import {furnish} from './rooms.js?v=room42'
 
 const palette={
  wall:'#f0ece1',putty:'#dfd8c8',stone:'#d5caba',linen:'#f3ead9',white:'#faf9f3',tile:'#f5f1e9',edge:'#38312a',

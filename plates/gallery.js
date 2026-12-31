@@ -1,5 +1,5 @@
-import {views,names,groups} from './catalog.js'
-import {titles,modes,segments,image} from './image.js'
+import {views,names,groups} from './catalog.js?v=room42'
+import {titles,modes,segments,image} from './image.js?v=room42'
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search)
 const scheme=q.get('scheme')==='A'?'A':'B',rooms={all:'全部空间',...names}
 const room=Object.hasOwn(rooms,q.get('room'))?q.get('room'):'kitchen'
@@ -96,7 +96,7 @@ async function show(v,three=false,spot=null){
  if(!three)return
  notice.textContent='正在加载局部模型…'
  try{
-  const {orbit}=await import('./scene.js')
+  const {orbit}=await import('./scene.js?v=room42')
   if(tick!==token)return
   const canvas=document.createElement('canvas')
   stage.replaceChildren(canvas);cam=orbit(canvas,v,chosen[v.id]);$('reset').textContent='复位'

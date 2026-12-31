@@ -39,7 +39,8 @@ window.westFit=(opt={})=>{
 window.teaFit=opt=>{
  if(opt.scheme!=='B'||!window.liveDiningB)return null
  const side=opt.tea==='side'||(opt.desks&&!opt.fold)
- return side?[6020,6620,6720,7020]:[5820,5521,6520,5921]
+ const y=window.houseSchemes.layout.sofaY
+ return side?[6020,y+2199,6720,y+2599]:[5820,y+1100,6520,y+1500]
 }
 window.sofaFit=(opt={})=>{
  const gap=Number(opt.sofa)===100?100:0
@@ -68,7 +69,7 @@ window.diningSizeB=(length=1200,model)=>{
    const dx=a-px,dy=b-py,len=Math.hypot(dx,dy)||1
    return {mm:Math.round(len-50),from:[px+50*dx/len,py+50*dy/len],to:[a,b]}
  }
- const fridge=live?[4360,3180-2*leaf,4360+depth,3180]:[7270,2105,7870,2955],pianoY=live?2841:fridge[3]+30,sofaY=pianoY+1550+30
+ const fridge=live?[4360,3180-2*leaf,4360+depth,3180]:[7270,2105,7870,2955],pianoY=live?(pear?2641:2841):fridge[3]+30,sofaY=pianoY+1550+30
  function door(side,degrees){
    const top=side==='north',hy=fridge[top?1:3],hx=fridge[live?2:0]
    const [tx,ty]=distance(hx,hy).from
@@ -92,7 +93,7 @@ window.diningSizeB=(length=1200,model)=>{
    return {...a,from,mm:Math.round(Math.hypot(a.tip[0]-from[0],a.tip[1]-from[1]))}
  }
  const room={x,y,r,extended,length:r*2,west,east,north,south,folded:true,fixed:true,distance}
- const gaps={span:north-(live?lip:850),toEntry:distance(7470,2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
+ const gaps={span:north-(live?lip:850),toEntry:distance(7470,pear?2600:2075).mm,north:door('north'),south:door('south'),fully:door('north',90),fullySouth:door('south',90),
    fridge:distance(fridge[live?2:0],Math.max(fridge[1],Math.min(fridge[3],y))).mm,entry:live?7470-chairs(0)[2][2]:Math.round(Math.hypot(7470-chairs(0)[2][2],chairs(0)[2][1]-2075)),piano:distance(7220,pianoY).mm,
    straight:Math.round(2*flat),overNorth:0,overSouth:0}
  const scenes=live?{daily:[646+barShift,'餐桌四人'],bar:[831+barShift,'吧台两人'],both:[831+barShift,'吧二＋桌四'],pull:[931+barShift,'后退 100'],empty:[646+barShift,'全部收好']}:{daily:[870,'餐桌四人'],bar:[1100,'吧台两人'],pull:[1200,'后退 100'],empty:[870,'全部收好']}
@@ -185,7 +186,7 @@ window.drinkStation = (cold,variant,wall,opt={}) => {
 // Both spans measure projected furniture faces, before accounting for dining chairs.
 // Endpoints must fall on both faces, including with the alternate fridge or the short cabinet.
 window.diningSpans=(bar,piano,opt={})=>{
- const entryX=7470,entryEnd=currentBuffet400||opt.entry4?2075:2350
+ const entryX=7470,entryEnd=opt.scheme==='B'&&window.houseSchemes?window.houseSchemes.layout.entryEnd:currentBuffet400||opt.entry4?2075:2350
  const cut=(x,start,end,y)=>{
    const lo=Math.max(start,bar.top),hi=Math.min(end,bar.bottom)
    if(bar.clear||lo>hi)return null
@@ -342,7 +343,7 @@ window.drawCurrentPlan = function(options={}){
  else{
  // 全屋与厨房现行图采用第四版，旧专题保留原分段。
  const entry4=currentBuffet400||options.entry4
- path("M7700 0V140L7470 390V"+(branch||entry4?2075:2350)+"H7870V0Z",line,12,wood)
+ path("M7700 0V140L7470 390V"+(branch?window.houseSchemes.layout.entryEnd:entry4?2075:2350)+"H7870V0Z",line,12,wood)
  path("M7700 0V140L7470 390V660H7870V0Z",line,8,pale)
  box(7670,185,80,390,wood,0,line,6)
  box(7715,12,130,106,wood,0,line,5)
@@ -350,6 +351,7 @@ window.drawCurrentPlan = function(options={}){
  else box(7470,1650,400,200,pale,0,line,8)
  box(7470,660,400,90,teal,0,line,8)
  box(7470,entry4?1575:1850,400,500,pale,0,line,8)
+ if(branch)box(7470,2075,400,window.houseSchemes.layout.entryEnd-2075,'#ce996b',0,line,8)
  }
  // 卫浴与柜前
  if(alt){
