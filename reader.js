@@ -8,6 +8,12 @@ function planReader(preview, redraw) {
     const scheme=window.houseSchemes.parse(query.get('scheme'))
     const parking=window.westFit({tvshift:query.get('tvshift')??280,drape:query.get('drape')})
     Object.assign(options, {
+      lens:['eye','front','3d'].includes(query.get('lens'))?query.get('lens'):'plan',
+      piece:query.get('piece')||'',origin:query.get('origin')||'',
+      detail:['inside','use','size','draft','around','local','roof'].includes(query.get('detail'))?query.get('detail'):'',
+      mark:/^\d{1,3}(?:\.\d{1,2})?,\d{1,3}(?:\.\d{1,2})?$/.test(query.get('mark'))?query.get('mark'):'',
+      reveal:query.get('cabView')==='inside'?'inside':'',
+      large:query.get('large')==='1',
       bath:query.get('bath')==='65S'?'65S':'single',
       privacy:['open','away'].includes(query.get('privacy'))?query.get('privacy'):'closed',
       opening:['750','800'].includes(query.get('opening'))?query.get('opening'):'910',
@@ -47,6 +53,11 @@ function planReader(preview, redraw) {
     }
     const main = options.room === 'main'
     const values = {
+      lens:options.lens!=='plan'&&options.lens,
+      piece:options.lens!=='plan'&&options.piece,origin:options.lens!=='plan'&&options.origin,
+      detail:options.lens!=='plan'&&options.detail,
+      cabView:options.lens==='3d'&&options.reveal==='inside'&&'inside',
+      mark:options.lens!=='plan'&&options.mark,large:options.lens!=='plan'&&options.large&&'1',
       bath:options.bath==='65S'?'65S':'',
       privacy:options.bath==='single'&&options.privacy!=='closed'&&options.privacy,
       opening:options.bath==='single'&&options.opening!=='910'&&options.opening,

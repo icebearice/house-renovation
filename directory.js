@@ -41,16 +41,16 @@ window.designDirectory = (() => {
     ['厨房 01 · 从拿菜到出餐','kitchen-01.html',true],
     ['北侧厨餐与洗护四案','/north.html']
   ])
-  group('views','房间立面','all','先选方案，再点房间。切换站立视角、正立面、内部、使用状态和尺寸。点开大图可以标位置、复制链接。',[
-    ['全屋立面图册 · 28 组视角','/views.html?scheme=B&room=all','views.pdf','站着看 整屋立面 局部三维 3D 图册 标记','A / B'],
-    ...spaces.map(([key,name,info])=>[name+' · '+info,'/views.html?scheme=B&room='+key,null,'立面 站立视角 尺寸 柜内 3D '+info,'可切 A / B'])
+  group('views','房间立面','all','进入全屋交互，点选家具或在房间间切换。可看立面与柜内、放大标位置、复制链接。',[
+    ['全屋立面图册 · 28 组视角','/current.html?scheme=B&view=plan&lens=front#all','views.pdf','站着看 整屋立面 全屋鸟瞰 室内环看 局部三维 3D 图册 标记','A / B'],
+    ...spaces.map(([key,name,info])=>[name+' · '+info,'/current.html?scheme=B&view=plan&lens=front#'+key,null,'立面 站立视角 尺寸 柜内 3D '+info,'可切 A / B'])
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],
     ['东芝大白梨 · 九页选型手册','toshiba-compare.html?v=pear600#features','topics/living/toshiba-guide.pdf','冰箱 配置 保修 售后 排名 价格','选型中'],
     ['冰箱与餐边柜 · 法式宽抽与桌角','toshiba-compare.html?v=pear600#inroom',null,'东芝大白梨 800 900 1400 1500 过道 餐桌 桌角','选型中'],
     ['B · 600 L 法式机位与四把餐椅','/current.html?v=pear600&scheme=B&scene=both&view=plan&dims=1#dining',null,'餐边柜南端 冰箱 600L 1400 850 160L 消毒柜 吧台 餐桌 椅背'],
-    ['B · 空椅收好与冰箱前通行','/current.html?v=pear600&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1160 450 冰箱 琴凳 350'],
+    ['B · 空椅收好与冰箱前通行','/current.html?v=pear600&scheme=B&scene=empty&view=plan&dims=1#dining',null,'1050 700 冰箱 琴凳 350'],
     ['B · 撤摆件，车柜南移试排','/current.html?v=pear600&scheme=B&south=350&view=plan&dims=1#living',null,'车柜南移 350 屏幕 斗柜 帘位 88'],
     ['B · 2600 沙发与移动茶几','/current.html?v=pear600&scheme=B&view=plan&dims=1#living',null,'钢琴 移动茶几 766 帘位 50'],
     ['客厅 B · 沙发宽度与电视墙','index.html?v=k16b#sofa-width',null,'沙发 双人位 三人位 2200 2400 2988 2330','选型对照'],

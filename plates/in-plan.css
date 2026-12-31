@@ -1,0 +1,105 @@
+#elevation{font-size:14px;color:#243d32;--focus:var(--tone,#214b40);--softpaper:#fffdf7}
+#elevation button,#lensFull button{font:inherit;font-weight:550;padding:6px 10px;min-height:34px;border-radius:6px;line-height:1.4;white-space:nowrap}
+#lenses,#shotModes,#shots,#photoBar,#lensFocus,#walkTo,#quickRooms,#stepControls,.lensTitle,#pickLine,#roomSettings{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#lenses{background:#fffaf1;border:1px solid #dfdaca;padding:4px;border-radius:10px;flex-wrap:nowrap;gap:2px}
+#lenses button{flex:1 0 auto;min-height:36px}
+#elevation button[aria-pressed=true]{color:white;background:var(--focus)}
+#walkTo,#quickRooms{padding:7px 0 6px;gap:0 13px;font-size:13px;line-height:2.1;color:#225144}
+#walkTo span,#quickRooms span{font-weight:550;color:#7b6956}
+#walkTo a,#quickRooms a{font-weight:600}
+#walkTo a:hover,#quickRooms a:hover{text-decoration:underline}
+#pickLine{margin:1px 0 6px;gap:9px}
+#pickLine small{font-size:12px;line-height:1.55;flex:1}
+#pickToggle{border:1px solid #b3b8a9;font-size:13px!important}
+.pickLayer path{fill:transparent;pointer-events:all;cursor:pointer}
+.pickLayer path:is(:hover,:focus-visible),[data-piece]:hover path{fill:#b8512421;stroke:#a14421;stroke-width:2;vector-effect:non-scaling-stroke}
+.pickLayer path:focus-visible{outline:none}
+#plan[data-picking] .pickLayer path{fill:#b851241a;stroke:#9d452b;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:4 3}
+#plan[data-viewing] :is(.planLayers,#pickLine,#compareLink,#map,#pair,.mapfoot,#frontSpans,#feature,#pianoInfo,#wallDepth,#frontWall,#readout,#beamInfo){display:none!important}
+#plan[data-viewing]>.line.actions{display:none}
+#plan[data-viewing] .atlasBar{margin-bottom:7px}
+#plan[data-viewing] .atlasBar #overview{margin-left:auto}
+#plan[data-viewing] #inRoom{margin-bottom:13px}
+.lensTitle{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.lensTitle strong{font:650 21px/1.4 Georgia,"Songti SC",serif;color:var(--ink)}
+.lensTitle button{color:#814124;font-size:13px!important;padding:4px!important}
+#shots,#lensFocus,#stepControls{margin:7px 0 10px}
+#shots button,#stepControls button,#lensFocus button{border:1px solid #d7cfc1;background:var(--softpaper);font-size:13px}
+#lensFocus button{flex:1}
+#shots:empty,#stepControls:empty,#quickRooms:empty{display:none}
+#photoStage{margin-top:8px;position:relative;aspect-ratio:1.6;overflow:hidden;touch-action:pan-y;user-select:none;display:grid;place-items:center;background:#e8e1d4;border-radius:9px;isolation:isolate}
+#photoStage.hasCanvas{touch-action:none;aspect-ratio:1.42}
+#photoStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#photoStage .plate{position:relative;width:100%;display:block;aspect-ratio:1.6;cursor:zoom-in;transform-origin:center}
+#photoStage .plate>*{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+#photoStage .plate>.focusPin{inset:auto;border:3px solid white;width:24px;height:24px;box-shadow:0 1px 8px #0007;background:#c34418;border-radius:50%;transform:translate(-50%,-50%) scale(var(--inverse,1))}
+#photoStage.mark .plate{cursor:crosshair}
+#photoStage.mark,#photoStage.panned{touch-action:none}
+#shotModes{margin-top:9px;justify-content:center;gap:4px}
+#shotModes button{flex:1;background:#fffdf7;border:1px solid #d9d2c6;padding-inline:6px}
+#photoBar{justify-content:space-between;gap:2px;padding:6px 0}
+#photoBar button{padding:4px 6px;font-size:13px}
+#photoBar :is(#plus,#minus){font-size:19px;min-width:31px}
+#photoBar #expandShot{margin-left:auto;font-weight:650;color:var(--focus)}
+#shotHint,#baseNote{font-size:12px;color:#706556;line-height:1.55}
+#shotData{margin-top:10px}
+#shotData>p{font-size:15px;line-height:1.7;margin-bottom:9px}
+#shotData .measureSet{display:flex;flex-wrap:wrap;gap:6px;margin-block:9px}
+#shotData .measureSet span{background:#fffaf2;padding:5px 9px;border-radius:5px;font-size:13px}
+#shotData summary,#roomLocator summary{cursor:pointer;font-size:14px;font-weight:600}
+#shotData details p{margin:7px 0}
+#shotData a{color:var(--rust);font-weight:550}
+#roomLocator{padding:9px 0;border-block:1px solid #dcd6c7;margin:10px 0}
+#locateMap svg{display:block;width:100%;max-height:380px}
+#baseNote{border-left:3px solid #be8051;padding-left:9px;margin-bottom:15px}
+#lensFull{width:100vw;height:100dvh;position:fixed;margin:0;inset:0;padding:0;max-width:none;max-height:none;border:none;background:#112721;color:white;--focus:#fff;--softpaper:#214339;font-size:14px}
+#lensFull #lensFrame{display:flex;flex-direction:column;margin:auto;max-width:1600px;height:100%;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 8px)}
+#lensFull .lensTitle{padding:0;border:none}
+#lensFull .lensTitle :is(strong,button),#lensFull #shotHint,#lensFull #quickRooms,#lensFull #quickRooms span{color:#fff}
+#lensFull #photoStage{flex:1;min-height:120px;background:#0b1814;touch-action:none;border-radius:0}
+#lensFull #shots button,#lensFull #shotModes button,#lensFull #lensFocus button{border:1px solid #547266;background:#214339;color:white}
+#lensFull button[aria-pressed=true]{color:#163528;background:#f5ebd9!important}
+#lensFull #shotModes,#lensFull #photoBar{width:min(100%,590px);margin-inline:auto}
+#lensFull #shotHint,#lensFull #quickRooms{justify-content:center;text-align:center}
+html:has(#lensFull[open]){overflow:hidden}
+@media(min-width:1000px){
+ body:has(#plan[data-viewing]):not([data-scheme=compare]) .layout{grid-template-columns:minmax(0,1.45fr) minmax(355px,1fr)}
+ [data-scheme=compare] #inRoom{max-width:830px;margin:auto}
+}
+@media(max-width:520px){
+ #elevation button,#lensFull button{padding-inline:7px;font-size:13px}
+ #lenses button{padding:4px 5px!important}
+ #walkTo{gap:0 10px}
+ #lensFull #lensFrame{padding-inline:7px}
+ .lensTitle strong{font-size:18px}
+ #shotModes button{padding-inline:5px}
+ #photoBar button{font-size:12px;padding-inline:4px}
+ #shots button{font-size:12px;min-height:32px}
+ #photoBar :is(#plus,#minus){min-width:24px}
+}
+@media(max-width:359px){#shots{gap:3px}#shots button{padding-inline:5px}#shotModes button{font-size:12px}#elevation #walkTo{font-size:12px}}
+@media(max-height:510px) and (orientation:landscape){
+ #lensFull #shots,#lensFull #shotHint,#lensFull #quickRooms,#lensFull #lensFocus{display:none}
+ #lensFull #lensFrame{display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto 1fr auto;gap:8px}
+ #lensFull #photoStage{grid-area:1/1/4/2;margin:0}
+ #lensFull .lensTitle,#lensFull #shotModes,#lensFull #photoBar{grid-column:2}
+ #lensFull #shotModes{align-content:center}
+}
+@media print{#elevation,#lensFull{display:none!important}#plan[data-viewing] #map{display:block!important}}
+#shotData>small,#shotData>strong{display:block;margin:5px 0 7px}
+#browseShots,#showCase{display:flex;gap:6px;align-items:center;margin-block:7px}
+#showCase:empty{display:none}
+#browseShots select{flex:1;min-width:0;max-width:100%;background:#fffcf7;color:#244c40;font:inherit;padding:6px 9px;border:1px solid #d8cdbb;border-radius:5px}
+#showCase button{background:#fffaf2;font-size:13px}
+#lensFull #showCase button{background:#244a40;color:white}
+#visit{color:var(--focus);padding-left:0!important;text-decoration:underline;text-underline-offset:4px}
+#photoBar button{touch-action:manipulation}
+#photoStage img{object-fit:contain}
+@media(max-height:510px) and (orientation:landscape){#lensFull #browseShots,#lensFull #showCase{display:none}}
+#shotDirectory{margin:12px 0;border-bottom:1px solid #dcd6c7;padding:0 0 10px}
+#shotDirectory summary{font-weight:600;cursor:pointer}
+#stationGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(135px,46%),1fr));gap:10px;margin:10px 0}
+#stationGrid button{min-width:0;padding:0;overflow:hidden;border:1px solid #cfcabb;background-color:#fffdf7;font-size:12px}
+#stationGrid button span{display:block;white-space:normal;padding:6px 3px}
+#stationGrid button img{display:block;width:100%;height:auto}
+#inRoom #stationGrid button[aria-pressed=true]{background:var(--focus);border-color:var(--focus)}

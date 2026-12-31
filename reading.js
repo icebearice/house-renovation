@@ -28,7 +28,7 @@
   const shadow = host.attachShadow({mode:'open'})
   const plateRoom=path.includes('toshiba-compare')?'dining':path.includes('robe-cart')?'change':room
   const plateScheme=new URLSearchParams(location.search).get('scheme')==='A'||path.endsWith('/kitchen.html')?'A':'B'
-  const plateLink='views.html?scheme='+plateScheme+'&room='+plateRoom
+  const plateLink='current.html?scheme='+plateScheme+'&view=plan&lens=front#'+plateRoom
   const panes = [
     ['首页','index.html'],['全屋图','current.html'],[(site.rooms[plateRoom]||'全屋')+'立面',plateLink],['设计专题',index('#topics')],
     ['历轮方案',index('#archive')],['图册与影像',index('#extras')],['全部更新',index('#updates')],
@@ -157,14 +157,23 @@
           target.searchParams.set('scheme',scheme)
         }else if(target.pathname===root.pathname+'current.html'&&!origin.searchParams.has('scheme')){
           target.searchParams.set('scheme',scheme)
-          for(const key of ['focus','bath','privacy','opening','cabinet','desks','rest','ward','scene','table','sofa','tvshift','drape','seat','fold','beams','route','dims']){
+          for(const key of ['focus','bath','privacy','opening','cabinet','desks','rest','ward','scene','table','sofa','tvshift','drape','seat','fold','beams','route','dims','lens','depth','length','south','tea']){
             if(incoming.has(key))target.searchParams.set(key,incoming.get(key))
           }
         }else continue
         a.href=target.href
       }
     }
+    document.addEventListener('room-url',syncReader)
     document.addEventListener('house-view',syncReader)
+    dialog.addEventListener('click',e=>{
+      const a=e.target.closest('a')
+      if(!a||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||a.pathname!==location.pathname)return
+      const to=new URL(a.href)
+      if(to.searchParams.get('scheme')!==document.body.dataset.scheme||!site.rooms[to.hash.slice(1)])return
+      e.preventDefault()
+      location.hash=to.hash
+    })
     syncReader()
   }
   if(tools.children.length){

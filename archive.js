@@ -259,24 +259,22 @@
   function spaceLinks(value){
     const scheme=home.parse(value)
     for(const b of get('homeChoice').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.scheme===scheme)
-    const vs=value==='A'?'A':'B',gallery='views.html?scheme='+vs+'&room='
-    if(scheme==='compare')viewMode=false
+    const vs=value==='A'?'A':'B',gallery='current.html?scheme='+vs+'&view=plan&lens=eye#'
     for(const b of get('readAs').querySelectorAll('button')){
       b.setAttribute('aria-pressed',String((b.dataset.kind==='view')===viewMode))
-      b.disabled=b.dataset.kind==='view'&&scheme==='compare'
     }
     for(const a of get('spaceGrid').querySelectorAll('a')){
       const id=a.dataset.room||a.hash.slice(1)
       a.dataset.room=id
-      a.href=viewMode?gallery+id:home.route(scheme,id)
+      a.href=viewMode?'current.html?scheme='+scheme+'&view=plan&lens=front#'+id:home.route(scheme,id)
     }
-    get('navViews').href=gallery+'kitchen'
+    get('navViews').href=gallery.replace('lens=eye','lens=front')+'kitchen'
     get('allViews').href=gallery+'all'
     get('allViews').textContent=vs+' 案 · 看全部空间 →'
     for(const a of get('viewStrip').querySelectorAll('a')){
       const inside=a.dataset.room==='main'
-      a.href=gallery+a.dataset.room+(inside?'&mode=inside#ward':'')
-      const src='plates/images/'+a.dataset[vs.toLowerCase()]+(inside?'-inside':'-eye')+'.webp'
+      a.href=inside?'current.html?scheme='+vs+'&view=plan&lens=front&piece=ward&detail=inside#main':gallery+a.dataset.room
+      const src='plates/images/'+(inside?'ward-inside':vs+'-'+a.dataset[vs.toLowerCase()]+'-stand')+'.webp'
       if(a.querySelector('img').getAttribute('src')!==src)a.querySelector('img').src=src
     }
     get('navPlan').href=home.route(scheme)

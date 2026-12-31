@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.module.js?v=f2ae4cae9c20'
 import {OrbitControls} from '../vendor/OrbitControls.js?v=f2ae4cae9c20'
 import {frame} from './catalog.js'
-import {furnish} from './rooms.js'
+import {furnish} from './rooms.js?v=walk1'
 
 const palette={
  wall:'#f0ece1',putty:'#dfd8c8',stone:'#d5caba',linen:'#f3ead9',white:'#faf9f3',tile:'#f5f1e9',edge:'#38312a',
@@ -47,7 +47,7 @@ function roundBox(w,h,d,r){
  }
  return g
 }
-function workshop(root){
+export function workshop(root){
  const mats={},geo={},rng=noise(5234)
  function mat(k){
   if(mats[k])return mats[k]
@@ -100,7 +100,7 @@ function workshop(root){
   const o=new T.Mesh(geo.plane??=new T.PlaneGeometry(),mats['fade'+opacity]??=new T.MeshBasicMaterial({map:mats.fade,transparent:true,depthWrite:false,opacity}))
   o.position.set(x,y+1,z);o.scale.set(w,d,1);o.rotation.x=-PI/2;root.add(o)
  }
- return {box,oval,cyl,ring,pipe,shadow,rng}
+ return {box,oval,cyl,ring,pipe,shadow,rng,into:group=>{root=group}}
 }
 function build(v,state){
  const scene=new T.Scene(),group=new T.Group(),q=workshop(group),{box,shadow}=q
@@ -155,7 +155,7 @@ export function renderer(canvas,staticImage=false){
  gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap
  return gl
 }
-function release(scene){
+export function release(scene){
  const resources=new Set()
  scene.traverse(o=>{if(o.isMesh){resources.add(o.material);resources.add(o.geometry);if(o.material.map)resources.add(o.material.map)} if(o.shadow)o.shadow.dispose()})
  resources.forEach(r=>r.dispose())

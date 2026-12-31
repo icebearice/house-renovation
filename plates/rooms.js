@@ -1,6 +1,7 @@
 // 本文件只描述各视角范围内的家具，镜头外相邻墙体省略。
 export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng}){
  const {id,w,deep:d,height:H}=v,m=w/2,open=state==='inside',use=state==='use'
+ const home=v.home
  const ink='ink',metal='steel',black='dark',pale='linen',oak='oak',wood='teak',nut='walnut',milk='white',sage='velvet'
  function cup(x,y,z,r=39,k=milk){
   S(x,y,z,3*r,r*2.5);C(x,y,z,r*.86,r*2.1,k,r);C(x,y+r*2.1,z,r-4,1,nut);R(x+r,y+r,z,r*.5,r*.095,k)
@@ -190,6 +191,10 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
  function island(stools){
   B(0,0,0,w,90,560,nut)
   if(!stools){
+   if(home){
+    for(const x of [249.5,748.5])stool(x,576-home.sy)
+    for(let i=0;i<30;i++)B(i*33.26,68,-6,26,793,14,wood,3)
+   }
    low(600,0,0,w-600,870,600,wood,'drawer')
    carcass(0,45,0,600,825,565,nut)
    for(let i=0;i<2;i++)drawer(0,69+i*318,600,600,318,ink,use&&i?340:0)
@@ -208,7 +213,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
  switch(id){
   case 'cook':case 'cookA':case 'prepA':{
    const a=id==='cookA',prep=id==='prepA',y=H
-   backsplash(w)
+   backsplash(home&&prep?924:w)
    if(!a)washMachine(prep?0:1498,0,650,y-25)
    if(!a&&!prep){
     low(0,0,0,468,835,650,wood,'drawer');low(468,0,0,800,835,650);low(1268,0,0,230,835,650)
@@ -235,12 +240,14 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    const f=window.fixedDiningB
    const fit=f.use(use?'daily':'empty'),table=f.room
    const off=4360
+   if(!home){
    B(0,0,0,400,900,1400,wood);B(0,0,1454,600,1910,900,'putty',9)
    B(587,50,1454,13,1840,900,milk);B(0,720,1454,610,24,900,oak)
    B(w-400,0,-826,400,2400,2075,oak)
    B(0,0,-852,1398,864,600,nut);B(0,865,-850,1398,35,850,metal)
    for(const x of [649.5,1148.5])stool(x,-30)
-   folding(table.west-off,table.north-826,800,1200)
+   }
+   folding(table.west-off,table.north-826,800,home?table.length:1200)
    for(const [l,t,r,b] of fit.seats)chair((l+r)/2-off,(t+b)/2-826,l<table.west?-1:1)
    break
   }
@@ -303,8 +310,8 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    }
    B(450,826,320,641,226,21,ink);B(563,840,342,420,276,13,pale);B(770,840,355,7,276,1,'putty')
    for(let i=-1;i<2;i++)B(757+68*i,80,339,38,18,157,'gold',8)
-   const z=a&&use?781:397
-   bench(475,z,600,365,497,ink);S(792,1,z+102,1084,861)
+   const z=home?7870-home.piano.left-300:a&&use?781:397
+   if(home)bench(home.piano.north-home.piano.top,z,554,300,497,ink);else bench(475,z,600,365,497,ink);S(792,1,z+102,1084,861)
    B(x+44,67,66,s-88,295,865,sage,84)
    B(x,218,25,s,672,283,sage,106)
    for(const u of [x,x+s-175])B(u,114,51,175,512,927,sage,68)
@@ -315,7 +322,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    }
    for(let i=0;i<2;i++)B(x+210+i*(s-860),426,370,441,397,198,i?pale:'clay',87).rotation.z=i?.27:-.18
    art(x+s*.5-607,1240,10,1214,727)
-   B(1523,0,262,2484,9,2021,'putty')
+   if(home)B(x,0,733,2400,9,1600,'putty');else B(1523,0,262,2484,9,2021,'putty')
    if(!a){
     const [x1,y1,x2,y2]=window.teaFit({scheme:'B',tea:use?'side':'center'})
     const u=y1-window.fixedDiningB.pianoY,offset=7870-x2
@@ -326,7 +333,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    break
   }
   case 'tvA':case 'tvB':{
-   const c=1470
+   const c=home?w-860:1470
    for(let i=0;i<2;i++){
     carcass(0,550*i,0,560,550,378,oak)
     for(let j=0;j<2;j++){
@@ -366,7 +373,7 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    B(x,1198,0,a,21,136,'light');bottle(w-112,850,74,169,sage);break
   }
   case 'ward':case 'closet':{
-   let x=0;for(const [i,t] of v.widths.entries()){tall(x,t,d,2400,i===1?3:0);x+=t}
+   let x=0;for(const [i,t] of v.widths.entries()){tall(x,t,home&&home.step&&id==="closet"&&i===0?500:d,2400,i===1?3:0);x+=t}
    break
   }
   case 'bed':case 'fold':{
@@ -394,10 +401,10 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
    break
   }
   case 'robe':case 'hall':{
-   const hall=id==='hall'
-   carcass(0,0,0,680,2200,400,oak)
+   const hall=id==='hall',depth=home?home.bathEntry.depth:400
+   carcass(0,0,0,680,2200,depth,oak)
    B(3,1704,0,674,24,394,wood);B(335,1723,0,20,462,388,wood)
-   if(!open)for(let i=0;i<2;i++)panel(i*340,1726,400,340,474,pale)
+   if(!open)for(let i=0;i<2;i++)panel(i*340,1726,depth,340,474,pale)
    else for(let x of [54,380])for(let i=0;i<4;i++)B(x,1728+i*90,44,242,85,278,i%2?pale:sage,30)
    P([339,1612,30],[339,1612,363],9,metal)
    for(let j of [0,1]){
@@ -410,18 +417,19 @@ export function furnish(v,state,{box:B,oval:O,cyl:C,ring:R,pipe:P,shadow:S,rng})
     }
     B(149,913,z-41,382,66,128,'cloth',15)
    }
-   if(!use||hall){
-    for(let i of [46,634])for(let j of [462,815]){O(i,39,j,60,75,70,ink);C(i,74,j,11,836,metal)}
-    P([634,894,463],[634,894,815],15,oak)
+   if(home?home.bathEntry.parked:!use||hall){
+    const gap=depth-400
+    for(let i of [46,634])for(let j of [462+gap,815+gap]){O(i,39,j,60,75,70,ink);C(i,74,j,11,836,metal)}
+    P([634,894,463+gap],[634,894,815+gap],15,oak)
     for(let y of [83,491]){
-     B(15,y,420,650,341,430,y>400?'cloth':'putty',30)
-     B(22,y+283,420,636,21,431,oak);B(259,y+231,850,163,21,6,ink,3)
-     for(let i=0;i<22;i++)B(43+i*28,y+53,849,7,125,2,'shadow')
+     B(15,y,420+gap,650,341,430,y>400?'cloth':'putty',30)
+     B(22,y+283,420+gap,636,21,431,oak);B(259,y+231,850+gap,163,21,6,ink,3)
+     for(let i=0;i<22;i++)B(43+i*28,y+53,849+gap,7,125,2,'shadow')
     }
    }
    if(hall){
     B(0,2229,1686,720,24,14,metal);B(706,2229,0,14,24,1698,metal)
-    if(use)curtain(0,720,1670,2227)
+    if(home?home.bathEntry.closed:use){curtain(0,720,1670,2227);if(home)for(let i=0;i<26;i++)C(717+(i%2?16:0),31,38+i*64,46,2195,pale,37)}
     else for(let i=0;i<8;i++)C(688,40,61+i*40,38,2189,pale)
    }
    break

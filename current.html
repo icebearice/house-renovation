@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><link rel="icon" href="plates/house.svg" type="image/svg+xml">
 <title>全屋设计现状 · 居所志</title>
-<script defer src="directory.js?v=plates"></script><script defer src="reading.js?v=plates"></script>
+<script defer src="directory.js?v=walk1"></script><script defer src="reading.js?v=walk1"></script>
 
 <style>
 :root{--green:#214b40;--ink:#243a31;--muted:#5d6b60;--paper:#faf7ef;--rust:#a24425;--line:#ddd8cb}
@@ -93,13 +93,11 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 .sources .links{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:8px 15px}
 .sources .links a{padding:6px 0;white-space:normal}
 @media(max-width:540px){.sources .links{grid-template-columns:1fr}#compareLink{font-size:13px}}
-#elevation{display:flex;gap:5px 15px;flex-wrap:wrap;margin:7px 0 10px;font-size:14px;color:#994221}#elevation a:first-child{font-weight:600}#elevation a:last-child{margin-left:auto;color:#33574c}
-@media(max-width:520px){#elevation{gap:4px 9px;font-size:12px}}
 @media print{#elevation,.sources,#compareLink,.logLink{display:none}}
 </style>
 <header><a class="logo" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a><nav><a href="index.html">首页</a><a href="index.html#topics">设计专题</a><a href="index.html?v=sf65#archive">历轮方案</a></nav></header>
 <main>
-<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点选区域看局部图 · 图示尺寸为 mm，施工前需复尺</p></div>
+<div class="title"><div class="intro"><span class="stamp" id="revision"></span><h1>全屋设计现状</h1></div><p class="muted">点房间或家具，切换平面、站立视角、立面和 3D</p></div>
 <div class="schemeBar" id="schemeBar">
   <nav id="switchPlan" aria-label="切换全屋方案">
     <a data-scheme="A" aria-label="全屋 A · U 型厨房" href="?scheme=A"><b>A</b><span>U 型厨房</span></a>
@@ -117,7 +115,45 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
   <a href="#all" id="overview">返回全屋</a>
   <div class="planLayers"><label class="measureSwitch"><input type="checkbox" id="dimensions">显示尺寸</label><label class="measureSwitch beamSwitch"><input type="checkbox" id="beams">显示横梁</label></div>
 </div>
-<div id="elevation" aria-label="对应的房间立面"></div>
+<div id="elevation">
+<div id="lenses" role="group" aria-label="观看方式">
+ <button type="button" data-lens="plan" aria-pressed="true">平面</button>
+ <button type="button" data-lens="eye">站立视角</button>
+ <button type="button" data-lens="front">立面</button>
+ <button type="button" data-lens="3d">3D</button>
+</div>
+<div id="walkTo"></div>
+<div id="pickLine"><button id="pickToggle" aria-pressed="false">点家具</button><small id="pickHelp"></small></div>
+<div id="inRoom" hidden>
+ <section id="lensFrame" aria-label="空间视角">
+  <div class="lensTitle"><strong id="shotTitle"></strong><button id="exitLens">回平面 ×</button></div>
+  <div id="lensFocus" hidden></div>
+  <div id="shots"></div>
+  <div id="browseShots"><button id="prevShot" aria-label="上一视角">←</button><select id="stationPick" aria-label="全屋视角"></select><button id="nextShot" aria-label="下一视角">→</button></div>
+  <div id="photoStage"></div>
+  <div id="shotModes"></div><div id="showCase"></div>
+  <div id="photoBar">
+   <button id="minus" aria-label="缩小图片">−</button><button id="recenter">复位</button><button id="plus" aria-label="放大图片">＋</button>
+   <button id="locate">标位置</button><button id="shareShot">复制链接</button><button id="expandShot">全屏 ⤢</button>
+  </div>
+  <div id="shotHint" aria-live="polite"></div>
+  <div id="quickRooms"></div>
+ </section>
+ <div id="shotData"></div>
+ <div id="stepControls"></div><button id="visit" hidden>在 3D 中试摆 →</button>
+ <details id="roomLocator"><summary>在平面上换房间</summary><div id="locateMap"></div></details>
+ <details id="shotDirectory"><summary>浏览全屋视角</summary><div id="stationGrid"></div></details>
+ <div id="baseNote"></div>
+</div>
+</div>
+<section id="pair" hidden aria-label="分区同尺对照">
+  <div id="pairFocus" class="switch" role="group" aria-label="原位切换同尺图"><button data-focus="A">A · U 型</button><button data-focus="B">B · 一字型</button></div>
+  <div id="pairMaps"></div><output class="featureInfo" id="pairFeature" aria-live="polite" hidden></output>
+</section>
+<div id="map"></div><div hidden id="frontSpans" aria-live="polite" style="margin:9px 0 6px;font-size:14px;color:#155549;line-height:1.65"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
+<div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
+<div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
+<input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
 <div id="compareLink" hidden></div>
 <section id="trials" hidden aria-label="卫浴和桌位试排">
   <div id="bathSwitch" class="trialLine">
@@ -182,11 +218,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div role="group" aria-label="早期车位对照" style="margin-top:5px"><button data-tvshift="150">原 150</button><button data-tvshift="200">原 200</button><button data-tvshift="0">不移动</button></div>
 <div id="turnSummary" aria-live="polite" style="margin:7px 0 4px;font-size:14px;line-height:1.5"></div>
 </div>
-<section id="pair" hidden aria-label="分区同尺对照">
-  <div id="pairFocus" class="switch" role="group" aria-label="原位切换同尺图"><button data-focus="A">A · U 型</button><button data-focus="B">B · 一字型</button></div>
-  <div id="pairMaps"></div><output class="featureInfo" id="pairFeature" aria-live="polite" hidden></output>
-</section>
-<div id="map"></div><div hidden id="frontSpans" aria-live="polite" style="margin:9px 0 6px;font-size:14px;color:#155549;line-height:1.65"></div><output class="featureInfo" id="feature" aria-live="polite" hidden></output>
 <div class="coldOptions" id="wallCompare" hidden>
 <div id="wallSpan" aria-live="polite"></div>
 <p id="wallDetail" style="font-size:13px;margin:5px 0"></p></div>
@@ -204,9 +235,6 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <div class="depthRow moved"><span>洗烘柜 650</span><b>拟建墙位 924</b><i>墙</i></div>
 <p>原图净深 1454 已经量到隔墙靠家政的一面，减去柜深 650，剩 <b>804</b>。图中细虚线标原墙面。只有把墙往独厕方向移 120，才有 924。移墙未定。</p>
 </section>
-<div class="mapfoot"><span id="mapHint"></span><span>北 ↑ <span class="mm">· mm</span></span></div>
-<div class="line actions"><a id="viewLabel"></a><button id="copyView">复制此图链接</button><button id="enlarge">放大看图 ⤢</button></div>
-<input id="shareUrl" aria-label="手动复制此图链接" readonly hidden>
 <section class="beamInfo" id="beamInfo" aria-live="polite" hidden></section>
 <div class="planRefs"><a hidden id="alignLink" href="topics/living/kitchen.html?v=sofa2p6#align">北移对照 ↗</a><a hidden id="towerLink" href="topics/living/kitchen.html?v=sofa2p6#tower">电器柜三案 ↗</a><a id="passageLink" href="#utility">卫浴到家政 · 看净宽 ↗</a><a href="beam-guide.pdf?v=wall120">梁位与过道图册 ↓</a></div>
 <section id="frontWall" hidden style="margin:12px 0 16px;padding:14px 0 2px;border-top:1px solid #d8cdbb;color:#28473d">
@@ -267,7 +295,7 @@ footer{padding:20px 0 30px;border-top:1px solid var(--line)}dialog{width:min(96v
 <script src="house-schemes.js?v=pear600"></script>
 <script src="scheme-drawings.js?v=pear600"></script>
 <script src="atlas.js?v=pear600"></script>
-<script src="reader.js?v=pear600"></script>
+<script src="reader.js?v=walk1"></script>
 <script src="scheme-view.js?v=pear600"></script>
 <script>
 const {preview,changes}=window.homeStatus
@@ -396,9 +424,6 @@ function showValet(isMain){
 }
 function draw(){
  homeTrials.normalize(opts)
- const galleryRoom=opts.room||'all'
- const galleryName=list[galleryRoom]?.name||'全屋'
- el('elevation').innerHTML=(opts.scheme==='compare'?['A','B']:[opts.scheme]).map(s=>'<a href="views.html?scheme='+s+'&amp;room='+galleryRoom+'">'+s+' · '+galleryName+'立面 ↗</a>').join('')+'<a href="views.pdf">立面图册 ↓</a>'
  const cold=window.coldLine(opts.cold || 'inside')
  el('fridgeCases').hidden=opts.scheme!=='A'||!['kitchen','dining','entry'].includes(opts.room)
  const couch=window.sofaFit(opts)
@@ -560,4 +585,11 @@ window.addEventListener('popstate',()=>{reader.restore();choose(false)})
 const sharedMap=new URLSearchParams(location.search).get('view')==='plan'
 choose(!sharedMap && !!location.hash)
 if(sharedMap)showPlan()
-</script></body></html>
+</script>
+<dialog id="lensFull" aria-label="全屏看图"></dialog>
+<link rel="stylesheet" href="plates/in-plan.css?v=walk1">
+<script type="module">
+ import {install} from './plates/in-plan.js?v=walk1'
+ install(reader,choose,draw,showPlan)
+</script>
+</body></html>

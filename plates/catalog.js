@@ -4,7 +4,7 @@ const {layout:b}=window.houseSchemes
 const mw=r=>r[2]-r[0],ml=r=>r[3]-r[1]
 const bar=mw(b.counter),buffet=ml(b.buffet),fridge=ml(b.fridge),seam=b.fridge[1]-b.buffet[3]
 const wash=homeTrials.entry(),north=mw(b.north)
-const base=window.fixedDiningB
+const base=window.diningSizeB(1200,600)
 export const groups=[
  ['入户与餐厨','kitchen','dining','entry','utility'],
  ['起居与卧室','living','balcony','main','guest','hall'],
