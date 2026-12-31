@@ -10,9 +10,9 @@
   const kitchen = 'topics/living/kitchen.html?v=sofa2p6'
   const east = 'topics/living/east.html?v=rack65'
   const destinations = [
-    ['厨房 16 · 北排与台高','topics/living/kitchen-16.html#height','波曼登 K10 方太 X20 洗碗机 下沉灶 消毒柜 200L 860 865 870 125 130'],
-    ['厨房 16 · 万能台与开门','topics/living/kitchen-16.html#bar','冰箱 餐边柜南端 1704 900 650 450 200 74 餐桌 吧台'],
-    ['厨房 16 · 四页图册','topics/living/kitchen-16.pdf','厨房 PDF 台高 横台 开门'],
+    ['旧厨房 16 · 北排与台高','topics/living/kitchen-16.html?v=pear600#height','波曼登 K10 方太 X20 洗碗机 下沉灶 消毒柜 200L 860 865 870 125 130'],
+    ['旧厨房 16 · 万能台与开门','topics/living/kitchen-16.html?v=pear600#bar','冰箱 餐边柜南端 1704 900 650 450 200 74 餐桌 吧台'],
+    ['旧厨房 16 · 四页图册','topics/living/kitchen-16.pdf','厨房 PDF 台高 横台 开门'],
     ['电视车北移 · 过道转弯','current.html?v=sf65&view=plan&dims=1#hall','过道 东口 车位 280 843 777 700 斗柜 电视车'],
     ['叠放斗柜 · 窗帘与停车位','topics/living/index.html?v=sf65#decor','斗柜 阳台 圆边几 帘布 918 718 550'],
 
@@ -283,7 +283,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>p.endsWith("toshiba-compare.pdf")?p+"?v=pear13":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
+    const link = p=>/(?:schemes|toshiba-compare|toshiba-guide)\.pdf$/.test(p)?p+"?v=pear600":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+

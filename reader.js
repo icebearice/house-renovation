@@ -56,7 +56,7 @@ function planReader(preview, redraw) {
       desks:options.desks&&'1',ward:options.desks&&options.ward==='step'&&'step',
       rest:options.desks&&options.rest!=='use'&&options.rest,
       length:window.fixedDiningB.room.extended?'1600':'',
-      depth:window.fixedDiningB.depth===700?'':String(window.fixedDiningB.depth),
+      depth:window.fixedDiningB.depth===600?'':String(window.fixedDiningB.depth),
       scene:options.scene!=='both'?options.scene:'',
       scheme,focus:scheme==='compare' && (options.scheme==='B'||options.focus==='B') && 'B',
       wall:'',table:options.tableFold?'fold':'',sofa:options.sofa||'',

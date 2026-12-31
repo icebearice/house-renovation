@@ -42,10 +42,10 @@ window.schemeDrawings = (() => {
     }
     if(daily)stools()
     rect(box,counter,'#ced2cc',8,'#6b827b')
-    box(4360,-24,1398,450,'#bacdc6',5,'#6b827b')
-    path('M4360 426H5758','#9c633e',12,'none','29 20')
-    if(daily)for(const x of layout.stools)path('M'+(x-200)+' 626V476Q'+(x-200)+' 446 '+(x-170)+' 446h340q30 0 30 30v200','#975d3a',12,'none','23 18')
-    path('M4760 626H5758',green,27)
+    box(4360,-24,1398,600,'#bacdc6',5,'#6b827b')
+    path('M4360 576H5758','#9c633e',12,'none','29 20')
+    if(daily)for(const x of layout.stools)path('M'+(x-200)+' 826V626Q'+(x-200)+' 596 '+(x-170)+' 596h340q30 0 30 30v200','#975d3a',12,'none','23 18')
+    path('M4760 826H5758',green,27)
 
     if(!daily){
       stools()
@@ -66,7 +66,7 @@ window.schemeDrawings = (() => {
     }
     rect(box,buffet,'#bd8357',9)
     rect(box,fridge,'#96aaa4',15,ink)
-    path('M'+(fridge[2]-45)+' 2330v850m0 -425h-95',ink,21)
+    path('M'+(fridge[2]-45)+' 2280v900m0 -450h-95',ink,21)
   }
   function basin({box,oval,path}){
     rect(box,sink,'#577f78',18)
@@ -80,7 +80,7 @@ window.schemeDrawings = (() => {
     const {opt,diagonal,view,basinFrame,word,tag,H,V,item,group,zone,meal,piano,west,couch,dims}=tools
     const b=opt.scheme==='B',fridge=layout.fridge,entry=2075
     if(b&&['kitchen','entry','dining'].includes(key)){
-      item(buffet,'餐边柜','1704 × 400 上限')
+      item(buffet,'餐边柜','1400 × 400 试排')
       const cy=meal.sy
       for(const x of layout.stools)item([x-200,cy-200,x+200,cy+200],meal.stowed?'吧凳收起 · 外露 220':'吧凳含脚踏 · 试排','400 × 400')
     }
@@ -107,15 +107,15 @@ window.schemeDrawings = (() => {
       if(b){
         word(3780,-1249,'出餐',122);word(4428,-1249,'灶');word(5258,-1249,'切配')
         word(6033,-1249,'水槽',132);word(5358,-1033,'下置洗碗机',93)
-        tag(5059,190,'横台','1398×650',127)
+        tag(5059,190,'横台','1398×850',127)
         word(3930,1580,'清洁柜',122)
         V(-924,-24,6320,6320,'900',141)
         H(5758,6558,102,102,'入口 800',117)
-        V(626,2330,4360,4408,1704,114);V(2330,3180,4360,4408,850,114)
+        V(826,2226,4360,4408,1400,114);V(2280,3180,4360,4408,900,114)
         item(dishwasher,'切配下洗碗机 · 宽 × 机深','600 × 575')
-        item([4360,-24,5758,426],'万能台下 · 全收纳','1398 × 450')
-        item([4760,426,5758,626],'两人吧位 · 台下腿深','200')
-        item(fridge,'餐边柜南端冰箱','850 × '+meal.depth)
+        item([4360,-24,5758,576],'万能台下 · 160 L 消毒柜试排','1398 × 600')
+        item([4760,576,5758,826],'两人吧位 · 台下腿深','250')
+        item(fridge,'600 L 法式机位','900 × '+meal.depth)
         item(cleaner,'清洁柜试嵌','350 × 650')
         item([3560,-924,6558,-24],'厨房走道',900)
         let start=north[0]
@@ -124,9 +124,9 @@ window.schemeDrawings = (() => {
           start+=w
         })
         group('北排 · 台面从西到东',['工作面','2998 × 650'],['灶左出餐',388],['K10 面板','960 × 510'],['直角开孔','860 × 460'],['切配直段',750],['大单槽外框','750 × 480'],['槽右余边',150],['工作面暂高','860 / 865 / 870'])
-        group('北排下柜 · 从西到东',['抽屉',468],['X20 候选 · 叠装待核',800],['拉篮',230],['洗碗机净位',600],['水槽柜',900],['灶底到机顶 · 860 档最多',125])
-        group('横台和入口',['灶前走道',900],['右侧入口目标 · 未扣框',800],['横台平面','1398 × 650'],['横台暂高',900],['收纳柜深',450],['南侧腿位',200],['吧位','两席共 998'],['玻璃收扇及框宽','待选型'])
-        group('门外衔接',['冰箱 · 沿墙 × 深','850 × '+meal.depth],['餐边柜 · 可用上限','1704 × 400'],['柜尾到琴',piano.top-entry],['洗漱侧清洁柜','350 × 650'])
+        group('北排下柜 · 从西到东',['抽屉',468],['灶下收纳',800],['拉篮',230],['洗碗机净位',600],['水槽柜',900],['消毒柜改试横台下','160 L'])
+        group('横台和入口',['灶前走道',900],['右侧入口目标 · 未扣框',800],['横台平面','1398 × 850'],['横台暂高',900],['柜深',600],['南侧腿位 · 暂定',250],['吧位','两席共 998'],['玻璃收扇及框宽','待选型'])
+        group('门外衔接',['600 L 机位 · 沿墙 × 深','900 × '+meal.depth],['餐边柜 · 试排','1400 × 400'],['收口和安装缝共余',54],['柜尾到琴',piano.top-entry],['洗漱侧清洁柜','350 × 650'])
         group('电器位置 · 试放',['微波炉','收好，取出使用'],['饭煲、空气炸锅','横台西侧'],['咖啡、磨豆、饮水','餐边柜'],['小厨宝 · 预留','槽柜内'])
       }else{
         word(3900,-1249,'清洁',132);word(4670,-1249,'出餐',132);word(5409,-1249,'灶');word(6233,-1249,'转角',132)
@@ -135,7 +135,7 @@ window.schemeDrawings = (() => {
         V(-924,-324,6558,6725);V(-324,426,6558,6725);V(426,1456,6558,6725)
         H(4960,5908,350,350,'走道 948',127);H(5040,5908,1556,1720,'入口 868',116)
       }
-      word(4660,b?2755:1031,'冰箱',137,ink,-90)
+      word(4660,b?2730:1031,b&&dims?'600 L':'冰箱',137,ink,-90)
       word(4560,b?1510:2430,b?'餐边柜':'餐边柜',132,ink,-90)
 
       word(meal.x,meal.y,b?'伸缩桌':meal.folded?'折叠桌':'圆桌',151)
@@ -157,16 +157,16 @@ window.schemeDrawings = (() => {
       H(6850,7700,-830,-985);H(7470,7870,entry,b?620:2220)
       V(0,entry,7870,8200)
       V(0,750,7870,8035);V(750,1300,7870,8035);V(1300,1575,7870,8035);V(1575,entry,7870,8035);V(entry,piano.top,7870,8035)
-      if(b){item(fridge,'餐边柜南端冰箱 · 朝东','850 × '+meal.depth);word(7660,3200,'钢琴',129,ink,-90)}
+      if(b){item(fridge,'600 L 法式机位 · 朝东','900 × '+meal.depth);word(7660,3200,'钢琴',129,ink,-90)}
       word(7180,340,'入户 ↓',125)
       word(7660,1025,'随手台',108,ink,-90);word(7660,1437,'鞋柜',95,ink,-90);word(7660,1825,b?'挂衣':'长挂',106,ink,-90)
       word(4560,b?1510:2430,b?'餐边柜':'餐边柜',114,ink,-90)
-      word(4660,b?2755:1030,'冰箱',117,ink,-90)
+      word(4660,b?2730:1030,b&&dims?'600 L':'冰箱',117,ink,-90)
       if(b){word(5050,243,'横台',144);word(6160,118,'厨房口',111)}
       else{word(6233,941,'纵台',126,ink,-90);H(6558,7470,900,900)}
       tag(meal.x,meal.y,'餐桌',b?meal.length+'×800':meal.folded?'1200×900':'Ø 1200',125)
       const corner=meal.distance(7470,entry)
-      if(b){H(meal.seats[2][2],7470,1740,1740,meal.entryBack,112);if(dims)word(5570,2520,meal.doorGap<0?'北门受挡':'北门余 '+meal.doorGap,101,rust)}
+      if(b){H(meal.seats[2][2],7470,1740,1740,meal.entryBack,112);if(dims)word(5820,2940,meal.doorGap<0?'上门受挡':'上门余 '+meal.doorGap,101,rust)}
       else if(dims){diagonal(corner.from,corner.to);word(7045,2290,corner.mm,120,rust)}
       group('入户至餐桌',['入户门洞暂估',850],['玄关柜长 × 深',entry+' × 400'],['桌心距入户线',meal.y],b&&['东北椅至玄关柜',meal.entryBack],['桌沿到玄关柜',corner.mm],['柜尾至琴 · 沿墙',piano.top-entry],b&&['冰箱深度试排',meal.depth])
       group('玄关柜沿墙分段',['门边含镜槽',750],['侧抽镜槽',90],['随手台外宽 / 内净','550 / 514'],['通高鞋柜外宽 / 内净','275 / 239'],['长挂区',500])
@@ -177,34 +177,34 @@ window.schemeDrawings = (() => {
       V(piano.top,piano.bottom,7870,8080)
       tag(meal.x,meal.y,b?'伸缩':meal.folded?'折叠':'圆桌',b?meal.length+'×800':meal.folded?'1200×900':'Ø 1200',142)
       word(4560,b?1510:2430,b?'餐边柜':'成品餐边柜',122,ink,-90)
-      word(4660,b?2755:1031,'冰箱',130,ink,-90)
+      word(4660,b?2730:1031,b&&dims?'600 L':'冰箱',130,ink,-90)
       word(7670,1420,'玄关柜',122,ink,-90)
       word(7660,b?3490:3250,'钢琴',129,ink,-90)
       word(7005,300,'入户 ↓',125);word(4000,3080,'L 柱',103)
       if(b){
-        tag(5050,170,'横台','1398 × 650',139)
+        tag(5050,170,'横台','1398 × 850',139)
         word(6160,146,'厨房口',114)
-        item(fridge,'餐边柜南端冰箱 · 朝东','850 × '+meal.depth);item(counter,'横台','1398 × 650')
+        item(fridge,'600 L 法式机位 · 朝东','900 × '+meal.depth);item(counter,'横台','1398 × 850')
         const f=meal,g=window.fixedDiningB.gaps
         if(dims){
           word(6370,709,meal.label,110,green)
           word(6590,965,f.chair<0?'重叠 '+(-f.chair):(f.stowed?'凳后 ':'背后 ')+f.chair,111,f.chair<0?rust:green)
-          V(626,2330,4360,4408,1704,114)
-          V(2330,3180,4360,4408,850,114)
-          H(4760,5758,626,505,998,104)
-          V(626,meal.north,5758,5840,g.span,104)
+          V(826,2226,4360,4408,1400,114)
+          V(2280,3180,4360,4408,900,114)
+          H(4760,5758,826,680,998,104)
+          V(826,meal.north,5758,5840,g.span,104)
           V(entry,piano.top,7870,8080,piano.top-entry,117)
           H(f.seats[2][2],7470,1430,1430,f.entryBack,116)
           H(4760,f.seats[0][0],meal.north+350,meal.north+350,f.westBack>=400?f.westBack:'',93)
-          word(5580,2530,f.doorGap<0?'北门受挡':'北门余 '+f.doorGap,100,rust)
-          if(f.doorGap>=0)V(meal.south,2330,5360,5510,'',88)
-          word(5500,3130,'南门',100,rust)
+          word(5230,2990,f.doorGap<0?'上门受挡':'上门余 '+f.doorGap,100,rust)
+          H(fridge[2],meal.west,2280,2615,f.frontGap,96)
+          word(5240,2815,'椅距 '+f.northClear,95,rust)
           const a=[f.seats[3][2],f.seats[3][3]],z=[Math.max(a[0],piano.left),piano.north]
           diagonal(a,z);word((a[0]+z[0])/2,3150,f.benchGap(...z),107,rust)
         }
-        group('西侧 · 北至南',['横台进深',650],['北沿超出墙线',24],['餐边柜 · 可用上限','1704 × 400'],['冰箱宽',850],['墙线至柱南端',3180],['吧位净长 / 每席','998 / 499'])
+        group('西侧 · 北至南',['横台进深',850],['北沿超出墙线',24],['餐边柜 · 试排','1400 × 400'],['收口和安装缝共余',54],['机位宽',900],['墙线至柱南端',3180],['吧位净长 / 每席','998 / 499'])
         group(f.label,['桌北沿至横台',g.span],['餐椅推入',f.tuck],['吧凳含脚踏','400 × 400'],[f.stowed?'收凳至桌北沿':'人背至桌北沿',f.chair<0?'重叠 '+(-f.chair):f.chair],['西椅背到柜',f.westBack],['东北椅至玄关柜',f.entryBack])
-        group('冰箱 · 朝东，两扇各 425，试开 90°',['冰箱宽 × 安装总深 · 试算','850 × '+f.depth],['北门至桌南沿',f.doorGap<0?'挡门，越线 '+(-f.doorGap):f.doorGap],['北扇扫区至西南椅',f.northClear],['南扇扫区至西南椅',f.southClear],['冰箱前角至桌沿',g.fridge])
+        group('冰箱 · 朝东，两扇各 450，试开 90°',['600 L 机位宽 × 深 · 试算','900 × '+f.depth],['上门至桌沿 · 横向',f.doorGap<0?'重叠 '+(-f.doorGap):f.doorGap],['机位与桌纵向重叠',f.overlap],['北扇扫区至西南椅',f.northClear],['南扇扫区至西南椅',f.southClear],['机前至桌沿 · 下抽待核',f.frontGap])
       }else{
         word(6230,941,'纵台',124,ink,-90);word(4660,250,'电器柜',115)
         V(1556,meal.north,5380,5380,724,119)
@@ -219,7 +219,7 @@ window.schemeDrawings = (() => {
       word(couch.front+485,b?4540:4490,'沙发',126);if(!b||!west?.clear)word(4570,4480,'电视车',123,ink,-90)
       V(meal.south,couch.top,meal.x,b?5850:6470)
       group(b?meal.dining?'餐桌 · 东西各两人':'餐桌 · 四把空椅':'餐桌 · 西南各一人',['桌面',b?meal.length+' × 800':meal.folded?'1200 × 900':'Ø 1200'],['桌心距入户线',meal.y],['桌心距东墙',7870-meal.x],['桌南沿至沙发 · 纵向',couch.top-meal.south],
-        b&&['椅宽 × 占深','450 × 500'],b&&['南北椅间隔',50],
+        b&&['椅宽 × 占深','450 × 500'],b&&['南北椅间隔',50],b&&['相对常用桌心北偏 · 试排',30],
         !b&&['西座 · 柜面至桌沿',meal.west-4760],!b&&['椅背至柜面 · 不通行',meal.west-5260],[b?'南排椅至沙发 · 纵向':'南座至沙发 · 纵向',couch.top-meal.seats[1][3]])
       group('东侧家具',['钢琴外廓',piano.body],['桌沿至玄关柜角 · 斜距约',meal.distance(7470,entry).mm],['桌沿至琴身北角 · 斜距约',meal.distance(piano.front,piano.top).mm],['桌沿至凳角 · '+piano.name,piano.clearance],b&&['东南椅至琴凳 · 最近斜距',meal.benchGap(piano.left,piano.north)],b&&['琴凳状态',piano.name])
     }
