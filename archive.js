@@ -255,14 +255,39 @@
     target.firstElementChild.setAttribute('viewBox','2070 -1790 5980 7235')
     target.firstElementChild.setAttribute('focusable','false')
   }
+  let viewMode=false
   function spaceLinks(value){
     const scheme=home.parse(value)
     for(const b of get('homeChoice').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.scheme===scheme)
-    for(const a of get('spaceGrid').querySelectorAll('a'))a.href=home.route(scheme,a.hash.slice(1))
+    const vs=value==='A'?'A':'B',gallery='views.html?scheme='+vs+'&room='
+    if(scheme==='compare')viewMode=false
+    for(const b of get('readAs').querySelectorAll('button')){
+      b.setAttribute('aria-pressed',String((b.dataset.kind==='view')===viewMode))
+      b.disabled=b.dataset.kind==='view'&&scheme==='compare'
+    }
+    for(const a of get('spaceGrid').querySelectorAll('a')){
+      const id=a.dataset.room||a.hash.slice(1)
+      a.dataset.room=id
+      a.href=viewMode?gallery+id:home.route(scheme,id)
+    }
+    get('navViews').href=gallery+'kitchen'
+    get('allViews').href=gallery+'all'
+    get('allViews').textContent=vs+' 案 · 看全部空间 →'
+    for(const a of get('viewStrip').querySelectorAll('a')){
+      const inside=a.dataset.room==='main'
+      a.href=gallery+a.dataset.room+(inside?'&mode=inside#ward':'')
+      const src='plates/images/'+a.dataset[vs.toLowerCase()]+(inside?'-inside':'-eye')+'.webp'
+      if(a.querySelector('img').getAttribute('src')!==src)a.querySelector('img').src=src
+    }
     get('navPlan').href=home.route(scheme)
     get('homeBeams').href='current.html?scheme='+scheme+'&view=plan&dims=1&beams=1#plan'
   }
   const readChoice=()=>spaceLinks(new URLSearchParams(location.search).get('scheme'))
+  get('readAs').addEventListener('click',e=>{
+    if(!e.target.dataset.kind)return
+    viewMode=e.target.dataset.kind==='view'
+    readChoice()
+  })
   get('homeChoice').addEventListener('click',e=>{
     const button=e.target.closest('button')
     if(!button)return
@@ -283,7 +308,7 @@
   function line(item,download=false) {
     const {title,path,pdf,label} = item
     const file = download || pdf===path
-    const link = p=>/(?:schemes|toshiba-compare|toshiba-guide)\.pdf$/.test(p)?p+"?v=pear600":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
+    const link = p=>/foyer-04\.pdf$/.test(p)?p+'?v=plates':/(?:schemes|toshiba-compare|toshiba-guide)\.pdf$/.test(p)?p+"?v=pear600":/^(?:schemes|desks|topics\/living\/(?:kitchen-16|kitchen-15|foyer-04|fridge-east))\.pdf$/.test(p)?p+'?v=k16b':p
     return '<div class="line"><a href="'+link(file?pdf:path)+'">'+
       (label?'<span class="tag '+(label==='主图采用'?'adopted':'')+'">'+label+'</span>':'')+
       '<span>'+title+'</span><small>'+(file?'PDF ↓':'↗')+'</small></a>'+
@@ -314,7 +339,7 @@
     const data=groups.find(g=>g.id===key)
     if(key==='files') {
       books.innerHTML=heading('常用资料')+line({title:'原始户型图',path:'assets/original-floor-plan.png'})+
-        ['schemes.pdf','topics/living/toshiba-compare.pdf','topics/living/toshiba-guide.pdf','topics/living/kitchen-16.pdf','topics/living/foyer-04.pdf','robe-cart.pdf','shower-desk.pdf','desks.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
+        ['schemes.pdf','views.pdf','topics/living/toshiba-compare.pdf','topics/living/toshiba-guide.pdf','topics/living/kitchen-16.pdf','topics/living/foyer-04.pdf','robe-cart.pdf','shower-desk.pdf','desks.pdf','beam-guide.pdf','topics/living/piano.pdf','topics/living/kitchen-15.pdf','robe65.pdf','topics/living/guide.pdf'].map(pdf=>{
           const item=groups.flatMap(g=>g.items).find(i=>i.pdf===pdf)
           return item?line(item,true):''
         }).join('')+'<p>各专题按空间收录图册。早期图纸保留当时的尺寸。</p>'

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="plates/house.svg" type="image/svg+xml">
+<title>房间立面 · 居所志</title>
+<link rel="stylesheet" href="plates/gallery.css?v=1">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#b9522c" d="M2 40V21a20 20 0 0 1 40 0v19H31V22a9 9 0 0 0-18 0v18Z"/><path fill="#244c40" d="M16 40V23a6 6 0 0 1 12 0v17Z"/></svg>居所志</a>
+<a href="index.html#topics" class="wide">设计专题</a><a id="plan">全屋图</a><a href="views.pdf" class="book">立面图册 ↓</a>
+</div></header>
+<div class="layout">
+<aside><div>
+<div class="switch" id="schemes" aria-label="全屋方案"></div>
+<select aria-label="选择房间" id="selector"></select>
+<nav id="index" aria-label="全部空间"></nav>
+</div></aside>
+<main>
+<div id="heading"></div>
+<div id="stack"></div>
+<nav id="pager" aria-label="继续看房间"></nav>
+<footer>按两案基准平面建立局部模型。站立视角眼高约 1.55 米，镜头外的墙体和家具省略。颜色、柜内分格和未定机型为示意，现场开孔请以复尺和安装图为准。</footer>
+</main></div>
+<dialog id="viewer" aria-label="看大图">
+<div class="screen">
+<div class="row"><strong id="caption"></strong><button id="copy">复制链接</button><button id="close" aria-label="关闭">关闭 ×</button></div>
+<div id="stage"></div>
+<div class="bottom"><div id="notice" aria-live="polite"></div>
+<div class="row" id="tools">
+<button id="prev" aria-label="上一张">←</button>
+<button id="less" aria-label="缩小">−</button><button id="reset">100%</button><button id="more" aria-label="放大">＋</button>
+<button id="pin">标位置</button><button id="orbit">3D</button>
+<button id="next" aria-label="下一张">→</button></div><div id="modes" class="modes"></div>
+</div></div>
+</dialog>
+<noscript>可以直接查看 <a href="views.pdf">房间立面图册</a>。</noscript>
+<script src="home-trials.js?v=pear600"></script><script src="current-data.js?v=plates"></script>
+<script data-pear600 data-buffet400 src="current-plan.js?v=pear600"></script><script src="house-schemes.js?v=pear600"></script>
+<script type="module" src="plates/gallery.js?v=1"></script>
+</body></html>

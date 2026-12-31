@@ -26,8 +26,11 @@
   const host = document.createElement('div')
   host.setAttribute('data-reading-bar','')
   const shadow = host.attachShadow({mode:'open'})
+  const plateRoom=path.includes('toshiba-compare')?'dining':path.includes('robe-cart')?'change':room
+  const plateScheme=new URLSearchParams(location.search).get('scheme')==='A'||path.endsWith('/kitchen.html')?'A':'B'
+  const plateLink='views.html?scheme='+plateScheme+'&room='+plateRoom
   const panes = [
-    ['首页','index.html'],['全屋图','current.html'],['设计专题',index('#topics')],
+    ['首页','index.html'],['全屋图','current.html'],[(site.rooms[plateRoom]||'全屋')+'立面',plateLink],['设计专题',index('#topics')],
     ['历轮方案',index('#archive')],['图册与影像',index('#extras')],['全部更新',index('#updates')],
     ['我的收藏',index('#saved')],['工作台',index('#work')]
   ]

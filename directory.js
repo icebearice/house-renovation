@@ -3,7 +3,7 @@
 window.designDirectory = (() => {
   const spaces = [
     ['entry','玄关','鞋柜与换鞋凳'], ['kitchen','厨房','洗切炒与电器'], ['utility','家政','燃气表、洗烘与清洁柜'], ['hall','过道','转角与净宽'],
-    ['living','客厅','沙发与电视墙'], ['dining','餐厅','圆桌与钢琴'], ['balcony','南阳台','晾晒与活动'],
+    ['living','客厅','沙发与电视墙'], ['dining','餐厅','餐桌与餐边柜'], ['balcony','南阳台','晾晒与活动'],
     ['main','主卧','床尾与衣柜'], ['guest','次卧','墨菲床与门位'], ['wash','卫浴','四区总览'],
     ['basin','洗漱','双龙头与镜面'], ['toilet','独厕','门位与净空'], ['change','更衣','生活柜与推车'], ['shower','洗浴','北缸与单淋浴']
   ]
@@ -40,6 +40,10 @@ window.designDirectory = (() => {
     ['厨房 02 · 家政口翻板的两种状态','kitchen-02.html',true],
     ['厨房 01 · 从拿菜到出餐','kitchen-01.html',true],
     ['北侧厨餐与洗护四案','/north.html']
+  ])
+  group('views','房间立面','all','先选方案，再点房间。切换站立视角、正立面、内部、使用状态和尺寸。点开大图可以标位置、复制链接。',[
+    ['全屋立面图册 · 28 组视角','/views.html?scheme=B&room=all','views.pdf','站着看 整屋立面 局部三维 3D 图册 标记','A / B'],
+    ...spaces.map(([key,name,info])=>[name+' · '+info,'/views.html?scheme=B&room='+key,null,'立面 站立视角 尺寸 柜内 3D '+info,'可切 A / B'])
   ])
   group('living','客厅与餐厅','living','联看沙发、电视墙和钢琴。桌椅收展后，留意餐边柜前的通道。',[
     ['全屋 A 与 B · 客餐厅同尺看','/current.html?scheme=compare&view=plan&dims=1#living',null,'餐椅 沙发 北移 410 910 220'],

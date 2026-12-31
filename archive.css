@@ -230,3 +230,26 @@ summary{padding:18px 0;font-weight:600}
 @media(max-width:1110px){.studyLinks{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}}
 @media(max-width:760px){.studyLinks{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px;gap:0 10px;margin:-12px 0 20px;padding:0}}
 @media(max-width:360px){.studyLinks{font-size:12px;letter-spacing:-.02em;column-gap:5px}}
+
+/* 房间立面 */
+#homeViews{padding:26px 0 4px;border-top:1px solid var(--line)}
+#homeViews .heading{margin:0 0 16px}
+#viewStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#viewStrip a{display:block}
+#viewStrip img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:9px;background:#ece9de}
+#viewStrip b{margin-right:10px;font-size:16px}
+#viewStrip span,#readAs{font-size:13px;color:#59685f}
+#readAs{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+#readAs button{background:transparent;color:var(--pine);font:inherit;cursor:pointer;padding:6px 12px;border-radius:5px;border:1px solid var(--line)}
+#readAs button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+#readAs button:disabled{opacity:.5;cursor:default}#readAs a{margin-left:auto}
+#recentStudies{margin:-10px 0 26px;font-size:14px}
+#recentStudies summary{cursor:pointer;color:var(--pine)}
+#recentStudies .studyLinks{margin:9px 0}
+@media(max-width:760px){#viewStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}#viewStrip b{font-size:14px;margin-right:5px}#viewStrip span{font-size:12px}#homeViews{padding-top:20px}#allViews{font-size:13px}}
+@media(max-width:360px){header nav{font-size:12px}}
+#homePlans .planPreview{width:34%;flex-shrink:0}
+.homePlan em{white-space:normal;line-height:1.36;text-wrap:balance}
+@media(max-width:900px){.homePlan b{font-size:clamp(13px,4vw,16px)}.homePlan small{font-size:11px}}
+@media(min-width:701px) and (max-width:855px){.homePlan b{font-size:14px}#homePlans .planPreview{width:30%}.homePlan em{font-size:11px}}
+@media(max-width:359px){.homePlan b{font-size:14px}.homePlan small{font-size:10px}}
